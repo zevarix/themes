@@ -5,6 +5,17 @@ See [releases and compatibility](docs/RELEASES.md) for the version policy and
 [GitHub Releases](https://github.com/zevarix/themes/releases) for downloadable
 archives and their exact source revisions.
 
+## Unreleased
+
+- Compare two palettes from any collections using the same component samples
+  and color-pair checks, with a shared light/dark mode and a shareable pair URL.
+- Pin a palette while browsing alternatives, select either side directly, and
+  swap the pair. Comparison panels stack on narrow screens.
+- Keep a browser-local favorites shortlist with search and a session-only
+  fallback when storage is unavailable.
+- Preserve comparison selections in standalone HTML exports while excluding
+  personal favorites from the exported document.
+
 ## 1.0.0
 
 The first complete release brings the palette collection, explorer, and a small

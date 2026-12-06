@@ -15,7 +15,7 @@ async function fixture(t, { pack = structuredClone(sourcePack), catalog = struct
   t.after(() => rm(directory, { recursive: true, force: true }));
   await mkdir(join(directory, 'sample'), { recursive: true });
   await mkdir(join(directory, 'preview'), { recursive: true });
-  for (const filename of ['index.html', 'showcase.css', 'showcase.js']) {
+  for (const filename of ['index.html', 'showcase.css', 'explorer-state.js', 'showcase.js']) {
     await copyFile(join(root, 'preview', filename), join(directory, 'preview', filename));
   }
   await writeFile(join(directory, 'sample/themes.json'), `${JSON.stringify(pack, null, 2)}\n`);
