@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 // The published page and offline document are the same generated HTML file.
-import { lstat, readFile, realpath, stat, writeFile } from 'node:fs/promises';
-import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { lstat, mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -169,14 +169,29 @@ export async function renderPreview(rootDirectory, catalog) {
 export async function writeGeneratedFiles(rootDirectory, outputs, { check = false } = {}) {
   const repositoryRoot = await realpath(rootDirectory);
   const destinations = new Set();
+  const missingDirectories = new Set();
   for (const output of outputs) {
     const filename = resolve(repositoryRoot, output.path);
     requireValue(withinRoot(filename, repositoryRoot), `${output.path} must stay inside the repository.`);
-    const parent = await realpath(dirname(filename));
-    requireValue(withinRoot(parent, repositoryRoot), `${output.path} resolves outside the repository.`);
-    const actualPath = resolve(parent, basename(filename));
-    requireValue(!destinations.has(actualPath.toLowerCase()), `Multiple generated assets target ${output.path}.`);
-    destinations.add(actualPath.toLowerCase());
+    let parent = repositoryRoot;
+    for (const part of relative(repositoryRoot, dirname(filename)).split(sep).filter(Boolean)) {
+      parent = resolve(parent, part);
+      let info;
+      try {
+        info = await lstat(parent);
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        // Preflight the whole output set before creating any new directories.
+        // --check remains read-only even on a fresh checkout with missing pages.
+        missingDirectories.add(parent);
+        continue;
+      }
+      const actualParent = await realpath(parent);
+      requireValue(withinRoot(actualParent, repositoryRoot), `${output.path} resolves outside the repository.`);
+      requireValue(actualParent === parent && info.isDirectory() && !info.isSymbolicLink(), `${output.path} must use direct directories, not symlinks or files.`);
+    }
+    requireValue(!destinations.has(filename.toLowerCase()), `Multiple generated assets target ${output.path}.`);
+    destinations.add(filename.toLowerCase());
     try {
       const info = await lstat(filename);
       requireValue(info.isFile() && !info.isSymbolicLink() && info.nlink === 1, `${output.path} must be a regular file without symlinks or hard links.`);
@@ -184,6 +199,13 @@ export async function writeGeneratedFiles(rootDirectory, outputs, { check = fals
       if (error.code !== 'ENOENT') throw error;
     }
     output.filename = filename;
+  }
+  for (const output of outputs) {
+    let parent = dirname(output.filename);
+    while (parent !== repositoryRoot) {
+      requireValue(!destinations.has(parent.toLowerCase()), `${output.path} conflicts with another generated file's directory.`);
+      parent = dirname(parent);
+    }
   }
   if (check) {
     const stale = [];
@@ -198,6 +220,7 @@ export async function writeGeneratedFiles(rootDirectory, outputs, { check = fals
     }
     requireValue(stale.length === 0, `${stale.join(', ')} missing or stale. Run node scripts/build-themes.mjs and commit the generated files.`);
   } else {
+    for (const directory of missingDirectories) await mkdir(directory, { recursive: true });
     for (const output of outputs) await writeFile(output.filename, output.content, 'utf8');
   }
 }

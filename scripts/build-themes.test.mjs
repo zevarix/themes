@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFile, link, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, link, lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -68,7 +68,7 @@ test('one build creates all artifacts, is deterministic, and never rewrites JSON
   const directory = await fixture(t);
   const source = await readFile(join(directory, 'sample/themes.json'), 'utf8');
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'index.html']);
+  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'index.html', 'browse/index.html', 'browse/sample/index.html', 'sitemap.xml', 'catalog.json', 'llms.txt']);
   const first = await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8')));
   await buildThemes(directory);
   assert.deepEqual(await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8'))), first);
@@ -94,7 +94,7 @@ test('collections support arbitrary nesting, sources with children, and IDs reus
   await mkdir(join(directory, 'nature'));
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'sample/extra.css', 'sample/extra.preview.svg', 'nature/themes.css', 'nature/preview.svg', 'index.html']);
+  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/extra.css', 'sample/extra.preview.svg', 'nature/themes.css', 'nature/preview.svg', 'index.html']);
   assert.match(await readFile(join(directory, 'sample/extra.css'), 'utf8'), /Palette values mirror extra\.json/);
   const normalized = await readCatalog(directory);
   assert.equal(normalized.collections[0].children[0].children[0].path, 'retro/computers/home');
@@ -126,7 +126,11 @@ test('--check reports every stale artifact without writing any of them', async t
   const directory = await fixture(t);
   const paths = await buildThemes(directory);
   for (const path of paths) await writeFile(join(directory, path), `stale ${path}`);
-  await assert.rejects(buildThemes(directory, { check: true }), /themes\.css, sample\/preview\.svg, index\.html missing or stale/);
+  await assert.rejects(buildThemes(directory, { check: true }), error => {
+    assert.match(error.message, /missing or stale/);
+    for (const path of paths) assert.ok(error.message.includes(path), `Missing stale path ${path}`);
+    return true;
+  });
   for (const path of paths) assert.equal(await readFile(join(directory, path), 'utf8'), `stale ${path}`);
 });
 
@@ -230,4 +234,43 @@ test('the CLI rejects unsupported flags without starting a build', () => {
   const result = spawnSync(process.execPath, [join(root, 'scripts/build-themes.mjs'), '--invalid'], { encoding: 'utf8' });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Usage: node scripts\/build-themes\.mjs \[--check\]/);
+});
+
+test('missing output directories are created only after preflight and never during --check', async t => {
+  const directory = await fixture(t);
+  const outputs = [{ path: 'new/deep/index.html', content: 'generated page' }];
+  await assert.rejects(writeGeneratedFiles(directory, outputs, { check: true }), /missing or stale/);
+  await assert.rejects(lstat(join(directory, 'new')), { code: 'ENOENT' });
+  await assert.rejects(writeGeneratedFiles(directory, [...outputs, { path: '../outside.html', content: 'unsafe' }]), /inside the repository/);
+  await assert.rejects(lstat(join(directory, 'new')), { code: 'ENOENT' });
+  await assert.rejects(writeGeneratedFiles(directory, [...outputs, { path: 'new', content: 'file' }]), /conflicts with another generated file/);
+  await writeGeneratedFiles(directory, outputs);
+  assert.equal(await readFile(join(directory, 'new/deep/index.html'), 'utf8'), 'generated page');
+  await writeGeneratedFiles(directory, outputs, { check: true });
+});
+
+test('the generated discovery namespace cannot overwrite authoritative palette data', async t => {
+  for (const source of ['catalog.json', 'browse/themes.json']) {
+    const catalog = structuredClone(simpleCatalog);
+    catalog.collections[0].source = source;
+    const directory = await fixture(t, { catalog });
+    await mkdir(dirname(join(directory, source)), { recursive: true });
+    const content = JSON.stringify(sourcePack);
+    await writeFile(join(directory, source), content);
+    await assert.rejects(buildThemes(directory), /keep palette packs outside/);
+    assert.equal(await readFile(join(directory, source), 'utf8'), content);
+    await assert.rejects(readFile(join(directory, 'index.html')), { code: 'ENOENT' });
+  }
+});
+
+test('removed collection pages require explicit cleanup and cannot survive unnoticed', async t => {
+  const directory = await fixture(t);
+  await buildThemes(directory);
+  const original = await readFile(join(directory, 'index.html'), 'utf8');
+  await mkdir(join(directory, 'browse/removed'));
+  await writeFile(join(directory, 'browse/removed/index.html'), 'retired page');
+  for (const check of [true, false]) {
+    await assert.rejects(buildThemes(directory, { check }), /Unregistered generated browse files: browse\/removed\/index\.html/);
+    assert.equal(await readFile(join(directory, 'index.html'), 'utf8'), original);
+  }
 });

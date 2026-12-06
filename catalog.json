@@ -1,0 +1,2004 @@
+{
+  "schemaVersion": 1,
+  "name": "Zevarix Themes",
+  "description": "Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.",
+  "homepage": "https://zevarix.github.io/themes/",
+  "repository": "https://github.com/zevarix/themes",
+  "license": "MIT",
+  "licenseUrl": "https://zevarix.github.io/themes/LICENSE",
+  "paletteCount": 121,
+  "packCount": 46,
+  "collections": [
+    {
+      "id": "gaming",
+      "path": "gaming",
+      "name": "Gaming",
+      "description": "Colorations inspired by gaming hardware, from classic systems to current generations.",
+      "url": "https://zevarix.github.io/themes/browse/gaming/",
+      "children": [
+        {
+          "id": "consoles",
+          "path": "gaming/consoles",
+          "name": "Consoles",
+          "description": "Game console and handheld colorations, grouped by manufacturer or hardware brand.",
+          "url": "https://zevarix.github.io/themes/browse/gaming/consoles/",
+          "children": [
+            {
+              "id": "nintendo",
+              "path": "gaming/consoles/nintendo",
+              "name": "Nintendo",
+              "description": "Colorations inspired by Nintendo gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/nintendo/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/nintendo/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/nintendo/preview.svg"
+              },
+              "defaultPalette": "nessy",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "nessy",
+                  "name": "NES",
+                  "description": "Nintendo Entertainment System",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-nessy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "snessy",
+                  "name": "SNES",
+                  "description": "Super Nintendo Entertainment System",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-snessy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=snessy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=snessy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "sixyfour",
+                  "name": "Nintendo 64",
+                  "description": "Nintendo 64",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-sixyfour",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=sixyfour&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=sixyfour&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "cubed",
+                  "name": "GameCube",
+                  "description": "Nintendo GameCube",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-cubed",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "wiid",
+                  "name": "Wii / Wii U",
+                  "description": "Wii / Wii U",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-wiid",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=wiid&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=wiid&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "switchy",
+                  "name": "Nintendo Switch",
+                  "description": "Nintendo Switch",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-switchy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switchy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switchy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "dotty",
+                  "name": "Game Boy",
+                  "description": "Game Boy",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-dotty",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dotty&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dotty&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "colory",
+                  "name": "Game Boy Color",
+                  "description": "Game Boy Color",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-colory",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colory&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colory&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "advancey",
+                  "name": "Game Boy Advance",
+                  "description": "Game Boy Advance",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-advancey",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=advancey&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=advancey&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "dissy",
+                  "name": "Nintendo DS",
+                  "description": "Nintendo DS",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-dissy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dissy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dissy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "virby",
+                  "name": "Virtual Boy",
+                  "description": "Virtual Boy",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-virby",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=virby&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=virby&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "colortvgame",
+                  "name": "Nintendo Color TV-Game",
+                  "description": "Nintendo Color TV-Game (1977)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-colortvgame",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colortvgame&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colortvgame&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "famicom",
+                  "name": "Famicom",
+                  "description": "Nintendo Family Computer (Famicom)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-famicom",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=famicom&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=famicom&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "switch2",
+                  "name": "Nintendo Switch 2",
+                  "description": "Nintendo Switch 2",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-switch2",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switch2&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switch2&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "threeds",
+                  "name": "Nintendo 3DS",
+                  "description": "Nintendo 3DS",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nintendo/#palette-threeds",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=threeds&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=threeds&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sega",
+              "path": "gaming/consoles/sega",
+              "name": "Sega",
+              "description": "Colorations inspired by Sega gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/sega/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/sega/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/sega/preview.svg"
+              },
+              "defaultPalette": "mastery",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "mastery",
+                  "name": "Master System",
+                  "description": "Sega Master System",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-mastery",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=mastery&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=mastery&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "genny",
+                  "name": "Genesis / Mega Drive",
+                  "description": "Sega Genesis / Mega Drive",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-genny",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=genny&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=genny&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "geary",
+                  "name": "Game Gear",
+                  "description": "Sega Game Gear",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-geary",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=geary&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=geary&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "seedy",
+                  "name": "Sega CD",
+                  "description": "Sega CD",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-seedy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=seedy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=seedy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "satty",
+                  "name": "Saturn",
+                  "description": "Sega Saturn",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-satty",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=satty&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=satty&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "dreamy",
+                  "name": "Dreamcast",
+                  "description": "Sega Dreamcast",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-dreamy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=dreamy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=dreamy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "sg1000",
+                  "name": "Sega SG-1000",
+                  "description": "Sega SG-1000 (1983)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-sg1000",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=sg1000&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=sg1000&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "markiii",
+                  "name": "Sega Mark III",
+                  "description": "Sega Mark III (1985)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-markiii",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=markiii&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=markiii&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "thirtytwox",
+                  "name": "32X",
+                  "description": "Sega 32X",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-thirtytwox",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=thirtytwox&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=thirtytwox&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "nomad",
+                  "name": "Sega Nomad",
+                  "description": "Sega Nomad",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sega/#palette-nomad",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=nomad&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=nomad&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sony",
+              "path": "gaming/consoles/sony",
+              "name": "Sony",
+              "description": "Colorations inspired by Sony gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/sony/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/sony/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/sony/preview.svg"
+              },
+              "defaultPalette": "psx",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "psx",
+                  "name": "PlayStation 1",
+                  "description": "PlayStation",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-psx",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "psx2",
+                  "name": "PlayStation 2",
+                  "description": "PlayStation 2",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-psx2",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx2&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx2&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "psx3",
+                  "name": "PlayStation 3",
+                  "description": "PlayStation 3",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-psx3",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx3&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx3&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "psx4",
+                  "name": "PlayStation 4",
+                  "description": "PlayStation 4",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-psx4",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx4&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx4&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "psx5",
+                  "name": "PlayStation 5",
+                  "description": "PlayStation 5",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-psx5",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx5&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx5&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "porty",
+                  "name": "PlayStation Portable",
+                  "description": "PlayStation Portable",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-porty",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=porty&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=porty&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "vity",
+                  "name": "PlayStation Vita",
+                  "description": "PlayStation Vita",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/sony/#palette-vity",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=vity&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=vity&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "atari",
+              "path": "gaming/consoles/atari",
+              "name": "Atari",
+              "description": "Colorations inspired by Atari gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/atari/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/atari/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/atari/preview.svg"
+              },
+              "defaultPalette": "woody",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "woody",
+                  "name": "Atari 2600",
+                  "description": "Atari 2600",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-woody",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=woody&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=woody&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "fiftytwo",
+                  "name": "Atari 5200",
+                  "description": "Atari 5200",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-fiftytwo",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=fiftytwo&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=fiftytwo&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "seventyeight",
+                  "name": "Atari 7800",
+                  "description": "Atari 7800",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-seventyeight",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=seventyeight&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=seventyeight&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "lynxy",
+                  "name": "Atari Lynx",
+                  "description": "Atari Lynx",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-lynxy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=lynxy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=lynxy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "jaggy",
+                  "name": "Atari Jaguar",
+                  "description": "Atari Jaguar",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-jaggy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=jaggy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=jaggy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "pong",
+                  "name": "Atari Home Pong",
+                  "description": "Atari Home Pong (1975)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-pong",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=pong&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=pong&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "atarivcs",
+                  "name": "Atari VCS",
+                  "description": "Atari VCS (2021)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/atari/#palette-atarivcs",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=atarivcs&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=atarivcs&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "microsoft",
+              "path": "gaming/consoles/microsoft",
+              "name": "Microsoft",
+              "description": "Colorations inspired by Microsoft gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/microsoft/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/microsoft/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/microsoft/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/microsoft/preview.svg"
+              },
+              "defaultPalette": "boxy",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "boxy",
+                  "name": "Xbox",
+                  "description": "Xbox",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/microsoft/#palette-boxy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=boxy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=boxy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "threesixty",
+                  "name": "Xbox 360",
+                  "description": "Xbox 360",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/microsoft/#palette-threesixty",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=threesixty&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=threesixty&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "xboxone",
+                  "name": "Xbox One",
+                  "description": "Xbox One",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/microsoft/#palette-xboxone",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxone&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxone&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "xboxseries",
+                  "name": "Xbox Series X|S",
+                  "description": "Xbox Series X and Series S",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/microsoft/#palette-xboxseries",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxseries&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxseries&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "nec",
+              "path": "gaming/consoles/nec",
+              "name": "NEC",
+              "description": "Colorations inspired by NEC gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nec/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/nec/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/nec/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/nec/preview.svg"
+              },
+              "defaultPalette": "turby",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "turby",
+                  "name": "TurboGrafx-16",
+                  "description": "TurboGrafx-16",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nec/#palette-turby",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turby&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turby&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "supergrafx",
+                  "name": "SuperGrafx",
+                  "description": "NEC SuperGrafx",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nec/#palette-supergrafx",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=supergrafx&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=supergrafx&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "pcfx",
+                  "name": "PC-FX",
+                  "description": "NEC PC-FX",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nec/#palette-pcfx",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=pcfx&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=pcfx&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "turboexpress",
+                  "name": "NEC TurboExpress",
+                  "description": "NEC TurboExpress",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/nec/#palette-turboexpress",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turboexpress&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turboexpress&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "amstrad",
+              "path": "gaming/consoles/amstrad",
+              "name": "Amstrad",
+              "description": "Colorations inspired by Amstrad gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/amstrad/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/amstrad/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/amstrad/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/amstrad/preview.svg"
+              },
+              "defaultPalette": "gx4000",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "gx4000",
+                  "name": "GX4000",
+                  "description": "Amstrad GX4000",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/amstrad/#palette-gx4000",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Famstrad&palette=gx4000&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Famstrad&palette=gx4000&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "analogue",
+              "path": "gaming/consoles/analogue",
+              "name": "Analogue",
+              "description": "Colorations inspired by Analogue gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/analogue/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/analogue/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/analogue/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/analogue/preview.svg"
+              },
+              "defaultPalette": "analoguepocket",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "analoguepocket",
+                  "name": "Analogue Pocket",
+                  "description": "Analogue Pocket",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/analogue/#palette-analoguepocket",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fanalogue&palette=analoguepocket&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fanalogue&palette=analoguepocket&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "apf",
+              "path": "gaming/consoles/apf",
+              "name": "APF Electronics",
+              "description": "Colorations inspired by APF Electronics gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/apf/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/apf/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/apf/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/apf/preview.svg"
+              },
+              "defaultPalette": "apfm1000",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "apfm1000",
+                  "name": "APF-M1000",
+                  "description": "APF-M1000 (1978)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/apf/#palette-apfm1000",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fapf&palette=apfm1000&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fapf&palette=apfm1000&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "asus",
+              "path": "gaming/consoles/asus",
+              "name": "ASUS",
+              "description": "Colorations inspired by ASUS gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/asus/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/asus/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/asus/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/asus/preview.svg"
+              },
+              "defaultPalette": "rogally",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "rogally",
+                  "name": "ASUS ROG Ally",
+                  "description": "ASUS ROG Ally",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/asus/#palette-rogally",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fasus&palette=rogally&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fasus&palette=rogally&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bally",
+              "path": "gaming/consoles/bally",
+              "name": "Bally",
+              "description": "Colorations inspired by Bally gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/bally/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/bally/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/bally/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/bally/preview.svg"
+              },
+              "defaultPalette": "astrocade",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "astrocade",
+                  "name": "Bally Astrocade",
+                  "description": "Bally Astrocade (1977)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/bally/#palette-astrocade",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbally&palette=astrocade&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbally&palette=astrocade&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bandai",
+              "path": "gaming/consoles/bandai",
+              "name": "Bandai",
+              "description": "Colorations inspired by Bandai gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/bandai/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/bandai/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/bandai/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/bandai/preview.svg"
+              },
+              "defaultPalette": "swanny",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "swanny",
+                  "name": "WonderSwan",
+                  "description": "WonderSwan",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/bandai/#palette-swanny",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbandai&palette=swanny&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbandai&palette=swanny&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "blaze",
+              "path": "gaming/consoles/blaze",
+              "name": "Blaze Entertainment",
+              "description": "Colorations inspired by Blaze Entertainment gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/blaze/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/blaze/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/blaze/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/blaze/preview.svg"
+              },
+              "defaultPalette": "evercade",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "evercade",
+                  "name": "Evercade",
+                  "description": "Evercade",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/blaze/#palette-evercade",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fblaze&palette=evercade&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fblaze&palette=evercade&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "coleco",
+              "path": "gaming/consoles/coleco",
+              "name": "Coleco",
+              "description": "Colorations inspired by Coleco gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/coleco/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/coleco/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/coleco/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/coleco/preview.svg"
+              },
+              "defaultPalette": "colecy",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "colecy",
+                  "name": "ColecoVision",
+                  "description": "ColecoVision",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/coleco/#palette-colecy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=colecy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=colecy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "telstar",
+                  "name": "Coleco Telstar",
+                  "description": "Coleco Telstar (1976)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/coleco/#palette-telstar",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=telstar&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=telstar&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "commodore",
+              "path": "gaming/consoles/commodore",
+              "name": "Commodore",
+              "description": "Colorations inspired by Commodore gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/commodore/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/commodore/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/commodore/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/commodore/preview.svg"
+              },
+              "defaultPalette": "maxmachine",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "maxmachine",
+                  "name": "Commodore MAX Machine",
+                  "description": "Commodore MAX Machine (1982)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/commodore/#palette-maxmachine",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=maxmachine&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=maxmachine&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "c64gs",
+                  "name": "C64 Games System",
+                  "description": "Commodore 64 Games System",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/commodore/#palette-c64gs",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=c64gs&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=c64gs&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "cd32",
+                  "name": "CD32",
+                  "description": "Amiga CD32",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/commodore/#palette-cd32",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=cd32&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=cd32&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "emerson",
+              "path": "gaming/consoles/emerson",
+              "name": "Emerson",
+              "description": "Colorations inspired by Emerson gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/emerson/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/emerson/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/emerson/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/emerson/preview.svg"
+              },
+              "defaultPalette": "arcadia",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "arcadia",
+                  "name": "Emerson Arcadia 2001",
+                  "description": "Emerson Arcadia 2001 (1982)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/emerson/#palette-arcadia",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Femerson&palette=arcadia&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Femerson&palette=arcadia&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "epoch",
+              "path": "gaming/consoles/epoch",
+              "name": "Epoch",
+              "description": "Colorations inspired by Epoch gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/epoch/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/epoch/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/epoch/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/epoch/preview.svg"
+              },
+              "defaultPalette": "tvtennis",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "tvtennis",
+                  "name": "TV Tennis Electrotennis",
+                  "description": "Epoch TV Tennis Electrotennis (1975)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/epoch/#palette-tvtennis",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=tvtennis&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=tvtennis&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "cassettevision",
+                  "name": "Epoch Cassette Vision",
+                  "description": "Epoch Cassette Vision (1981)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/epoch/#palette-cassettevision",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=cassettevision&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=cassettevision&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "supercassettevision",
+                  "name": "Epoch Super Cassette Vision",
+                  "description": "Epoch Super Cassette Vision (1984)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/epoch/#palette-supercassettevision",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=supercassettevision&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=supercassettevision&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fairchild",
+              "path": "gaming/consoles/fairchild",
+              "name": "Fairchild",
+              "description": "Colorations inspired by Fairchild gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/fairchild/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/fairchild/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/fairchild/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/fairchild/preview.svg"
+              },
+              "defaultPalette": "channelf",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "channelf",
+                  "name": "Fairchild Channel F",
+                  "description": "Fairchild Channel F (1976)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/fairchild/#palette-channelf",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ffairchild&palette=channelf&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ffairchild&palette=channelf&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gamepark",
+              "path": "gaming/consoles/gamepark",
+              "name": "GamePark",
+              "description": "Colorations inspired by GamePark gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gamepark/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/gamepark/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/gamepark/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/gamepark/preview.svg"
+              },
+              "defaultPalette": "gp32",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "gp32",
+                  "name": "GamePark GP32",
+                  "description": "GamePark GP32",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gamepark/#palette-gp32",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark&palette=gp32&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark&palette=gp32&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gamepark-holdings",
+              "path": "gaming/consoles/gamepark-holdings",
+              "name": "GamePark Holdings",
+              "description": "Colorations inspired by GamePark Holdings gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gamepark-holdings/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/preview.svg"
+              },
+              "defaultPalette": "gp2x",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "gp2x",
+                  "name": "GamePark Holdings GP2X",
+                  "description": "GamePark Holdings GP2X",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gamepark-holdings/#palette-gp2x",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark-holdings&palette=gp2x&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark-holdings&palette=gp2x&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gce",
+              "path": "gaming/consoles/gce",
+              "name": "GCE",
+              "description": "Colorations inspired by GCE gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gce/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/gce/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/gce/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/gce/preview.svg"
+              },
+              "defaultPalette": "vectrex",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "vectrex",
+                  "name": "Vectrex",
+                  "description": "Vectrex (1982)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/gce/#palette-vectrex",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgce&palette=vectrex&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgce&palette=vectrex&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lenovo",
+              "path": "gaming/consoles/lenovo",
+              "name": "Lenovo",
+              "description": "Colorations inspired by Lenovo gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/lenovo/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/lenovo/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/lenovo/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/lenovo/preview.svg"
+              },
+              "defaultPalette": "legiongo",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "legiongo",
+                  "name": "Lenovo Legion Go",
+                  "description": "Lenovo Legion Go",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/lenovo/#palette-legiongo",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flenovo&palette=legiongo&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flenovo&palette=legiongo&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "logitech",
+              "path": "gaming/consoles/logitech",
+              "name": "Logitech",
+              "description": "Colorations inspired by Logitech gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/logitech/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/logitech/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/logitech/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/logitech/preview.svg"
+              },
+              "defaultPalette": "gcloud",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "gcloud",
+                  "name": "Logitech G Cloud",
+                  "description": "Logitech G Cloud",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/logitech/#palette-gcloud",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flogitech&palette=gcloud&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flogitech&palette=gcloud&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "magnavox",
+              "path": "gaming/consoles/magnavox",
+              "name": "Magnavox",
+              "description": "Colorations inspired by Magnavox gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/magnavox/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/magnavox/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/magnavox/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/magnavox/preview.svg"
+              },
+              "defaultPalette": "odyssey",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "odyssey",
+                  "name": "Magnavox Odyssey",
+                  "description": "Magnavox Odyssey (1972)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/magnavox/#palette-odyssey",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "odyssey2",
+                  "name": "Magnavox Odyssey²",
+                  "description": "Magnavox Odyssey² (1978)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/magnavox/#palette-odyssey2",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey2&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey2&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mattel",
+              "path": "gaming/consoles/mattel",
+              "name": "Mattel",
+              "description": "Colorations inspired by Mattel gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/mattel/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/mattel/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/mattel/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/mattel/preview.svg"
+              },
+              "defaultPalette": "intelly",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "intelly",
+                  "name": "Intellivision",
+                  "description": "Intellivision",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/mattel/#palette-intelly",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmattel&palette=intelly&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmattel&palette=intelly&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "msi",
+              "path": "gaming/consoles/msi",
+              "name": "MSI",
+              "description": "Colorations inspired by MSI gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/msi/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/msi/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/msi/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/msi/preview.svg"
+              },
+              "defaultPalette": "msiclaw",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "msiclaw",
+                  "name": "MSI Claw",
+                  "description": "MSI Claw",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/msi/#palette-msiclaw",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmsi&palette=msiclaw&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmsi&palette=msiclaw&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "openpandora",
+              "path": "gaming/consoles/openpandora",
+              "name": "OpenPandora",
+              "description": "Colorations inspired by OpenPandora gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/openpandora/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/openpandora/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/openpandora/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/openpandora/preview.svg"
+              },
+              "defaultPalette": "pandora",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "pandora",
+                  "name": "OpenPandora",
+                  "description": "OpenPandora",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/openpandora/#palette-pandora",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fopenpandora&palette=pandora&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fopenpandora&palette=pandora&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ouya",
+              "path": "gaming/consoles/ouya",
+              "name": "OUYA",
+              "description": "Colorations inspired by OUYA gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/ouya/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/ouya/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/ouya/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/ouya/preview.svg"
+              },
+              "defaultPalette": "ouya",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "ouya",
+                  "name": "Ouya",
+                  "description": "Ouya",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/ouya/#palette-ouya",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fouya&palette=ouya&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fouya&palette=ouya&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "panasonic",
+              "path": "gaming/consoles/panasonic",
+              "name": "Panasonic",
+              "description": "Colorations inspired by Panasonic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/panasonic/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/panasonic/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/panasonic/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/panasonic/preview.svg"
+              },
+              "defaultPalette": "threedo",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "threedo",
+                  "name": "3DO",
+                  "description": "3DO Interactive Multiplayer",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/panasonic/#palette-threedo",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanasonic&palette=threedo&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanasonic&palette=threedo&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "panic",
+              "path": "gaming/consoles/panic",
+              "name": "Panic",
+              "description": "Colorations inspired by Panic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/panic/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/panic/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/panic/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/panic/preview.svg"
+              },
+              "defaultPalette": "playdate",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "playdate",
+                  "name": "Playdate",
+                  "description": "Playdate",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/panic/#palette-playdate",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanic&palette=playdate&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanic&palette=playdate&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "philips",
+              "path": "gaming/consoles/philips",
+              "name": "Philips",
+              "description": "Colorations inspired by Philips gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/philips/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/philips/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/philips/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/philips/preview.svg"
+              },
+              "defaultPalette": "cdi",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "cdi",
+                  "name": "CD-i",
+                  "description": "Philips CD-i",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/philips/#palette-cdi",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fphilips&palette=cdi&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fphilips&palette=cdi&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pioneer",
+              "path": "gaming/consoles/pioneer",
+              "name": "Pioneer",
+              "description": "Colorations inspired by Pioneer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/pioneer/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/pioneer/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/pioneer/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/pioneer/preview.svg"
+              },
+              "defaultPalette": "laseractive",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "laseractive",
+                  "name": "LaserActive",
+                  "description": "Pioneer LaserActive",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/pioneer/#palette-laseractive",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpioneer&palette=laseractive&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpioneer&palette=laseractive&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "razer",
+              "path": "gaming/consoles/razer",
+              "name": "Razer",
+              "description": "Colorations inspired by Razer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/razer/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/razer/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/razer/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/razer/preview.svg"
+              },
+              "defaultPalette": "razeredge",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "razeredge",
+                  "name": "Razer Edge",
+                  "description": "Razer Edge",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/razer/#palette-razeredge",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frazer&palette=razeredge&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frazer&palette=razeredge&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rca",
+              "path": "gaming/consoles/rca",
+              "name": "RCA",
+              "description": "Colorations inspired by RCA gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/rca/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/rca/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/rca/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/rca/preview.svg"
+              },
+              "defaultPalette": "studio2",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "studio2",
+                  "name": "RCA Studio II",
+                  "description": "RCA Studio II (1977)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/rca/#palette-studio2",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frca&palette=studio2&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frca&palette=studio2&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "snk",
+              "path": "gaming/consoles/snk",
+              "name": "SNK",
+              "description": "Colorations inspired by SNK gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/snk/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/snk/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/snk/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/snk/preview.svg"
+              },
+              "defaultPalette": "neoy",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "neoy",
+                  "name": "Neo Geo",
+                  "description": "Neo Geo",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/snk/#palette-neoy",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neoy&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neoy&mode=dark&view=workspace"
+                  }
+                },
+                {
+                  "id": "neogeopocket",
+                  "name": "Neo Geo Pocket Color",
+                  "description": "Neo Geo Pocket Color",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/snk/#palette-neogeopocket",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neogeopocket&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neogeopocket&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "tiger",
+              "path": "gaming/consoles/tiger",
+              "name": "Tiger Electronics",
+              "description": "Colorations inspired by Tiger Electronics gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/tiger/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/tiger/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/tiger/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/tiger/preview.svg"
+              },
+              "defaultPalette": "gamecom",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "gamecom",
+                  "name": "Tiger Game.com",
+                  "description": "Tiger Game.com",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/tiger/#palette-gamecom",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ftiger&palette=gamecom&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ftiger&palette=gamecom&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "valve",
+              "path": "gaming/consoles/valve",
+              "name": "Valve",
+              "description": "Colorations inspired by Valve gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/valve/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/valve/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/valve/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/valve/preview.svg"
+              },
+              "defaultPalette": "steamdeck",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "steamdeck",
+                  "name": "Steam Deck",
+                  "description": "Steam Deck",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/valve/#palette-steamdeck",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvalve&palette=steamdeck&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvalve&palette=steamdeck&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "vtech",
+              "path": "gaming/consoles/vtech",
+              "name": "VTech",
+              "description": "Colorations inspired by VTech gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/vtech/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/vtech/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/vtech/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/vtech/preview.svg"
+              },
+              "defaultPalette": "creativision",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "creativision",
+                  "name": "VTech CreatiVision",
+                  "description": "VTech CreatiVision (1981)",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/vtech/#palette-creativision",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvtech&palette=creativision&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvtech&palette=creativision&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "watara",
+              "path": "gaming/consoles/watara",
+              "name": "Watara",
+              "description": "Colorations inspired by Watara gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "url": "https://zevarix.github.io/themes/browse/gaming/consoles/watara/",
+              "assets": {
+                "json": "https://zevarix.github.io/themes/gaming/consoles/watara/themes.json",
+                "css": "https://zevarix.github.io/themes/gaming/consoles/watara/themes.css",
+                "preview": "https://zevarix.github.io/themes/gaming/consoles/watara/preview.svg"
+              },
+              "defaultPalette": "supervision",
+              "defaultMode": "light",
+              "palettes": [
+                {
+                  "id": "supervision",
+                  "name": "Watara Supervision",
+                  "description": "Watara Supervision",
+                  "url": "https://zevarix.github.io/themes/browse/gaming/consoles/watara/#palette-supervision",
+                  "preview": {
+                    "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=light&view=workspace",
+                    "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=dark&view=workspace"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computers",
+          "path": "gaming/computers",
+          "name": "Computers",
+          "description": "Colorations inspired by home and personal computers, with light and dark interface colors and four decorative pop colors.",
+          "url": "https://zevarix.github.io/themes/browse/gaming/computers/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/gaming/computers/themes.json",
+            "css": "https://zevarix.github.io/themes/gaming/computers/themes.css",
+            "preview": "https://zevarix.github.io/themes/gaming/computers/preview.svg"
+          },
+          "defaultPalette": "c64",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "c64",
+              "name": "Commodore 64",
+              "description": "Commodore 64",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-c64",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "zxspectrum",
+              "name": "ZX Spectrum",
+              "description": "ZX Spectrum",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-zxspectrum",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=zxspectrum&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=zxspectrum&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "amiga",
+              "name": "Amiga 500",
+              "description": "Amiga 500",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-amiga",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amiga&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amiga&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "msx",
+              "name": "MSX",
+              "description": "MSX",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-msx",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=msx&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=msx&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "atarist",
+              "name": "Atari ST",
+              "description": "Atari ST",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-atarist",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atarist&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atarist&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "appleii",
+              "name": "Apple II",
+              "description": "Apple II",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-appleii",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=appleii&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=appleii&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "bbcmicro",
+              "name": "BBC Micro",
+              "description": "BBC Micro",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-bbcmicro",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=bbcmicro&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=bbcmicro&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "vic20",
+              "name": "Commodore VIC-20",
+              "description": "Commodore VIC-20",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-vic20",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=vic20&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=vic20&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "atari8bit",
+              "name": "Atari 8-bit",
+              "description": "Atari 8-bit (400/800)",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-atari8bit",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atari8bit&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atari8bit&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "amstradcpc",
+              "name": "Amstrad CPC",
+              "description": "Amstrad CPC",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-amstradcpc",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amstradcpc&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amstradcpc&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "x68000",
+              "name": "Sharp X68000",
+              "description": "Sharp X68000",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-x68000",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=x68000&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=x68000&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "fmtowns",
+              "name": "Fujitsu FM Towns",
+              "description": "Fujitsu FM Towns",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-fmtowns",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=fmtowns&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=fmtowns&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "pc98",
+              "name": "NEC PC-98",
+              "description": "NEC PC-98",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-pc98",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=pc98&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=pc98&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "electron",
+              "name": "Acorn Electron",
+              "description": "Acorn Electron",
+              "url": "https://zevarix.github.io/themes/browse/gaming/computers/#palette-electron",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=electron&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=electron&mode=dark&view=workspace"
+              }
+            }
+          ]
+        },
+        {
+          "id": "arcade",
+          "path": "gaming/arcade",
+          "name": "Arcade",
+          "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+          "url": "https://zevarix.github.io/themes/browse/gaming/arcade/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/gaming/arcade/themes.json",
+            "css": "https://zevarix.github.io/themes/gaming/arcade/themes.css",
+            "preview": "https://zevarix.github.io/themes/gaming/arcade/preview.svg"
+          },
+          "defaultPalette": "cps2",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "cps2",
+              "name": "Capcom CPS-2",
+              "description": "Capcom CPS-2 arcade board",
+              "url": "https://zevarix.github.io/themes/browse/gaming/arcade/#palette-cps2",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "naomi",
+              "name": "Sega NAOMI",
+              "description": "Sega NAOMI arcade board",
+              "url": "https://zevarix.github.io/themes/browse/gaming/arcade/#palette-naomi",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=naomi&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=naomi&mode=dark&view=workspace"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "path": "nature",
+      "name": "Nature",
+      "description": "Colorations inspired by landscapes, seasons, and natural light.",
+      "url": "https://zevarix.github.io/themes/browse/nature/",
+      "children": [
+        {
+          "id": "landscapes",
+          "path": "nature/landscapes",
+          "name": "Landscapes",
+          "description": "Desert dusk, forest shade, tidal water, alpine air, aurora, and autumn color.",
+          "url": "https://zevarix.github.io/themes/browse/nature/landscapes/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/nature/landscapes/themes.json",
+            "css": "https://zevarix.github.io/themes/nature/landscapes/themes.css",
+            "preview": "https://zevarix.github.io/themes/nature/landscapes/preview.svg"
+          },
+          "defaultPalette": "sonoran-dusk",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "sonoran-dusk",
+              "name": "Sonoran Dusk",
+              "description": "Terracotta, sage, and a violet desert evening",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-sonoran-dusk",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "redwood",
+              "name": "Redwood",
+              "description": "Evergreen canopy, cedar bark, and morning mist",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-redwood",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=redwood&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=redwood&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "tidal-pool",
+              "name": "Tidal Pool",
+              "description": "Sea glass, tidal water, and sun-warmed sand",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-tidal-pool",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=tidal-pool&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=tidal-pool&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "alpine-lake",
+              "name": "Alpine Lake",
+              "description": "Glacier blue, granite, and high mountain air",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-alpine-lake",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=alpine-lake&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=alpine-lake&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "aurora",
+              "name": "Aurora",
+              "description": "Northern light across ink navy and lilac",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-aurora",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=aurora&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=aurora&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "autumn-orchard",
+              "name": "Autumn Orchard",
+              "description": "Ochre leaves, russet fruit, and olive shade",
+              "url": "https://zevarix.github.io/themes/browse/nature/landscapes/#palette-autumn-orchard",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=dark&view=workspace"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "path": "materials",
+      "name": "Materials",
+      "description": "Colorations inspired by the character of wood, stone, and metal finishes.",
+      "url": "https://zevarix.github.io/themes/browse/materials/",
+      "children": [
+        {
+          "id": "wood",
+          "path": "materials/wood",
+          "name": "Wood",
+          "description": "Warm walnut and pale maple translated into interface colors.",
+          "url": "https://zevarix.github.io/themes/browse/materials/wood/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/materials/wood/themes.json",
+            "css": "https://zevarix.github.io/themes/materials/wood/themes.css",
+            "preview": "https://zevarix.github.io/themes/materials/wood/preview.svg"
+          },
+          "defaultPalette": "walnut",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "walnut",
+              "name": "Walnut",
+              "description": "Warm walnut cabinetry, pale sapwood, and the amber depth of an oiled finish.",
+              "url": "https://zevarix.github.io/themes/browse/materials/wood/#palette-walnut",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=walnut&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=walnut&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "maple",
+              "name": "Maple",
+              "description": "Pale maple, curled honey-colored grain, and the toasted edges of a workshop offcut.",
+              "url": "https://zevarix.github.io/themes/browse/materials/wood/#palette-maple",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=maple&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=maple&mode=dark&view=workspace"
+              }
+            }
+          ]
+        },
+        {
+          "id": "stone",
+          "path": "materials/stone",
+          "name": "Stone",
+          "description": "Cool slate and warm travertine translated into interface colors.",
+          "url": "https://zevarix.github.io/themes/browse/materials/stone/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/materials/stone/themes.json",
+            "css": "https://zevarix.github.io/themes/materials/stone/themes.css",
+            "preview": "https://zevarix.github.io/themes/materials/stone/preview.svg"
+          },
+          "defaultPalette": "slate",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "slate",
+              "name": "Slate",
+              "description": "Layered blue-gray slate with silver mineral bloom and a trace of muted violet.",
+              "url": "https://zevarix.github.io/themes/browse/materials/stone/#palette-slate",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=slate&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=slate&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "travertine",
+              "name": "Travertine",
+              "description": "Cream travertine, sandy pores, subdued ochre, and quiet olive veining.",
+              "url": "https://zevarix.github.io/themes/browse/materials/stone/#palette-travertine",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=travertine&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=travertine&mode=dark&view=workspace"
+              }
+            }
+          ]
+        },
+        {
+          "id": "metals",
+          "path": "materials/metals",
+          "name": "Metals",
+          "description": "Brushed aluminum and aged copper translated into interface colors.",
+          "url": "https://zevarix.github.io/themes/browse/materials/metals/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/materials/metals/themes.json",
+            "css": "https://zevarix.github.io/themes/materials/metals/themes.css",
+            "preview": "https://zevarix.github.io/themes/materials/metals/preview.svg"
+          },
+          "defaultPalette": "brushed-aluminum",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "brushed-aluminum",
+              "name": "Brushed Aluminum",
+              "description": "Satin aluminum, graphite fittings, and the blue cast of a cool reflection.",
+              "url": "https://zevarix.github.io/themes/browse/materials/metals/#palette-brushed-aluminum",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "aged-copper",
+              "name": "Aged Copper",
+              "description": "Warm copper, pale green patina, and deep verdigris shadows.",
+              "url": "https://zevarix.github.io/themes/browse/materials/metals/#palette-aged-copper",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro",
+      "path": "retro",
+      "name": "Retro",
+      "description": "Colorations inspired by the materials, displays, and graphic character of earlier eras.",
+      "url": "https://zevarix.github.io/themes/browse/retro/",
+      "children": [
+        {
+          "id": "audio",
+          "path": "retro/audio",
+          "name": "Audio",
+          "description": "Silver dials, valve warmth, cassette decks, portable players, tape reels, and studio consoles.",
+          "url": "https://zevarix.github.io/themes/browse/retro/audio/",
+          "assets": {
+            "json": "https://zevarix.github.io/themes/retro/audio/themes.json",
+            "css": "https://zevarix.github.io/themes/retro/audio/themes.css",
+            "preview": "https://zevarix.github.io/themes/retro/audio/preview.svg"
+          },
+          "defaultPalette": "silver-dial",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "silver-dial",
+              "name": "Silver Dial",
+              "description": "Brushed receiver panels and softly illuminated tuning scales",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-silver-dial",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "valve-glow",
+              "name": "Valve Glow",
+              "description": "Valve amplifiers, amber pilot lamps, and warm cabinet finishes",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-valve-glow",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=valve-glow&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=valve-glow&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "cassette-noir",
+              "name": "Cassette Noir",
+              "description": "Smoked tape windows, charcoal shells, and red transport details",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-cassette-noir",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=cassette-noir&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=cassette-noir&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "portable-pop",
+              "name": "Portable Pop",
+              "description": "Colorful portable cassette players and playful transport controls",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-portable-pop",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "reel-to-reel",
+              "name": "Reel to Reel",
+              "description": "Champagne reel hubs, warm tape, and softly lit VU meters",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-reel-to-reel",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=dark&view=workspace"
+              }
+            },
+            {
+              "id": "studio-slate",
+              "name": "Studio Slate",
+              "description": "Studio mixing desks, slate panels, and colored channel markers",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-studio-slate",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=dark&view=workspace"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

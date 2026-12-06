@@ -20,9 +20,14 @@ files and catalog structure.
 | [index.html](index.html) | Editable document structure. |
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
-| [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets and the explorer. |
+| [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets, the explorer, and discovery files. |
 | [build-preview.mjs](../scripts/build-preview.mjs) | Validates the catalog and embeds the sources. |
+| [build-discovery.mjs](../scripts/build-discovery.mjs) | Renders collection pages, the JSON index, sitemap, and agent directory from the validated catalog. |
 | [Published index.html](../index.html) | Generated, self-contained page and offline document. |
+| [Browse directory](https://zevarix.github.io/themes/browse/) | Generated HTML pages for every collection, usable without JavaScript. |
+| [catalog.json](https://zevarix.github.io/themes/catalog.json) | Generated discovery index with palette IDs and public asset URLs. |
+| [sitemap.xml](https://zevarix.github.io/themes/sitemap.xml) | Generated canonical HTML URL list. |
+| [llms.txt](https://zevarix.github.io/themes/llms.txt) | Generated navigation summary for tools that use this convention. |
 
 From the repository root, using Node.js 24 or newer:
 
@@ -32,20 +37,42 @@ node scripts/build-themes.mjs --check
 ```
 
 No package install is needed. The first command generates collection CSS, SVG
-overviews, and the root `index.html`. The second validates all registered data
-and reports whether generated files match their sources, without changing them.
+overviews, the root `index.html`, browse pages, `catalog.json`, `sitemap.xml`, and
+`llms.txt`. The second validates all registered data and reports whether
+generated files match their sources, without changing them.
 Edit the source files, then rebuild; do not edit generated files directly.
 
 The lower-level `node scripts/build-preview.mjs` command only rebuilds the HTML
-document. Use the all-assets command above for a contribution so collection CSS
-and SVG overviews stay current too. After changing build or validation code, run
-`node --test scripts/*.test.mjs` as well.
+document. Use the all-assets command above for a contribution so collection CSS,
+SVG overviews, browse pages, and discovery files stay current too. After changing
+build or validation code, run `node --test scripts/*.test.mjs` as well.
 
 All palette data, styles, scripts, and icons are embedded in that one HTML file.
 It opens directly in a browser without a server or network access. GitHub Pages
 publishes the same file from the root of `main`; the root `.nojekyll` file keeps
 it as ordinary static content. Commit the generated page with its source changes
 so subsequent Pages deployments include the update.
+
+## Discovery pages and integrations
+
+The explorer keeps its interactive hash links. The generated `browse/` directory
+provides ordinary HTML URLs for the same collection tree, with palette names,
+light/dark samples, and direct asset links available without running JavaScript.
+Every collection has one page at `browse/<collection-path>/index.html`; palettes
+are anchored sections on their collection page. A node can contain both a pack
+and child collections.
+
+The builder derives these pages, the JSON discovery index, sitemap, and
+`llms.txt` from the same catalog and theme packs. Add or edit the source data and
+rebuild; do not maintain a second palette list. Keep titles, descriptions,
+structured data, and canonical URLs consistent with the visible page content.
+The [integration and discovery guide](../docs/DISCOVERY.md) documents the public
+index and the GitHub Pages hosting boundary.
+
+Keep source packs outside the generated `browse/` directory and root
+`catalog.json`. If a collection is removed or renamed, build and check report
+any leftover browse files by path. Review and remove those obsolete generated
+files, then rebuild; the builder does not silently delete them.
 
 ## Add a collection or subcollection
 
