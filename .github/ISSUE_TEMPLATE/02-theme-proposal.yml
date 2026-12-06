@@ -31,7 +31,7 @@ body:
     attributes:
       label: Suggested place in the collection tree
       description: Name an existing path or suggest a new one. It is fine to be unsure.
-      placeholder: "gaming/consoles/nintendo, gaming/computers, gaming/arcade, retro/audio, or unsure"
+      placeholder: "nature/landscapes, materials/wood, retro/audio, gaming/consoles/nintendo, or unsure"
   - type: textarea
     id: inspiration
     attributes:

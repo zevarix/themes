@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="482" viewBox="0 0 948 482" role="img" aria-labelledby="title description">
+<title id="title">Nature / Landscapes — 6 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="336"/></clipPath></defs>
+<rect width="948" height="482" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Nature / Landscapes</text>
+<text x="28" y="73" font-size="14" fill="#546274">6 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-sonoran-dusk">
+<title>Sonoran Dusk</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sonoran Dusk</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">sonoran-dusk</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#f4e9dc" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, light ground: #f4e9dc</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#fffaf2" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, light card: #fffaf2</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#3e2838" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, light ink: #3e2838</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#b96242" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, light detail: #b96242</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#4c2d42" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, light sidebar: #4c2d42</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#201923" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, dark ground: #201923</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#2c212c" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, dark card: #2c212c</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f4e4d2" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, dark ink: #f4e4d2</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#dd9c72" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, dark detail: #dd9c72</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#1a1521" stroke="#8995a3" stroke-opacity=".35"><title>Sonoran Dusk, dark sidebar: #1a1521</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#c66b48" stroke="#8995a3" stroke-opacity=".35"><title>Terracotta: #c66b48</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#7b8862" stroke="#8995a3" stroke-opacity=".35"><title>Desert sage: #7b8862</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#cfa36c" stroke="#8995a3" stroke-opacity=".35"><title>Mesa gold: #cfa36c</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#8c77a8" stroke="#8995a3" stroke-opacity=".35"><title>Twilight violet: #8c77a8</title></rect>
+</g>
+<g id="palette-redwood">
+<title>Redwood</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Redwood</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">redwood</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e8ede2" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, light ground: #e8ede2</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f7faf2" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, light card: #f7faf2</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#1b3b2d" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, light ink: #1b3b2d</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#876949" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, light detail: #876949</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#193a2e" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, light sidebar: #193a2e</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#12231c" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, dark ground: #12231c</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1b3126" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, dark card: #1b3126</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#e9f1dc" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, dark ink: #e9f1dc</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#c39a68" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, dark detail: #c39a68</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#0e1915" stroke="#8995a3" stroke-opacity=".35"><title>Redwood, dark sidebar: #0e1915</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#326747" stroke="#8995a3" stroke-opacity=".35"><title>Evergreen: #326747</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#8ba269" stroke="#8995a3" stroke-opacity=".35"><title>Fern: #8ba269</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#a56d4e" stroke="#8995a3" stroke-opacity=".35"><title>Red cedar: #a56d4e</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#e0e8d5" stroke="#8995a3" stroke-opacity=".35"><title>Forest mist: #e0e8d5</title></rect>
+</g>
+<g id="palette-tidal-pool">
+<title>Tidal Pool</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Tidal Pool</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">tidal-pool</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e5f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, light ground: #e5f0ec</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f4fbf6" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, light card: #f4fbf6</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#113f3e" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, light ink: #113f3e</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#378a83" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, light detail: #378a83</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#104b4c" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, light sidebar: #104b4c</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#0f2528" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, dark ground: #0f2528</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#16363a" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, dark card: #16363a</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#dff7ee" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, dark ink: #dff7ee</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#7bc6b5" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, dark detail: #7bc6b5</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#0b2025" stroke="#8995a3" stroke-opacity=".35"><title>Tidal Pool, dark sidebar: #0b2025</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#287d7a" stroke="#8995a3" stroke-opacity=".35"><title>Tidal teal: #287d7a</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#94cbbb" stroke="#8995a3" stroke-opacity=".35"><title>Sea glass: #94cbbb</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#d4ba85" stroke="#8995a3" stroke-opacity=".35"><title>Warm sand: #d4ba85</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#c57d70" stroke="#8995a3" stroke-opacity=".35"><title>Tide-worn coral: #c57d70</title></rect>
+</g>
+<g id="palette-alpine-lake">
+<title>Alpine Lake</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Alpine Lake</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">alpine-lake</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e6eef3" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, light ground: #e6eef3</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f6fafc" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, light card: #f6fafc</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#193b53" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, light ink: #193b53</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#3e8db7" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, light detail: #3e8db7</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#1a3d59" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, light sidebar: #1a3d59</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#15222f" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, dark ground: #15222f</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#1e3141" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, dark card: #1e3141</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#e1eff6" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, dark ink: #e1eff6</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#73b3d0" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, dark detail: #73b3d0</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#101c2c" stroke="#8995a3" stroke-opacity=".35"><title>Alpine Lake, dark sidebar: #101c2c</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#75b9d4" stroke="#8995a3" stroke-opacity=".35"><title>Glacier blue: #75b9d4</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#347ca6" stroke="#8995a3" stroke-opacity=".35"><title>Deep lake: #347ca6</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#7d8791" stroke="#8995a3" stroke-opacity=".35"><title>Granite: #7d8791</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#b8a566" stroke="#8995a3" stroke-opacity=".35"><title>Lichen gold: #b8a566</title></rect>
+</g>
+<g id="palette-aurora">
+<title>Aurora</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Aurora</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">aurora</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#edeaf7" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, light ground: #edeaf7</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#fcf9ff" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, light card: #fcf9ff</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#302753" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, light ink: #302753</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#7664b4" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, light detail: #7664b4</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#171e46" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, light sidebar: #171e46</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#15172d" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, dark ground: #15172d</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#20233e" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, dark card: #20233e</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#eee9ff" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, dark ink: #eee9ff</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#a88fe1" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, dark detail: #a88fe1</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#101329" stroke="#8995a3" stroke-opacity=".35"><title>Aurora, dark sidebar: #101329</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#8cd7b4" stroke="#8995a3" stroke-opacity=".35"><title>Aurora mint: #8cd7b4</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#459d9f" stroke="#8995a3" stroke-opacity=".35"><title>Glacial teal: #459d9f</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#ad94d8" stroke="#8995a3" stroke-opacity=".35"><title>Sky lilac: #ad94d8</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#cd8eb4" stroke="#8995a3" stroke-opacity=".35"><title>Rose glow: #cd8eb4</title></rect>
+</g>
+<g id="palette-autumn-orchard">
+<title>Autumn Orchard</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Autumn Orchard</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">autumn-orchard</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#f2eddc" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, light ground: #f2eddc</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#fcfaef" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, light card: #fcfaef</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#3d3e23" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, light ink: #3d3e23</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#b77c32" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, light detail: #b77c32</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#343f27" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, light sidebar: #343f27</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#24251a" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, dark ground: #24251a</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#323522" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, dark card: #323522</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f2edcd" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, dark ink: #f2edcd</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#d0a057" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, dark detail: #d0a057</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#1e2519" stroke="#8995a3" stroke-opacity=".35"><title>Autumn Orchard, dark sidebar: #1e2519</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#c69a3e" stroke="#8995a3" stroke-opacity=".35"><title>Harvest ochre: #c69a3e</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#b05a3d" stroke="#8995a3" stroke-opacity=".35"><title>Russet apple: #b05a3d</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#7c864b" stroke="#8995a3" stroke-opacity=".35"><title>Orchard olive: #7c864b</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#e8dcb6" stroke="#8995a3" stroke-opacity=".35"><title>Oat cream: #e8dcb6</title></rect>
+</g>
+<text x="28" y="459" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

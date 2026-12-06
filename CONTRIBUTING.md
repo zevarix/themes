@@ -5,10 +5,10 @@ You can add a palette, improve an existing one, build a new collection, refine t
 preview, or make the documentation easier to follow.
 
 Start with the [theme explorer](https://zevarix.github.io/themes/) to see how the
-colors work together. **Gaming** includes Consoles, Computers, and Arcade;
-console and handheld palettes are grouped by maker. The
-[system index](gaming/SYSTEMS.md) lists the current packs and palette IDs.
-Other subjects and styles are welcome.
+colors work together. **Gaming**, **Nature**, **Materials**, and **Retro** offer
+different sources of inspiration. The [collection directory](COLLECTIONS.md)
+links the current packs, palette lists, and usage guides. Other subjects and
+styles are welcome.
 
 ## Choose a starting point
 

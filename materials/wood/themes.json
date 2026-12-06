@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "name": "materials-wood-colorations",
+  "description": "Original wood-inspired colorations: the rich warmth of Walnut and the pale honey of Maple, each with light and dark interface modes.",
+  "defaultColoration": "walnut",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#a92a25",
+      "red-dark": "#87211d",
+      "red-soft": "#fcebe8",
+      "amber": "#7d5600",
+      "amber-bg": "#fff3d6",
+      "amber-line": "#b08028",
+      "green": "#24633c",
+      "green-dark": "#1a4f2c",
+      "green-bg": "#e7f3e9",
+      "info": "#225c9e",
+      "info-bg": "#e8f0fc",
+      "info-line": "#4e7faf"
+    },
+    "dark": {
+      "red": "#ffa59d",
+      "red-dark": "#e97870",
+      "red-soft": "#3b2025",
+      "amber": "#edc56d",
+      "amber-bg": "#352b15",
+      "amber-line": "#9e7d38",
+      "green": "#8dd4a4",
+      "green-dark": "#67b780",
+      "green-bg": "#182f24",
+      "info": "#a7c8ff",
+      "info-bg": "#1b2b45",
+      "info-line": "#587fb7"
+    }
+  },
+  "colorations": [
+    {
+      "id": "walnut",
+      "label": "Walnut",
+      "inspiration": "Warm walnut cabinetry, pale sapwood, and the amber depth of an oiled finish.",
+      "source": "Cream paper meets dark heartwood. Amber grain and soft sapwood bring warmth to a quiet, well-used workspace.",
+      "light": {
+        "ground": "#f2ece3",
+        "card": "#fffcf6",
+        "panel": "#e6dbcb",
+        "ink": "#302218",
+        "ink-2": "#53402f",
+        "ink-3": "#67523e",
+        "line": "#cabea9",
+        "line-2": "#978166",
+        "sidebar": "#33271e",
+        "sidebar-2": "#473629",
+        "sidebar-text": "#e3cfb1",
+        "side-ink": "#f1e2ca",
+        "side-strong": "#fff6e5",
+        "side-dim": "#c8b08d",
+        "side-line": "#765d45",
+        "track": "#d3c5af",
+        "on-ink": "#fff8eb",
+        "ink-hover": "#4c3524",
+        "switch-off-bg": "#8f7559",
+        "detail": "#a16e43"
+      },
+      "dark": {
+        "ground": "#19130f",
+        "card": "#241b15",
+        "panel": "#30241b",
+        "ink": "#f4e5ce",
+        "ink-2": "#dac5a5",
+        "ink-3": "#baa382",
+        "line": "#55422f",
+        "line-2": "#887052",
+        "sidebar": "#110e0b",
+        "sidebar-2": "#2a1f16",
+        "sidebar-text": "#d2ba94",
+        "side-ink": "#ecdbbf",
+        "side-strong": "#fff2de",
+        "side-dim": "#bda17b",
+        "side-line": "#5c4630",
+        "track": "#443322",
+        "on-ink": "#21170f",
+        "ink-hover": "#e0c7a2",
+        "switch-off-bg": "#9a7953",
+        "detail": "#c1965d"
+      },
+      "pop": [
+        {
+          "label": "Walnut heartwood",
+          "hex": "#5b3827"
+        },
+        {
+          "label": "End grain",
+          "hex": "#936342"
+        },
+        {
+          "label": "Sapwood",
+          "hex": "#d8b886"
+        },
+        {
+          "label": "Oil glow",
+          "hex": "#bd934e"
+        }
+      ]
+    },
+    {
+      "id": "maple",
+      "label": "Maple",
+      "inspiration": "Pale maple, curled honey-colored grain, and the toasted edges of a workshop offcut.",
+      "source": "Pale grain, honeyed edges, and a wash of cream. Light feels open and sunlit; dark settles into toasted gold.",
+      "light": {
+        "ground": "#f7f0dc",
+        "card": "#fffdf2",
+        "panel": "#ece1c4",
+        "ink": "#342d16",
+        "ink-2": "#534a2d",
+        "ink-3": "#6c5e38",
+        "line": "#cfc09c",
+        "line-2": "#97834f",
+        "sidebar": "#e8d6a7",
+        "sidebar-2": "#d9c18b",
+        "sidebar-text": "#3b2e15",
+        "side-ink": "#302614",
+        "side-strong": "#211a0d",
+        "side-dim": "#57431e",
+        "side-line": "#b2985f",
+        "track": "#decea3",
+        "on-ink": "#fff9e5",
+        "ink-hover": "#514422",
+        "switch-off-bg": "#9b7b40",
+        "detail": "#b78837"
+      },
+      "dark": {
+        "ground": "#211b0f",
+        "card": "#2c2414",
+        "panel": "#372d18",
+        "ink": "#f9e9be",
+        "ink-2": "#e0c994",
+        "ink-3": "#c0a871",
+        "line": "#5b4c2a",
+        "line-2": "#93804b",
+        "sidebar": "#19150c",
+        "sidebar-2": "#302713",
+        "sidebar-text": "#e5cb8c",
+        "side-ink": "#f2dfac",
+        "side-strong": "#fff3d2",
+        "side-dim": "#c5aa70",
+        "side-line": "#65522a",
+        "track": "#4a3b1d",
+        "on-ink": "#251b0c",
+        "ink-hover": "#e5ca8b",
+        "switch-off-bg": "#9f854f",
+        "detail": "#d2a953"
+      },
+      "pop": [
+        {
+          "label": "Pale grain",
+          "hex": "#eedcb1"
+        },
+        {
+          "label": "Honey curl",
+          "hex": "#c8a45f"
+        },
+        {
+          "label": "Toasted edge",
+          "hex": "#947039"
+        },
+        {
+          "label": "Light polish",
+          "hex": "#fff3d5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 # Theme preview
 
-The preview is a general theme showcase. **Gaming** contains **Consoles**,
-**Computers**, and **Arcade**. Consoles groups home-console and handheld palettes
-by maker, such as **Gaming → Consoles → Nintendo**. Collection depth and palette
-counts come from the catalog; the interface does not assume a console-only or
-two-level library.
+The preview is a general theme showcase. **Gaming**, **Nature**, **Materials**,
+and **Retro** have their own branches. Gaming includes manufacturer groups such
+as **Gaming → Consoles → Nintendo**; Nature includes **Landscapes**, Materials
+includes **Wood**, **Stone**, and **Metals**, and Retro starts with **Audio**.
+Collection depth and palette counts come from the catalog. The
+[collection directory](../COLLECTIONS.md) links every current family.
 
 For your first contribution, start with [Contributing](../CONTRIBUTING.md).
 For palette design and a complete submission walkthrough, see the
@@ -49,15 +50,14 @@ so subsequent Pages deployments include the update.
 ## Add a collection or subcollection
 
 1. Add a theme pack in an appropriate folder. Use the existing
-   [Nintendo data](../gaming/consoles/nintendo/themes.json) as a schema example.
+   [Landscapes data](../nature/landscapes/themes.json) as a schema example.
 2. Register its path in [collections.json](../collections.json).
 3. Rebuild and open the page. Verify its tree branch, both modes, and sample
    component colors before committing.
 
 This shortened example shows a maker pack under Consoles, the Computers and
-Arcade packs, and a possible Nature collection. The current catalog contains
-more console makers; preserve those entries when extending it. Create the
-example Nature source before adding that entry:
+Arcade packs, and Nature / Landscapes. The full catalog also contains more
+console makers, Materials, and Retro; preserve those entries when extending it:
 
 ```json
 {
@@ -93,7 +93,13 @@ example Nature source before adding that entry:
     {
       "id": "nature",
       "name": "Nature",
-      "source": "nature/themes.json"
+      "children": [
+        {
+          "id": "landscapes",
+          "name": "Landscapes",
+          "source": "nature/landscapes/themes.json"
+        }
+      ]
     }
   ]
 }
@@ -111,9 +117,10 @@ other collections. A selection is identified by its collection path and palette
 ID together. Keep these IDs stable when changing display names.
 
 Use a pack's complete path in explorer links and file references. For example,
-NES uses collection `gaming/consoles/nintendo` and palette `nessy`; Commodore 64
-uses `gaming/computers` and `c64`. The [system index](../gaming/SYSTEMS.md) lists
-all current paths and IDs. For theme archives, see the
+NES uses collection `gaming/consoles/nintendo` and palette `nessy`; Sonoran Dusk
+uses `nature/landscapes` and `sonoran-dusk`. The
+[collection directory](../COLLECTIONS.md) links the current packs and ID lists.
+For theme archives, see the
 [import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
 
 ## Theme pack contract
@@ -125,7 +132,7 @@ entries. `inspiration` and `source` notes are optional. Pop palettes need not
 contain exactly four colors.
 
 Both modes provide the shared interface vocabulary documented in the
-[console token guide](../gaming/consoles/README.md#interface-tokens): 20 required
+[theme token guide](../docs/THEME_GUIDE.md#understand-the-colors): 20 required
 tokens including `detail`. `semantic.light` and `semantic.dark` each provide
 the 12 shared status tokens. Extra color tokens are allowed, but an interface
 token must not also be defined as a semantic token in either mode.

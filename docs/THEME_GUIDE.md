@@ -12,8 +12,8 @@ pull request steps, see [Contributing](../CONTRIBUTING.md).
 ## Add a palette to an existing pack
 
 1. Open the collection's `themes.json`. The
-   [Nintendo pack](../gaming/consoles/nintendo/themes.json) is a complete example.
-   Use the [system index](../gaming/SYSTEMS.md) to find other existing packs.
+   [Landscapes pack](../nature/landscapes/themes.json) is a complete example.
+   Use the [collection directory](../COLLECTIONS.md) to find other existing packs.
 2. Copy one object from its `colorations` array as a starting point. Add the copy
    to that array, give it a new `id` and `label`, and replace the colors and notes
    with your design. Copying an existing entry keeps the required tokens present.
@@ -75,9 +75,14 @@ There must be at least one pop color; there is no four-color requirement for new
 collections. Use descriptive labels, and keep decorative colors separate from
 status meanings. A warning needs text or an icon as well as color.
 
+Generated CSS also exposes three convenience aliases: `--accent` uses `--ink`,
+`--accent-hover` uses `--ink-hover`, and `--accent-soft` mixes 9% ink into the
+card color with `color-mix()`. Design the foreground and button colors with
+that relationship in mind.
+
 ## Add a collection or subcollection
 
-Create a folder such as `nature/woodland/` containing:
+Create a folder such as `editorial/paper/` containing:
 
 - `themes.json`: the canonical palette data.
 - `README.md`: what the collection represents, its palette IDs, usage, credits,
@@ -91,26 +96,28 @@ or `dark`. Every pack supplies both semantic modes and a nonempty `colorations`
 array.
 
 Register the source in [collections.json](../collections.json). For example,
-add this object alongside the existing Gaming entry to create another top-level
-collection:
+add this object alongside the existing collections to create a new top-level
+Editorial collection:
 
 ```json
 {
-  "id": "nature",
-  "name": "Nature",
-  "description": "Palettes inspired by the natural world.",
+  "id": "editorial",
+  "name": "Editorial",
+  "description": "Palettes inspired by printed pages and editorial design.",
   "children": [
     {
-      "id": "woodland",
-      "name": "Woodland",
-      "source": "nature/woodland/themes.json"
+      "id": "paper",
+      "name": "Paper",
+      "source": "editorial/paper/themes.json"
     }
   ]
 }
 ```
 
 The example illustrates a possible contribution; those source files do not
-exist in the starter catalog. A collection can have a `source`, `children`, or
+exist in the current catalog. To extend an existing collection, add to its
+`children` instead of repeating that collection's ID at the same level.
+A collection can have a `source`, `children`, or
 both, and nesting can continue further. Sibling collection IDs must be unique.
 Sources use repository-relative paths with forward slashes and must stay inside
 the repository. The build derives `path` and `pack`; do not add those fields to
@@ -121,8 +128,9 @@ example and explains how the catalog drives the tree.
 
 ## Import a theme archive
 
-Use the pack locations registered in the current catalog. Sort incoming gaming
-palettes into Consoles, Computers, or Arcade; console and handheld palettes
+Use the pack locations registered in the current catalog and choose the
+collection that fits the incoming work. Sort gaming palettes into Consoles,
+Computers, or Arcade; console and handheld palettes
 belong in their maker's pack, such as `gaming/consoles/nintendo/themes.json`.
 Compare and merge entries by stable palette ID within each pack, preserving
 existing palettes and reviewing changes to colors, defaults, shared semantic

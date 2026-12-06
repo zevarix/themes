@@ -10,7 +10,7 @@ palette, mode, and view.
 
 Useful starting points:
 
-- [Finding a system palette](gaming/SYSTEMS.md)
+- [Finding a palette](COLLECTIONS.md)
 - [Making or improving a theme](docs/THEME_GUIDE.md)
 - [Contributing a change](CONTRIBUTING.md)
 - [Developing the preview](preview/README.md)
