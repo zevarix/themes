@@ -129,6 +129,11 @@ light/dark switching, a working form, and separate status and decorative colors.
 Its [setup guide](examples/tailwind/README.md) pins Tailwind **4.3.5** and
 explains the production build. Dependencies stay inside the example.
 
+The full **v1.1.0 download** includes the explorer, workbench, plain web starter,
+and compiled Tailwind example. Extract it and open the page you need; no build
+step is required. The [release guide](docs/RELEASES.md) lists the entry points
+and explains how to verify the download.
+
 ### Add colors to an existing project
 
 Copy [the Landscapes stylesheet](nature/landscapes/themes.css) into your project
@@ -210,10 +215,10 @@ palette, a clearer label, a better color pairing, or an idea with reference
 colors can all make the project better.
 
 Start in the **[browser workbench](https://zevarix.github.io/themes/workbench/)**:
-adapt a palette, preview light and dark, and download JSON to reopen later or
-CSS to use in a website. Both keep the original source notes, credit links,
+adapt a palette, preview light and dark, undo or redo experiments, and download
+JSON to reopen later or CSS to use in a website. Both keep the original source notes, credit links,
 and MIT notice. No installation is needed. The
-[workbench guide](docs/WORKBENCH.md) covers local drafts, reopening exports,
+[workbench guide](docs/WORKBENCH.md) covers editing history, local drafts, reopening exports,
 using the CSS, and turning your design into a contribution.
 
 | You want to… | Start here |

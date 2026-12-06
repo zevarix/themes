@@ -5,14 +5,19 @@ note, and try the same components in a different atmosphere. It uses **Tailwind
 CSS 4.3.5** and **@tailwindcss/cli 4.3.5**, pinned with an npm lockfile. The
 application has no framework, bundler, remote fonts, or runtime CDN dependency.
 
-[Open the live example](https://zevarix.github.io/themes/examples/tailwind/), or
-open `examples/tailwind/index.html` directly from a complete repository checkout.
-The committed CSS is ready to use; viewing the example does not require Node.js
-or a package install. Keep the shared `starter/` directory in place.
+[Open the live example](https://zevarix.github.io/themes/examples/tailwind/),
+or extract the complete ZIP from [GitHub Releases](https://github.com/zevarix/themes/releases)
+and open [`examples/tailwind/index.html`](index.html) in your browser. You can
+open the same file from a repository checkout. The compiled CSS is ready to use.
+Keep the shared `starter/` directory in place. Viewing the example requires
+only a browser.
 
 ## Build and watch
 
-Building requires **Node.js 24 or newer** and npm. From the repository root:
+To rebuild, use a source checkout with **Node.js 24 or newer** and npm. If you
+started with a release ZIP, check out the `sourceCommit` from its release
+manifest. The build uses the example's [pinned package files](package-lock.json).
+Run these commands from the checkout root.
 
 ```sh
 npm --prefix examples/tailwind ci
@@ -168,12 +173,12 @@ outlines, and touch targets intact.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Static content, accessible controls, and complete Tailwind utility classes. |
-| `input.css` | Tailwind imports, isolated source scanning, semantic aliases, focus defaults, and pressed feedback. |
-| `styles.css` | Committed, minified CLI output; regenerate instead of editing. |
+| [`input.css`](input.css) | Build source for Tailwind imports, isolated class scanning, semantic aliases, and feedback styles. |
+| `styles.css` | Compiled, minified stylesheet included in the release. |
 | `app.js` | Metadata-driven palette controls and the note interaction. |
-| `package.json`, `package-lock.json` | Isolated build scripts and pinned dependency graph. |
-| `example.test.mjs` | Checks the shared source boundary, semantic mappings, and compiled runtime references. |
-| `LICENSE-LUCIDE.txt` | Lucide ISC and inherited Feather MIT notices for the inline UI icons. |
+| [`package.json`](package.json), [`package-lock.json`](package-lock.json) | Build scripts and pinned dependencies in the source checkout. |
+| [`example.test.mjs`](example.test.mjs) | Source tests for shared assets, semantic mappings, and runtime references. |
+| [`LICENSE-TAILWIND.txt`](LICENSE-TAILWIND.txt), [`LICENSE-LUCIDE.txt`](LICENSE-LUCIDE.txt) | Included notices for Tailwind and the inline Lucide and Feather icons. |
 
 After a production build, this checks that the committed CSS is current:
 
@@ -199,7 +204,8 @@ Retain that copyright and permission notice when redistributing covered files.
 See [starter credits](../../starter/CREDITS.md) for the current palettes and their
 sources; the page also shows the selected palette's generated credit and source
 link. Hardware names describe independent inspiration, without endorsement.
-Tailwind CSS is MIT licensed; its generated notice is retained in `styles.css`.
+Tailwind CSS uses the [MIT License](LICENSE-TAILWIND.txt). Keep that notice with
+the compiled stylesheet, which also retains the Tailwind version and license banner.
 
 The six inline UI icons (`notepad-text`, `arrow-up-right`, `arrow-down`, `plus`,
 `info`, and `x`) come from [Lucide](https://lucide.dev/), via the pinned

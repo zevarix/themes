@@ -17,9 +17,10 @@ import { siteUrl } from './build-discovery.mjs';
 const run = promisify(execFile);
 const repository = 'https://github.com/zevarix/themes';
 const starterFiles = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'LICENSE', 'CREDITS.md', 'README.md'];
+const tailwindFiles = ['index.html', 'styles.css', 'app.js', 'README.md', 'LICENSE-TAILWIND.txt', 'LICENSE-LUCIDE.txt'];
 const documentFiles = [
   'CHANGELOG.md', 'COLLECTIONS.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'SUPPORT.md',
-  'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md',
+  'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md', 'docs/WORKBENCH.md',
   'assets/README.md', 'assets/licenses/octicons.txt', 'assets/social-preview.jpg',
 ];
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -157,7 +158,51 @@ export function releaseCatalog(published, version, sourceCommit, paths) {
 }
 
 function releaseReadme(version, sourceCommit, catalog) {
-  return Buffer.from(`# Zevarix Themes ${version}\n\n${catalog.paletteCount} palettes in light and dark, ready to use in your own project.\n\n## Start here\n\n- Open [index.html](index.html) for the complete offline theme explorer.\n- Open [starter/index.html](starter/index.html) for a small working application you can adapt.\n- Read [the integration guide](docs/INTEGRATION.md) to use the CSS and JSON.\n- Browse [the collection directory](COLLECTIONS.md) for individual packs and credits.\n- See [release notes](CHANGELOG.md) and [compatibility policy](docs/RELEASES.md).\n\nThe starter and explorer run directly from these files; no server or package installation is needed. Public project, community, and documentation links in the explorer may open the online site.\n\n## Use the files\n\nThe original theme JSON, generated CSS, DTCG 2025.10 color-token exports (\`*.tokens.json\`), and SVG swatches retain their repository paths. See [the design-token guide](docs/DESIGN_TOKENS.md) for mode groups and tested consumer compatibility. Load one pack stylesheet at a time, or copy the starter and adapt its selected themes. Keep the relevant license and credits with redistributed files.\n\n[The catalog](catalog.json) has relative asset and explorer URLs. Resolve them against the directory containing catalog.json. Its homepage and repository fields are informational public links; asset reads stay within this bundle. Browser fetch of local JSON may need a local server; the bundled explorer and starter embed their data and need none.\n\n## Exact version\n\nSource: [${sourceCommit}](${repository}/tree/${sourceCommit}).\n\n[release-manifest.json](release-manifest.json) records the version, source revision, file sizes, and SHA-256 hashes for every other file in this archive. The manifest excludes itself. SHA256SUMS.txt beside the downloadable archives verifies the complete ZIP files. Release timestamps are fixed for reproducibility.\n\nThese are consumer downloads. To rebuild or contribute, check out the [source at this revision](${repository}/tree/${sourceCommit}) and follow its contribution guide.\n\nTheme data, code, and original documentation use the [MIT License](LICENSE). Preserve source credits and any separate notices in [assets/README.md](assets/README.md) and the Code of Conduct.\n`);
+  return Buffer.from(`# Zevarix Themes ${version}
+
+${catalog.paletteCount} palettes in light and dark, ready to use in your own project.
+
+## Start here
+
+| Open from this directory | Use it to |
+| --- | --- |
+| [index.html](index.html) | Browse, compare, and export palettes in the explorer. |
+| [workbench/index.html](workbench/index.html) | Edit a palette and download JSON or CSS. See the [workbench guide](docs/WORKBENCH.md). |
+| [starter/index.html](starter/index.html) | Try the plain HTML, CSS, and JavaScript starter. See the [starter guide](starter/README.md). |
+| [examples/tailwind/index.html](examples/tailwind/index.html) | Try the compiled Tailwind example. Keep the shared \`starter/\` files in place and see the [Tailwind guide](examples/tailwind/README.md). |
+
+Open these pages from disk in your browser. They run without a server or package
+installation. The explorer's links to the hosted workbench, other public tools,
+and project resources still open online.
+
+## Use the files
+
+The original theme JSON, generated CSS, DTCG 2025.10 color-token exports
+(\`*.tokens.json\`), and SVG swatches retain their repository paths. The
+[integration guide](docs/INTEGRATION.md) covers CSS and JSON use. See the
+[design-token guide](docs/DESIGN_TOKENS.md) for mode groups and tested consumer
+compatibility, and the [collection directory](COLLECTIONS.md) for packs and
+credits.
+
+[The catalog](catalog.json) has relative asset and explorer URLs. Resolve them
+against the directory containing the catalog. Its homepage and repository fields
+link to the public project. Browser fetch of local JSON may need a local server.
+
+## Exact version
+
+See the [release notes](CHANGELOG.md) and [compatibility policy](docs/RELEASES.md).
+To rebuild or contribute, check out [source commit ${sourceCommit}](${repository}/tree/${sourceCommit}).
+
+[release-manifest.json](release-manifest.json) records the version, source
+revision, file sizes, and SHA-256 hashes for every other file in this archive.
+The \`SHA256SUMS.txt\` beside the downloadable archives verifies the complete ZIP
+files. Release timestamps are fixed for reproducibility.
+
+Theme data, code, and original documentation use the [MIT License](LICENSE).
+Keep collection credits and separate notices when redistributing content.
+See the [project asset credits](assets/README.md), [Code of Conduct](CODE_OF_CONDUCT.md),
+and [Tailwind example notices](examples/tailwind/README.md#credits-and-references).
+`);
 }
 
 function archive(entries, version, sourceCommit, artifact) {
@@ -196,8 +241,37 @@ function linkBundledDocs(entries, tracked, sourceCommit) {
   }
 }
 
+function linkBundledPages(entries, sourceCommit) {
+  const hrefs = {
+    'workbench/index.html': {
+      [siteUrl]: '../index.html',
+      [`${siteUrl}workbench/`]: 'index.html',
+      [`${siteUrl}catalog.json`]: '../catalog.json',
+      [`${repository}/blob/main/docs/WORKBENCH.md`]: '../docs/WORKBENCH.md',
+      [`${repository}/blob/main/CONTRIBUTING.md`]: '../CONTRIBUTING.md',
+      [`${repository}/blob/main/LICENSE`]: '../LICENSE',
+    },
+    'examples/tailwind/index.html': {
+      '../../': '../../index.html',
+      [`${repository}/tree/main/examples/tailwind`]: `${repository}/tree/${sourceCommit}/examples/tailwind`,
+    },
+  };
+  for (const [path, links] of Object.entries(hrefs)) {
+    // Match embedded scripts and styles first so they stay byte-for-byte
+    // identical, even when a script contains an HTML code sample.
+    const html = entries.get(path).toString('utf8').replace(
+      /<(script|style)\b[^>]*>[\s\S]*?<\/\1>|(<(?:a|link)\b[^>]*?\bhref=")([^"]+)"/g,
+      (match, _embedded, attribute, url) => Object.hasOwn(links, url) ? `${attribute}${links[url]}"` : match,
+    );
+    entries.set(path, Buffer.from(html));
+  }
+  const app = 'examples/tailwind/app.js';
+  entries.set(app, Buffer.from(entries.get(app).toString('utf8')
+    .replace(`${repository}/blob/main/`, `${repository}/blob/${sourceCommit}/`)));
+}
+
 export async function buildRelease(rootDirectory = root, { version, outputDirectory } = {}) {
-  requireValue(typeof version === 'string' && /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version), 'Specify a stable version as X.Y.Z, for example --version 1.0.0.');
+  requireValue(typeof version === 'string' && /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version), 'Specify a stable version as X.Y.Z, for example --version 1.1.0.');
   requireValue(typeof outputDirectory === 'string' && outputDirectory.trim(), 'Specify a new output directory with --output.');
   const directory = await realpath(rootDirectory);
   const output = resolve(outputDirectory);
@@ -229,7 +303,11 @@ export async function buildRelease(rootDirectory = root, { version, outputDirect
     requireValue(blob === entry.sha, `Release file differs from the committed bytes: ${path}`);
     return bytes;
   }
-  const wanted = new Set(['LICENSE', 'collections.json', 'index.html', ...documentFiles, ...starterFiles.map(path => `starter/${path}`)]);
+  const wanted = new Set([
+    'LICENSE', 'collections.json', 'index.html', 'workbench/index.html', ...documentFiles,
+    ...starterFiles.map(path => `starter/${path}`),
+    ...tailwindFiles.map(path => `examples/tailwind/${path}`),
+  ]);
   for (const node of nodes(catalog.collections)) {
     if (!node.pack) continue;
     wanted.add(node.source);
@@ -251,6 +329,7 @@ export async function buildRelease(rootDirectory = root, { version, outputDirect
   entries.set('catalog.json', jsonBytes(releaseCatalog(published, version, sourceCommit, wanted)));
   entries.set('README.md', releaseReadme(version, sourceCommit, published));
   linkBundledDocs(entries, tracked, sourceCommit);
+  linkBundledPages(entries, sourceCommit);
   const starter = new Map(starterFiles.map(path => [path, entries.get(`starter/${path}`)]));
   const archives = [archive(entries, version, sourceCommit, 'themes'), archive(starter, version, sourceCommit, 'starter')];
   requireValue(await cleanRevision(directory) === sourceCommit, 'Git HEAD changed during packaging; nothing was published.');

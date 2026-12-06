@@ -490,3 +490,48 @@ test('catalog-defined constructor and prototype hex tokens reopen in interface a
   }
   assert.equal({}.injected, undefined);
 });
+
+test('grouped history snapshots retain unfinished edits, ignore no-ops, and branch on commit', () => {
+  const draft = state.createDraft(entry);
+  const original = structuredClone(draft);
+  const history = state.createHistory(draft);
+  draft.adaptation = 'H';
+  history.record(draft, 'notes');
+  draft.adaptation = 'Hello';
+  history.record(draft, 'notes');
+  assert.equal(history.undoCount, 1);
+  draft.dark.ground = '#';
+  history.record(draft, 'dark color');
+  const darkEdit = structuredClone(draft);
+  assert.equal(history.undo().adaptation, 'Hello');
+  assert.deepEqual(history.undo(), original);
+  assert.equal(history.redoCount, 2);
+
+  assert.equal(history.record(original, 'name'), false);
+  history.record({ ...original, label: 'Temporary' }, 'name');
+  assert.equal(history.redoCount, 0);
+  history.record(original, 'name');
+  history.finishGroup();
+  assert.equal(history.undoCount, 0);
+  assert.equal(history.redoCount, 2);
+  const typed = history.redo();
+  typed.adaptation = 'Detached return value';
+  assert.deepEqual(history.redo(), darkEdit);
+  assert.equal(history.undo().adaptation, 'Hello');
+  history.record({ ...original, inspiration: 'Different idea' });
+  assert.equal(history.redo(), null);
+  assert.equal(history.undo().adaptation, 'Hello');
+  assert.deepEqual(history.undo(), original);
+});
+
+test('history retains the most recent 50 completed edits across undo, redo, and a net-zero gesture', () => {
+  const history = state.createHistory({ revision: 0 });
+  for (let revision = 1; revision <= 55; revision++) history.record({ revision });
+  history.record({ revision: 56 }, 'picker');
+  history.record({ revision: 55 }, 'picker');
+  assert.equal(history.undoCount, 50);
+  for (let revision = 54; revision >= 5; revision--) assert.deepEqual(history.undo(), { revision });
+  assert.equal(history.undo(), null);
+  for (let revision = 6; revision <= 55; revision++) assert.deepEqual(history.redo(), { revision });
+  assert.equal(history.redo(), null);
+});

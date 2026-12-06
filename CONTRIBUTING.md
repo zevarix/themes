@@ -42,7 +42,8 @@ complete one-palette JSON pack or ready-to-use CSS. Shared status colors,
 original source notes, and credit links stay with the design. A local draft
 helps you return to unfinished work when browser storage is available;
 download JSON to keep an editable copy outside that browser, then use
-**Open palette JSON** to resume it later.
+**Open palette JSON** to resume it later. **Undo** and **Redo** let you revisit
+the last 50 edits in the current tab, including swatch changes and **Reset edits**.
 
 The [workbench guide](docs/WORKBENCH.md) takes you from the first edit to a
 reviewable contribution, including how to merge the exported palette into an
