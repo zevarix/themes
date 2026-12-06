@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict';
+import { copyFile, link, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import test from 'node:test';
+import { readCatalog, root, writeGeneratedFiles } from './build-preview.mjs';
+import { buildThemes, createThemeOutputs, renderCss, renderSvg } from './build-themes.mjs';
+
+const sourcePack = JSON.parse(await readFile(join(root, 'retro/consoles/themes.json'), 'utf8'));
+const simpleCatalog = { version: 1, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] };
+
+async function fixture(t, { pack = structuredClone(sourcePack), catalog = structuredClone(simpleCatalog) } = {}) {
+  const directory = await mkdtemp(join(tmpdir(), 'zevarix-themes-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await mkdir(join(directory, 'sample'), { recursive: true });
+  await mkdir(join(directory, 'preview'), { recursive: true });
+  for (const filename of ['index.html', 'showcase.css', 'showcase.js']) {
+    await copyFile(join(root, 'preview', filename), join(directory, 'preview', filename));
+  }
+  await writeFile(join(directory, 'sample/themes.json'), `${JSON.stringify(pack, null, 2)}\n`);
+  await writeFile(join(directory, 'collections.json'), JSON.stringify(catalog));
+  return directory;
+}
+
+function declarations(css, selector) {
+  const start = css.indexOf(`${selector} {`);
+  assert.notEqual(start, -1, `Missing selector ${selector}`);
+  const body = css.slice(start, css.indexOf('}', start));
+  return Object.fromEntries([...body.matchAll(/--([a-z\d-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
+}
+
+async function createSymlink(t, target, path, type) {
+  try {
+    await symlink(target, path, type);
+    return true;
+  } catch (error) {
+    if (process.platform !== 'win32' || error.code !== 'EPERM') throw error;
+    t.skip('This Windows account cannot create symlinks; CI checks this case on Ubuntu.');
+    return false;
+  }
+}
+
+test('CSS preserves the published selector contract and every console color', async () => {
+  const css = renderCss(sourcePack, 'Retro / Consoles', '../../LICENSE');
+  assert.equal(css, await readFile(join(root, 'retro/consoles/themes.css'), 'utf8'));
+  for (const mode of ['light', 'dark']) {
+    const defaults = declarations(css, mode === 'light' ? ':root' : ':root[data-theme="dark"]');
+    for (const [name, value] of Object.entries(sourcePack.semantic[mode])) assert.equal(defaults[name], value);
+    for (const palette of sourcePack.colorations) {
+      const selector = mode === 'light' ? `:root[data-coloration="${palette.id}"]` : `:root[data-theme="dark"][data-coloration="${palette.id}"]`;
+      const actual = declarations(css, selector);
+      for (const [name, value] of Object.entries(palette[mode])) assert.equal(actual[name], value, `${palette.id}/${mode}/${name}`);
+      if (mode === 'light') palette.pop.forEach((pop, index) => assert.equal(actual[`pop-${index + 1}`], pop.hex));
+    }
+  }
+});
+
+test('one build creates all artifacts, is deterministic, and never rewrites JSON', async t => {
+  const directory = await fixture(t);
+  const source = await readFile(join(directory, 'sample/themes.json'), 'utf8');
+  const paths = await buildThemes(directory);
+  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'index.html']);
+  const first = await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8')));
+  await buildThemes(directory);
+  assert.deepEqual(await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8'))), first);
+  await buildThemes(directory, { check: true });
+  assert.equal(await readFile(join(directory, 'sample/themes.json'), 'utf8'), source);
+  const embedded = first[2].match(/<script[^>]+id="theme-catalog"[^>]*>([\s\S]*?)<\/script>/);
+  assert.ok(embedded, 'The explorer embeds its catalog');
+  assert.deepEqual(JSON.parse(embedded[1]).collections[0].pack, JSON.parse(source));
+});
+
+test('collections support arbitrary nesting, sources with children, and IDs reused in separate packs', async t => {
+  const catalog = { version: 1, collections: [
+    { id: 'retro', name: 'Retro', source: 'sample/themes.json', children: [
+      { id: 'computers', name: 'Computers', children: [
+        { id: 'home', name: 'Home', source: 'sample/extra.json' },
+      ] },
+    ] },
+    { id: 'nature', name: 'Nature', source: 'nature/themes.json' },
+    { id: 'shared', name: 'Shared', source: 'sample/themes.json' },
+  ] };
+  const directory = await fixture(t, { catalog });
+  await copyFile(join(directory, 'sample/themes.json'), join(directory, 'sample/extra.json'));
+  await mkdir(join(directory, 'nature'));
+  await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
+  const paths = await buildThemes(directory);
+  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'sample/extra.css', 'sample/extra.preview.svg', 'nature/themes.css', 'nature/preview.svg', 'index.html']);
+  assert.match(await readFile(join(directory, 'sample/extra.css'), 'utf8'), /Palette values mirror extra\.json/);
+  const normalized = await readCatalog(directory);
+  assert.equal(normalized.collections[0].children[0].children[0].path, 'retro/computers/home');
+});
+
+test('dark defaults and different pop lengths export without inherited optional values', () => {
+  const pack = structuredClone(sourcePack);
+  pack.colorations = pack.colorations.slice(0, 2);
+  pack.defaultColoration = pack.colorations[0].id;
+  pack.defaultTheme = 'dark';
+  pack.colorations[0].dark.texture = '#123456';
+  pack.colorations[0].pop.push({ label: 'Fifth', hex: '#abcdef' });
+  pack.colorations[1].pop = [{ label: 'Only', hex: '#123' }];
+  const css = renderCss(pack, 'Sample', '../LICENSE');
+  assert.equal(declarations(css, ':root').ground, pack.colorations[0].dark.ground);
+  assert.equal(declarations(css, ':root[data-theme="light"]').ground, pack.colorations[0].light.ground);
+  const selected = declarations(css, `:root[data-coloration="${pack.colorations[1].id}"]`);
+  assert.equal(selected['pop-1'], '#123');
+  assert.equal(selected['pop-2'], 'initial');
+  assert.equal(selected['pop-5'], 'initial');
+  assert.equal(selected.texture, 'initial');
+  assert.equal(declarations(css, `:root[data-theme="light"][data-coloration="${pack.colorations[1].id}"]`).ground, pack.colorations[1].light.ground);
+  const svg = renderSvg(pack, 'Sample', 'themes.json');
+  assert.match(svg, /height="332"/);
+  assert.match(svg, /x="672" y="190" width="56"/);
+});
+
+test('--check reports every stale artifact without writing any of them', async t => {
+  const directory = await fixture(t);
+  const paths = await buildThemes(directory);
+  for (const path of paths) await writeFile(join(directory, path), `stale ${path}`);
+  await assert.rejects(buildThemes(directory, { check: true }), /themes\.css, sample\/preview\.svg, index\.html missing or stale/);
+  for (const path of paths) assert.equal(await readFile(join(directory, path), 'utf8'), `stale ${path}`);
+});
+
+test('invalid palettes and duplicate collection identities fail before writing', async t => {
+  const cases = [
+    ['missing color', pack => { delete pack.colorations[0].dark.detail; }, /missing the required color detail/],
+    ['invalid color', pack => { pack.colorations[0].light.ink = 'url(example)'; }, /#RGB or #RRGGBB/],
+    ['duplicate palette', pack => { pack.colorations[1].id = pack.colorations[0].id; }, /repeats palette ID/],
+    ['missing default', pack => { pack.defaultColoration = 'missing'; }, /defaultColoration/],
+    ['reserved alias', pack => { pack.colorations[0].light.accent = '#fff'; }, /reserved/],
+    ['reserved pop', pack => { pack.semantic.light['pop-1'] = '#fff'; }, /reserved/],
+    ['status conflict', pack => { pack.colorations[0].dark.info = '#fff'; }, /conflicts/],
+  ];
+  for (const [name, mutate, pattern] of cases) await t.test(name, async child => {
+    const pack = structuredClone(sourcePack);
+    mutate(pack);
+    const directory = await fixture(child, { pack });
+    await assert.rejects(buildThemes(directory), pattern);
+    await assert.rejects(readFile(join(directory, 'index.html')), { code: 'ENOENT' });
+  });
+  const catalog = structuredClone(simpleCatalog);
+  catalog.collections.push(structuredClone(catalog.collections[0]));
+  const directory = await fixture(t, { catalog });
+  await assert.rejects(buildThemes(directory), /repeats sibling collection ID/);
+});
+
+test('source paths cannot escape the repository or overwrite preview sources', async t => {
+  for (const source of ['../outside.json', 'https://example.com/themes.json', 'C:\\themes.json']) {
+    const catalog = structuredClone(simpleCatalog);
+    catalog.collections[0].source = source;
+    const directory = await fixture(t, { catalog });
+    await assert.rejects(buildThemes(directory), /inside the repository|repository-relative/);
+  }
+  const catalog = structuredClone(simpleCatalog);
+  catalog.collections[0].source = 'preview/showcase.json';
+  const directory = await fixture(t, { catalog });
+  await copyFile(join(directory, 'sample/themes.json'), join(directory, 'preview/showcase.json'));
+  const styles = await readFile(join(directory, 'preview/showcase.css'), 'utf8');
+  await assert.rejects(buildThemes(directory), /keep palette packs outside preview/);
+  assert.equal(await readFile(join(directory, 'preview/showcase.css'), 'utf8'), styles);
+});
+
+test('all destinations are checked before writes, including links and case collisions', async t => {
+  const directory = await fixture(t);
+  const outside = join(await mkdtemp(join(tmpdir(), 'zevarix-protected-')), 'protected.css');
+  t.after(() => rm(dirname(outside), { recursive: true, force: true }));
+  await writeFile(outside, 'protected');
+  if (!await createSymlink(t, outside, join(directory, 'sample/themes.css'))) return;
+  await assert.rejects(buildThemes(directory), /regular file without symlinks or hard links/);
+  assert.equal(await readFile(outside, 'utf8'), 'protected');
+  await assert.rejects(readFile(join(directory, 'sample/preview.svg')), { code: 'ENOENT' });
+  await rm(join(directory, 'sample/themes.css'));
+  await link(outside, join(directory, 'index.html'));
+  await assert.rejects(buildThemes(directory), /regular file without symlinks or hard links/);
+  await assert.rejects(readFile(join(directory, 'sample/themes.css')), { code: 'ENOENT' });
+  await assert.rejects(writeGeneratedFiles(directory, [{ path: 'sample/a.css', content: 'one' }, { path: 'sample/A.css', content: 'two' }]), /Multiple generated assets/);
+  await assert.rejects(readFile(join(directory, 'sample/a.css')), { code: 'ENOENT' });
+});
+
+test('source symlinks and parent-directory escape are rejected', async t => {
+  const directory = await fixture(t);
+  if (!await createSymlink(t, join(directory, 'sample/themes.json'), join(directory, 'sample/alias.json'))) return;
+  const catalog = structuredClone(simpleCatalog);
+  catalog.collections[0].source = 'sample/alias.json';
+  await writeFile(join(directory, 'collections.json'), JSON.stringify(catalog));
+  await assert.rejects(buildThemes(directory), /direct file paths, not symlinks/);
+  const outside = await mkdtemp(join(tmpdir(), 'zevarix-outside-'));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  if (!await createSymlink(t, outside, join(directory, 'linked'), 'dir')) return;
+  await assert.rejects(writeGeneratedFiles(directory, [{ path: 'linked/result.css', content: 'unsafe' }]), /outside the repository/);
+});
+
+test('metadata cannot terminate CSS comments, SVG text, or embedded catalog scripts', async t => {
+  const pack = structuredClone(sourcePack);
+  pack.colorations = pack.colorations.slice(0, 1);
+  pack.colorations[0].id = 'title';
+  pack.defaultColoration = 'title';
+  const label = 'Palette */ <script>alert("x")</script> & \u0001';
+  pack.colorations[0].label = label;
+  pack.colorations[0].pop[0].label = label;
+  const catalog = structuredClone(simpleCatalog);
+  catalog.collections[0].name = 'Collection */ <script> &';
+  const directory = await fixture(t, { pack, catalog });
+  const outputs = await createThemeOutputs(directory, await readCatalog(directory));
+  const css = outputs.find(output => output.path.endsWith('.css')).content;
+  const svg = outputs.find(output => output.path.endsWith('.svg')).content;
+  const html = outputs.find(output => output.path === 'index.html').content;
+  assert.match(css, /Collection \* \/ <script> &/);
+  assert.match(css, /Palette \* \/ <script>/);
+  assert.ok(!svg.includes('<script>'));
+  assert.ok(!svg.includes('\u0001'));
+  assert.match(svg, /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp;/);
+  assert.equal((svg.match(/id="title"/g) ?? []).length, 1);
+  assert.match(svg, /id="palette-title"/);
+  const embedded = html.match(/<script[^>]+id="theme-catalog"[^>]*>([\s\S]*?)<\/script>/)[1];
+  assert.ok(!embedded.includes('<'));
+  assert.equal(JSON.parse(embedded).collections[0].pack.colorations[0].label, label);
+});
+
+test('the CLI rejects unsupported flags without starting a build', () => {
+  const result = spawnSync(process.execPath, [join(root, 'scripts/build-themes.mjs'), '--invalid'], { encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage: node scripts\/build-themes\.mjs \[--check\]/);
+});

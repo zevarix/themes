@@ -1,0 +1,23 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about using, designing, or contributing themes. Beginners are welcome.
+        Keep security details in [private reports](https://github.com/zevarix/themes/security/advisories/new), and follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like help with?
+      description: Describe what you are trying to do and your question.
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme or explorer link
+      description: Optional. Share a collection/palette name, or use the explorer's Copy link button.
+  - type: textarea
+    id: context
+    attributes:
+      label: Examples or things you have tried
+      description: Optional. Add code, screenshots, browser/OS details, or other useful context. Remove credentials and private information.

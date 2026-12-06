@@ -1,0 +1,28 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show us what you are making with themes. Finished projects and experiments are both welcome.
+        Share only links or media you have permission to publish, and follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
+  - type: textarea
+    id: project
+    attributes:
+      label: What did you make?
+      description: Introduce your project or experiment and how the theme fits it.
+    validations:
+      required: true
+  - type: input
+    id: themes
+    attributes:
+      label: Themes or collections used
+      description: Optional. Name the palette and mode, or share an explorer link.
+  - type: textarea
+    id: preview
+    attributes:
+      label: Screenshots or project link
+      description: Optional. Attach a screenshot or link to a public demo, source, or write-up. Please remove private information.
+  - type: textarea
+    id: notes
+    attributes:
+      label: What would you like to share or get feedback on?
+      description: Optional. Tell us what you learned, what you changed, or where feedback would help.

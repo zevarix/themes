@@ -164,11 +164,13 @@ optional source notes describe that export's design intent; they are not a claim
 of official manufacturer color accuracy or endorsement. Some entries omit a
 source note; their color values and pop labels are still complete.
 
-Keep IDs stable, preserve color values unless intentionally changing them, and
-update JSON, CSS, and the previews together. After changing palette data, run
-`node scripts/build-preview.mjs` from the repository root to refresh the
-interactive page; `node scripts/build-preview.mjs --check` checks that it is
-current without writing.
+To contribute a console palette, start with the
+[contributor guide](../../CONTRIBUTING.md) and
+[theme guide](../../docs/THEME_GUIDE.md). Keep IDs stable and explain intentional
+changes to existing colors. Edit `themes.json`, then run
+`node scripts/build-themes.mjs` from the repository root to regenerate the CSS,
+SVG overview, and interactive page. `node scripts/build-themes.mjs --check`
+validates the data and checks those generated files without writing.
 
 New theme families can be registered as sibling Retro subcollections or separate
 collections in [collections.json](../../collections.json). See the

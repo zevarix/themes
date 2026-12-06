@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share your work
+    url: https://github.com/zevarix/themes/discussions
+    about: Get help, discuss ideas, or show an interface using these themes.
+  - name: Start contributing
+    url: https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md
+    about: Find the quick start, theme guide, and pull request steps.
+  - name: Report a security vulnerability privately
+    url: https://github.com/zevarix/themes/security/advisories/new
+    about: Share security details with the maintainer without posting them publicly.
