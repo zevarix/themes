@@ -21,6 +21,7 @@ files and catalog structure.
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
 | [Shared validation](../shared/theme-validation.js) | Pack validation shared by the repository build and browser workbench. |
+| [Shared CSS renderer](../shared/theme-css.js) | Consistent palette aliases and optional-token resets in collection, explorer, and workbench CSS. |
 | [Theme workbench](../docs/WORKBENCH.md) | Browser color editing, local drafts, and contribution-ready JSON. |
 | [explorer-state.js](explorer-state.js) | Selection URLs, local favorites, isolated palette tokens, and shared contrast calculations. |
 | [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets, the explorer, and discovery files. |
@@ -77,6 +78,14 @@ The ordinary `collection` and `palette` parameters still identify B.
 An unavailable comparison palette is cleared rather than replaced by an
 unrelated saved selection. CSS, palette JSON, and collection JSON exports
 continue to export the currently browsed palette or its pack.
+
+**Copy CSS** and **Export → Selected palette · CSS** include the selected palette's light
+and dark colors, shared status colors, decorative swatches, and aliases. Light
+is the default; set `data-theme="dark"` on the root element for dark mode.
+The shared CSS renderer keeps aliases consistent with the preview and resets
+optional colors that are absent from a mode, so light-only colors cannot leak
+into dark mode. The selected palette does not require a `data-coloration`
+attribute.
 
 Use **Favorite** on a selected palette, then **Favorites** above the
 collection tree to browse your shortlist. Search works within that filter.

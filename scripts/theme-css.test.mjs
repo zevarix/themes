@@ -6,16 +6,32 @@ import vm from 'node:vm';
 import themeCss from '../shared/theme-css.js';
 import validation from '../shared/theme-validation.js';
 import state from '../workbench/state.js';
-import { readCatalog, root } from './build-preview.mjs';
+import { readCatalog, renderPreview, root } from './build-preview.mjs';
 import { renderCss as buildCss } from './build-themes.mjs';
 
 const { renderCss, renderWorkbenchCss } = themeCss;
-const [catalog, license, validatorSource, cssSource] = await Promise.all([
+const [catalog, license, validatorSource, cssSource, explorerSource] = await Promise.all([
   readCatalog(),
-  ...['LICENSE', 'shared/theme-validation.js', 'shared/theme-css.js'].map(path => readFile(join(root, path), 'utf8')),
+  ...['LICENSE', 'shared/theme-validation.js', 'shared/theme-css.js', 'preview/showcase.js'].map(path => readFile(join(root, path), 'utf8')),
 ]);
 const entry = state.indexCatalog(catalog).get('palette:nature/landscapes:sonoran-dusk');
 const removeComments = css => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+// Run the actual export function with the libraries embedded in the generated
+// explorer. This checks its offline dependency order without simulating the UI.
+const explorerPage = await renderPreview(root, catalog);
+const explorerScript = explorerPage.match(/<script>([\s\S]*?)<\/script>/)[1];
+const appStart = explorerScript.indexOf(explorerSource);
+assert.ok(appStart > 0, 'The explorer embeds its runtime after its shared libraries');
+const exportContext = vm.createContext({ URLSearchParams });
+vm.runInContext(explorerScript.slice(0, appStart), exportContext);
+exportContext.paletteTokens = exportContext.ThemeExplorerState.paletteTokens;
+const exportFunction = explorerSource.match(/^  function selectedCss\(\) \{[\s\S]*?^  \}/m)[0];
+const exportScript = new vm.Script(`${exportFunction}\nselectedCss();`);
+function selectedCss(current) {
+  exportContext.selectedEntry = () => current;
+  return exportScript.runInContext(exportContext);
+}
 
 function* catalogPacks(collections, parents = []) {
   for (const collection of collections) {
@@ -44,13 +60,13 @@ function workbenchFixture(defaultTheme = 'light') {
 }
 
 function declarations(css, attributes = {}) {
-  const rules = [...removeComments(css).matchAll(/(:root[^\n{]*) \{\n([^}]+)\}/g)].map(([, selector, body]) => ({
+  const rules = [...removeComments(css).matchAll(/(:root[^\n{]*) \{\s*([^}]+)\}/g)].map(([, selector, body]) => ({
     attributes: [...selector.matchAll(/\[data-(theme|coloration)="([a-z\d-]+)"\]/g)],
     body,
   }));
   const matching = rules.filter(rule => rule.attributes.every(([, name, value]) => attributes[name] === value));
   matching.sort((a, b) => a.attributes.length - b.attributes.length);
-  return Object.fromEntries(matching.flatMap(({ body }) => [...body.matchAll(/^  ([a-z\d-]+): ([^;]+);$/gm)]
+  return Object.fromEntries(matching.flatMap(({ body }) => [...body.matchAll(/(?:^|\s)([a-z\d-]+): ([^;]+);/g)]
     .map(([, name, value]) => [name, value])));
 }
 
@@ -89,6 +105,53 @@ test('browser global renders the same CSS as Node', () => {
   const { pack } = workbenchFixture();
   assert.equal(browser.ThemeCss.renderCss(entry.pack, 'Landscapes', '../../LICENSE'), renderCss(entry.pack, 'Landscapes', '../../LICENSE'));
   assert.equal(browser.ThemeCss.renderWorkbenchCss(pack, license), renderWorkbenchCss(pack, license));
+});
+
+test('explorer CSS exports every selected palette in both modes with the canonical aliases', () => {
+  for (const { source, pack, title } of catalogPacks(catalog.collections)) {
+    for (const palette of pack.colorations) {
+      const css = selectedCss({ pack, palette, collection: { source }, trail: [title] });
+      const selected = { ...pack, colorations: [palette] };
+      assert.deepEqual(declarations(css), expectedDeclarations(selected, palette, 'light'), `${source}/${palette.id}/default`);
+      for (const theme of validation.modes) {
+        assert.deepEqual(declarations(css, { theme }), expectedDeclarations(selected, palette, theme), `${source}/${palette.id}/${theme}`);
+      }
+      assert.ok(css.includes('https://github.com/zevarix/themes/blob/main/LICENSE'));
+    }
+  }
+});
+
+test('explorer CSS uses a light default and resets missing interface and status tokens without changing the source', () => {
+  const pack = structuredClone(entry.pack);
+  pack.defaultTheme = 'dark';
+  const palette = pack.colorations.find(item => item.id !== pack.defaultColoration);
+  palette.light.texture = '#345';
+  palette.dark.constructor = '#123456';
+  pack.semantic.light['light-status-extra'] = '#def';
+  pack.semantic.dark['dark-status-extra'] = '#abc';
+  const current = { pack, palette, collection: { source: 'nature/landscapes/themes.json' }, trail: ['Nature', 'Landscapes'] };
+  const before = structuredClone(current);
+  const css = selectedCss(current);
+  const selected = { ...pack, colorations: [palette] };
+  assert.deepEqual(declarations(css), expectedDeclarations(selected, palette, 'light'));
+  for (const theme of validation.modes) {
+    const expected = expectedDeclarations(selected, palette, theme);
+    assert.deepEqual(declarations(css, { theme }), expected);
+    assert.deepEqual(declarations(css, { theme, coloration: palette.id }), expected);
+  }
+  assert.deepEqual(current, before);
+});
+
+test('explorer CSS keeps collection and palette metadata inside safe comments', () => {
+  const current = structuredClone(entry);
+  const original = selectedCss(current);
+  const hostile = 'End */ :root { --injected: red; } </StYlE>\r\n\u0000\u0085\u2028';
+  current.trail = [hostile];
+  current.palette.label = hostile;
+  const css = selectedCss(current);
+  assert.match(css, /End \* \/ :root \{ --injected: red; \} < \/StYlE>/);
+  assert.doesNotMatch(css, /<\/style|[\r\u0000\u0085\u2028]/i);
+  assert.equal(removeComments(css), removeComments(original));
 });
 
 test('workbench CSS reflects every JSON token, both default modes, and root selectors', () => {
