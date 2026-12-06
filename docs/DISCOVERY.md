@@ -7,6 +7,7 @@ automation is needed to read the public files.
 | Start here | Use it for |
 | --- | --- |
 | [Theme explorer](https://zevarix.github.io/themes/) | Try a palette in an interactive interface and inspect contrast pairs. |
+| [Theme workbench](https://zevarix.github.io/themes/workbench/) | Edit a palette in the browser, save a local draft, and export contribution-ready JSON. |
 | [Web starter](https://zevarix.github.io/themes/starter/) | Adapt a small, working interface that also opens offline. |
 | [Integration walkthrough](INTEGRATION.md) | Download, adapt, and use themes in a project. |
 | [Browse catalog](https://zevarix.github.io/themes/browse/) | Read every collection and palette without JavaScript. |
@@ -39,7 +40,7 @@ Collections containing a pack also provide:
 | `assets.css` | Generated stylesheet for that pack. |
 | `assets.preview` | Generated SVG swatch sheet. |
 | `defaultPalette`, `defaultMode` | Pack defaults. |
-| `palettes` | Palette entries with `id`, display `name`, optional `description`, anchored browse `url`, and `preview.light` / `preview.dark` explorer URLs. |
+| `palettes` | Palette entries with `id`, display `name`, optional `description`, anchored browse `url`, and `preview.light` / `preview.dark` explorer URLs. When the workbench is present, `edit` opens that palette as a starting point. |
 
 URLs are absolute. Identify a selection by **collection path + palette ID**;
 the same palette ID may appear in different collections. Display names can
@@ -147,7 +148,7 @@ the existing theme assets. `node scripts/build-themes.mjs --check` catches
 missing or stale generated files. Add new collections through `collections.json`
 and their source packs, then commit the rebuilt outputs.
 
-The generated `browse/` directory, `starter/`, `showcase/`, and root `catalog.json` cannot
+The generated `browse/` directory, `starter/`, `showcase/`, `workbench/`, `shared/`, and root `catalog.json` cannot
 hold source packs. Removing or renaming a collection can leave obsolete browse files; both
 build and check reject them and list their paths. Review and remove the listed
 files, then rebuild. They are not deleted automatically.
@@ -163,6 +164,12 @@ also linked from the browse pages, sitemap, and `llms.txt`. Its featured preview
 resolve colors from the same canonical packs. Project screenshots retain their
 creator's rights and recorded display permission; the palette MIT license does
 not automatically apply to them. See the [showcase guide](SHOWCASE.md).
+
+The optional `workbench` object links the browser editor and its guide. Each palette
+then has an `edit` URL using its full collection path and palette ID. Editing
+changes a browser-local draft; it does not change the authoritative source pack.
+Exports retain shared semantic colors, source attribution, and the MIT notice.
+See the [workbench guide](WORKBENCH.md) for the export and contribution steps.
 
 `llms.txt` is optional navigation for tools that choose to read it. It does not
 grant access, override crawler rules, or promise inclusion in an assistant's

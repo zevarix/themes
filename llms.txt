@@ -17,6 +17,9 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Showcase](https://zevarix.github.io/themes/showcase/): Featured palettes, creator credits, and approved community projects.
 - [Showcase metadata](https://zevarix.github.io/themes/showcase/data.json): Palette references and approved project records, including screenshot permission references. Screenshots retain creator rights; do not assume the palette MIT license covers them.
 
+- [Theme workbench](https://zevarix.github.io/themes/workbench/): Adapt a palette in the browser, keep a local draft, and export validated JSON with source credits. The draft is private to that browser; publication still follows the contribution workflow.
+- [Workbench guide](https://github.com/zevarix/themes/blob/main/docs/WORKBENCH.md): Editing, local draft recovery, export format, and contribution steps.
+
 - [Integration walkthrough](https://zevarix.github.io/themes/docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
 - [Versioned downloads](https://github.com/zevarix/themes/releases): Release archives, exact source revisions, and checksums.
 

@@ -1,0 +1,324 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import test from 'node:test';
+import vm from 'node:vm';
+import state from '../workbench/state.js';
+import validation from '../shared/theme-validation.js';
+import { readCatalog, root } from './build-preview.mjs';
+
+const catalog = await readCatalog();
+const entries = state.indexCatalog(catalog);
+const entry = entries.get('palette:nature/landscapes:sonoran-dusk');
+const license = await readFile(join(root, 'LICENSE'), 'utf8');
+const plain = value => JSON.parse(JSON.stringify(value));
+
+function storage(initial = null) {
+  const values = new Map(initial === null ? [] : [[state.storageKey, initial]]);
+  const calls = [];
+  return {
+    values, calls,
+    getItem(key) { calls.push(['getItem', key]); return values.get(key) ?? null; },
+    setItem(key, value) { calls.push(['setItem', key]); values.set(key, value); },
+    removeItem(key) { calls.push(['removeItem', key]); values.delete(key); },
+  };
+}
+
+function customEntry() {
+  const copy = structuredClone(entry);
+  copy.pack.colorations[0] = copy.palette;
+  copy.pack.extraMetadata = { authors: ['Original author'], opaque: { retained: true } };
+  copy.pack.workbench = { earlier: 'preserved provenance' };
+  copy.pack.semantic.dark['status-extra'] = '#abc';
+  copy.palette.light.texture = '#789';
+  copy.palette.dark['optional-edge'] = '#456789';
+  copy.palette.extraPaletteMetadata = { detail: 'preserved' };
+  copy.palette.source = '  Original credit with exact spacing.\nhttps://example.test/reference  ';
+  copy.palette.pop[0].credit = { author: 'Swatch author' };
+  return copy;
+}
+
+test('catalog index resolves full nested identity, including reused IDs across collections', () => {
+  assert.ok(entries.size > 100);
+  assert.deepEqual(entry.trail.map(node => node.name), ['Nature', 'Landscapes']);
+  assert.equal(entry.collection.path, 'nature/landscapes');
+  assert.equal(entry.pack, entry.collection.pack);
+  const first = structuredClone(entry.collection);
+  const second = structuredClone(entry.collection);
+  first.path = 'first/landscapes';
+  second.path = 'second/landscapes';
+  const index = state.indexCatalog({ collections: [first, second] });
+  assert.notEqual(index.get('palette:first/landscapes:sonoran-dusk'), index.get('palette:second/landscapes:sonoran-dusk'));
+  assert.throws(() => state.indexCatalog({ collections: [first, first] }), /repeats/);
+});
+
+test('all registered palettes produce complete valid packs without mutating their sources', () => {
+  const before = JSON.stringify(catalog);
+  for (const current of entries.values()) {
+    const draft = state.createDraft(current);
+    assert.deepEqual(state.validateDraft(draft, current), [], current.key);
+    const result = state.buildPack(draft, current, license);
+    assert.deepEqual(validation.validatePack(result), [], current.key);
+    assert.equal(result.colorations.length, 1);
+    assert.equal(result.defaultColoration, draft.id);
+    assert.equal(result.defaultTheme, current.pack.defaultTheme);
+    assert.deepEqual(result.semantic, current.pack.semantic);
+    assert.deepEqual(result.colorations[0].light, current.palette.light);
+    assert.deepEqual(result.colorations[0].dark, current.palette.dark);
+    assert.equal(result.workbench.license.text, license);
+    assert.ok(!current.pack.colorations.some(palette => palette.id === draft.id));
+    assert.match(result.description, /adapted from/);
+  }
+  assert.equal(JSON.stringify(catalog), before);
+});
+
+test('exports preserve unknown metadata, optional tokens, exact original credits, and fixed semantic roles', () => {
+  const current = customEntry();
+  const before = structuredClone(current);
+  const draft = state.createDraft(current);
+  draft.id = 'my-landscape';
+  draft.label = 'My landscape';
+  draft.inspiration = 'My new design inspiration';
+  draft.adaptation = 'Warmer surfaces and a new decorative orange.';
+  draft.light.ink = '#123';
+  draft.dark.ink = '#ABCDEF';
+  draft.light.texture = '#456';
+  draft.pop.reverse();
+  draft.pop[3].hex = '#fed';
+  draft.pop.push({ label: 'New orange', hex: '#e50' });
+  const draftBefore = structuredClone(draft);
+  const pack = state.buildPack(draft, current, license);
+  const palette = pack.colorations[0];
+  assert.equal(pack.name, 'my-landscape-colorations');
+  assert.equal(pack.version, '1.0.0');
+  assert.equal(pack.description, 'My landscape, adapted from Sonoran Dusk in nature-landscapes-colorations.');
+  assert.equal(palette.id, draft.id);
+  assert.equal(palette.light.ink, '#123');
+  assert.equal(palette.dark.ink, '#ABCDEF');
+  assert.equal(palette.light.texture, '#456');
+  assert.equal(palette.dark['optional-edge'], '#456789');
+  assert.deepEqual(pack.semantic, current.pack.semantic);
+  assert.deepEqual(pack.extraMetadata, current.pack.extraMetadata);
+  assert.deepEqual(palette.extraPaletteMetadata, current.palette.extraPaletteMetadata);
+  assert.deepEqual(palette.pop[3].credit, current.palette.pop[0].credit, 'Original swatch metadata follows the swatch when reordered');
+  assert.ok(!Object.hasOwn(palette.pop[4], 'baseIndex'), 'Draft bookkeeping is not exported');
+  assert.ok(palette.source.startsWith(current.palette.source));
+  assert.ok(palette.source.includes('https://github.com/zevarix/themes/blob/main/nature/landscapes/themes.json'));
+  assert.ok(palette.source.includes('https://github.com/zevarix/themes/blob/main/nature/landscapes/README.md'));
+  assert.ok(palette.source.includes(draft.adaptation));
+  assert.equal(pack.workbench.source.originalSource, current.palette.source);
+  assert.equal(pack.workbench.source.originalInspiration, current.palette.inspiration);
+  assert.equal(pack.workbench.source.originalDescription, current.pack.description);
+  assert.equal(pack.workbench.source.originalDefaultColoration, current.pack.defaultColoration);
+  assert.deepEqual(pack.workbench.previous, current.pack.workbench);
+  assert.equal(pack.workbench.license.spdx, 'MIT');
+  assert.equal(pack.workbench.license.text, license);
+  assert.deepEqual(draft, draftBefore);
+  assert.deepEqual(current, before);
+  pack.semantic.light.info = '#000';
+  palette.extraPaletteMetadata.detail = 'changed export';
+  assert.deepEqual(current, before, 'Returned exports do not share writable source data');
+});
+
+test('new IDs avoid every source-pack ID and duplicate IDs have useful field errors', () => {
+  const current = structuredClone(entry);
+  current.pack.colorations.push({ ...structuredClone(current.palette), id: `${current.palette.id}-custom` });
+  current.pack.colorations.push({ ...structuredClone(current.palette), id: `${current.palette.id}-custom-2` });
+  const draft = state.createDraft(current);
+  assert.equal(draft.id, `${current.palette.id}-custom-3`);
+  draft.id = current.pack.colorations[1].id;
+  assert.ok(state.validateDraft(draft, current).some(error => error.path === 'id' && /already exists/.test(error.message)));
+  assert.throws(() => state.buildPack(draft, current, license), /already exists/);
+  draft.id = '';
+  assert.deepEqual(state.validateDraft(draft, current).map(error => error.path), ['id']);
+});
+
+test('unfinished input survives save/reload exactly but cannot be exported', () => {
+  const draft = state.createDraft(entry);
+  draft.light.ink = '#';
+  draft.dark.detail = '';
+  draft.label = '';
+  draft.pop[0].label = '';
+  draft.pop[0].hex = '#12';
+  draft.pop.push({ label: '', hex: '' });
+  const saved = storage();
+  saved.values.set('unrelated-preference', 'keep');
+  assert.equal(state.saveDraft(saved, draft, entry).status, 'saved');
+  const restored = state.loadDraft(saved, entries);
+  assert.equal(restored.status, 'restored');
+  assert.equal(restored.entry, entry);
+  assert.deepEqual(restored.draft, draft);
+  assert.equal(restored.raw, saved.values.get(state.storageKey));
+  assert.equal(saved.values.get('unrelated-preference'), 'keep');
+  const paths = state.validateDraft(restored.draft, entry).map(error => error.path);
+  for (const path of ['label', 'light.ink', 'dark.detail', 'pop[0].label', 'pop[0].hex', 'pop[4].label', 'pop[4].hex']) assert.ok(paths.includes(path), path);
+  assert.throws(() => state.buildPack(restored.draft, entry, license), error => {
+    assert.ok(error.errors.some(item => item.path === 'light.ink'));
+    return true;
+  });
+  const fresh = state.createDraft(entry);
+  fresh.pop = [];
+  fresh.inspiration = '';
+  assert.equal(state.saveDraft(saved, fresh, entry).status, 'saved', 'A temporarily empty pop list also survives');
+  assert.equal(state.loadDraft(saved, entries).draft.pop.length, 0);
+  assert.deepEqual(state.validateDraft(fresh, entry).map(error => error.path), ['pop']);
+});
+
+test('restored state returns the exact single-read storage snapshot even if another tab changes it', () => {
+  const unfinished = state.createDraft(entry);
+  unfinished.light.ink = '#';
+  unfinished.pop[0].label = '';
+  const originalRaw = `\n${JSON.stringify(unfinished, null, 2)}\n`;
+  const newerDraft = state.createDraft(entry);
+  newerDraft.label = 'Changed in another tab';
+  const newerRaw = JSON.stringify(newerDraft);
+  const saved = storage(originalRaw);
+  const read = saved.getItem.bind(saved);
+  saved.getItem = key => {
+    const value = read(key);
+    saved.values.set(key, newerRaw);
+    return value;
+  };
+  const result = state.loadDraft(saved, entries);
+  assert.equal(result.status, 'restored');
+  assert.equal(result.raw, originalRaw, 'Keep original formatting and the read snapshot rather than reserializing or reading again');
+  assert.deepEqual(result.draft, unfinished);
+  assert.equal(saved.values.get(state.storageKey), newerRaw);
+  assert.deepEqual(saved.calls, [['getItem', state.storageKey]]);
+  assert.equal(state.loadDraft(storage(), entries).raw, null);
+});
+
+test('browser classic scripts and Node expose equivalent draft, storage, and export behavior', async () => {
+  const context = vm.createContext({});
+  vm.runInContext(await readFile(join(root, 'shared/theme-validation.js'), 'utf8'), context);
+  vm.runInContext(await readFile(join(root, 'workbench/state.js'), 'utf8'), context);
+  const browserState = context.ThemeWorkbenchState;
+  const browserEntries = browserState.indexCatalog(catalog);
+  const browserEntry = browserEntries.get(entry.key);
+  const draft = browserState.createDraft(browserEntry);
+  assert.deepEqual(plain(draft), state.createDraft(entry));
+  assert.deepEqual(plain(browserState.buildPack(draft, browserEntry, license)), state.buildPack(state.createDraft(entry), entry, license));
+  draft.dark.ink = '#xx';
+  assert.deepEqual(plain(browserState.validateDraft(draft, browserEntry)), state.validateDraft(plain(draft), entry));
+  const saved = storage();
+  assert.equal(browserState.saveDraft(saved, draft, browserEntry).status, 'saved');
+  assert.deepEqual(state.loadDraft(saved, entries).draft, plain(draft));
+});
+
+test('malformed, oversized, and untrusted stored shapes remain recoverable and untouched', () => {
+  const mutations = [
+    draft => { draft.semantic = { light: { red: '#000' } }; },
+    draft => { draft.base.credit = 'Forged source'; },
+    draft => { draft.light.ink = 7; },
+    draft => { draft.light['new-token'] = '#123'; },
+    draft => { delete draft.dark.detail; },
+    draft => { draft.pop[0].source = 'Forged swatch metadata'; },
+    draft => { draft.pop[0].baseIndex = 10000; },
+    draft => { draft.pop[0].baseIndex = -1; },
+    draft => { draft.pop = [null]; },
+    draft => { draft.pop = Array.from({ length: state.limits.swatches + 1 }, () => ({ label: 'Extra', hex: '#abc' })); },
+    draft => { draft.adaptation = 'x'.repeat(state.limits.note + 1); },
+  ];
+  const raws = ['{broken json', '', 'null', '[]', 'x'.repeat(state.limits.storedCharacters + 1)];
+  for (const mutate of mutations) {
+    const draft = state.createDraft(entry);
+    mutate(draft);
+    const saved = storage('previous contents');
+    assert.equal(state.saveDraft(saved, draft, entry).status, 'invalid');
+    assert.equal(saved.values.get(state.storageKey), 'previous contents');
+    raws.push(JSON.stringify(draft));
+  }
+  for (const raw of raws) {
+    const saved = storage(raw);
+    const result = state.loadDraft(saved, entries);
+    assert.equal(result.status, 'malformed');
+    assert.equal(result.raw, raw, 'Unrecoverable data is available for a recovery download');
+    assert.equal(saved.values.get(state.storageKey), raw);
+    assert.deepEqual(saved.calls, [['getItem', state.storageKey]], 'Reading never removes or overwrites saved work');
+  }
+  assert.equal(state.loadDraft(storage(), entries).status, 'empty');
+});
+
+test('stale bases, missing full identities, and future versions cannot silently resume', () => {
+  const draft = state.createDraft(entry);
+  draft.light.ink = '#123';
+  const cases = [
+    value => { value.base.collection = 'another/collection'; },
+    value => { value.base.palette = 'missing'; },
+    value => { value.base.source = 'forged/themes.json'; },
+    value => { value.base.signature = 'forged'; },
+    value => { value.version = 2; },
+  ];
+  for (const mutate of cases) {
+    const value = structuredClone(draft);
+    mutate(value);
+    const raw = JSON.stringify(value);
+    const saved = storage(raw);
+    assert.equal(state.loadDraft(saved, entries).status, 'stale');
+    assert.equal(saved.values.get(state.storageKey), raw);
+  }
+  for (const mutate of [
+    current => { current.palette.light.ink = '#def'; },
+    current => { current.pack.semantic.dark.info = '#fed'; },
+    current => { current.palette.source = 'Revised credit'; },
+    current => { current.pack.extraCredit = 'New required credit'; },
+  ]) {
+    const changed = structuredClone(entry);
+    mutate(changed);
+    const changedEntries = new Map(entries);
+    changedEntries.set(entry.key, changed);
+    const saved = storage(JSON.stringify(draft));
+    assert.equal(state.loadDraft(saved, changedEntries).status, 'stale');
+  }
+  const unrelatedChange = structuredClone(entry);
+  unrelatedChange.pack.colorations[1].light.ink = '#cba';
+  const updatedEntries = new Map(entries);
+  updatedEntries.set(entry.key, unrelatedChange);
+  assert.equal(state.loadDraft(storage(JSON.stringify(draft)), updatedEntries).status, 'restored', 'Unrelated palette color changes do not strand a draft');
+  const incomplete = structuredClone(draft);
+  delete incomplete.base.collection;
+  assert.equal(state.loadDraft(storage(JSON.stringify(incomplete)), entries).status, 'malformed');
+});
+
+test('storage denial and quota errors are explicit; clearing affects only the workbench key', () => {
+  const draft = state.createDraft(entry);
+  const denied = {
+    getItem() { throw new Error('Denied'); },
+    setItem() { throw new Error('Quota exceeded'); },
+    removeItem() { throw new Error('Denied'); },
+  };
+  for (const unavailable of [null, {}, denied]) {
+    assert.equal(state.loadDraft(unavailable, entries).status, 'unavailable');
+    assert.equal(state.saveDraft(unavailable, draft, entry).status, 'unavailable');
+    assert.equal(state.clearDraft(unavailable).status, 'unavailable');
+  }
+  const saved = storage(JSON.stringify(draft));
+  saved.values.set('unrelated-preference', 'keep');
+  assert.equal(state.clearDraft(saved).status, 'cleared');
+  assert.equal(saved.values.has(state.storageKey), false);
+  assert.equal(saved.values.get('unrelated-preference'), 'keep');
+});
+
+test('preview uses only valid edited hexes and preserves source role isolation', () => {
+  const current = customEntry();
+  const before = structuredClone(current);
+  const draft = state.createDraft(current);
+  draft.light.ink = '#12';
+  draft.dark.ink = '#abc';
+  draft.light.texture = '#def';
+  draft.light.red = '#000';
+  draft.pop[0].hex = '#';
+  draft.pop.push({ label: 'Incomplete new swatch', hex: '#' });
+  draft.semantic = { light: { red: '#000' } };
+  const preview = state.previewEntry(draft, current);
+  assert.equal(preview.palette.light.ink, current.palette.light.ink);
+  assert.equal(preview.palette.dark.ink, '#abc');
+  assert.equal(preview.palette.light.texture, '#def');
+  assert.ok(!Object.hasOwn(preview.palette.light, 'red'));
+  assert.equal(preview.palette.pop[0].hex, current.palette.pop[0].hex);
+  assert.equal(preview.palette.pop.length, current.palette.pop.length);
+  assert.deepEqual(preview.pack.semantic, current.pack.semantic);
+  assert.deepEqual(current, before);
+  assert.ok(state.validateDraft(draft, current).some(error => error.path === 'semantic'));
+  assert.throws(() => state.buildPack(state.createDraft(entry), entry, ''), /license notice/);
+});

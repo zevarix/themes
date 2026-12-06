@@ -20,6 +20,8 @@ files and catalog structure.
 | [index.html](index.html) | Editable document structure. |
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
+| [Shared validation](../shared/theme-validation.js) | Pack validation shared by the repository build and browser workbench. |
+| [Theme workbench](../docs/WORKBENCH.md) | Browser color editing, local drafts, and contribution-ready JSON. |
 | [explorer-state.js](explorer-state.js) | Selection URLs, local favorites, isolated palette tokens, and shared contrast calculations. |
 | [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets, the explorer, and discovery files. |
 | [build-preview.mjs](../scripts/build-preview.mjs) | Validates the catalog and embeds the sources. |
@@ -111,7 +113,7 @@ structured data, and canonical URLs consistent with the visible page content.
 The [integration and discovery guide](../docs/DISCOVERY.md) documents the public
 index and the GitHub Pages hosting boundary.
 
-Keep source packs outside the generated `browse/` directory, `starter/`, and root
+Keep source packs outside the generated `browse/` directory, `starter/`, `showcase/`, `workbench/`, `shared/`, and root
 `catalog.json`. If a collection is removed or renamed, build and check report
 any leftover browse files by path. Review and remove those obsolete generated
 files, then rebuild; the builder does not silently delete them.

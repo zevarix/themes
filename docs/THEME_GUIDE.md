@@ -5,13 +5,25 @@ colors that give it character. A **collection** groups related themes and can
 contain subcollections. For example, **Gaming → Consoles → Nintendo → GameCube**
 is one path in the current catalog. Other subjects and styles are welcome.
 
-You can start with a [theme request](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml)
-if you have an idea but do not want to edit JSON. A description is enough;
+To design without editing JSON, open the
+[browser workbench](https://zevarix.github.io/themes/workbench/). Adapt an
+existing palette, preview both modes, and download a valid one-palette pack
+with its original source notes and credit links. The
+[workbench guide](WORKBENCH.md) explains drafts, exports, and how to contribute
+the result.
+
+You can also start with a [theme request](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml)
+if you would like someone else to build the idea. A description is enough;
 finished color values are optional. To build someone else's idea, see
 [Pick up a request](../CONTRIBUTING.md#pick-up-a-request). For the fork and pull
 request steps, see [Contributing](../CONTRIBUTING.md).
 
 ## Add a palette to an existing pack
+
+Have a workbench download? Follow
+[Add the palette to its existing source pack](WORKBENCH.md#add-the-palette-to-its-existing-source-pack)
+to merge its single coloration into the current JSON while keeping the other
+palettes and shared settings.
 
 1. Open the collection's `themes.json`. The
    [Landscapes pack](../nature/landscapes/themes.json) is a complete example.
@@ -197,6 +209,12 @@ colors that work in an interface. Explain tradeoffs so reviewers can assess them
 optional `source` text records credit, reference URLs, or adaptation details.
 If present, each is a nonempty string. Pack and collection READMEs can hold
 longer explanations and required notices.
+
+Workbench exports retain the original `source` text, append source links and
+your adaptation notes, and carry a pack-level `workbench` provenance record
+with the original MIT notice. Preserve those credits when integrating an
+export; the [workbench guide](WORKBENCH.md#understand-the-download) explains
+which fields belong to the palette and which describe the exported pack.
 
 Use original work or material you have permission to contribute under the
 project's [MIT licensing terms](../CONTRIBUTING.md#credit-and-licensing). Preserve

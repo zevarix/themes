@@ -12,6 +12,7 @@ Useful starting points:
 
 - [Finding a palette](COLLECTIONS.md)
 - [Making or improving a theme](docs/THEME_GUIDE.md)
+- [Designing in the browser workbench](docs/WORKBENCH.md)
 - [Contributing a change](CONTRIBUTING.md)
 - [Developing the preview](preview/README.md)
 - [Exploring the showcase](https://zevarix.github.io/themes/showcase/)

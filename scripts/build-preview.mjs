@@ -4,21 +4,10 @@
 import { lstat, mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import themeValidation from '../shared/theme-validation.js';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const tokenPattern = /^[a-z][a-z0-9-]*$/;
-const hexPattern = /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i;
-const modes = ['light', 'dark'];
-const interfaceTokens = [
-  'ground', 'card', 'panel', 'ink', 'ink-2', 'ink-3', 'line', 'line-2',
-  'sidebar', 'sidebar-2', 'sidebar-text', 'track', 'on-ink', 'ink-hover',
-  'switch-off-bg', 'side-ink', 'side-strong', 'side-dim', 'side-line', 'detail',
-];
-const semanticTokens = [
-  'red', 'red-dark', 'red-soft', 'amber', 'amber-bg', 'amber-line',
-  'green', 'green-dark', 'green-bg', 'info', 'info-bg', 'info-line',
-];
+const { idPattern, assertPack: validatePack } = themeValidation;
 
 function requireValue(condition, message) {
   if (!condition) throw new Error(message);
@@ -30,56 +19,6 @@ function requireObject(value, location) {
 
 function requireText(value, location) {
   requireValue(typeof value === 'string' && value.trim().length > 0, `${location} must be a nonempty string.`);
-}
-
-function validateColors(colors, required, location) {
-  requireObject(colors, location);
-  for (const token of required) {
-    requireValue(Object.hasOwn(colors, token), `${location} is missing the required color ${token}.`);
-  }
-  for (const [token, value] of Object.entries(colors)) {
-    requireValue(tokenPattern.test(token), `${location} has an invalid token name: ${token}.`);
-    requireValue(!['accent', 'accent-hover', 'accent-soft'].includes(token) && !/^pop-\d+$/.test(token), `${location}.${token} is reserved for generated CSS aliases or pop colors.`);
-    requireValue(typeof value === 'string' && hexPattern.test(value), `${location}.${token} must be a #RGB or #RRGGBB color.`);
-  }
-}
-
-function validatePack(pack, source) {
-  requireObject(pack, source);
-  requireText(pack.name, `${source}.name`);
-  requireText(pack.version, `${source}.version`);
-  requireObject(pack.semantic, `${source}.semantic`);
-  for (const mode of modes) {
-    validateColors(pack.semantic[mode], semanticTokens, `${source}.semantic.${mode}`);
-  }
-  requireValue(Array.isArray(pack.colorations) && pack.colorations.length > 0, `${source}.colorations must be a nonempty array.`);
-  const statusTokens = new Set(modes.flatMap(mode => Object.keys(pack.semantic[mode])));
-  const ids = new Set();
-  for (const coloration of pack.colorations) {
-    requireObject(coloration, `${source}.colorations entry`);
-    requireValue(typeof coloration.id === 'string' && idPattern.test(coloration.id), `${source} has an invalid palette ID.`);
-    requireValue(!ids.has(coloration.id), `${source} repeats palette ID ${coloration.id}.`);
-    ids.add(coloration.id);
-    const location = `${source}:${coloration.id}`;
-    requireText(coloration.label, `${location}.label`);
-    for (const note of ['inspiration', 'source']) {
-      if (Object.hasOwn(coloration, note)) requireText(coloration[note], `${location}.${note}`);
-    }
-    for (const mode of modes) {
-      validateColors(coloration[mode], interfaceTokens, `${location}.${mode}`);
-      for (const token of Object.keys(coloration[mode])) {
-        requireValue(!statusTokens.has(token), `${location}.${mode}.${token} conflicts with a shared semantic color.`);
-      }
-    }
-    requireValue(Array.isArray(coloration.pop) && coloration.pop.length > 0, `${location}.pop must be a nonempty array.`);
-    for (const [index, swatch] of coloration.pop.entries()) {
-      requireObject(swatch, `${location}.pop[${index}]`);
-      requireText(swatch.label, `${location}.pop[${index}].label`);
-      requireValue(typeof swatch.hex === 'string' && hexPattern.test(swatch.hex), `${location}.pop[${index}].hex must be a #RGB or #RRGGBB color.`);
-    }
-  }
-  requireValue(ids.has(pack.defaultColoration), `${source}.defaultColoration must identify a palette in the pack.`);
-  requireValue(modes.includes(pack.defaultTheme), `${source}.defaultTheme must be light or dark.`);
 }
 
 async function readJson(filename, description) {

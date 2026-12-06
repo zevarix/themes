@@ -475,7 +475,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
       </header>
       <main id="main-content" tabindex="-1">
         <section class="palette-intro" aria-labelledby="palette-title">
-          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p><div class="palette-actions"><button type="button" class="button button-secondary favorite-button" id="toggle-favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span>Favorite</span></button><button type="button" class="button button-quiet" id="pin-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use as A</button></div></div>
+          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p><div class="palette-actions"><a class="button button-secondary" id="edit-palette" href="https://zevarix.github.io/themes/workbench/">Adapt palette<svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></a><button type="button" class="button button-secondary favorite-button" id="toggle-favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span>Favorite</span></button><button type="button" class="button button-quiet" id="pin-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use as A</button></div></div>
           <div class="pop-overview"><span class="small-label">Signature colors</span><div id="hero-swatches" class="hero-swatches"></div><p>Decorative accents · same in both modes</p></div>
         </section>
         <div class="view-tabs" role="tablist" aria-label="Preview views">
@@ -1064,6 +1064,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
     $("browser-theme-color").content = currentTokens.ground;
     document.title = `${entry.palette.label} · Zevarix Themes`;
     $("palette-title").textContent = entry.palette.label;
+    $("edit-palette").href = `https://zevarix.github.io/themes/workbench/#collection=${encodeURIComponent(entry.collection.path)}&palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
     $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
     $("palette-id").textContent = entry.palette.id;
     $("collection-label").textContent = entry.trail.join(" / ");

@@ -13,6 +13,10 @@
     "metadataUrl": "https://zevarix.github.io/themes/showcase/data.json",
     "guideUrl": "https://github.com/zevarix/themes/blob/main/docs/SHOWCASE.md"
   },
+  "workbench": {
+    "url": "https://zevarix.github.io/themes/workbench/",
+    "guideUrl": "https://github.com/zevarix/themes/blob/main/docs/WORKBENCH.md"
+  },
   "collections": [
     {
       "id": "gaming",
@@ -50,7 +54,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light"
                 },
                 {
                   "id": "snessy",
@@ -60,7 +65,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=snessy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=snessy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=snessy&mode=light"
                 },
                 {
                   "id": "sixyfour",
@@ -70,7 +76,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=sixyfour&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=sixyfour&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=sixyfour&mode=light"
                 },
                 {
                   "id": "cubed",
@@ -80,7 +87,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=light"
                 },
                 {
                   "id": "wiid",
@@ -90,7 +98,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=wiid&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=wiid&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=wiid&mode=light"
                 },
                 {
                   "id": "switchy",
@@ -100,7 +109,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switchy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switchy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=switchy&mode=light"
                 },
                 {
                   "id": "dotty",
@@ -110,7 +120,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dotty&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dotty&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=dotty&mode=light"
                 },
                 {
                   "id": "colory",
@@ -120,7 +131,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colory&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colory&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=colory&mode=light"
                 },
                 {
                   "id": "advancey",
@@ -130,7 +142,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=advancey&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=advancey&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=advancey&mode=light"
                 },
                 {
                   "id": "dissy",
@@ -140,7 +153,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dissy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=dissy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=dissy&mode=light"
                 },
                 {
                   "id": "virby",
@@ -150,7 +164,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=virby&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=virby&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=virby&mode=light"
                 },
                 {
                   "id": "colortvgame",
@@ -160,7 +175,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colortvgame&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=colortvgame&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=colortvgame&mode=light"
                 },
                 {
                   "id": "famicom",
@@ -170,7 +186,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=famicom&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=famicom&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=famicom&mode=light"
                 },
                 {
                   "id": "switch2",
@@ -180,7 +197,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switch2&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=switch2&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=switch2&mode=light"
                 },
                 {
                   "id": "threeds",
@@ -190,7 +208,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=threeds&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=threeds&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnintendo&palette=threeds&mode=light"
                 }
               ]
             },
@@ -216,7 +235,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=mastery&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=mastery&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=mastery&mode=light"
                 },
                 {
                   "id": "genny",
@@ -226,7 +246,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=genny&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=genny&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=genny&mode=light"
                 },
                 {
                   "id": "geary",
@@ -236,7 +257,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=geary&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=geary&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=geary&mode=light"
                 },
                 {
                   "id": "seedy",
@@ -246,7 +268,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=seedy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=seedy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=seedy&mode=light"
                 },
                 {
                   "id": "satty",
@@ -256,7 +279,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=satty&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=satty&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=satty&mode=light"
                 },
                 {
                   "id": "dreamy",
@@ -266,7 +290,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=dreamy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=dreamy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=dreamy&mode=light"
                 },
                 {
                   "id": "sg1000",
@@ -276,7 +301,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=sg1000&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=sg1000&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=sg1000&mode=light"
                 },
                 {
                   "id": "markiii",
@@ -286,7 +312,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=markiii&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=markiii&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=markiii&mode=light"
                 },
                 {
                   "id": "thirtytwox",
@@ -296,7 +323,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=thirtytwox&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=thirtytwox&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=thirtytwox&mode=light"
                 },
                 {
                   "id": "nomad",
@@ -306,7 +334,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=nomad&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsega&palette=nomad&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsega&palette=nomad&mode=light"
                 }
               ]
             },
@@ -332,7 +361,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=light"
                 },
                 {
                   "id": "psx2",
@@ -342,7 +372,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx2&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx2&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=psx2&mode=light"
                 },
                 {
                   "id": "psx3",
@@ -352,7 +383,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx3&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx3&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=psx3&mode=light"
                 },
                 {
                   "id": "psx4",
@@ -362,7 +394,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx4&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx4&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=psx4&mode=light"
                 },
                 {
                   "id": "psx5",
@@ -372,7 +405,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx5&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=psx5&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=psx5&mode=light"
                 },
                 {
                   "id": "porty",
@@ -382,7 +416,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=porty&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=porty&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=porty&mode=light"
                 },
                 {
                   "id": "vity",
@@ -392,7 +427,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=vity&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsony&palette=vity&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsony&palette=vity&mode=light"
                 }
               ]
             },
@@ -418,7 +454,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=woody&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=woody&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=woody&mode=light"
                 },
                 {
                   "id": "fiftytwo",
@@ -428,7 +465,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=fiftytwo&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=fiftytwo&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=fiftytwo&mode=light"
                 },
                 {
                   "id": "seventyeight",
@@ -438,7 +476,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=seventyeight&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=seventyeight&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=seventyeight&mode=light"
                 },
                 {
                   "id": "lynxy",
@@ -448,7 +487,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=lynxy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=lynxy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=lynxy&mode=light"
                 },
                 {
                   "id": "jaggy",
@@ -458,7 +498,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=jaggy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=jaggy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=jaggy&mode=light"
                 },
                 {
                   "id": "pong",
@@ -468,7 +509,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=pong&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=pong&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=pong&mode=light"
                 },
                 {
                   "id": "atarivcs",
@@ -478,7 +520,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=atarivcs&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fatari&palette=atarivcs&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fatari&palette=atarivcs&mode=light"
                 }
               ]
             },
@@ -504,7 +547,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=boxy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=boxy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=boxy&mode=light"
                 },
                 {
                   "id": "threesixty",
@@ -514,7 +558,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=threesixty&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=threesixty&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=threesixty&mode=light"
                 },
                 {
                   "id": "xboxone",
@@ -524,7 +569,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxone&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxone&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxone&mode=light"
                 },
                 {
                   "id": "xboxseries",
@@ -534,7 +580,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxseries&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxseries&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmicrosoft&palette=xboxseries&mode=light"
                 }
               ]
             },
@@ -560,7 +607,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turby&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turby&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnec&palette=turby&mode=light"
                 },
                 {
                   "id": "supergrafx",
@@ -570,7 +618,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=supergrafx&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=supergrafx&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnec&palette=supergrafx&mode=light"
                 },
                 {
                   "id": "pcfx",
@@ -580,7 +629,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=pcfx&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=pcfx&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnec&palette=pcfx&mode=light"
                 },
                 {
                   "id": "turboexpress",
@@ -590,7 +640,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turboexpress&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnec&palette=turboexpress&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fnec&palette=turboexpress&mode=light"
                 }
               ]
             },
@@ -616,7 +667,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Famstrad&palette=gx4000&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Famstrad&palette=gx4000&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Famstrad&palette=gx4000&mode=light"
                 }
               ]
             },
@@ -642,7 +694,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fanalogue&palette=analoguepocket&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fanalogue&palette=analoguepocket&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fanalogue&palette=analoguepocket&mode=light"
                 }
               ]
             },
@@ -668,7 +721,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fapf&palette=apfm1000&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fapf&palette=apfm1000&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fapf&palette=apfm1000&mode=light"
                 }
               ]
             },
@@ -694,7 +748,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fasus&palette=rogally&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fasus&palette=rogally&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fasus&palette=rogally&mode=light"
                 }
               ]
             },
@@ -720,7 +775,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbally&palette=astrocade&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbally&palette=astrocade&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fbally&palette=astrocade&mode=light"
                 }
               ]
             },
@@ -746,7 +802,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbandai&palette=swanny&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fbandai&palette=swanny&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fbandai&palette=swanny&mode=light"
                 }
               ]
             },
@@ -772,7 +829,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fblaze&palette=evercade&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fblaze&palette=evercade&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fblaze&palette=evercade&mode=light"
                 }
               ]
             },
@@ -798,7 +856,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=colecy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=colecy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fcoleco&palette=colecy&mode=light"
                 },
                 {
                   "id": "telstar",
@@ -808,7 +867,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=telstar&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcoleco&palette=telstar&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fcoleco&palette=telstar&mode=light"
                 }
               ]
             },
@@ -834,7 +894,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=maxmachine&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=maxmachine&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fcommodore&palette=maxmachine&mode=light"
                 },
                 {
                   "id": "c64gs",
@@ -844,7 +905,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=c64gs&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=c64gs&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fcommodore&palette=c64gs&mode=light"
                 },
                 {
                   "id": "cd32",
@@ -854,7 +916,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=cd32&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fcommodore&palette=cd32&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fcommodore&palette=cd32&mode=light"
                 }
               ]
             },
@@ -880,7 +943,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Femerson&palette=arcadia&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Femerson&palette=arcadia&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Femerson&palette=arcadia&mode=light"
                 }
               ]
             },
@@ -906,7 +970,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=tvtennis&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=tvtennis&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fepoch&palette=tvtennis&mode=light"
                 },
                 {
                   "id": "cassettevision",
@@ -916,7 +981,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=cassettevision&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=cassettevision&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fepoch&palette=cassettevision&mode=light"
                 },
                 {
                   "id": "supercassettevision",
@@ -926,7 +992,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=supercassettevision&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fepoch&palette=supercassettevision&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fepoch&palette=supercassettevision&mode=light"
                 }
               ]
             },
@@ -952,7 +1019,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ffairchild&palette=channelf&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ffairchild&palette=channelf&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Ffairchild&palette=channelf&mode=light"
                 }
               ]
             },
@@ -978,7 +1046,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark&palette=gp32&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark&palette=gp32&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fgamepark&palette=gp32&mode=light"
                 }
               ]
             },
@@ -1004,7 +1073,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark-holdings&palette=gp2x&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgamepark-holdings&palette=gp2x&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fgamepark-holdings&palette=gp2x&mode=light"
                 }
               ]
             },
@@ -1030,7 +1100,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgce&palette=vectrex&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fgce&palette=vectrex&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fgce&palette=vectrex&mode=light"
                 }
               ]
             },
@@ -1056,7 +1127,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flenovo&palette=legiongo&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flenovo&palette=legiongo&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Flenovo&palette=legiongo&mode=light"
                 }
               ]
             },
@@ -1082,7 +1154,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flogitech&palette=gcloud&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Flogitech&palette=gcloud&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Flogitech&palette=gcloud&mode=light"
                 }
               ]
             },
@@ -1108,7 +1181,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=light"
                 },
                 {
                   "id": "odyssey2",
@@ -1118,7 +1192,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey2&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey2&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey2&mode=light"
                 }
               ]
             },
@@ -1144,7 +1219,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmattel&palette=intelly&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmattel&palette=intelly&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmattel&palette=intelly&mode=light"
                 }
               ]
             },
@@ -1170,7 +1246,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmsi&palette=msiclaw&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmsi&palette=msiclaw&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fmsi&palette=msiclaw&mode=light"
                 }
               ]
             },
@@ -1196,7 +1273,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fopenpandora&palette=pandora&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fopenpandora&palette=pandora&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fopenpandora&palette=pandora&mode=light"
                 }
               ]
             },
@@ -1222,7 +1300,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fouya&palette=ouya&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fouya&palette=ouya&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fouya&palette=ouya&mode=light"
                 }
               ]
             },
@@ -1248,7 +1327,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanasonic&palette=threedo&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanasonic&palette=threedo&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fpanasonic&palette=threedo&mode=light"
                 }
               ]
             },
@@ -1274,7 +1354,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanic&palette=playdate&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpanic&palette=playdate&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fpanic&palette=playdate&mode=light"
                 }
               ]
             },
@@ -1300,7 +1381,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fphilips&palette=cdi&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fphilips&palette=cdi&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fphilips&palette=cdi&mode=light"
                 }
               ]
             },
@@ -1326,7 +1408,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpioneer&palette=laseractive&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fpioneer&palette=laseractive&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fpioneer&palette=laseractive&mode=light"
                 }
               ]
             },
@@ -1352,7 +1435,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frazer&palette=razeredge&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frazer&palette=razeredge&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Frazer&palette=razeredge&mode=light"
                 }
               ]
             },
@@ -1378,7 +1462,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frca&palette=studio2&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Frca&palette=studio2&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Frca&palette=studio2&mode=light"
                 }
               ]
             },
@@ -1404,7 +1489,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neoy&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neoy&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsnk&palette=neoy&mode=light"
                 },
                 {
                   "id": "neogeopocket",
@@ -1414,7 +1500,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neogeopocket&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fsnk&palette=neogeopocket&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fsnk&palette=neogeopocket&mode=light"
                 }
               ]
             },
@@ -1440,7 +1527,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ftiger&palette=gamecom&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Ftiger&palette=gamecom&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Ftiger&palette=gamecom&mode=light"
                 }
               ]
             },
@@ -1466,7 +1554,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvalve&palette=steamdeck&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvalve&palette=steamdeck&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fvalve&palette=steamdeck&mode=light"
                 }
               ]
             },
@@ -1492,7 +1581,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvtech&palette=creativision&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fvtech&palette=creativision&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fvtech&palette=creativision&mode=light"
                 }
               ]
             },
@@ -1518,7 +1608,8 @@
                   "preview": {
                     "light": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=light&view=workspace",
                     "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=dark&view=workspace"
-                  }
+                  },
+                  "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=light"
                 }
               ]
             }
@@ -1546,7 +1637,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=c64&mode=light"
             },
             {
               "id": "zxspectrum",
@@ -1556,7 +1648,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=zxspectrum&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=zxspectrum&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=zxspectrum&mode=light"
             },
             {
               "id": "amiga",
@@ -1566,7 +1659,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amiga&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amiga&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=amiga&mode=light"
             },
             {
               "id": "msx",
@@ -1576,7 +1670,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=msx&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=msx&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=msx&mode=light"
             },
             {
               "id": "atarist",
@@ -1586,7 +1681,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atarist&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atarist&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=atarist&mode=light"
             },
             {
               "id": "appleii",
@@ -1596,7 +1692,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=appleii&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=appleii&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=appleii&mode=light"
             },
             {
               "id": "bbcmicro",
@@ -1606,7 +1703,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=bbcmicro&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=bbcmicro&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=bbcmicro&mode=light"
             },
             {
               "id": "vic20",
@@ -1616,7 +1714,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=vic20&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=vic20&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=vic20&mode=light"
             },
             {
               "id": "atari8bit",
@@ -1626,7 +1725,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atari8bit&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=atari8bit&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=atari8bit&mode=light"
             },
             {
               "id": "amstradcpc",
@@ -1636,7 +1736,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amstradcpc&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=amstradcpc&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=amstradcpc&mode=light"
             },
             {
               "id": "x68000",
@@ -1646,7 +1747,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=x68000&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=x68000&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=x68000&mode=light"
             },
             {
               "id": "fmtowns",
@@ -1656,7 +1758,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=fmtowns&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=fmtowns&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=fmtowns&mode=light"
             },
             {
               "id": "pc98",
@@ -1666,7 +1769,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=pc98&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=pc98&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=pc98&mode=light"
             },
             {
               "id": "electron",
@@ -1676,7 +1780,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=electron&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=electron&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Fcomputers&palette=electron&mode=light"
             }
           ]
         },
@@ -1702,7 +1807,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Farcade&palette=cps2&mode=light"
             },
             {
               "id": "naomi",
@@ -1712,7 +1818,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=naomi&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=naomi&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Farcade&palette=naomi&mode=light"
             }
           ]
         }
@@ -1747,7 +1854,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light"
             },
             {
               "id": "redwood",
@@ -1757,7 +1865,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=redwood&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=redwood&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=redwood&mode=light"
             },
             {
               "id": "tidal-pool",
@@ -1767,7 +1876,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=tidal-pool&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=tidal-pool&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=tidal-pool&mode=light"
             },
             {
               "id": "alpine-lake",
@@ -1777,7 +1887,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=alpine-lake&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=alpine-lake&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=alpine-lake&mode=light"
             },
             {
               "id": "aurora",
@@ -1787,7 +1898,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=aurora&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=aurora&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=aurora&mode=light"
             },
             {
               "id": "autumn-orchard",
@@ -1797,7 +1909,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=light"
             }
           ]
         }
@@ -1832,7 +1945,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=walnut&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=walnut&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fwood&palette=walnut&mode=light"
             },
             {
               "id": "maple",
@@ -1842,7 +1956,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=maple&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fwood&palette=maple&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fwood&palette=maple&mode=light"
             }
           ]
         },
@@ -1868,7 +1983,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=slate&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=slate&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fstone&palette=slate&mode=light"
             },
             {
               "id": "travertine",
@@ -1878,7 +1994,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=travertine&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fstone&palette=travertine&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fstone&palette=travertine&mode=light"
             }
           ]
         },
@@ -1904,7 +2021,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=light"
             },
             {
               "id": "aged-copper",
@@ -1914,7 +2032,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=materials%2Fmetals&palette=aged-copper&mode=light"
             }
           ]
         }
@@ -1949,7 +2068,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=silver-dial&mode=light"
             },
             {
               "id": "valve-glow",
@@ -1959,7 +2079,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=valve-glow&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=valve-glow&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=valve-glow&mode=light"
             },
             {
               "id": "cassette-noir",
@@ -1969,7 +2090,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=cassette-noir&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=cassette-noir&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=cassette-noir&mode=light"
             },
             {
               "id": "portable-pop",
@@ -1979,7 +2101,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=portable-pop&mode=light"
             },
             {
               "id": "reel-to-reel",
@@ -1989,7 +2112,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=reel-to-reel&mode=light"
             },
             {
               "id": "studio-slate",
@@ -1999,7 +2123,8 @@
               "preview": {
                 "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=light&view=workspace",
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=dark&view=workspace"
-              }
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=studio-slate&mode=light"
             }
           ]
         }

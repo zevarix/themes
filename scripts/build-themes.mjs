@@ -9,6 +9,7 @@ import { checkArgument, readCatalog, renderPreview, root, writeGeneratedFiles } 
 import { createDiscoveryOutputs } from './build-discovery.mjs';
 import { createStarterOutputs } from './build-starter.mjs';
 import { createShowcaseOutputs } from './build-showcase.mjs';
+import { createWorkbenchOutputs } from './build-workbench.mjs';
 
 const comment = value => value.replace(/\*\//g, '* /').replace(/[\r\n]/g, ' ');
 const portablePath = value => value.split(sep).join('/');
@@ -109,8 +110,8 @@ export async function createThemeOutputs(rootDirectory, catalog) {
         const actualFilename = await realpath(filename);
         if (actualFilename !== filename) throw new Error(`${node.source}: generated packs must use direct file paths, not symlinks.`);
         const source = portablePath(relative(repositoryRoot, filename));
-        if (/^(?:preview|scripts|browse|starter|showcase)(?:\/|$)/i.test(source) || source.toLowerCase() === 'catalog.json' || source.split('/').some(part => part.startsWith('.'))) {
-          throw new Error(`${node.source}: keep palette packs outside preview, scripts, browse, starter, showcase, hidden directories, and the generated catalog.json.`);
+        if (/^(?:preview|scripts|shared|browse|starter|showcase|workbench)(?:\/|$)/i.test(source) || source.toLowerCase() === 'catalog.json' || source.split('/').some(part => part.startsWith('.'))) {
+          throw new Error(`${node.source}: keep palette packs outside preview, scripts, shared, browse, starter, showcase, workbench, hidden directories, and the generated catalog.json.`);
         }
         if (!sources.has(actualFilename)) {
           sources.add(actualFilename);
@@ -129,9 +130,11 @@ export async function createThemeOutputs(rootDirectory, catalog) {
   await visit(catalog.collections);
   outputs.push({ path: 'index.html', content: await renderPreview(repositoryRoot, catalog) });
   const showcaseOutputs = await createShowcaseOutputs(repositoryRoot, catalog);
-  outputs.push(...createDiscoveryOutputs(catalog, { showcase: showcaseOutputs.length > 0 }));
+  const workbenchOutputs = await createWorkbenchOutputs(repositoryRoot, catalog);
+  outputs.push(...createDiscoveryOutputs(catalog, { showcase: showcaseOutputs.length > 0, workbench: workbenchOutputs.length > 0 }));
   outputs.push(...await createStarterOutputs(repositoryRoot, catalog));
   outputs.push(...showcaseOutputs);
+  outputs.push(...workbenchOutputs);
   return outputs;
 }
 

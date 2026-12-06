@@ -17,6 +17,8 @@
   &nbsp; · &nbsp;
   <a href="https://zevarix.github.io/themes/browse/">Browse the catalog</a>
   &nbsp; · &nbsp;
+  <a href="https://zevarix.github.io/themes/workbench/">Make a palette</a>
+  &nbsp; · &nbsp;
   <a href="https://zevarix.github.io/themes/starter/">Try the starter</a>
   &nbsp; · &nbsp;
   <a href="https://zevarix.github.io/themes/showcase/">See the showcase</a>
@@ -195,8 +197,15 @@ Designers, developers, writers, and first-time contributors are welcome. A new
 palette, a clearer label, a better color pairing, or an idea with reference
 colors can all make the project better.
 
+Start in the **[browser workbench](https://zevarix.github.io/themes/workbench/)**:
+adapt a palette, preview light and dark, and download a complete JSON pack with
+its original source notes and credit links. No installation is needed. The
+[workbench guide](docs/WORKBENCH.md) covers local drafts and turning your design
+into a contribution.
+
 | You want to… | Start here |
 | --- | --- |
+| Design a palette in your browser | [Open the workbench](https://zevarix.github.io/themes/workbench/) and [follow the guide](docs/WORKBENCH.md) |
 | Request a theme without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml) — a description is enough. |
 | Build a theme someone requested | [Open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request) and the [pickup guide](CONTRIBUTING.md#pick-up-a-request) |
 | Add or improve a theme | [Contribution walkthrough](CONTRIBUTING.md) and [theme design guide](docs/THEME_GUIDE.md) |
@@ -217,9 +226,9 @@ node scripts/build-themes.mjs --check
 No package installation is needed. Edit the palette JSON or preview sources,
 rebuild, and open `index.html` in your browser. Commit all generated outputs
 alongside your source changes: CSS, SVG overviews, the explorer, browse pages,
-the showcase, discovery files, and the starter's generated colors. Pull request
-checks validate the data, catch stale generated files, and build the release
-archives.
+the showcase, workbench, discovery files, and the starter's generated colors.
+Pull request checks validate the data, catch stale generated files, and build
+the release archives.
 
 For changes to build or validation code, also run:
 
@@ -230,9 +239,8 @@ node --test scripts/*.test.mjs
 ## A shared project
 
 The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement)
-track the next additions, including a visual theme workbench and more
-integration formats. Pick a focused issue and discuss your approach before
-starting a larger contribution.
+track the next additions, including more integration formats. Pick a focused
+issue and discuss your approach before starting a larger contribution.
 
 Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
 for your ideas and contributions. Gaming palette work by **Wren**, shared as
