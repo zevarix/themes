@@ -5,9 +5,11 @@ colors that give it character. A **collection** groups related themes and can
 contain subcollections. For example, **Gaming → Consoles → Nintendo → GameCube**
 is one path in the current catalog. Other subjects and styles are welcome.
 
-You can start with a [theme proposal](https://github.com/zevarix/themes/issues/new/choose)
-if you have an idea or color values but do not want to edit JSON. For the fork and
-pull request steps, see [Contributing](../CONTRIBUTING.md).
+You can start with a [theme request](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml)
+if you have an idea but do not want to edit JSON. A description is enough;
+finished color values are optional. To build someone else's idea, see
+[Pick up a request](../CONTRIBUTING.md#pick-up-a-request). For the fork and pull
+request steps, see [Contributing](../CONTRIBUTING.md).
 
 ## Add a palette to an existing pack
 

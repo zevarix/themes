@@ -35,7 +35,7 @@ and usage examples.
 
 Nature can hold more subcollections as the catalog grows. Add a landscape to
 the existing pack, or propose a coherent new subject through a
-[theme proposal](https://github.com/zevarix/themes/issues/new/choose).
+[theme request](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml).
 The [theme guide](../docs/THEME_GUIDE.md) explains the token format, collection
 tree, attribution, contrast review, and generated deliverables.
 

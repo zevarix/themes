@@ -1,7 +1,9 @@
 ## What changed and why?
 
 <!-- Describe the result and why it is useful. Link a related issue if there is one;
-     small fixes do not need a separate issue. Draft PRs are welcome. -->
+     small fixes do not need a separate issue. Draft PRs are welcome.
+     When completing a theme request, add Closes #123 (using its issue number)
+     to this description and target main. Use Refs #123 for partial work. -->
 
 ## Preview or examples
 

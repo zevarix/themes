@@ -142,8 +142,10 @@ colors can all make the project better.
 
 | You want to… | Start here |
 | --- | --- |
+| Request a theme without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml) — a description is enough. |
+| Build a theme someone requested | [Open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request) and the [pickup guide](CONTRIBUTING.md#pick-up-a-request) |
 | Add or improve a theme | [Contribution walkthrough](CONTRIBUTING.md) and [theme design guide](docs/THEME_GUIDE.md) |
-| Suggest a collection or report a bug | [Issue forms](https://github.com/zevarix/themes/issues/new/choose) |
+| Report a bug or suggest an explorer feature | [Issue forms](https://github.com/zevarix/themes/issues/new/choose) |
 | Improve the explorer | [Preview development guide](preview/README.md) |
 | Ask a question or share something you made | [Discussions](https://github.com/zevarix/themes/discussions) and [Show and tell](https://github.com/zevarix/themes/discussions/categories/show-and-tell) |
 
