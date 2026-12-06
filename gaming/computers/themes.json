@@ -1,0 +1,991 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-computers-colorations",
+  "description": "Colorations inspired by home and personal computers, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "c64",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "c64",
+      "label": "Commodore 64",
+      "inspiration": "Commodore 64",
+      "source": "The 1982 breadbox case in warm grey-beige (RAL 1019), the chocolate-brown keycaps, the orange function keys, and the C64 screen blue.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e6dfd3",
+        "card": "#f4efe6",
+        "panel": "#d8cfbf",
+        "line": "#c4b9a4",
+        "line-2": "#a89a7e",
+        "sidebar": "#2e2118",
+        "sidebar-2": "#453527",
+        "sidebar-text": "#c9b8a3",
+        "track": "#d2c8b4",
+        "side-line": "#54402c",
+        "detail": "#9b8e7d"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1d1712",
+        "card": "#2a221a",
+        "panel": "#33291f",
+        "line": "#453a2c",
+        "line-2": "#5a4c38",
+        "sidebar": "#120d09",
+        "sidebar-2": "#241a12",
+        "sidebar-text": "#a89478",
+        "track": "#3a2f22",
+        "side-line": "#33291d",
+        "detail": "#6b5f4e",
+        "on-ink": "#1d1712"
+      },
+      "pop": [
+        {
+          "label": "Breadbox beige",
+          "hex": "#9b8e7d"
+        },
+        {
+          "label": "Chocolate brown keys",
+          "hex": "#4a3226"
+        },
+        {
+          "label": "Function orange",
+          "hex": "#d97b29"
+        },
+        {
+          "label": "Screen blue",
+          "hex": "#483aaa"
+        }
+      ]
+    },
+    {
+      "id": "zxspectrum",
+      "label": "ZX Spectrum",
+      "inspiration": "ZX Spectrum",
+      "source": "The 1982 black case and grey rubber keys, with the rainbow stripe across the lower right corner of the machine.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e8e8e8",
+        "card": "#f5f5f5",
+        "panel": "#dcdcdc",
+        "line": "#c6c6c6",
+        "line-2": "#a8a8a8",
+        "sidebar": "#141414",
+        "sidebar-2": "#262626",
+        "sidebar-text": "#b5b5b5",
+        "track": "#d0d0d0",
+        "side-line": "#333333",
+        "detail": "#7d7d7d"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#101010",
+        "card": "#1e1e1e",
+        "panel": "#262626",
+        "line": "#383838",
+        "line-2": "#4a4a4a",
+        "sidebar": "#050505",
+        "sidebar-2": "#1a1a1a",
+        "sidebar-text": "#9c9c9c",
+        "track": "#2c2c2c",
+        "side-line": "#2a2a2a",
+        "detail": "#666666",
+        "on-ink": "#101010"
+      },
+      "pop": [
+        {
+          "label": "Stripe red",
+          "hex": "#d70000"
+        },
+        {
+          "label": "Stripe yellow",
+          "hex": "#d7d700"
+        },
+        {
+          "label": "Stripe green",
+          "hex": "#00d700"
+        },
+        {
+          "label": "Stripe blue",
+          "hex": "#0000d7"
+        }
+      ]
+    },
+    {
+      "id": "amiga",
+      "label": "Amiga 500",
+      "inspiration": "Amiga 500",
+      "source": "The 1987 cream case and light grey keys, with the red AMIGA wordmark and blue Commodore branding from the box and case badge.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e9e4d8",
+        "card": "#f7f3ea",
+        "panel": "#d9d2c0",
+        "line": "#c6bda6",
+        "line-2": "#a89e84",
+        "sidebar": "#2b2b2b",
+        "sidebar-2": "#3d3d3d",
+        "sidebar-text": "#b8b8b8",
+        "track": "#d2ccba",
+        "side-line": "#4a4a4a",
+        "detail": "#b8b0a0"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1c1a17",
+        "card": "#2a2721",
+        "panel": "#332f28",
+        "line": "#443e33",
+        "line-2": "#574f40",
+        "sidebar": "#100e0c",
+        "sidebar-2": "#221f1b",
+        "sidebar-text": "#a8a094",
+        "track": "#38332a",
+        "side-line": "#2e2a23",
+        "detail": "#6e675a",
+        "on-ink": "#1c1a17"
+      },
+      "pop": [
+        {
+          "label": "Case cream",
+          "hex": "#d8d2c4"
+        },
+        {
+          "label": "Amiga red",
+          "hex": "#e30613"
+        },
+        {
+          "label": "Commodore blue",
+          "hex": "#0057a8"
+        },
+        {
+          "label": "Key grey",
+          "hex": "#8a8a8a"
+        }
+      ]
+    },
+    {
+      "id": "msx",
+      "label": "MSX",
+      "inspiration": "MSX",
+      "source": "The MSX standard as embodied by the common black Sony Hit-Bit: black case, pale blue-grey keys, red STOP key and power LED, with the MSX logo colours. MSX had no single canonical hardware colour — see notes.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e3e6e8",
+        "card": "#f2f4f5",
+        "panel": "#d2d6d9",
+        "line": "#bcc2c7",
+        "line-2": "#9aa2a9",
+        "sidebar": "#16181a",
+        "sidebar-2": "#282b2e",
+        "sidebar-text": "#b0b8bf",
+        "track": "#c8ced3",
+        "side-line": "#36393d",
+        "detail": "#8a97a3"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#141619",
+        "card": "#1f2226",
+        "panel": "#282c31",
+        "line": "#383d43",
+        "line-2": "#4a5057",
+        "sidebar": "#0a0b0d",
+        "sidebar-2": "#1c1f22",
+        "sidebar-text": "#9aa4ad",
+        "track": "#2e3338",
+        "side-line": "#2a2e32",
+        "detail": "#5f6a73",
+        "on-ink": "#141619"
+      },
+      "pop": [
+        {
+          "label": "Hit-Bit black",
+          "hex": "#1a1a1a"
+        },
+        {
+          "label": "Key blue-grey",
+          "hex": "#8fa8b8"
+        },
+        {
+          "label": "STOP red",
+          "hex": "#d42a2a"
+        },
+        {
+          "label": "MSX blue",
+          "hex": "#2a5db0"
+        }
+      ]
+    },
+    {
+      "id": "atarist",
+      "label": "Atari ST",
+      "inspiration": "Atari ST",
+      "source": "The 1985 light grey wedge case and white keys, with the blue ATARI badge and the red Atari Fuji symbol.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e2e2dc",
+        "card": "#f2f2ee",
+        "panel": "#d0d0c8",
+        "line": "#bcbcb2",
+        "line-2": "#9e9e94",
+        "sidebar": "#2a2a2a",
+        "sidebar-2": "#3c3c3c",
+        "sidebar-text": "#b5b5b5",
+        "track": "#c8c8be",
+        "side-line": "#474747",
+        "detail": "#a8a8a0"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#191919",
+        "card": "#262626",
+        "panel": "#2e2e2e",
+        "line": "#3d3d3d",
+        "line-2": "#4f4f4f",
+        "sidebar": "#0c0c0c",
+        "sidebar-2": "#1f1f1f",
+        "sidebar-text": "#a3a3a3",
+        "track": "#333333",
+        "side-line": "#2e2e2e",
+        "detail": "#6a6a6a",
+        "on-ink": "#191919"
+      },
+      "pop": [
+        {
+          "label": "Case grey",
+          "hex": "#c8c8c0"
+        },
+        {
+          "label": "ATARI blue",
+          "hex": "#1a4fa0"
+        },
+        {
+          "label": "Fuji red",
+          "hex": "#e0301e"
+        },
+        {
+          "label": "Key white",
+          "hex": "#f0f0ea"
+        }
+      ]
+    },
+    {
+      "id": "appleii",
+      "label": "Apple II",
+      "inspiration": "Apple II",
+      "source": "The 1977 beige case (Pantone 453) and the rainbow-striped Apple logo that advertised the machine's colour graphics.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e9e5d2",
+        "card": "#f6f3e6",
+        "panel": "#d8d2b6",
+        "line": "#c4bd9c",
+        "line-2": "#a69e7c",
+        "sidebar": "#2e2a22",
+        "sidebar-2": "#423c30",
+        "sidebar-text": "#c2b99e",
+        "track": "#d0caa8",
+        "side-line": "#4d4636",
+        "detail": "#b5ad8f"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1b1915",
+        "card": "#28251f",
+        "panel": "#302c24",
+        "line": "#413b2e",
+        "line-2": "#544c3a",
+        "sidebar": "#0f0d0a",
+        "sidebar-2": "#211d16",
+        "sidebar-text": "#a89e80",
+        "track": "#35301f",
+        "side-line": "#2c271c",
+        "detail": "#6e6752",
+        "on-ink": "#1b1915"
+      },
+      "pop": [
+        {
+          "label": "Rainbow green",
+          "hex": "#61bb46"
+        },
+        {
+          "label": "Rainbow yellow",
+          "hex": "#fdb827"
+        },
+        {
+          "label": "Rainbow orange",
+          "hex": "#f58220"
+        },
+        {
+          "label": "Rainbow red",
+          "hex": "#e03a3e"
+        }
+      ]
+    },
+    {
+      "id": "bbcmicro",
+      "label": "BBC Micro",
+      "inspiration": "BBC Micro",
+      "source": "The 1981 cream case, black keyboard panel, bright red function keys, and the lighter brown cursor and COPY keys.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e8e2d2",
+        "card": "#f6f2e8",
+        "panel": "#d6cdb6",
+        "line": "#c2b89c",
+        "line-2": "#a3967a",
+        "sidebar": "#1a1a1a",
+        "sidebar-2": "#2c2c2c",
+        "sidebar-text": "#b5b5b5",
+        "track": "#cfc5aa",
+        "side-line": "#3a3a3a",
+        "detail": "#a89a7c"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#171512",
+        "card": "#24211c",
+        "panel": "#2d2921",
+        "line": "#3e382c",
+        "line-2": "#514838",
+        "sidebar": "#080808",
+        "sidebar-2": "#1c1a16",
+        "sidebar-text": "#a39c88",
+        "track": "#322d23",
+        "side-line": "#2a261d",
+        "detail": "#6b6350",
+        "on-ink": "#171512"
+      },
+      "pop": [
+        {
+          "label": "Case cream",
+          "hex": "#e0d8c2"
+        },
+        {
+          "label": "Keyboard black",
+          "hex": "#1a1a1a"
+        },
+        {
+          "label": "Function red",
+          "hex": "#d8232a"
+        },
+        {
+          "label": "Cursor brown",
+          "hex": "#8a6d4b"
+        }
+      ]
+    },
+    {
+      "id": "vic20",
+      "label": "Commodore VIC-20",
+      "inspiration": "Commodore VIC-20",
+      "source": "The 1980 cream and brown keyboard computer: cream case, brown keycaps, orange function keys, and the rainbow Commodore badge.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e9e2cf",
+        "card": "#f6f1e2",
+        "panel": "#d9cfb4",
+        "line": "#c5b896",
+        "line-2": "#a3946f",
+        "sidebar": "#33261a",
+        "sidebar-2": "#4a3826",
+        "sidebar-text": "#c4b294",
+        "track": "#d2c6a8",
+        "side-line": "#584431",
+        "detail": "#b3a284"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1c1712",
+        "card": "#292119",
+        "panel": "#322920",
+        "line": "#433729",
+        "line-2": "#574737",
+        "sidebar": "#100c08",
+        "sidebar-2": "#221a11",
+        "sidebar-text": "#a89472",
+        "track": "#372d1e",
+        "side-line": "#2d2518",
+        "detail": "#6e604a",
+        "on-ink": "#1c1712"
+      },
+      "pop": [
+        {
+          "label": "Case cream",
+          "hex": "#ddd2b8"
+        },
+        {
+          "label": "Key brown",
+          "hex": "#6b4a2f"
+        },
+        {
+          "label": "Function orange",
+          "hex": "#e07b28"
+        },
+        {
+          "label": "Badge blue",
+          "hex": "#2a5db0"
+        }
+      ]
+    },
+    {
+      "id": "atari8bit",
+      "label": "Atari 8-bit",
+      "inspiration": "Atari 8-bit (400/800)",
+      "source": "The 1979 cream case and brown keys of the Atari 800, the yellow-orange function-key column, and the black membrane keyboard of the Atari 400.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e6ddcb",
+        "card": "#f4eee0",
+        "panel": "#d5c8ab",
+        "line": "#c1b28e",
+        "line-2": "#a08a68",
+        "sidebar": "#2e2118",
+        "sidebar-2": "#453527",
+        "sidebar-text": "#c2b193",
+        "track": "#cec0a0",
+        "side-line": "#52402a",
+        "detail": "#a08a68"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1d1712",
+        "card": "#2a221a",
+        "panel": "#33291f",
+        "line": "#453a2c",
+        "line-2": "#5a4c38",
+        "sidebar": "#100c08",
+        "sidebar-2": "#241a12",
+        "sidebar-text": "#a89472",
+        "track": "#3a2f22",
+        "side-line": "#33291d",
+        "detail": "#6b5f4e",
+        "on-ink": "#1d1712"
+      },
+      "pop": [
+        {
+          "label": "Case cream",
+          "hex": "#dccfb2"
+        },
+        {
+          "label": "Brown keys",
+          "hex": "#5a3d24"
+        },
+        {
+          "label": "Function yellow-orange",
+          "hex": "#e8a020"
+        },
+        {
+          "label": "Atari red",
+          "hex": "#e0301e"
+        }
+      ]
+    },
+    {
+      "id": "amstradcpc",
+      "label": "Amstrad CPC",
+      "inspiration": "Amstrad CPC",
+      "source": "The 1984 black CPC 464: black chassis, red ESC key, green control keys, blue ENTER key, and the yellow-on-blue boot screen.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e4e4e4",
+        "card": "#f2f2f2",
+        "panel": "#d2d2d2",
+        "line": "#bcbcbc",
+        "line-2": "#9e9e9e",
+        "sidebar": "#141414",
+        "sidebar-2": "#262626",
+        "sidebar-text": "#b0b0b0",
+        "track": "#c8c8c8",
+        "side-line": "#333333",
+        "detail": "#8a8a8a"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#121212",
+        "card": "#1f1f1f",
+        "panel": "#282828",
+        "line": "#383838",
+        "line-2": "#4a4a4a",
+        "sidebar": "#050505",
+        "sidebar-2": "#1a1a1a",
+        "sidebar-text": "#9c9c9c",
+        "track": "#2d2d2d",
+        "side-line": "#2a2a2a",
+        "detail": "#666666",
+        "on-ink": "#121212"
+      },
+      "pop": [
+        {
+          "label": "ESC red",
+          "hex": "#d8232a"
+        },
+        {
+          "label": "Control green",
+          "hex": "#2a9d3a"
+        },
+        {
+          "label": "ENTER blue",
+          "hex": "#2a5db0"
+        },
+        {
+          "label": "Boot yellow",
+          "hex": "#f2d200"
+        }
+      ]
+    },
+    {
+      "id": "x68000",
+      "label": "Sharp X68000",
+      "inspiration": "Sharp X68000",
+      "source": "The 1987 twin-tower Manhattan case in pale ash grey and jet black, with the red X68000 wordmark.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#dcdcdc",
+        "card": "#ececec",
+        "panel": "#c8c8c8",
+        "line": "#b2b2b2",
+        "line-2": "#949494",
+        "sidebar": "#1a1a1a",
+        "sidebar-2": "#2c2c2c",
+        "sidebar-text": "#b0b0b0",
+        "track": "#c2c2c2",
+        "side-line": "#3a3a3a",
+        "detail": "#8f8f8f"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#121212",
+        "card": "#1f1f1f",
+        "panel": "#282828",
+        "line": "#383838",
+        "line-2": "#4a4a4a",
+        "sidebar": "#060606",
+        "sidebar-2": "#1b1b1b",
+        "sidebar-text": "#9c9c9c",
+        "track": "#2d2d2d",
+        "side-line": "#2a2a2a",
+        "detail": "#666666",
+        "on-ink": "#121212"
+      },
+      "pop": [
+        {
+          "label": "Tower black",
+          "hex": "#1a1a1a"
+        },
+        {
+          "label": "Ash grey",
+          "hex": "#9a9a9a"
+        },
+        {
+          "label": "Logo red",
+          "hex": "#d8232a"
+        },
+        {
+          "label": "Drive grey",
+          "hex": "#6a6a6a"
+        }
+      ]
+    },
+    {
+      "id": "fmtowns",
+      "label": "Fujitsu FM Towns",
+      "inspiration": "Fujitsu FM Towns",
+      "source": "The 1989 grey FM Towns with its vertical CD-ROM tray, the green FM TOWNS II lettering on the CD drive door, and the red Fujitsu mark.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#dcdcdc",
+        "card": "#eeeeee",
+        "panel": "#c6c6c6",
+        "line": "#b0b0b0",
+        "line-2": "#929292",
+        "sidebar": "#232323",
+        "sidebar-2": "#353535",
+        "sidebar-text": "#b2b2b2",
+        "track": "#c0c0c0",
+        "side-line": "#404040",
+        "detail": "#8f8f8f"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#141414",
+        "card": "#202020",
+        "panel": "#2a2a2a",
+        "line": "#3a3a3a",
+        "line-2": "#4c4c4c",
+        "sidebar": "#080808",
+        "sidebar-2": "#1d1d1d",
+        "sidebar-text": "#9e9e9e",
+        "track": "#2f2f2f",
+        "side-line": "#2c2c2c",
+        "detail": "#666666",
+        "on-ink": "#141414"
+      },
+      "pop": [
+        {
+          "label": "Case grey",
+          "hex": "#b8b8b8"
+        },
+        {
+          "label": "CD green",
+          "hex": "#2a9d4a"
+        },
+        {
+          "label": "Fujitsu red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "Drive silver",
+          "hex": "#8a8a8a"
+        }
+      ]
+    },
+    {
+      "id": "pc98",
+      "label": "NEC PC-98",
+      "inspiration": "NEC PC-98",
+      "source": "The 1982 beige and grey PC-9801 desktop, grey keys, and the red NEC mark.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e6e2d8",
+        "card": "#f4f1e8",
+        "panel": "#d4cfc0",
+        "line": "#c0b9a4",
+        "line-2": "#a29a82",
+        "sidebar": "#2e2a24",
+        "sidebar-2": "#423c34",
+        "sidebar-text": "#bdb4a0",
+        "track": "#cdc6b2",
+        "side-line": "#4c453a",
+        "detail": "#a8a294"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1a1815",
+        "card": "#27241f",
+        "panel": "#302b24",
+        "line": "#403a2e",
+        "line-2": "#534a3a",
+        "sidebar": "#0e0c0a",
+        "sidebar-2": "#201d17",
+        "sidebar-text": "#a39a84",
+        "track": "#34301f",
+        "side-line": "#2b261d",
+        "detail": "#6d675a",
+        "on-ink": "#1a1815"
+      },
+      "pop": [
+        {
+          "label": "Case beige",
+          "hex": "#d8d2c0"
+        },
+        {
+          "label": "NEC red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "Key grey",
+          "hex": "#8a8a8a"
+        },
+        {
+          "label": "Dark grey",
+          "hex": "#4a4a4a"
+        }
+      ]
+    },
+    {
+      "id": "electron",
+      "label": "Acorn Electron",
+      "inspiration": "Acorn Electron",
+      "source": "The 1983 cream case, cream keys, and the dark green gridded name panel with the green acorn logo.",
+      "light": {
+        "ink": "#191919",
+        "ink-2": "#4c4c4c",
+        "ink-3": "#7d7d7d",
+        "on-ink": "#fff",
+        "ink-hover": "#333333",
+        "switch-off-bg": "#c9c9c4",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c9c",
+        "ground": "#e9e4d4",
+        "card": "#f6f2e6",
+        "panel": "#d8d0b8",
+        "line": "#c4bb9e",
+        "line-2": "#a69c7e",
+        "sidebar": "#1e3a24",
+        "sidebar-2": "#2c4d33",
+        "sidebar-text": "#b5c9b8",
+        "track": "#d1c9ac",
+        "side-line": "#3a5a42",
+        "detail": "#a8a184"
+      },
+      "dark": {
+        "ink": "#f0f0ec",
+        "ink-2": "#adadad",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "switch-off-bg": "#454545",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a8a",
+        "ground": "#1a1913",
+        "card": "#27251c",
+        "panel": "#302d22",
+        "line": "#413d2d",
+        "line-2": "#554e39",
+        "sidebar": "#0d120e",
+        "sidebar-2": "#1a241c",
+        "sidebar-text": "#9ab09e",
+        "track": "#35321f",
+        "side-line": "#28301f",
+        "detail": "#6e6852",
+        "on-ink": "#1a1913"
+      },
+      "pop": [
+        {
+          "label": "Case cream",
+          "hex": "#e0d8c2"
+        },
+        {
+          "label": "Panel green",
+          "hex": "#1e4d2b"
+        },
+        {
+          "label": "Acorn green",
+          "hex": "#4a9d3a"
+        },
+        {
+          "label": "Key cream",
+          "hex": "#f0ead8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / VTech
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* VTech CreatiVision light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e4e4e2;
+  --ink: #1c1c1c;
+  --ink-2: #4e4e4e;
+  --ink-3: #7d7d7d;
+  --ink-hover: #333333;
+  --line: #c9c9c5;
+  --line-2: #acacac;
+  --on-ink: #fff;
+  --panel: #d4d4d0;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #121212;
+  --sidebar-2: #262626;
+  --sidebar-text: #bababa;
+  --switch-off-bg: #c7c7c3;
+  --track: #d6d6d2;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #141414;
+  --pop-2: #8a8a84;
+  --pop-3: #d42a1e;
+  --pop-4: #2a5ad4;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #202020;
+  --detail: #686868;
+  --ground: #131313;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #383838;
+  --line-2: #4b4b4b;
+  --on-ink: #131313;
+  --panel: #282828;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2d2d2d;
+  --side-strong: #fff;
+  --sidebar: #070707;
+  --sidebar-2: #1b1b1b;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #434343;
+  --track: #2e2e2e;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* VTech CreatiVision */
+
+:root[data-coloration="creativision"] {
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e4e4e2;
+  --ink: #1c1c1c;
+  --ink-2: #4e4e4e;
+  --ink-3: #7d7d7d;
+  --ink-hover: #333333;
+  --line: #c9c9c5;
+  --line-2: #acacac;
+  --on-ink: #fff;
+  --panel: #d4d4d0;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #121212;
+  --sidebar-2: #262626;
+  --sidebar-text: #bababa;
+  --switch-off-bg: #c7c7c3;
+  --track: #d6d6d2;
+  --pop-1: #141414;
+  --pop-2: #8a8a84;
+  --pop-3: #d42a1e;
+  --pop-4: #2a5ad4;
+}
+
+:root[data-theme="dark"][data-coloration="creativision"] {
+  --card: #202020;
+  --detail: #686868;
+  --ground: #131313;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #383838;
+  --line-2: #4b4b4b;
+  --on-ink: #131313;
+  --panel: #282828;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2d2d2d;
+  --side-strong: #fff;
+  --sidebar: #070707;
+  --sidebar-2: #1b1b1b;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #434343;
+  --track: #2e2e2e;
+}

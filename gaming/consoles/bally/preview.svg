@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Bally — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Bally</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-astrocade">
+<title>Bally Astrocade</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Bally Astrocade</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">astrocade</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e3ddd2" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, light ground: #e3ddd2</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f4f1ea" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, light card: #f4f1ea</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#201a14" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, light ink: #201a14</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a6f3f" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, light detail: #8a6f3f</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#1c1712" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, light sidebar: #1c1712</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#14110d" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, dark ground: #14110d</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#201b14" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, dark card: #201b14</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#efe8d8" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, dark ink: #efe8d8</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6a5732" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, dark detail: #6a5732</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0b0906" stroke="#8995a3" stroke-opacity=".35"><title>Bally Astrocade, dark sidebar: #0b0906</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#1a1712" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #1a1712</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#7a5a33" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain side: #7a5a33</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#c2a24a" stroke="#8995a3" stroke-opacity=".35"><title>Gold trim: #c2a24a</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#4a4238" stroke="#8995a3" stroke-opacity=".35"><title>Smoke lid: #4a4238</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

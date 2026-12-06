@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-arcade-colorations",
+  "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "cps2",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#1b2230",
+        "detail": "#4d5a6c",
+        "ground": "#10151d",
+        "ink": "#eef2f8",
+        "ink-2": "#a9b2c2",
+        "ink-3": "#7b8494",
+        "ink-hover": "#d6dce8",
+        "line": "#333d4e",
+        "line-2": "#47536a",
+        "on-ink": "#10151d",
+        "panel": "#232c3d",
+        "side-dim": "#8494a8",
+        "side-ink": "#e8edf5",
+        "side-line": "#2a3345",
+        "side-strong": "#fff",
+        "sidebar": "#0a1220",
+        "sidebar-2": "#16233a",
+        "sidebar-text": "#9fb0c8",
+        "switch-off-bg": "#3e485c",
+        "track": "#2a3345"
+      },
+      "id": "cps2",
+      "inspiration": "Capcom CPS-2 arcade board",
+      "label": "Capcom CPS-2",
+      "light": {
+        "card": "#f2f4f8",
+        "detail": "#6a7a90",
+        "ground": "#dfe4ee",
+        "ink": "#101418",
+        "ink-2": "#484e58",
+        "ink-3": "#787f8c",
+        "ink-hover": "#2c3442",
+        "line": "#c2cad8",
+        "line-2": "#a7b2c4",
+        "on-ink": "#fff",
+        "panel": "#c9d2e2",
+        "side-dim": "#93a3b8",
+        "side-ink": "#e8edf5",
+        "side-line": "#2c3442",
+        "side-strong": "#fff",
+        "sidebar": "#12325e",
+        "sidebar-2": "#1b4a8a",
+        "sidebar-text": "#b9cbe4",
+        "switch-off-bg": "#c4cddc",
+        "track": "#d2d8e4"
+      },
+      "pop": [
+        {
+          "hex": "#2456a6",
+          "label": "Blue case (USA/Europe)"
+        },
+        {
+          "hex": "#1f8a4c",
+          "label": "Green case (Japan)"
+        },
+        {
+          "hex": "#e8722a",
+          "label": "Orange case (South America)"
+        },
+        {
+          "hex": "#8a8d91",
+          "label": "Grey case (Asia)"
+        }
+      ],
+      "source": "The colour-coded plastic B-board cases — blue for the USA and Europe, green for Japan, orange for South America, grey for Asia — over the green A-board PCB inside."
+    },
+    {
+      "dark": {
+        "card": "#242424",
+        "detail": "#6a6a66",
+        "ground": "#171717",
+        "ink": "#f1f1ee",
+        "ink-2": "#aeaeab",
+        "ink-3": "#7f7f7c",
+        "ink-hover": "#dbdbd7",
+        "line": "#3b3b38",
+        "line-2": "#4f4f4b",
+        "on-ink": "#171717",
+        "panel": "#2c2c2c",
+        "side-dim": "#8b8b88",
+        "side-ink": "#eeeeec",
+        "side-line": "#30302e",
+        "side-strong": "#fff",
+        "sidebar": "#0b0b0b",
+        "sidebar-2": "#1e1e1c",
+        "sidebar-text": "#a4a4a1",
+        "switch-off-bg": "#464644",
+        "track": "#313130"
+      },
+      "id": "naomi",
+      "inspiration": "Sega NAOMI arcade board",
+      "label": "Sega NAOMI",
+      "light": {
+        "card": "#f8f8f6",
+        "detail": "#8f8f8c",
+        "ground": "#ededeb",
+        "ink": "#141414",
+        "ink-2": "#4c4c4a",
+        "ink-3": "#7d7d7a",
+        "ink-hover": "#343432",
+        "line": "#cdcdc9",
+        "line-2": "#b2b2ad",
+        "on-ink": "#fff",
+        "panel": "#dcdcd8",
+        "side-dim": "#9c9c99",
+        "side-ink": "#eeeeec",
+        "side-line": "#343432",
+        "side-strong": "#fff",
+        "sidebar": "#191919",
+        "sidebar-2": "#2b2b2b",
+        "sidebar-text": "#b9b9b6",
+        "switch-off-bg": "#c9c9c5",
+        "track": "#d8d8d4"
+      },
+      "pop": [
+        {
+          "hex": "#f2f2f2",
+          "label": "Board white"
+        },
+        {
+          "hex": "#0096dc",
+          "label": "Dreamcast swirl blue"
+        },
+        {
+          "hex": "#17569b",
+          "label": "Sega blue"
+        },
+        {
+          "hex": "#111111",
+          "label": "NAOMI black"
+        }
+      ],
+      "source": "The white NAOMI mainboard case, the black NAOMI wordmark whose O is coloured with the Dreamcast swirl's blue, and Sega's blue."
+    }
+  ]
+}

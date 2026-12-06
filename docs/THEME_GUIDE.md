@@ -2,8 +2,8 @@
 
 A theme is a named palette with light and dark interface colors, plus decorative
 colors that give it character. A **collection** groups related themes and can
-contain subcollections. For example, **Gaming → Consoles → GameCube** is one path
-in the current catalog. Other subjects and styles are welcome.
+contain subcollections. For example, **Gaming → Consoles → Nintendo → GameCube**
+is one path in the current catalog. Other subjects and styles are welcome.
 
 You can start with a [theme proposal](https://github.com/zevarix/themes/issues/new/choose)
 if you have an idea or color values but do not want to edit JSON. For the fork and
@@ -12,7 +12,8 @@ pull request steps, see [Contributing](../CONTRIBUTING.md).
 ## Add a palette to an existing pack
 
 1. Open the collection's `themes.json`. The
-   [console pack](../gaming/consoles/themes.json) is a complete example.
+   [Nintendo pack](../gaming/consoles/nintendo/themes.json) is a complete example.
+   Use the [system index](../gaming/SYSTEMS.md) to find other existing packs.
 2. Copy one object from its `colorations` array as a starting point. Add the copy
    to that array, give it a new `id` and `label`, and replace the colors and notes
    with your design. Copying an existing entry keeps the required tokens present.
@@ -120,10 +121,12 @@ example and explains how the catalog drives the tree.
 
 ## Import a theme archive
 
-Use the pack location registered in the current catalog. For an older console
-archive, map `retro/consoles/themes.json` to `gaming/consoles/themes.json`.
-Compare and merge entries by stable palette ID, preserving existing palettes
-and reviewing changes to colors, defaults, shared semantic colors, and credits.
+Use the pack locations registered in the current catalog. Sort incoming gaming
+palettes into Consoles, Computers, or Arcade; console and handheld palettes
+belong in their maker's pack, such as `gaming/consoles/nintendo/themes.json`.
+Compare and merge entries by stable palette ID within each pack, preserving
+existing palettes and reviewing changes to colors, defaults, shared semantic
+colors, and credits.
 Update the collection README and counts, then run the build and check commands
 below and review both modes. Regenerate CSS, SVG, and HTML from the merged JSON
 instead of copying older generated files or replacing the current pack wholesale.

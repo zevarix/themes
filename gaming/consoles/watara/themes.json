@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-watara-colorations",
+  "description": "Colorations inspired by Watara gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "supervision",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#232322",
+        "detail": "#66665e",
+        "ground": "#151514",
+        "ink": "#f0f0ec",
+        "ink-2": "#adada6",
+        "ink-3": "#7f7f7a",
+        "ink-hover": "#d8d8d2",
+        "line": "#393937",
+        "line-2": "#4d4d49",
+        "on-ink": "#151514",
+        "panel": "#2b2b29",
+        "side-dim": "#8a8a82",
+        "side-ink": "#ecece8",
+        "side-line": "#2e2e2b",
+        "side-strong": "#ffffff",
+        "sidebar": "#080807",
+        "sidebar-2": "#1d1d1b",
+        "sidebar-text": "#a3a39b",
+        "switch-off-bg": "#454540",
+        "track": "#30302d"
+      },
+      "id": "supervision",
+      "inspiration": "Watara Supervision",
+      "label": "Watara Supervision",
+      "light": {
+        "card": "#f6f6f3",
+        "detail": "#7a7a72",
+        "ground": "#e6e6e2",
+        "ink": "#1b1b19",
+        "ink-2": "#4e4e4a",
+        "ink-3": "#7f7f7a",
+        "ink-hover": "#34342f",
+        "line": "#c9c9c3",
+        "line-2": "#aeaea6",
+        "on-ink": "#ffffff",
+        "panel": "#d5d5cf",
+        "side-dim": "#98988f",
+        "side-ink": "#ecece8",
+        "side-line": "#33332e",
+        "side-strong": "#ffffff",
+        "sidebar": "#141412",
+        "sidebar-2": "#282824",
+        "sidebar-text": "#a6a69e",
+        "switch-off-bg": "#c4c4bd",
+        "track": "#d3d3cd"
+      },
+      "pop": [
+        {
+          "hex": "#9a9a92",
+          "label": "Shell grey"
+        },
+        {
+          "hex": "#c03028",
+          "label": "Logo red"
+        },
+        {
+          "hex": "#1b1b19",
+          "label": "D-pad black"
+        },
+        {
+          "hex": "#cfcfc8",
+          "label": "Faceplate light grey"
+        }
+      ],
+      "source": "The grey tilting-screen shell, the black D-pad and buttons, the red Supervision logo, and the light grey faceplate of the 1992 handheld."
+    }
+  ]
+}

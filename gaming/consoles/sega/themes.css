@@ -1,0 +1,604 @@
+/* Zevarix Themes: Gaming / Consoles / Sega
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Master System light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #eceae7;
+  --card: #f8f7f4;
+  --panel: #ddd9d2;
+  --ink: #1a1512;
+  --ink-2: #51493f;
+  --ink-3: #837768;
+  --line: #d2ccc2;
+  --line-2: #b6ac9c;
+  --sidebar: #12100e;
+  --sidebar-2: #262320;
+  --sidebar-text: #c2bcb2;
+  --track: #d9d4cb;
+  --on-ink: #fff;
+  --ink-hover: #37322b;
+  --switch-off-bg: #c8c1b4;
+  --side-ink: #efeae2;
+  --side-strong: #fff;
+  --side-dim: #a29a8c;
+  --side-line: #37322b;
+  --detail: #8a8072;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #e60012;
+  --pop-2: #0068b7;
+  --pop-3: #111111;
+  --pop-4: #c0c0c0;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #131110;
+  --card: #201c19;
+  --panel: #292420;
+  --ink: #f0ebe6;
+  --ink-2: #b3aa9e;
+  --ink-3: #837768;
+  --line: #38322b;
+  --line-2: #50463a;
+  --sidebar: #080706;
+  --sidebar-2: #171512;
+  --sidebar-text: #a89f92;
+  --track: #2e2921;
+  --on-ink: #131110;
+  --ink-hover: #ddd6cb;
+  --switch-off-bg: #4a4238;
+  --side-ink: #efeae2;
+  --side-strong: #fff;
+  --side-dim: #8f8678;
+  --side-line: #2b2620;
+  --detail: #6e6455;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Master System */
+
+:root[data-coloration="mastery"] {
+  --ground: #eceae7;
+  --card: #f8f7f4;
+  --panel: #ddd9d2;
+  --ink: #1a1512;
+  --ink-2: #51493f;
+  --ink-3: #837768;
+  --line: #d2ccc2;
+  --line-2: #b6ac9c;
+  --sidebar: #12100e;
+  --sidebar-2: #262320;
+  --sidebar-text: #c2bcb2;
+  --track: #d9d4cb;
+  --on-ink: #fff;
+  --ink-hover: #37322b;
+  --switch-off-bg: #c8c1b4;
+  --side-ink: #efeae2;
+  --side-strong: #fff;
+  --side-dim: #a29a8c;
+  --side-line: #37322b;
+  --detail: #8a8072;
+  --pop-1: #e60012;
+  --pop-2: #0068b7;
+  --pop-3: #111111;
+  --pop-4: #c0c0c0;
+}
+
+:root[data-theme="dark"][data-coloration="mastery"] {
+  --ground: #131110;
+  --card: #201c19;
+  --panel: #292420;
+  --ink: #f0ebe6;
+  --ink-2: #b3aa9e;
+  --ink-3: #837768;
+  --line: #38322b;
+  --line-2: #50463a;
+  --sidebar: #080706;
+  --sidebar-2: #171512;
+  --sidebar-text: #a89f92;
+  --track: #2e2921;
+  --on-ink: #131110;
+  --ink-hover: #ddd6cb;
+  --switch-off-bg: #4a4238;
+  --side-ink: #efeae2;
+  --side-strong: #fff;
+  --side-dim: #8f8678;
+  --side-line: #2b2620;
+  --detail: #6e6455;
+}
+
+/* Genesis / Mega Drive */
+
+:root[data-coloration="genny"] {
+  --ground: #e7e7e9;
+  --card: #f7f7f8;
+  --panel: #d7d7da;
+  --ink: #141416;
+  --ink-2: #4c4c50;
+  --ink-3: #7e7e84;
+  --line: #cfcfd3;
+  --line-2: #b3b3b9;
+  --sidebar: #0a0a0c;
+  --sidebar-2: #1e1e22;
+  --sidebar-text: #bcbcc0;
+  --track: #d7d7da;
+  --on-ink: #fff;
+  --ink-hover: #2e2e33;
+  --switch-off-bg: #c6c6ca;
+  --side-ink: #eeeef0;
+  --side-strong: #fff;
+  --side-dim: #9a9aa0;
+  --side-line: #2e2e33;
+  --detail: #8a8a90;
+  --pop-1: #0068b7;
+  --pop-2: #e60012;
+  --pop-3: #111111;
+  --pop-4: #c9a227;
+}
+
+:root[data-theme="dark"][data-coloration="genny"] {
+  --ground: #111113;
+  --card: #1e1e21;
+  --panel: #26262a;
+  --ink: #eeeef0;
+  --ink-2: #ababaf;
+  --ink-3: #7c7c82;
+  --line: #343439;
+  --line-2: #4a4a51;
+  --sidebar: #040405;
+  --sidebar-2: #121215;
+  --sidebar-text: #a2a2a8;
+  --track: #2d2d31;
+  --on-ink: #111113;
+  --ink-hover: #d9d9de;
+  --switch-off-bg: #45454b;
+  --side-ink: #eeeef0;
+  --side-strong: #fff;
+  --side-dim: #88888f;
+  --side-line: #26262a;
+  --detail: #6a6a70;
+}
+
+/* Game Gear */
+
+:root[data-coloration="geary"] {
+  --ground: #e4e9f1;
+  --card: #f7f9fc;
+  --panel: #d1dbee;
+  --ink: #131a24;
+  --ink-2: #46536a;
+  --ink-3: #75839c;
+  --line: #c5d1e4;
+  --line-2: #a2b4d1;
+  --sidebar: #0d1420;
+  --sidebar-2: #1c2a42;
+  --sidebar-text: #b0c0d8;
+  --track: #d2dbee;
+  --on-ink: #fff;
+  --ink-hover: #2c3a52;
+  --switch-off-bg: #b9c8de;
+  --side-ink: #eaf1f9;
+  --side-strong: #fff;
+  --side-dim: #8da0ba;
+  --side-line: #2a3c5c;
+  --detail: #2456c8;
+  --pop-1: #0090ff;
+  --pop-2: #e60012;
+  --pop-3: #009944;
+  --pop-4: #f7c500;
+}
+
+:root[data-theme="dark"][data-coloration="geary"] {
+  --ground: #0c1220;
+  --card: #16202f;
+  --panel: #1e2c40;
+  --ink: #eaf1f9;
+  --ink-2: #aabdd6;
+  --ink-3: #7286a1;
+  --line: #2a3c55;
+  --line-2: #3d5578;
+  --sidebar: #050910;
+  --sidebar-2: #0f1929;
+  --sidebar-text: #9db1cc;
+  --track: #22314a;
+  --on-ink: #0c1220;
+  --ink-hover: #d4e4f7;
+  --switch-off-bg: #3d5578;
+  --side-ink: #eaf1f9;
+  --side-strong: #fff;
+  --side-dim: #7e94b3;
+  --side-line: #1e2f47;
+  --detail: #4a74e0;
+}
+
+/* Sega CD */
+
+:root[data-coloration="seedy"] {
+  --ground: #e3e4e7;
+  --card: #f6f6f7;
+  --panel: #d2d3d7;
+  --ink: #17181b;
+  --ink-2: #4c4f57;
+  --ink-3: #7d8087;
+  --line: #cbccd1;
+  --line-2: #aeafb7;
+  --sidebar: #0c0d10;
+  --sidebar-2: #1f2126;
+  --sidebar-text: #bcc0c9;
+  --track: #d5d6da;
+  --on-ink: #fff;
+  --ink-hover: #30323a;
+  --switch-off-bg: #c3c5cb;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #9a9ea9;
+  --side-line: #30323a;
+  --detail: #767c89;
+  --pop-1: #0068b7;
+  --pop-2: #00a0e8;
+  --pop-3: #111111;
+  --pop-4: #c0c0c0;
+}
+
+:root[data-theme="dark"][data-coloration="seedy"] {
+  --ground: #0f1013;
+  --card: #1a1b1f;
+  --panel: #222329;
+  --ink: #eceef2;
+  --ink-2: #aaadb5;
+  --ink-3: #7a7d85;
+  --line: #30323a;
+  --line-2: #454854;
+  --sidebar: #040405;
+  --sidebar-2: #111215;
+  --sidebar-text: #a2a6b0;
+  --track: #2b2c33;
+  --on-ink: #0f1013;
+  --ink-hover: #d8dbe2;
+  --switch-off-bg: #454854;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #868a94;
+  --side-line: #24252b;
+  --detail: #585e6b;
+}
+
+/* Saturn */
+
+:root[data-coloration="satty"] {
+  --ground: #e6e7ea;
+  --card: #f7f7f9;
+  --panel: #d6d8dd;
+  --ink: #16171b;
+  --ink-2: #4d5058;
+  --ink-3: #7e8189;
+  --line: #cdcfd5;
+  --line-2: #b1b4bc;
+  --sidebar: #101116;
+  --sidebar-2: #23242c;
+  --sidebar-text: #bcc0ca;
+  --track: #d6d8dd;
+  --on-ink: #fff;
+  --ink-hover: #30323a;
+  --switch-off-bg: #c4c6cd;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #9a9ea9;
+  --side-line: #31333c;
+  --detail: #8a919e;
+  --pop-1: #0068b7;
+  --pop-2: #ff7eb9;
+  --pop-3: #8a8f98;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="satty"] {
+  --ground: #111216;
+  --card: #1d1e24;
+  --panel: #26272e;
+  --ink: #eceef2;
+  --ink-2: #aaadb5;
+  --ink-3: #7a7d85;
+  --line: #33353d;
+  --line-2: #494b55;
+  --sidebar: #060708;
+  --sidebar-2: #131419;
+  --sidebar-text: #a2a6b0;
+  --track: #2c2d34;
+  --on-ink: #111216;
+  --ink-hover: #d8dbe2;
+  --switch-off-bg: #494b55;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #868a94;
+  --side-line: #24252b;
+  --detail: #5f646e;
+}
+
+/* Dreamcast */
+
+:root[data-coloration="dreamy"] {
+  --ground: #f2f0eb;
+  --card: #ffffff;
+  --panel: #e7e2d6;
+  --ink: #262019;
+  --ink-2: #6b5d4a;
+  --ink-3: #9a8a72;
+  --line: #ddd5c4;
+  --line-2: #c9bda4;
+  --sidebar: #2b2622;
+  --sidebar-2: #40382f;
+  --sidebar-text: #d3c6b4;
+  --track: #e6dfd2;
+  --on-ink: #fff;
+  --ink-hover: #453b2e;
+  --switch-off-bg: #d3c6ae;
+  --side-ink: #f5efe4;
+  --side-strong: #fff;
+  --side-dim: #b3a48c;
+  --side-line: #4d4234;
+  --detail: #a89a80;
+  --pop-1: #ff6a13;
+  --pop-2: #0068b7;
+  --pop-3: #009944;
+  --pop-4: #f7c500;
+}
+
+:root[data-theme="dark"][data-coloration="dreamy"] {
+  --ground: #161210;
+  --card: #221d18;
+  --panel: #2b241d;
+  --ink: #f4ede3;
+  --ink-2: #c9bba6;
+  --ink-3: #9a8a72;
+  --line: #3a3227;
+  --line-2: #544839;
+  --sidebar: #0c0908;
+  --sidebar-2: #1b1511;
+  --sidebar-text: #bfb09a;
+  --track: #2e2822;
+  --on-ink: #161210;
+  --ink-hover: #e8ddcb;
+  --switch-off-bg: #544839;
+  --side-ink: #f5efe4;
+  --side-strong: #fff;
+  --side-dim: #a08e72;
+  --side-line: #33291d;
+  --detail: #77694f;
+}
+
+/* Sega SG-1000 */
+
+:root[data-coloration="sg1000"] {
+  --ground: #e9e9e6;
+  --card: #f7f7f4;
+  --panel: #dcdcd8;
+  --ink: #1a1a1a;
+  --ink-2: #4c4c4c;
+  --ink-3: #7d7d7d;
+  --line: #cfcfcb;
+  --line-2: #b0b0ac;
+  --sidebar: #141414;
+  --sidebar-2: #282828;
+  --sidebar-text: #bcbcbc;
+  --track: #d8d8d3;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c9c9c4;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #9c9c9c;
+  --side-line: #333333;
+  --detail: #8a8a84;
+  --pop-1: #f2f2f0;
+  --pop-2: #d42a1e;
+  --pop-3: #2a4ad4;
+  --pop-4: #f2c200;
+}
+
+:root[data-theme="dark"][data-coloration="sg1000"] {
+  --ground: #161616;
+  --card: #232323;
+  --panel: #2b2b2b;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --track: #303030;
+  --on-ink: #161616;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #454545;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #6a6a6a;
+}
+
+/* Sega Mark III */
+
+:root[data-coloration="markiii"] {
+  --ground: #e9e9e6;
+  --card: #f7f7f4;
+  --panel: #dcdcd8;
+  --ink: #1a1a1a;
+  --ink-2: #4c4c4c;
+  --ink-3: #7d7d7d;
+  --line: #cfcfcb;
+  --line-2: #b0b0ac;
+  --sidebar: #1a1a1a;
+  --sidebar-2: #2c2c2c;
+  --sidebar-text: #bcbcbc;
+  --track: #d8d8d3;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c9c9c4;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #9c9c9c;
+  --side-line: #333333;
+  --detail: #8a8a84;
+  --pop-1: #f2f2f0;
+  --pop-2: #d42a1e;
+  --pop-3: #1a1a1a;
+  --pop-4: #1e50a2;
+}
+
+:root[data-theme="dark"][data-coloration="markiii"] {
+  --ground: #161616;
+  --card: #232323;
+  --panel: #2b2b2b;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --track: #303030;
+  --on-ink: #161616;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #454545;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #6a6a6a;
+}
+
+/* 32X */
+
+:root[data-coloration="thirtytwox"] {
+  --ground: #e6e6e6;
+  --card: #f6f6f6;
+  --panel: #d8d8d8;
+  --ink: #1a1a1a;
+  --ink-2: #4d4d4d;
+  --ink-3: #7e7e7e;
+  --line: #c9c9c9;
+  --line-2: #ababab;
+  --sidebar: #141414;
+  --sidebar-2: #2a2a2a;
+  --sidebar-text: #bdbdbd;
+  --track: #d4d4d4;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c2c2c2;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #9a9a9a;
+  --side-line: #333333;
+  --detail: #7a7a7a;
+  --pop-1: #f2c200;
+  --pop-2: #d21f2b;
+  --pop-3: #1754a6;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="thirtytwox"] {
+  --ground: #141414;
+  --card: #212121;
+  --panel: #2a2a2a;
+  --ink: #f0f0ee;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --line: #383838;
+  --line-2: #4c4c4c;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --track: #2f2f2f;
+  --on-ink: #141414;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #444444;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #686868;
+}
+
+/* Sega Nomad */
+
+:root[data-coloration="nomad"] {
+  --ground: #e9e9e9;
+  --card: #f7f7f7;
+  --panel: #d9d9d9;
+  --ink: #161616;
+  --ink-2: #4d4d4d;
+  --ink-3: #7e7e7e;
+  --line: #cbcbcb;
+  --line-2: #afafaf;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #262626;
+  --sidebar-text: #a8a8a8;
+  --track: #d4d4d4;
+  --on-ink: #ffffff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c6c6c6;
+  --side-ink: #ededed;
+  --side-strong: #ffffff;
+  --side-dim: #9a9a9a;
+  --side-line: #333333;
+  --detail: #6f6f6f;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #8a8a8a;
+  --pop-4: #c8c8c8;
+}
+
+:root[data-theme="dark"][data-coloration="nomad"] {
+  --ground: #141414;
+  --card: #222222;
+  --panel: #2a2a2a;
+  --ink: #f0f0f0;
+  --ink-2: #adadad;
+  --ink-3: #7e7e7e;
+  --line: #383838;
+  --line-2: #4c4c4c;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a3a3a3;
+  --track: #2f2f2f;
+  --on-ink: #141414;
+  --ink-hover: #d8d8d8;
+  --switch-off-bg: #444444;
+  --side-ink: #ededed;
+  --side-strong: #ffffff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #666666;
+}

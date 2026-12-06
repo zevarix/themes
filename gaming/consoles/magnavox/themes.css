@@ -1,0 +1,188 @@
+/* Zevarix Themes: Gaming / Consoles / Magnavox
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Magnavox Odyssey light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f7f4ec;
+  --detail: #8a6f4d;
+  --ground: #e9e4da;
+  --ink: #241a12;
+  --ink-2: #5c4f42;
+  --ink-3: #8a7d6d;
+  --ink-hover: #3a2c1e;
+  --line: #cfc5b2;
+  --line-2: #b0a38c;
+  --on-ink: #fff;
+  --panel: #ddd5c4;
+  --side-dim: #a89880;
+  --side-ink: #efe9dc;
+  --side-line: #4a3a2a;
+  --side-strong: #fff;
+  --sidebar: #2b1d12;
+  --sidebar-2: #3d2c1e;
+  --sidebar-text: #c9b8a3;
+  --switch-off-bg: #c9c0ac;
+  --track: #d8d0bf;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #6b4a2f;
+  --pop-2: #f2ede3;
+  --pop-3: #1a1a1a;
+  --pop-4: #8a5a33;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #221c16;
+  --detail: #6a5a44;
+  --ground: #171310;
+  --ink: #f0e9dc;
+  --ink-2: #b3a48e;
+  --ink-3: #857563;
+  --ink-hover: #d8ccb6;
+  --line: #3a3126;
+  --line-2: #4d4232;
+  --on-ink: #171310;
+  --panel: #2b241c;
+  --side-dim: #8a7a64;
+  --side-ink: #efe9dc;
+  --side-line: #2e2620;
+  --side-strong: #fff;
+  --sidebar: #0d0a07;
+  --sidebar-2: #1d1712;
+  --sidebar-text: #a89a83;
+  --switch-off-bg: #453a2c;
+  --track: #2f2820;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Magnavox Odyssey */
+
+:root[data-coloration="odyssey"] {
+  --card: #f7f4ec;
+  --detail: #8a6f4d;
+  --ground: #e9e4da;
+  --ink: #241a12;
+  --ink-2: #5c4f42;
+  --ink-3: #8a7d6d;
+  --ink-hover: #3a2c1e;
+  --line: #cfc5b2;
+  --line-2: #b0a38c;
+  --on-ink: #fff;
+  --panel: #ddd5c4;
+  --side-dim: #a89880;
+  --side-ink: #efe9dc;
+  --side-line: #4a3a2a;
+  --side-strong: #fff;
+  --sidebar: #2b1d12;
+  --sidebar-2: #3d2c1e;
+  --sidebar-text: #c9b8a3;
+  --switch-off-bg: #c9c0ac;
+  --track: #d8d0bf;
+  --pop-1: #6b4a2f;
+  --pop-2: #f2ede3;
+  --pop-3: #1a1a1a;
+  --pop-4: #8a5a33;
+}
+
+:root[data-theme="dark"][data-coloration="odyssey"] {
+  --card: #221c16;
+  --detail: #6a5a44;
+  --ground: #171310;
+  --ink: #f0e9dc;
+  --ink-2: #b3a48e;
+  --ink-3: #857563;
+  --ink-hover: #d8ccb6;
+  --line: #3a3126;
+  --line-2: #4d4232;
+  --on-ink: #171310;
+  --panel: #2b241c;
+  --side-dim: #8a7a64;
+  --side-ink: #efe9dc;
+  --side-line: #2e2620;
+  --side-strong: #fff;
+  --sidebar: #0d0a07;
+  --sidebar-2: #1d1712;
+  --sidebar-text: #a89a83;
+  --switch-off-bg: #453a2c;
+  --track: #2f2820;
+}
+
+/* Magnavox Odyssey² */
+
+:root[data-coloration="odyssey2"] {
+  --card: #f4f4f2;
+  --detail: #8a8a84;
+  --ground: #e2e2e0;
+  --ink: #1c1c1c;
+  --ink-2: #4e4e4e;
+  --ink-3: #7d7d7d;
+  --ink-hover: #333333;
+  --line: #c8c8c4;
+  --line-2: #ababab;
+  --on-ink: #fff;
+  --panel: #d2d2ce;
+  --side-dim: #9a9a9a;
+  --side-ink: #ececea;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #141414;
+  --sidebar-2: #282828;
+  --sidebar-text: #b8b8b8;
+  --switch-off-bg: #c6c6c2;
+  --track: #d4d4d0;
+  --pop-1: #c8c8c8;
+  --pop-2: #d42a1e;
+  --pop-3: #e85a1e;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="odyssey2"] {
+  --card: #222222;
+  --detail: #6a6a6a;
+  --ground: #151515;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #151515;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ececea;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+}

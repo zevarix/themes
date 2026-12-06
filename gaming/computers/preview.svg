@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="850" viewBox="0 0 948 850" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Computers — 14 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="704"/></clipPath></defs>
+<rect width="948" height="850" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Computers</text>
+<text x="28" y="73" font-size="14" fill="#546274">14 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-c64">
+<title>Commodore 64</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Commodore 64</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">c64</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e6dfd3" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, light ground: #e6dfd3</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f4efe6" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, light card: #f4efe6</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, light ink: #191919</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#9b8e7d" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, light detail: #9b8e7d</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#2e2118" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, light sidebar: #2e2118</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#1d1712" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, dark ground: #1d1712</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#2a221a" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, dark card: #2a221a</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6b5f4e" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, dark detail: #6b5f4e</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#120d09" stroke="#8995a3" stroke-opacity=".35"><title>Commodore 64, dark sidebar: #120d09</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#9b8e7d" stroke="#8995a3" stroke-opacity=".35"><title>Breadbox beige: #9b8e7d</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#4a3226" stroke="#8995a3" stroke-opacity=".35"><title>Chocolate brown keys: #4a3226</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#d97b29" stroke="#8995a3" stroke-opacity=".35"><title>Function orange: #d97b29</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#483aaa" stroke="#8995a3" stroke-opacity=".35"><title>Screen blue: #483aaa</title></rect>
+</g>
+<g id="palette-zxspectrum">
+<title>ZX Spectrum</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">ZX Spectrum</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">zxspectrum</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, light ground: #e8e8e8</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f5f5f5" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, light card: #f5f5f5</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, light ink: #191919</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#7d7d7d" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, light detail: #7d7d7d</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, light sidebar: #141414</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, dark ground: #101010</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1e1e1e" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, dark card: #1e1e1e</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, dark detail: #666666</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#050505" stroke="#8995a3" stroke-opacity=".35"><title>ZX Spectrum, dark sidebar: #050505</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#d70000" stroke="#8995a3" stroke-opacity=".35"><title>Stripe red: #d70000</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#d7d700" stroke="#8995a3" stroke-opacity=".35"><title>Stripe yellow: #d7d700</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#00d700" stroke="#8995a3" stroke-opacity=".35"><title>Stripe green: #00d700</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#0000d7" stroke="#8995a3" stroke-opacity=".35"><title>Stripe blue: #0000d7</title></rect>
+</g>
+<g id="palette-amiga">
+<title>Amiga 500</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Amiga 500</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">amiga</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e9e4d8" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, light ground: #e9e4d8</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f7f3ea" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, light card: #f7f3ea</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, light ink: #191919</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#b8b0a0" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, light detail: #b8b0a0</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#2b2b2b" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, light sidebar: #2b2b2b</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#1c1a17" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, dark ground: #1c1a17</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#2a2721" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, dark card: #2a2721</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#6e675a" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, dark detail: #6e675a</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#100e0c" stroke="#8995a3" stroke-opacity=".35"><title>Amiga 500, dark sidebar: #100e0c</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#d8d2c4" stroke="#8995a3" stroke-opacity=".35"><title>Case cream: #d8d2c4</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#e30613" stroke="#8995a3" stroke-opacity=".35"><title>Amiga red: #e30613</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#0057a8" stroke="#8995a3" stroke-opacity=".35"><title>Commodore blue: #0057a8</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Key grey: #8a8a8a</title></rect>
+</g>
+<g id="palette-msx">
+<title>MSX</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">MSX</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">msx</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e3e6e8" stroke="#8995a3" stroke-opacity=".35"><title>MSX, light ground: #e3e6e8</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f2f4f5" stroke="#8995a3" stroke-opacity=".35"><title>MSX, light card: #f2f4f5</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>MSX, light ink: #191919</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#8a97a3" stroke="#8995a3" stroke-opacity=".35"><title>MSX, light detail: #8a97a3</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#16181a" stroke="#8995a3" stroke-opacity=".35"><title>MSX, light sidebar: #16181a</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#141619" stroke="#8995a3" stroke-opacity=".35"><title>MSX, dark ground: #141619</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#1f2226" stroke="#8995a3" stroke-opacity=".35"><title>MSX, dark card: #1f2226</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>MSX, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#5f6a73" stroke="#8995a3" stroke-opacity=".35"><title>MSX, dark detail: #5f6a73</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#0a0b0d" stroke="#8995a3" stroke-opacity=".35"><title>MSX, dark sidebar: #0a0b0d</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Hit-Bit black: #1a1a1a</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#8fa8b8" stroke="#8995a3" stroke-opacity=".35"><title>Key blue-grey: #8fa8b8</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#d42a2a" stroke="#8995a3" stroke-opacity=".35"><title>STOP red: #d42a2a</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#2a5db0" stroke="#8995a3" stroke-opacity=".35"><title>MSX blue: #2a5db0</title></rect>
+</g>
+<g id="palette-atarist">
+<title>Atari ST</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari ST</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">atarist</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#e2e2dc" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, light ground: #e2e2dc</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#f2f2ee" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, light card: #f2f2ee</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, light ink: #191919</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#a8a8a0" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, light detail: #a8a8a0</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#2a2a2a" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, light sidebar: #2a2a2a</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, dark ground: #191919</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#262626" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, dark card: #262626</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, dark detail: #6a6a6a</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#0c0c0c" stroke="#8995a3" stroke-opacity=".35"><title>Atari ST, dark sidebar: #0c0c0c</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#c8c8c0" stroke="#8995a3" stroke-opacity=".35"><title>Case grey: #c8c8c0</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#1a4fa0" stroke="#8995a3" stroke-opacity=".35"><title>ATARI blue: #1a4fa0</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#e0301e" stroke="#8995a3" stroke-opacity=".35"><title>Fuji red: #e0301e</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#f0f0ea" stroke="#8995a3" stroke-opacity=".35"><title>Key white: #f0f0ea</title></rect>
+</g>
+<g id="palette-appleii">
+<title>Apple II</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Apple II</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">appleii</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#e9e5d2" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, light ground: #e9e5d2</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#f6f3e6" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, light card: #f6f3e6</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, light ink: #191919</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#b5ad8f" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, light detail: #b5ad8f</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#2e2a22" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, light sidebar: #2e2a22</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#1b1915" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, dark ground: #1b1915</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#28251f" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, dark card: #28251f</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#6e6752" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, dark detail: #6e6752</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#0f0d0a" stroke="#8995a3" stroke-opacity=".35"><title>Apple II, dark sidebar: #0f0d0a</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#61bb46" stroke="#8995a3" stroke-opacity=".35"><title>Rainbow green: #61bb46</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#fdb827" stroke="#8995a3" stroke-opacity=".35"><title>Rainbow yellow: #fdb827</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#f58220" stroke="#8995a3" stroke-opacity=".35"><title>Rainbow orange: #f58220</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#e03a3e" stroke="#8995a3" stroke-opacity=".35"><title>Rainbow red: #e03a3e</title></rect>
+</g>
+<g id="palette-bbcmicro">
+<title>BBC Micro</title>
+<line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">BBC Micro</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">bbcmicro</text>
+<rect x="270" y="432" width="28" height="28" rx="4" fill="#e8e2d2" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, light ground: #e8e2d2</title></rect>
+<rect x="304" y="432" width="28" height="28" rx="4" fill="#f6f2e8" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, light card: #f6f2e8</title></rect>
+<rect x="338" y="432" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, light ink: #191919</title></rect>
+<rect x="372" y="432" width="28" height="28" rx="4" fill="#a89a7c" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, light detail: #a89a7c</title></rect>
+<rect x="406" y="432" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, light sidebar: #1a1a1a</title></rect>
+<rect x="462" y="432" width="28" height="28" rx="4" fill="#171512" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, dark ground: #171512</title></rect>
+<rect x="496" y="432" width="28" height="28" rx="4" fill="#24211c" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, dark card: #24211c</title></rect>
+<rect x="530" y="432" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="432" width="28" height="28" rx="4" fill="#6b6350" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, dark detail: #6b6350</title></rect>
+<rect x="598" y="432" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>BBC Micro, dark sidebar: #080808</title></rect>
+<rect x="672" y="432" width="56" height="28" rx="4" fill="#e0d8c2" stroke="#8995a3" stroke-opacity=".35"><title>Case cream: #e0d8c2</title></rect>
+<rect x="734" y="432" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Keyboard black: #1a1a1a</title></rect>
+<rect x="796" y="432" width="56" height="28" rx="4" fill="#d8232a" stroke="#8995a3" stroke-opacity=".35"><title>Function red: #d8232a</title></rect>
+<rect x="858" y="432" width="56" height="28" rx="4" fill="#8a6d4b" stroke="#8995a3" stroke-opacity=".35"><title>Cursor brown: #8a6d4b</title></rect>
+</g>
+<g id="palette-vic20">
+<title>Commodore VIC-20</title>
+<line x1="28" y1="515" x2="920" y2="515" stroke="#e3e8ed"/>
+<text x="28" y="490" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Commodore VIC-20</text>
+<text x="28" y="506" font-size="11" fill="#637184" clip-path="url(#label-clip)">vic20</text>
+<rect x="270" y="478" width="28" height="28" rx="4" fill="#e9e2cf" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, light ground: #e9e2cf</title></rect>
+<rect x="304" y="478" width="28" height="28" rx="4" fill="#f6f1e2" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, light card: #f6f1e2</title></rect>
+<rect x="338" y="478" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, light ink: #191919</title></rect>
+<rect x="372" y="478" width="28" height="28" rx="4" fill="#b3a284" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, light detail: #b3a284</title></rect>
+<rect x="406" y="478" width="28" height="28" rx="4" fill="#33261a" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, light sidebar: #33261a</title></rect>
+<rect x="462" y="478" width="28" height="28" rx="4" fill="#1c1712" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, dark ground: #1c1712</title></rect>
+<rect x="496" y="478" width="28" height="28" rx="4" fill="#292119" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, dark card: #292119</title></rect>
+<rect x="530" y="478" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="478" width="28" height="28" rx="4" fill="#6e604a" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, dark detail: #6e604a</title></rect>
+<rect x="598" y="478" width="28" height="28" rx="4" fill="#100c08" stroke="#8995a3" stroke-opacity=".35"><title>Commodore VIC-20, dark sidebar: #100c08</title></rect>
+<rect x="672" y="478" width="56" height="28" rx="4" fill="#ddd2b8" stroke="#8995a3" stroke-opacity=".35"><title>Case cream: #ddd2b8</title></rect>
+<rect x="734" y="478" width="56" height="28" rx="4" fill="#6b4a2f" stroke="#8995a3" stroke-opacity=".35"><title>Key brown: #6b4a2f</title></rect>
+<rect x="796" y="478" width="56" height="28" rx="4" fill="#e07b28" stroke="#8995a3" stroke-opacity=".35"><title>Function orange: #e07b28</title></rect>
+<rect x="858" y="478" width="56" height="28" rx="4" fill="#2a5db0" stroke="#8995a3" stroke-opacity=".35"><title>Badge blue: #2a5db0</title></rect>
+</g>
+<g id="palette-atari8bit">
+<title>Atari 8-bit</title>
+<line x1="28" y1="561" x2="920" y2="561" stroke="#e3e8ed"/>
+<text x="28" y="536" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 8-bit</text>
+<text x="28" y="552" font-size="11" fill="#637184" clip-path="url(#label-clip)">atari8bit</text>
+<rect x="270" y="524" width="28" height="28" rx="4" fill="#e6ddcb" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, light ground: #e6ddcb</title></rect>
+<rect x="304" y="524" width="28" height="28" rx="4" fill="#f4eee0" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, light card: #f4eee0</title></rect>
+<rect x="338" y="524" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, light ink: #191919</title></rect>
+<rect x="372" y="524" width="28" height="28" rx="4" fill="#a08a68" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, light detail: #a08a68</title></rect>
+<rect x="406" y="524" width="28" height="28" rx="4" fill="#2e2118" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, light sidebar: #2e2118</title></rect>
+<rect x="462" y="524" width="28" height="28" rx="4" fill="#1d1712" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, dark ground: #1d1712</title></rect>
+<rect x="496" y="524" width="28" height="28" rx="4" fill="#2a221a" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, dark card: #2a221a</title></rect>
+<rect x="530" y="524" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="524" width="28" height="28" rx="4" fill="#6b5f4e" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, dark detail: #6b5f4e</title></rect>
+<rect x="598" y="524" width="28" height="28" rx="4" fill="#100c08" stroke="#8995a3" stroke-opacity=".35"><title>Atari 8-bit, dark sidebar: #100c08</title></rect>
+<rect x="672" y="524" width="56" height="28" rx="4" fill="#dccfb2" stroke="#8995a3" stroke-opacity=".35"><title>Case cream: #dccfb2</title></rect>
+<rect x="734" y="524" width="56" height="28" rx="4" fill="#5a3d24" stroke="#8995a3" stroke-opacity=".35"><title>Brown keys: #5a3d24</title></rect>
+<rect x="796" y="524" width="56" height="28" rx="4" fill="#e8a020" stroke="#8995a3" stroke-opacity=".35"><title>Function yellow-orange: #e8a020</title></rect>
+<rect x="858" y="524" width="56" height="28" rx="4" fill="#e0301e" stroke="#8995a3" stroke-opacity=".35"><title>Atari red: #e0301e</title></rect>
+</g>
+<g id="palette-amstradcpc">
+<title>Amstrad CPC</title>
+<line x1="28" y1="607" x2="920" y2="607" stroke="#e3e8ed"/>
+<text x="28" y="582" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Amstrad CPC</text>
+<text x="28" y="598" font-size="11" fill="#637184" clip-path="url(#label-clip)">amstradcpc</text>
+<rect x="270" y="570" width="28" height="28" rx="4" fill="#e4e4e4" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, light ground: #e4e4e4</title></rect>
+<rect x="304" y="570" width="28" height="28" rx="4" fill="#f2f2f2" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, light card: #f2f2f2</title></rect>
+<rect x="338" y="570" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, light ink: #191919</title></rect>
+<rect x="372" y="570" width="28" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, light detail: #8a8a8a</title></rect>
+<rect x="406" y="570" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, light sidebar: #141414</title></rect>
+<rect x="462" y="570" width="28" height="28" rx="4" fill="#121212" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, dark ground: #121212</title></rect>
+<rect x="496" y="570" width="28" height="28" rx="4" fill="#1f1f1f" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, dark card: #1f1f1f</title></rect>
+<rect x="530" y="570" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="570" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, dark detail: #666666</title></rect>
+<rect x="598" y="570" width="28" height="28" rx="4" fill="#050505" stroke="#8995a3" stroke-opacity=".35"><title>Amstrad CPC, dark sidebar: #050505</title></rect>
+<rect x="672" y="570" width="56" height="28" rx="4" fill="#d8232a" stroke="#8995a3" stroke-opacity=".35"><title>ESC red: #d8232a</title></rect>
+<rect x="734" y="570" width="56" height="28" rx="4" fill="#2a9d3a" stroke="#8995a3" stroke-opacity=".35"><title>Control green: #2a9d3a</title></rect>
+<rect x="796" y="570" width="56" height="28" rx="4" fill="#2a5db0" stroke="#8995a3" stroke-opacity=".35"><title>ENTER blue: #2a5db0</title></rect>
+<rect x="858" y="570" width="56" height="28" rx="4" fill="#f2d200" stroke="#8995a3" stroke-opacity=".35"><title>Boot yellow: #f2d200</title></rect>
+</g>
+<g id="palette-x68000">
+<title>Sharp X68000</title>
+<line x1="28" y1="653" x2="920" y2="653" stroke="#e3e8ed"/>
+<text x="28" y="628" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sharp X68000</text>
+<text x="28" y="644" font-size="11" fill="#637184" clip-path="url(#label-clip)">x68000</text>
+<rect x="270" y="616" width="28" height="28" rx="4" fill="#dcdcdc" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, light ground: #dcdcdc</title></rect>
+<rect x="304" y="616" width="28" height="28" rx="4" fill="#ececec" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, light card: #ececec</title></rect>
+<rect x="338" y="616" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, light ink: #191919</title></rect>
+<rect x="372" y="616" width="28" height="28" rx="4" fill="#8f8f8f" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, light detail: #8f8f8f</title></rect>
+<rect x="406" y="616" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, light sidebar: #1a1a1a</title></rect>
+<rect x="462" y="616" width="28" height="28" rx="4" fill="#121212" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, dark ground: #121212</title></rect>
+<rect x="496" y="616" width="28" height="28" rx="4" fill="#1f1f1f" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, dark card: #1f1f1f</title></rect>
+<rect x="530" y="616" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="616" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, dark detail: #666666</title></rect>
+<rect x="598" y="616" width="28" height="28" rx="4" fill="#060606" stroke="#8995a3" stroke-opacity=".35"><title>Sharp X68000, dark sidebar: #060606</title></rect>
+<rect x="672" y="616" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Tower black: #1a1a1a</title></rect>
+<rect x="734" y="616" width="56" height="28" rx="4" fill="#9a9a9a" stroke="#8995a3" stroke-opacity=".35"><title>Ash grey: #9a9a9a</title></rect>
+<rect x="796" y="616" width="56" height="28" rx="4" fill="#d8232a" stroke="#8995a3" stroke-opacity=".35"><title>Logo red: #d8232a</title></rect>
+<rect x="858" y="616" width="56" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Drive grey: #6a6a6a</title></rect>
+</g>
+<g id="palette-fmtowns">
+<title>Fujitsu FM Towns</title>
+<line x1="28" y1="699" x2="920" y2="699" stroke="#e3e8ed"/>
+<text x="28" y="674" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Fujitsu FM Towns</text>
+<text x="28" y="690" font-size="11" fill="#637184" clip-path="url(#label-clip)">fmtowns</text>
+<rect x="270" y="662" width="28" height="28" rx="4" fill="#dcdcdc" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, light ground: #dcdcdc</title></rect>
+<rect x="304" y="662" width="28" height="28" rx="4" fill="#eeeeee" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, light card: #eeeeee</title></rect>
+<rect x="338" y="662" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, light ink: #191919</title></rect>
+<rect x="372" y="662" width="28" height="28" rx="4" fill="#8f8f8f" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, light detail: #8f8f8f</title></rect>
+<rect x="406" y="662" width="28" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, light sidebar: #232323</title></rect>
+<rect x="462" y="662" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, dark ground: #141414</title></rect>
+<rect x="496" y="662" width="28" height="28" rx="4" fill="#202020" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, dark card: #202020</title></rect>
+<rect x="530" y="662" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="662" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, dark detail: #666666</title></rect>
+<rect x="598" y="662" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu FM Towns, dark sidebar: #080808</title></rect>
+<rect x="672" y="662" width="56" height="28" rx="4" fill="#b8b8b8" stroke="#8995a3" stroke-opacity=".35"><title>Case grey: #b8b8b8</title></rect>
+<rect x="734" y="662" width="56" height="28" rx="4" fill="#2a9d4a" stroke="#8995a3" stroke-opacity=".35"><title>CD green: #2a9d4a</title></rect>
+<rect x="796" y="662" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Fujitsu red: #e60012</title></rect>
+<rect x="858" y="662" width="56" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Drive silver: #8a8a8a</title></rect>
+</g>
+<g id="palette-pc98">
+<title>NEC PC-98</title>
+<line x1="28" y1="745" x2="920" y2="745" stroke="#e3e8ed"/>
+<text x="28" y="720" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">NEC PC-98</text>
+<text x="28" y="736" font-size="11" fill="#637184" clip-path="url(#label-clip)">pc98</text>
+<rect x="270" y="708" width="28" height="28" rx="4" fill="#e6e2d8" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, light ground: #e6e2d8</title></rect>
+<rect x="304" y="708" width="28" height="28" rx="4" fill="#f4f1e8" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, light card: #f4f1e8</title></rect>
+<rect x="338" y="708" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, light ink: #191919</title></rect>
+<rect x="372" y="708" width="28" height="28" rx="4" fill="#a8a294" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, light detail: #a8a294</title></rect>
+<rect x="406" y="708" width="28" height="28" rx="4" fill="#2e2a24" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, light sidebar: #2e2a24</title></rect>
+<rect x="462" y="708" width="28" height="28" rx="4" fill="#1a1815" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, dark ground: #1a1815</title></rect>
+<rect x="496" y="708" width="28" height="28" rx="4" fill="#27241f" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, dark card: #27241f</title></rect>
+<rect x="530" y="708" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="708" width="28" height="28" rx="4" fill="#6d675a" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, dark detail: #6d675a</title></rect>
+<rect x="598" y="708" width="28" height="28" rx="4" fill="#0e0c0a" stroke="#8995a3" stroke-opacity=".35"><title>NEC PC-98, dark sidebar: #0e0c0a</title></rect>
+<rect x="672" y="708" width="56" height="28" rx="4" fill="#d8d2c0" stroke="#8995a3" stroke-opacity=".35"><title>Case beige: #d8d2c0</title></rect>
+<rect x="734" y="708" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>NEC red: #e60012</title></rect>
+<rect x="796" y="708" width="56" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Key grey: #8a8a8a</title></rect>
+<rect x="858" y="708" width="56" height="28" rx="4" fill="#4a4a4a" stroke="#8995a3" stroke-opacity=".35"><title>Dark grey: #4a4a4a</title></rect>
+</g>
+<g id="palette-electron">
+<title>Acorn Electron</title>
+<line x1="28" y1="791" x2="920" y2="791" stroke="#e3e8ed"/>
+<text x="28" y="766" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Acorn Electron</text>
+<text x="28" y="782" font-size="11" fill="#637184" clip-path="url(#label-clip)">electron</text>
+<rect x="270" y="754" width="28" height="28" rx="4" fill="#e9e4d4" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, light ground: #e9e4d4</title></rect>
+<rect x="304" y="754" width="28" height="28" rx="4" fill="#f6f2e6" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, light card: #f6f2e6</title></rect>
+<rect x="338" y="754" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, light ink: #191919</title></rect>
+<rect x="372" y="754" width="28" height="28" rx="4" fill="#a8a184" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, light detail: #a8a184</title></rect>
+<rect x="406" y="754" width="28" height="28" rx="4" fill="#1e3a24" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, light sidebar: #1e3a24</title></rect>
+<rect x="462" y="754" width="28" height="28" rx="4" fill="#1a1913" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, dark ground: #1a1913</title></rect>
+<rect x="496" y="754" width="28" height="28" rx="4" fill="#27251c" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, dark card: #27251c</title></rect>
+<rect x="530" y="754" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="754" width="28" height="28" rx="4" fill="#6e6852" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, dark detail: #6e6852</title></rect>
+<rect x="598" y="754" width="28" height="28" rx="4" fill="#0d120e" stroke="#8995a3" stroke-opacity=".35"><title>Acorn Electron, dark sidebar: #0d120e</title></rect>
+<rect x="672" y="754" width="56" height="28" rx="4" fill="#e0d8c2" stroke="#8995a3" stroke-opacity=".35"><title>Case cream: #e0d8c2</title></rect>
+<rect x="734" y="754" width="56" height="28" rx="4" fill="#1e4d2b" stroke="#8995a3" stroke-opacity=".35"><title>Panel green: #1e4d2b</title></rect>
+<rect x="796" y="754" width="56" height="28" rx="4" fill="#4a9d3a" stroke="#8995a3" stroke-opacity=".35"><title>Acorn green: #4a9d3a</title></rect>
+<rect x="858" y="754" width="56" height="28" rx="4" fill="#f0ead8" stroke="#8995a3" stroke-opacity=".35"><title>Key cream: #f0ead8</title></rect>
+</g>
+<text x="28" y="827" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

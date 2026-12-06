@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="344" viewBox="0 0 948 344" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Commodore — 3 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="198"/></clipPath></defs>
+<rect width="948" height="344" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Commodore</text>
+<text x="28" y="73" font-size="14" fill="#546274">3 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-maxmachine">
+<title>Commodore MAX Machine</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Commodore MAX Machine</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">maxmachine</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e3e3e1" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, light ground: #e3e3e1</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f5f5f3" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, light card: #f5f5f3</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1d1d1d" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, light ink: #1d1d1d</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a8a86" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, light detail: #8a8a86</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, light sidebar: #161616</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#151515" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, dark ground: #151515</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#222222" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, dark card: #222222</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, dark detail: #6a6a6a</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Commodore MAX Machine, dark sidebar: #080808</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#c8c8c8" stroke="#8995a3" stroke-opacity=".35"><title>Case silver: #c8c8c8</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#d42a1e" stroke="#8995a3" stroke-opacity=".35"><title>Key outline red: #d42a1e</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#d8cbaa" stroke="#8995a3" stroke-opacity=".35"><title>Joystick beige: #d8cbaa</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#2a4ad4" stroke="#8995a3" stroke-opacity=".35"><title>Box blue: #2a4ad4</title></rect>
+</g>
+<g id="palette-c64gs">
+<title>C64 Games System</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">C64 Games System</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">c64gs</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#ddd5c2" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, light ground: #ddd5c2</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#efe9d6" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, light card: #efe9d6</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#1f1d18" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, light ink: #1f1d18</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#7a7057" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, light detail: #7a7057</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, light sidebar: #1a1a1a</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#171713" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, dark ground: #171713</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#24231e" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, dark card: #24231e</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#efe9d6" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, dark ink: #efe9d6</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a6350" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, dark detail: #6a6350</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#0a0a0a" stroke="#8995a3" stroke-opacity=".35"><title>C64 Games System, dark sidebar: #0a0a0a</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Front-panel black: #111111</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#e8721c" stroke="#8995a3" stroke-opacity=".35"><title>Label orange: #e8721c</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#2f9e5f" stroke="#8995a3" stroke-opacity=".35"><title>Reticle green: #2f9e5f</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#d8cdb0" stroke="#8995a3" stroke-opacity=".35"><title>Shell beige: #d8cdb0</title></rect>
+</g>
+<g id="palette-cd32">
+<title>CD32</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">CD32</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">cd32</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e7e5e2" stroke="#8995a3" stroke-opacity=".35"><title>CD32, light ground: #e7e5e2</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f7f5f3" stroke="#8995a3" stroke-opacity=".35"><title>CD32, light card: #f7f5f3</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#1a1918" stroke="#8995a3" stroke-opacity=".35"><title>CD32, light ink: #1a1918</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#8a847e" stroke="#8995a3" stroke-opacity=".35"><title>CD32, light detail: #8a847e</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#161513" stroke="#8995a3" stroke-opacity=".35"><title>CD32, light sidebar: #161513</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#141312" stroke="#8995a3" stroke-opacity=".35"><title>CD32, dark ground: #141312</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#211f1e" stroke="#8995a3" stroke-opacity=".35"><title>CD32, dark card: #211f1e</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#f0edea" stroke="#8995a3" stroke-opacity=".35"><title>CD32, dark ink: #f0edea</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#69635d" stroke="#8995a3" stroke-opacity=".35"><title>CD32, dark detail: #69635d</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#080707" stroke="#8995a3" stroke-opacity=".35"><title>CD32, dark sidebar: #080707</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#d21f2b" stroke="#8995a3" stroke-opacity=".35"><title>Face button red: #d21f2b</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#2a5fb8" stroke="#8995a3" stroke-opacity=".35"><title>Face button blue: #2a5fb8</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#f2c200" stroke="#8995a3" stroke-opacity=".35"><title>Face button yellow: #f2c200</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#2fae5f" stroke="#8995a3" stroke-opacity=".35"><title>Face button green: #2fae5f</title></rect>
+</g>
+<text x="28" y="321" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

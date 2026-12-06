@@ -1,0 +1,311 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-microsoft-colorations",
+  "description": "Colorations inspired by Microsoft gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "boxy",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "boxy",
+      "label": "Xbox",
+      "inspiration": "Xbox",
+      "source": "The original Xbox: the green of its jewel logo and power light, in two shades, on the black console.",
+      "light": {
+        "ground": "#e9f2e2",
+        "card": "#f8fbf4",
+        "panel": "#d7e8c9",
+        "ink": "#14230f",
+        "ink-2": "#4a5f3d",
+        "ink-3": "#7d9370",
+        "line": "#c9dfb6",
+        "line-2": "#a5c48b",
+        "sidebar": "#0d1206",
+        "sidebar-2": "#1d2a10",
+        "sidebar-text": "#bcd3a4",
+        "track": "#d8e8c8",
+        "on-ink": "#fff",
+        "ink-hover": "#2c421c",
+        "switch-off-bg": "#bfd8a8",
+        "side-ink": "#ecf5e0",
+        "side-strong": "#fff",
+        "side-dim": "#97b37c",
+        "side-line": "#2c421c",
+        "detail": "#3f6216"
+      },
+      "dark": {
+        "ground": "#0c1208",
+        "card": "#16200f",
+        "panel": "#1e2c14",
+        "ink": "#ecf5e2",
+        "ink-2": "#b3c69e",
+        "ink-3": "#82996e",
+        "line": "#2c421c",
+        "line-2": "#40602a",
+        "sidebar": "#040603",
+        "sidebar-2": "#0f1708",
+        "sidebar-text": "#a5bd8a",
+        "track": "#243417",
+        "on-ink": "#0c1208",
+        "ink-hover": "#d9ecc6",
+        "switch-off-bg": "#40602a",
+        "side-ink": "#ecf5e0",
+        "side-strong": "#fff",
+        "side-dim": "#87a06c",
+        "side-line": "#243417",
+        "detail": "#5c8a24"
+      },
+      "pop": [
+        {
+          "label": "Jewel green",
+          "hex": "#52b043"
+        },
+        {
+          "label": "Power green",
+          "hex": "#107c10"
+        },
+        {
+          "label": "Console black",
+          "hex": "#111111"
+        },
+        {
+          "label": "Trim silver",
+          "hex": "#c0c4c8"
+        }
+      ]
+    },
+    {
+      "id": "threesixty",
+      "label": "Xbox 360",
+      "inspiration": "Xbox 360",
+      "source": "Xbox 360: the green of its ring of light and logo, the pale green of the ring's glow, and the console's silver tray. (The ring's red means a hardware fault, so it is not used here.)",
+      "light": {
+        "ground": "#edf3e4",
+        "card": "#fdfffa",
+        "panel": "#dfe9cf",
+        "ink": "#1c2614",
+        "ink-2": "#55643f",
+        "ink-3": "#85936e",
+        "line": "#d2dfbc",
+        "line-2": "#b3c794",
+        "sidebar": "#f4f7ee",
+        "sidebar-2": "#e1ebd1",
+        "sidebar-text": "#5a6e48",
+        "track": "#e0eacc",
+        "on-ink": "#fff",
+        "ink-hover": "#37451f",
+        "switch-off-bg": "#ccd9b4",
+        "side-ink": "#22300f",
+        "side-strong": "#141f08",
+        "side-dim": "#71855c",
+        "side-line": "#d3dfc2",
+        "detail": "#a4bc7d"
+      },
+      "dark": {
+        "ground": "#0f120b",
+        "card": "#1a2013",
+        "panel": "#232b1a",
+        "ink": "#eff5e4",
+        "ink-2": "#bccba6",
+        "ink-3": "#8a9c74",
+        "line": "#32401f",
+        "line-2": "#485c2c",
+        "sidebar": "#060805",
+        "sidebar-2": "#131a0c",
+        "sidebar-text": "#a9bd90",
+        "track": "#28331a",
+        "on-ink": "#0f120b",
+        "ink-hover": "#ddecc4",
+        "switch-off-bg": "#485c2c",
+        "side-ink": "#eff5e4",
+        "side-strong": "#fff",
+        "side-dim": "#8a9c74",
+        "side-line": "#28331a",
+        "detail": "#6a8c35"
+      },
+      "pop": [
+        {
+          "label": "Ring green",
+          "hex": "#52b043"
+        },
+        {
+          "label": "Ring glow green",
+          "hex": "#9bf00b"
+        },
+        {
+          "label": "Tray silver",
+          "hex": "#c0c4c8"
+        },
+        {
+          "label": "Accent black",
+          "hex": "#111111"
+        }
+      ]
+    },
+    {
+      "dark": {
+        "card": "#222222",
+        "detail": "#5a5a5a",
+        "ground": "#141414",
+        "ink": "#f0f0ee",
+        "ink-2": "#ababab",
+        "ink-3": "#7d7d7d",
+        "ink-hover": "#d8d8d2",
+        "line": "#383838",
+        "line-2": "#4c4c4c",
+        "on-ink": "#141414",
+        "panel": "#2a2a2a",
+        "side-dim": "#888888",
+        "side-ink": "#ececec",
+        "side-line": "#2e2e2e",
+        "side-strong": "#fff",
+        "sidebar": "#080808",
+        "sidebar-2": "#1c1c1c",
+        "sidebar-text": "#a0a0a0",
+        "switch-off-bg": "#444444",
+        "track": "#2e2e2e"
+      },
+      "id": "xboxone",
+      "inspiration": "Xbox One",
+      "label": "Xbox One",
+      "light": {
+        "card": "#f5f5f5",
+        "detail": "#6e6e6e",
+        "ground": "#e6e6e6",
+        "ink": "#101010",
+        "ink-2": "#4a4a4a",
+        "ink-3": "#7a7a7a",
+        "ink-hover": "#333333",
+        "line": "#c9c9c9",
+        "line-2": "#aeaeae",
+        "on-ink": "#fff",
+        "panel": "#dcdcdc",
+        "side-dim": "#9a9a9a",
+        "side-ink": "#ececec",
+        "side-line": "#333333",
+        "side-strong": "#fff",
+        "sidebar": "#101010",
+        "sidebar-2": "#262626",
+        "sidebar-text": "#b5b5b5",
+        "switch-off-bg": "#c6c6c6",
+        "track": "#d4d4d4"
+      },
+      "pop": [
+        {
+          "hex": "#107c10",
+          "label": "Xbox green"
+        },
+        {
+          "hex": "#8dc63f",
+          "label": "A-button green"
+        },
+        {
+          "hex": "#ed1c24",
+          "label": "B-button red"
+        },
+        {
+          "hex": "#00aeef",
+          "label": "X-button blue"
+        }
+      ],
+      "source": "The black Xbox One console and controller, Xbox Green #107C10 from Microsoft's brand guidelines (confirmed by the 2019 brand book), the slate-grey console trim, and the controller's coloured ABXY buttons."
+    },
+    {
+      "dark": {
+        "card": "#202020",
+        "detail": "#5c5c5c",
+        "ground": "#121212",
+        "ink": "#f1f1ef",
+        "ink-2": "#acacac",
+        "ink-3": "#7e7e7e",
+        "ink-hover": "#d9d9d3",
+        "line": "#363636",
+        "line-2": "#4a4a4a",
+        "on-ink": "#121212",
+        "panel": "#282828",
+        "side-dim": "#898989",
+        "side-ink": "#ededed",
+        "side-line": "#2d2d2d",
+        "side-strong": "#fff",
+        "sidebar": "#050505",
+        "sidebar-2": "#1a1a1a",
+        "sidebar-text": "#a1a1a1",
+        "switch-off-bg": "#434343",
+        "track": "#2d2d2d"
+      },
+      "id": "xboxseries",
+      "inspiration": "Xbox Series X and Series S",
+      "label": "Xbox Series X|S",
+      "light": {
+        "card": "#f7f7f7",
+        "detail": "#8a8a8a",
+        "ground": "#ececec",
+        "ink": "#101010",
+        "ink-2": "#4b4b4b",
+        "ink-3": "#7b7b7b",
+        "ink-hover": "#333333",
+        "line": "#cacaca",
+        "line-2": "#afafaf",
+        "on-ink": "#fff",
+        "panel": "#dedede",
+        "side-dim": "#9b9b9b",
+        "side-ink": "#ededed",
+        "side-line": "#333333",
+        "side-strong": "#fff",
+        "sidebar": "#0f0f0f",
+        "sidebar-2": "#252525",
+        "sidebar-text": "#b6b6b6",
+        "switch-off-bg": "#c7c7c7",
+        "track": "#d5d5d5"
+      },
+      "pop": [
+        {
+          "hex": "#107c10",
+          "label": "Xbox green"
+        },
+        {
+          "hex": "#0f0f0f",
+          "label": "Series X black"
+        },
+        {
+          "hex": "#f5f5f5",
+          "label": "Series S white"
+        },
+        {
+          "hex": "#9bf00b",
+          "label": "Game Pass lime"
+        }
+      ],
+      "source": "The black Series X tower and the white Series S, Xbox Green #107C10 from Microsoft's brand guidelines, and the bright lime stripe used on Game Pass and achievement branding."
+    }
+  ]
+}

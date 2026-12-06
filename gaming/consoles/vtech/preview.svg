@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / VTech — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / VTech</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-creativision">
+<title>VTech CreatiVision</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">VTech CreatiVision</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">creativision</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e4e4e2" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, light ground: #e4e4e2</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f5f5f3" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, light card: #f5f5f3</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1c1c1c" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, light ink: #1c1c1c</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a8a86" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, light detail: #8a8a86</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#121212" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, light sidebar: #121212</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#131313" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, dark ground: #131313</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#202020" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, dark card: #202020</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#686868" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, dark detail: #686868</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#070707" stroke="#8995a3" stroke-opacity=".35"><title>VTech CreatiVision, dark sidebar: #070707</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #141414</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>Keypad grey: #8a8a84</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#d42a1e" stroke="#8995a3" stroke-opacity=".35"><title>Fire red: #d42a1e</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#2a5ad4" stroke="#8995a3" stroke-opacity=".35"><title>Palette blue: #2a5ad4</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Amstrad
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* GX4000 light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f8f8f6;
+  --detail: #8f8f8a;
+  --ground: #e9e9e7;
+  --ink: #1c1c1c;
+  --ink-2: #4f4f4f;
+  --ink-3: #80807c;
+  --ink-hover: #333333;
+  --line: #cfcfc9;
+  --line-2: #b0b0a8;
+  --on-ink: #fff;
+  --panel: #dcdcd8;
+  --side-dim: #9a9a9a;
+  --side-ink: #ededed;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #2b2b2b;
+  --sidebar-2: #454545;
+  --sidebar-text: #c2c2c2;
+  --switch-off-bg: #c6c6c0;
+  --track: #d8d8d2;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #d21f26;
+  --pop-2: #e78ba3;
+  --pop-3: #f2c200;
+  --pop-4: #d9d9d4;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #262626;
+  --detail: #6e6e6a;
+  --ground: #191919;
+  --ink: #f0f0ee;
+  --ink-2: #b0b0ac;
+  --ink-3: #7f7f7a;
+  --ink-hover: #dcdcd8;
+  --line: #3c3c3c;
+  --line-2: #4f4f4f;
+  --on-ink: #191919;
+  --panel: #2e2e2e;
+  --side-dim: #8c8c8c;
+  --side-ink: #ededed;
+  --side-line: #303030;
+  --side-strong: #fff;
+  --sidebar: #0c0c0c;
+  --sidebar-2: #202020;
+  --sidebar-text: #a6a6a6;
+  --switch-off-bg: #464646;
+  --track: #323232;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* GX4000 */
+
+:root[data-coloration="gx4000"] {
+  --card: #f8f8f6;
+  --detail: #8f8f8a;
+  --ground: #e9e9e7;
+  --ink: #1c1c1c;
+  --ink-2: #4f4f4f;
+  --ink-3: #80807c;
+  --ink-hover: #333333;
+  --line: #cfcfc9;
+  --line-2: #b0b0a8;
+  --on-ink: #fff;
+  --panel: #dcdcd8;
+  --side-dim: #9a9a9a;
+  --side-ink: #ededed;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #2b2b2b;
+  --sidebar-2: #454545;
+  --sidebar-text: #c2c2c2;
+  --switch-off-bg: #c6c6c0;
+  --track: #d8d8d2;
+  --pop-1: #d21f26;
+  --pop-2: #e78ba3;
+  --pop-3: #f2c200;
+  --pop-4: #d9d9d4;
+}
+
+:root[data-theme="dark"][data-coloration="gx4000"] {
+  --card: #262626;
+  --detail: #6e6e6a;
+  --ground: #191919;
+  --ink: #f0f0ee;
+  --ink-2: #b0b0ac;
+  --ink-3: #7f7f7a;
+  --ink-hover: #dcdcd8;
+  --line: #3c3c3c;
+  --line-2: #4f4f4f;
+  --on-ink: #191919;
+  --panel: #2e2e2e;
+  --side-dim: #8c8c8c;
+  --side-ink: #ededed;
+  --side-line: #303030;
+  --side-strong: #fff;
+  --sidebar: #0c0c0c;
+  --sidebar-2: #202020;
+  --sidebar-text: #a6a6a6;
+  --switch-off-bg: #464646;
+  --track: #323232;
+}

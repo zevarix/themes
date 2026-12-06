@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-rca-colorations",
+  "description": "Colorations inspired by RCA gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "studio2",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#231e14",
+        "detail": "#8a6f35",
+        "ground": "#17140e",
+        "ink": "#f0e9d6",
+        "ink-2": "#b3a684",
+        "ink-3": "#857a5c",
+        "ink-hover": "#d9cdae",
+        "line": "#3a3120",
+        "line-2": "#4d412a",
+        "on-ink": "#17140e",
+        "panel": "#2c2518",
+        "side-dim": "#8a7a56",
+        "side-ink": "#efe8d4",
+        "side-line": "#2e2518",
+        "side-strong": "#fff",
+        "sidebar": "#0d0a06",
+        "sidebar-2": "#1d1810",
+        "sidebar-text": "#a89a76",
+        "switch-off-bg": "#453a26",
+        "track": "#2f2820"
+      },
+      "id": "studio2",
+      "inspiration": "RCA Studio II (1977)",
+      "label": "RCA Studio II",
+      "light": {
+        "card": "#f5f1e6",
+        "detail": "#9a7b3f",
+        "ground": "#e6ddcb",
+        "ink": "#2a2418",
+        "ink-2": "#5d5340",
+        "ink-3": "#8a7d62",
+        "ink-hover": "#41351f",
+        "line": "#c9bda0",
+        "line-2": "#ab9c7c",
+        "on-ink": "#fff",
+        "panel": "#d6ccb2",
+        "side-dim": "#a08e6a",
+        "side-ink": "#efe8d4",
+        "side-line": "#4d3f28",
+        "side-strong": "#fff",
+        "sidebar": "#33291a",
+        "sidebar-2": "#453a26",
+        "sidebar-text": "#c8b996",
+        "switch-off-bg": "#c2b893",
+        "track": "#d5cdb4"
+      },
+      "pop": [
+        {
+          "hex": "#d8cbaa",
+          "label": "Shell beige"
+        },
+        {
+          "hex": "#b08d3e",
+          "label": "Gold trim"
+        },
+        {
+          "hex": "#b8b8b8",
+          "label": "Silver trim"
+        },
+        {
+          "hex": "#c8321e",
+          "label": "Power red"
+        }
+      ],
+      "source": "The Studio II: a beige and tan plastic shell with gold and silver trim, two built-in ten-button keypads, and a red power light above the clear button."
+    }
+  ]
+}

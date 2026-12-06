@@ -1,0 +1,448 @@
+/* Zevarix Themes: Gaming / Consoles / Atari
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Atari 2600 light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #efe6da;
+  --card: #faf5ec;
+  --panel: #e2d2ba;
+  --ink: #2b1c10;
+  --ink-2: #6d5138;
+  --ink-3: #9a7c5c;
+  --line: #d8c6a9;
+  --line-2: #bfa37e;
+  --sidebar: #241407;
+  --sidebar-2: #3a2412;
+  --sidebar-text: #d3bda3;
+  --track: #e4d6c2;
+  --on-ink: #fff;
+  --ink-hover: #453019;
+  --switch-off-bg: #d0bd9c;
+  --side-ink: #f3e7d3;
+  --side-strong: #fff;
+  --side-dim: #b39a78;
+  --side-line: #4d3418;
+  --detail: #8a6a42;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #e76f00;
+  --pop-2: #ffb700;
+  --pop-3: #7b3f00;
+  --pop-4: #c1272d;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #191009;
+  --card: #261a10;
+  --panel: #312216;
+  --ink: #f3e8d8;
+  --ink-2: #cbb191;
+  --ink-3: #9a7c5c;
+  --line: #42301c;
+  --line-2: #5d452a;
+  --sidebar: #0e0703;
+  --sidebar-2: #1f130a;
+  --sidebar-text: #c2a87f;
+  --track: #332619;
+  --on-ink: #191009;
+  --ink-hover: #e8d9bf;
+  --switch-off-bg: #5d452a;
+  --side-ink: #f3e7d3;
+  --side-strong: #fff;
+  --side-dim: #a68a5f;
+  --side-line: #33240f;
+  --detail: #77603c;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Atari 2600 */
+
+:root[data-coloration="woody"] {
+  --ground: #efe6da;
+  --card: #faf5ec;
+  --panel: #e2d2ba;
+  --ink: #2b1c10;
+  --ink-2: #6d5138;
+  --ink-3: #9a7c5c;
+  --line: #d8c6a9;
+  --line-2: #bfa37e;
+  --sidebar: #241407;
+  --sidebar-2: #3a2412;
+  --sidebar-text: #d3bda3;
+  --track: #e4d6c2;
+  --on-ink: #fff;
+  --ink-hover: #453019;
+  --switch-off-bg: #d0bd9c;
+  --side-ink: #f3e7d3;
+  --side-strong: #fff;
+  --side-dim: #b39a78;
+  --side-line: #4d3418;
+  --detail: #8a6a42;
+  --pop-1: #e76f00;
+  --pop-2: #ffb700;
+  --pop-3: #7b3f00;
+  --pop-4: #c1272d;
+}
+
+:root[data-theme="dark"][data-coloration="woody"] {
+  --ground: #191009;
+  --card: #261a10;
+  --panel: #312216;
+  --ink: #f3e8d8;
+  --ink-2: #cbb191;
+  --ink-3: #9a7c5c;
+  --line: #42301c;
+  --line-2: #5d452a;
+  --sidebar: #0e0703;
+  --sidebar-2: #1f130a;
+  --sidebar-text: #c2a87f;
+  --track: #332619;
+  --on-ink: #191009;
+  --ink-hover: #e8d9bf;
+  --switch-off-bg: #5d452a;
+  --side-ink: #f3e7d3;
+  --side-strong: #fff;
+  --side-dim: #a68a5f;
+  --side-line: #33240f;
+  --detail: #77603c;
+}
+
+/* Atari 5200 */
+
+:root[data-coloration="fiftytwo"] {
+  --ground: #e8e8ea;
+  --card: #f7f7f8;
+  --panel: #d8d8dc;
+  --ink: #17171a;
+  --ink-2: #4e4e52;
+  --ink-3: #7e7e84;
+  --line: #cfcfd3;
+  --line-2: #b3b3b9;
+  --sidebar: #0e0e10;
+  --sidebar-2: #222226;
+  --sidebar-text: #bcbcc0;
+  --track: #d7d7da;
+  --on-ink: #fff;
+  --ink-hover: #303034;
+  --switch-off-bg: #c6c6ca;
+  --side-ink: #eeeef0;
+  --side-strong: #fff;
+  --side-dim: #9a9aa0;
+  --side-line: #303034;
+  --detail: #7a7f87;
+  --pop-1: #0068b7;
+  --pop-2: #c0c4c8;
+  --pop-3: #111111;
+  --pop-4: #e60012;
+}
+
+:root[data-theme="dark"][data-coloration="fiftytwo"] {
+  --ground: #111113;
+  --card: #1e1e21;
+  --panel: #26262a;
+  --ink: #eeeef0;
+  --ink-2: #ababaf;
+  --ink-3: #7c7c82;
+  --line: #343438;
+  --line-2: #4a4a50;
+  --sidebar: #050506;
+  --sidebar-2: #131315;
+  --sidebar-text: #a2a2a8;
+  --track: #2d2d31;
+  --on-ink: #111113;
+  --ink-hover: #d9d9de;
+  --switch-off-bg: #45454b;
+  --side-ink: #eeeef0;
+  --side-strong: #fff;
+  --side-dim: #88888f;
+  --side-line: #26262a;
+  --detail: #5f646b;
+}
+
+/* Atari 7800 */
+
+:root[data-coloration="seventyeight"] {
+  --ground: #e5e5e2;
+  --card: #f6f6f3;
+  --panel: #d6d6d1;
+  --ink: #1b1b1d;
+  --ink-2: #4e4e4c;
+  --ink-3: #7f7f7b;
+  --line: #cdcdc7;
+  --line-2: #b2b2ac;
+  --sidebar: #1d1d20;
+  --sidebar-2: #303034;
+  --sidebar-text: #bcbcb8;
+  --track: #d6d6d0;
+  --on-ink: #fff;
+  --ink-hover: #343438;
+  --switch-off-bg: #c5c5bf;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #9c9c98;
+  --side-line: #3d3d41;
+  --detail: #8a8a84;
+  --pop-1: #e60012;
+  --pop-2: #e76f00;
+  --pop-3: #ffb700;
+  --pop-4: #c0c4c8;
+}
+
+:root[data-theme="dark"][data-coloration="seventyeight"] {
+  --ground: #141415;
+  --card: #212123;
+  --panel: #29292c;
+  --ink: #ededeb;
+  --ink-2: #acaca8;
+  --ink-3: #7d7d79;
+  --line: #37373b;
+  --line-2: #4d4d53;
+  --sidebar: #09090a;
+  --sidebar-2: #19191b;
+  --sidebar-text: #a3a3a0;
+  --track: #2e2e31;
+  --on-ink: #141415;
+  --ink-hover: #d9d9d5;
+  --switch-off-bg: #46464b;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #8a8a87;
+  --side-line: #2c2c2f;
+  --detail: #6a6a66;
+}
+
+/* Atari Lynx */
+
+:root[data-coloration="lynxy"] {
+  --ground: #e4e7ec;
+  --card: #f7f8fa;
+  --panel: #d1d7e1;
+  --ink: #141920;
+  --ink-2: #49525e;
+  --ink-3: #7a8593;
+  --line: #c7cfda;
+  --line-2: #aab4c2;
+  --sidebar: #0d1117;
+  --sidebar-2: #1d2735;
+  --sidebar-text: #b4bfcc;
+  --track: #d4dae2;
+  --on-ink: #fff;
+  --ink-hover: #2c3644;
+  --switch-off-bg: #bcc6d2;
+  --side-ink: #eaf0f7;
+  --side-strong: #fff;
+  --side-dim: #929fae;
+  --side-line: #2c3a4d;
+  --detail: #2456c8;
+  --pop-1: #0090ff;
+  --pop-2: #e76f00;
+  --pop-3: #009944;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="lynxy"] {
+  --ground: #0c1016;
+  --card: #161d27;
+  --panel: #1f2937;
+  --ink: #eaf0f7;
+  --ink-2: #aab8c9;
+  --ink-3: #748294;
+  --line: #2a3646;
+  --line-2: #3d5069;
+  --sidebar: #04060a;
+  --sidebar-2: #10161f;
+  --sidebar-text: #9dadc0;
+  --track: #232f3f;
+  --on-ink: #0c1016;
+  --ink-hover: #d4e0ee;
+  --switch-off-bg: #3d5069;
+  --side-ink: #eaf0f7;
+  --side-strong: #fff;
+  --side-dim: #8494a9;
+  --side-line: #1e2c3e;
+  --detail: #4a74e0;
+}
+
+/* Atari Jaguar */
+
+:root[data-coloration="jaggy"] {
+  --ground: #eae7e7;
+  --card: #f8f6f6;
+  --panel: #dbd5d5;
+  --ink: #1c1517;
+  --ink-2: #52484b;
+  --ink-3: #857a7e;
+  --line: #d2cbcb;
+  --line-2: #b7abad;
+  --sidebar: #100d0e;
+  --sidebar-2: #241e20;
+  --sidebar-text: #c4bcbe;
+  --track: #d9d4d4;
+  --on-ink: #fff;
+  --ink-hover: #372e31;
+  --switch-off-bg: #c8bfc0;
+  --side-ink: #f1eaea;
+  --side-strong: #fff;
+  --side-dim: #a2989c;
+  --side-line: #372e31;
+  --detail: #8a7f83;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #c0c4c8;
+  --pop-4: #007a33;
+}
+
+:root[data-theme="dark"][data-coloration="jaggy"] {
+  --ground: #130f11;
+  --card: #201a1c;
+  --panel: #292123;
+  --ink: #f1eaea;
+  --ink-2: #b5a9ad;
+  --ink-3: #857a7e;
+  --line: #372d30;
+  --line-2: #4f4145;
+  --sidebar: #070506;
+  --sidebar-2: #161213;
+  --sidebar-text: #a89ea2;
+  --track: #2e2629;
+  --on-ink: #130f11;
+  --ink-hover: #e2d8da;
+  --switch-off-bg: #4f4145;
+  --side-ink: #f1eaea;
+  --side-strong: #fff;
+  --side-dim: #8f8387;
+  --side-line: #2b2225;
+  --detail: #6e6266;
+}
+
+/* Atari Home Pong */
+
+:root[data-coloration="pong"] {
+  --ground: #e6ddd0;
+  --card: #f5f1e8;
+  --panel: #d9cfbc;
+  --ink: #2a1f14;
+  --ink-2: #5d4f3e;
+  --ink-3: #8a7a64;
+  --line: #c9bda6;
+  --line-2: #ab9c80;
+  --sidebar: #2e2013;
+  --sidebar-2: #40301f;
+  --sidebar-text: #c4b096;
+  --track: #d5cbb6;
+  --on-ink: #fff;
+  --ink-hover: #41301e;
+  --switch-off-bg: #c4b89e;
+  --side-ink: #efe7d6;
+  --side-strong: #fff;
+  --side-dim: #a08d6f;
+  --side-line: #4d3d28;
+  --detail: #7a5c38;
+  --pop-1: #6b4a2f;
+  --pop-2: #1a1a1a;
+  --pop-3: #e8dcc4;
+  --pop-4: #c8321e;
+}
+
+:root[data-theme="dark"][data-coloration="pong"] {
+  --ground: #161009;
+  --card: #221a10;
+  --panel: #2b2214;
+  --ink: #f0e7d6;
+  --ink-2: #b5a486;
+  --ink-3: #857258;
+  --line: #3a2f1d;
+  --line-2: #4d3e28;
+  --sidebar: #0c0805;
+  --sidebar-2: #1c150c;
+  --sidebar-text: #a99a7a;
+  --track: #2e2617;
+  --on-ink: #161009;
+  --ink-hover: #d9cbae;
+  --switch-off-bg: #453a26;
+  --side-ink: #efe7d6;
+  --side-strong: #fff;
+  --side-dim: #8a7a5c;
+  --side-line: #2e2415;
+  --detail: #6a5132;
+}
+
+/* Atari VCS */
+
+:root[data-coloration="atarivcs"] {
+  --ground: #e8e4de;
+  --card: #f7f4f0;
+  --panel: #d9d2c8;
+  --ink: #171512;
+  --ink-2: #4e4a44;
+  --ink-3: #7e776c;
+  --line: #cdc4b8;
+  --line-2: #b2a796;
+  --sidebar: #141210;
+  --sidebar-2: #282220;
+  --sidebar-text: #b8b0a4;
+  --track: #d8d1c6;
+  --on-ink: #fff;
+  --ink-hover: #35302a;
+  --switch-off-bg: #cbc2b4;
+  --side-ink: #eee9e2;
+  --side-strong: #fff;
+  --side-dim: #9d9384;
+  --side-line: #35302a;
+  --detail: #8a7a68;
+  --pop-1: #e61e25;
+  --pop-2: #6b4226;
+  --pop-3: #141414;
+  --pop-4: #e64a19;
+}
+
+:root[data-theme="dark"][data-coloration="atarivcs"] {
+  --ground: #161311;
+  --card: #241f1b;
+  --panel: #2c2620;
+  --ink: #f0ede8;
+  --ink-2: #afa79c;
+  --ink-3: #7f766b;
+  --line: #3a332c;
+  --line-2: #4e463c;
+  --sidebar: #0a0806;
+  --sidebar-2: #1e1915;
+  --sidebar-text: #a49a8c;
+  --track: #312a23;
+  --on-ink: #161311;
+  --ink-hover: #dbd6cc;
+  --switch-off-bg: #47403a;
+  --side-ink: #eee9e2;
+  --side-strong: #fff;
+  --side-dim: #8a7f70;
+  --side-line: #302a23;
+  --detail: #6b5b4c;
+}

@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-mattel-colorations",
+  "description": "Colorations inspired by Mattel gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "intelly",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "intelly",
+      "label": "Intellivision",
+      "inspiration": "Intellivision",
+      "source": "Intellivision: the gold of its controller disc, the blue of its logo, and the woodgrain front panel.",
+      "light": {
+        "ground": "#f0e9db",
+        "card": "#faf6ec",
+        "panel": "#e4d7ba",
+        "ink": "#2a2010",
+        "ink-2": "#6d5c38",
+        "ink-3": "#9a875f",
+        "line": "#dbcba9",
+        "line-2": "#c2ab7d",
+        "sidebar": "#2b1e0c",
+        "sidebar-2": "#433012",
+        "sidebar-text": "#d8c69c",
+        "track": "#e6dbc2",
+        "on-ink": "#fff",
+        "ink-hover": "#45351a",
+        "switch-off-bg": "#d3c096",
+        "side-ink": "#f5ecd7",
+        "side-strong": "#fff",
+        "side-dim": "#baa678",
+        "side-line": "#57431c",
+        "detail": "#8a6f35"
+      },
+      "dark": {
+        "ground": "#191307",
+        "card": "#261d0e",
+        "panel": "#312612",
+        "ink": "#f4ecd9",
+        "ink-2": "#cdbb92",
+        "ink-3": "#9a875f",
+        "line": "#42351a",
+        "line-2": "#5d4c26",
+        "sidebar": "#0e0a03",
+        "sidebar-2": "#1f1809",
+        "sidebar-text": "#c2ac7d",
+        "track": "#332912",
+        "on-ink": "#191307",
+        "ink-hover": "#e9dcba",
+        "switch-off-bg": "#5d4c26",
+        "side-ink": "#f5ecd7",
+        "side-strong": "#fff",
+        "side-dim": "#a68f5a",
+        "side-line": "#33270f",
+        "detail": "#77653a"
+      },
+      "pop": [
+        {
+          "label": "Disc gold",
+          "hex": "#c9a227"
+        },
+        {
+          "label": "Logo blue",
+          "hex": "#0068b7"
+        },
+        {
+          "label": "Woodgrain brown",
+          "hex": "#7b3f00"
+        },
+        {
+          "label": "Console black",
+          "hex": "#111111"
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 # Theme preview
 
-The preview is a general theme showcase. **Gaming** is its first collection and
-**Consoles** is a subcollection that currently includes home consoles and
-handhelds. Collection depth and palette counts come from the catalog; the
-interface does not assume a console-only or two-level library.
+The preview is a general theme showcase. **Gaming** contains **Consoles**,
+**Computers**, and **Arcade**. Consoles groups home-console and handheld palettes
+by maker, such as **Gaming → Consoles → Nintendo**. Collection depth and palette
+counts come from the catalog; the interface does not assume a console-only or
+two-level library.
 
 For your first contribution, start with [Contributing](../CONTRIBUTING.md).
 For palette design and a complete submission walkthrough, see the
@@ -48,14 +49,15 @@ so subsequent Pages deployments include the update.
 ## Add a collection or subcollection
 
 1. Add a theme pack in an appropriate folder. Use the existing
-   [console data](../gaming/consoles/themes.json) as a schema example.
+   [Nintendo data](../gaming/consoles/nintendo/themes.json) as a schema example.
 2. Register its path in [collections.json](../collections.json).
 3. Rebuild and open the page. Verify its tree branch, both modes, and sample
    component colors before committing.
 
-For example, this catalog retains Consoles, adds Computers under Gaming, and
-adds Nature as a separate top-level collection. The example source files must
-exist before building:
+This shortened example shows a maker pack under Consoles, the Computers and
+Arcade packs, and a possible Nature collection. The current catalog contains
+more console makers; preserve those entries when extending it. Create the
+example Nature source before adding that entry:
 
 ```json
 {
@@ -68,12 +70,23 @@ exist before building:
         {
           "id": "consoles",
           "name": "Consoles",
-          "source": "gaming/consoles/themes.json"
+          "children": [
+            {
+              "id": "nintendo",
+              "name": "Nintendo",
+              "source": "gaming/consoles/nintendo/themes.json"
+            }
+          ]
         },
         {
           "id": "computers",
           "name": "Computers",
           "source": "gaming/computers/themes.json"
+        },
+        {
+          "id": "arcade",
+          "name": "Arcade",
+          "source": "gaming/arcade/themes.json"
         }
       ]
     },
@@ -93,12 +106,15 @@ single separating hyphens. Source paths are relative to the repository and must
 resolve to JSON files inside it.
 
 The build derives a collection path from its ancestor IDs, such as
-`gaming/consoles`. Palette IDs are unique within their pack and may repeat in
+`gaming/consoles/nintendo`. Palette IDs are unique within their pack and may repeat in
 other collections. A selection is identified by its collection path and palette
 ID together. Keep these IDs stable when changing display names.
 
-Use `gaming/consoles` in explorer links and file references. For theme archives,
-see the [import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
+Use a pack's complete path in explorer links and file references. For example,
+NES uses collection `gaming/consoles/nintendo` and palette `nessy`; Commodore 64
+uses `gaming/computers` and `c64`. The [system index](../gaming/SYSTEMS.md) lists
+all current paths and IDs. For theme archives, see the
+[import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
 
 ## Theme pack contract
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="298" viewBox="0 0 948 298" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Arcade — 2 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="152"/></clipPath></defs>
+<rect width="948" height="298" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Arcade</text>
+<text x="28" y="73" font-size="14" fill="#546274">2 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-cps2">
+<title>Capcom CPS-2</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Capcom CPS-2</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">cps2</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#dfe4ee" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, light ground: #dfe4ee</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f2f4f8" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, light card: #f2f4f8</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#101418" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, light ink: #101418</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#6a7a90" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, light detail: #6a7a90</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#12325e" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, light sidebar: #12325e</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#10151d" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, dark ground: #10151d</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#1b2230" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, dark card: #1b2230</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#eef2f8" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, dark ink: #eef2f8</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#4d5a6c" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, dark detail: #4d5a6c</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0a1220" stroke="#8995a3" stroke-opacity=".35"><title>Capcom CPS-2, dark sidebar: #0a1220</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#2456a6" stroke="#8995a3" stroke-opacity=".35"><title>Blue case (USA/Europe): #2456a6</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#1f8a4c" stroke="#8995a3" stroke-opacity=".35"><title>Green case (Japan): #1f8a4c</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#e8722a" stroke="#8995a3" stroke-opacity=".35"><title>Orange case (South America): #e8722a</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#8a8d91" stroke="#8995a3" stroke-opacity=".35"><title>Grey case (Asia): #8a8d91</title></rect>
+</g>
+<g id="palette-naomi">
+<title>Sega NAOMI</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega NAOMI</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">naomi</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#ededeb" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, light ground: #ededeb</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f8f8f6" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, light card: #f8f8f6</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, light ink: #141414</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#8f8f8c" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, light detail: #8f8f8c</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, light sidebar: #191919</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#171717" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, dark ground: #171717</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#242424" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, dark card: #242424</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f1f1ee" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, dark ink: #f1f1ee</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a6a66" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, dark detail: #6a6a66</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#0b0b0b" stroke="#8995a3" stroke-opacity=".35"><title>Sega NAOMI, dark sidebar: #0b0b0b</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#f2f2f2" stroke="#8995a3" stroke-opacity=".35"><title>Board white: #f2f2f2</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#0096dc" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast swirl blue: #0096dc</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#17569b" stroke="#8995a3" stroke-opacity=".35"><title>Sega blue: #17569b</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>NAOMI black: #111111</title></rect>
+</g>
+<text x="28" y="275" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / OpenPandora — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / OpenPandora</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-pandora">
+<title>OpenPandora</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">OpenPandora</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">pandora</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, light ground: #e8e8e8</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f7f7" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, light card: #f7f7f7</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#171717" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, light ink: #171717</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#6e6e6e" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, light detail: #6e6e6e</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, light sidebar: #101010</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#131313" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, dark ground: #131313</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#212121" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, dark card: #212121</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#efefef" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, dark ink: #efefef</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#656565" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, dark detail: #656565</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>OpenPandora, dark sidebar: #080808</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#b8bcc0" stroke="#8995a3" stroke-opacity=".35"><title>Silver grey: #b8bcc0</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Keyboard grey: #8a8a8a</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#333333" stroke="#8995a3" stroke-opacity=".35"><title>Bezel dark grey: #333333</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

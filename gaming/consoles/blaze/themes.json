@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-blaze-colorations",
+  "description": "Colorations inspired by Blaze Entertainment gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "evercade",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#252120",
+        "detail": "#6f6864",
+        "ground": "#171413",
+        "ink": "#f1edea",
+        "ink-2": "#b0a9a4",
+        "ink-3": "#827d7a",
+        "ink-hover": "#d9d3ce",
+        "line": "#3b3533",
+        "line-2": "#4f4845",
+        "on-ink": "#171413",
+        "panel": "#2e2928",
+        "side-dim": "#8d857f",
+        "side-ink": "#eee9e6",
+        "side-line": "#2e2928",
+        "side-strong": "#ffffff",
+        "sidebar": "#0b0908",
+        "sidebar-2": "#201c1b",
+        "sidebar-text": "#a49c96",
+        "switch-off-bg": "#474140",
+        "track": "#322d2b"
+      },
+      "id": "evercade",
+      "inspiration": "Evercade",
+      "label": "Evercade",
+      "light": {
+        "card": "#faf7f5",
+        "detail": "#8a7f78",
+        "ground": "#efe9e6",
+        "ink": "#1d1a19",
+        "ink-2": "#524d4b",
+        "ink-3": "#827d7a",
+        "ink-hover": "#36302e",
+        "line": "#cfc5bf",
+        "line-2": "#b2a89f",
+        "on-ink": "#ffffff",
+        "panel": "#ded5d0",
+        "side-dim": "#9c938d",
+        "side-ink": "#eee9e6",
+        "side-line": "#36302e",
+        "side-strong": "#ffffff",
+        "sidebar": "#171413",
+        "sidebar-2": "#2a2625",
+        "sidebar-text": "#aaa19b",
+        "switch-off-bg": "#c9bfb8",
+        "track": "#d8d0cb"
+      },
+      "pop": [
+        {
+          "hex": "#e30613",
+          "label": "Evercade red"
+        },
+        {
+          "hex": "#f2f0ee",
+          "label": "Shell white"
+        },
+        {
+          "hex": "#111111",
+          "label": "Black edition"
+        },
+        {
+          "hex": "#00b5a5",
+          "label": "EXP-R turquoise"
+        }
+      ],
+      "source": "The white-and-red shell of the original Evercade handheld (Famicom-style), the black UK edition, the white cartridges, and the turquoise of the later EXP-R of the 2020 handheld."
+    }
+  ]
+}

@@ -9,8 +9,255 @@
         {
           "id": "consoles",
           "name": "Consoles",
-          "description": "Game console and handheld colorations, with light and dark variants.",
-          "source": "gaming/consoles/themes.json"
+          "description": "Game console and handheld colorations, grouped by manufacturer or hardware brand.",
+          "children": [
+            {
+              "id": "nintendo",
+              "name": "Nintendo",
+              "description": "Colorations inspired by Nintendo gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/nintendo/themes.json"
+            },
+            {
+              "id": "sega",
+              "name": "Sega",
+              "description": "Colorations inspired by Sega gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/sega/themes.json"
+            },
+            {
+              "id": "sony",
+              "name": "Sony",
+              "description": "Colorations inspired by Sony gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/sony/themes.json"
+            },
+            {
+              "id": "atari",
+              "name": "Atari",
+              "description": "Colorations inspired by Atari gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/atari/themes.json"
+            },
+            {
+              "id": "microsoft",
+              "name": "Microsoft",
+              "description": "Colorations inspired by Microsoft gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/microsoft/themes.json"
+            },
+            {
+              "id": "nec",
+              "name": "NEC",
+              "description": "Colorations inspired by NEC gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/nec/themes.json"
+            },
+            {
+              "id": "amstrad",
+              "name": "Amstrad",
+              "description": "Colorations inspired by Amstrad gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/amstrad/themes.json"
+            },
+            {
+              "id": "analogue",
+              "name": "Analogue",
+              "description": "Colorations inspired by Analogue gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/analogue/themes.json"
+            },
+            {
+              "id": "apf",
+              "name": "APF Electronics",
+              "description": "Colorations inspired by APF Electronics gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/apf/themes.json"
+            },
+            {
+              "id": "asus",
+              "name": "ASUS",
+              "description": "Colorations inspired by ASUS gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/asus/themes.json"
+            },
+            {
+              "id": "bally",
+              "name": "Bally",
+              "description": "Colorations inspired by Bally gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/bally/themes.json"
+            },
+            {
+              "id": "bandai",
+              "name": "Bandai",
+              "description": "Colorations inspired by Bandai gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/bandai/themes.json"
+            },
+            {
+              "id": "blaze",
+              "name": "Blaze Entertainment",
+              "description": "Colorations inspired by Blaze Entertainment gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/blaze/themes.json"
+            },
+            {
+              "id": "coleco",
+              "name": "Coleco",
+              "description": "Colorations inspired by Coleco gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/coleco/themes.json"
+            },
+            {
+              "id": "commodore",
+              "name": "Commodore",
+              "description": "Colorations inspired by Commodore gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/commodore/themes.json"
+            },
+            {
+              "id": "emerson",
+              "name": "Emerson",
+              "description": "Colorations inspired by Emerson gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/emerson/themes.json"
+            },
+            {
+              "id": "epoch",
+              "name": "Epoch",
+              "description": "Colorations inspired by Epoch gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/epoch/themes.json"
+            },
+            {
+              "id": "fairchild",
+              "name": "Fairchild",
+              "description": "Colorations inspired by Fairchild gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/fairchild/themes.json"
+            },
+            {
+              "id": "gamepark",
+              "name": "GamePark",
+              "description": "Colorations inspired by GamePark gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/gamepark/themes.json"
+            },
+            {
+              "id": "gamepark-holdings",
+              "name": "GamePark Holdings",
+              "description": "Colorations inspired by GamePark Holdings gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/gamepark-holdings/themes.json"
+            },
+            {
+              "id": "gce",
+              "name": "GCE",
+              "description": "Colorations inspired by GCE gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/gce/themes.json"
+            },
+            {
+              "id": "lenovo",
+              "name": "Lenovo",
+              "description": "Colorations inspired by Lenovo gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/lenovo/themes.json"
+            },
+            {
+              "id": "logitech",
+              "name": "Logitech",
+              "description": "Colorations inspired by Logitech gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/logitech/themes.json"
+            },
+            {
+              "id": "magnavox",
+              "name": "Magnavox",
+              "description": "Colorations inspired by Magnavox gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/magnavox/themes.json"
+            },
+            {
+              "id": "mattel",
+              "name": "Mattel",
+              "description": "Colorations inspired by Mattel gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/mattel/themes.json"
+            },
+            {
+              "id": "msi",
+              "name": "MSI",
+              "description": "Colorations inspired by MSI gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/msi/themes.json"
+            },
+            {
+              "id": "openpandora",
+              "name": "OpenPandora",
+              "description": "Colorations inspired by OpenPandora gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/openpandora/themes.json"
+            },
+            {
+              "id": "ouya",
+              "name": "OUYA",
+              "description": "Colorations inspired by OUYA gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/ouya/themes.json"
+            },
+            {
+              "id": "panasonic",
+              "name": "Panasonic",
+              "description": "Colorations inspired by Panasonic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/panasonic/themes.json"
+            },
+            {
+              "id": "panic",
+              "name": "Panic",
+              "description": "Colorations inspired by Panic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/panic/themes.json"
+            },
+            {
+              "id": "philips",
+              "name": "Philips",
+              "description": "Colorations inspired by Philips gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/philips/themes.json"
+            },
+            {
+              "id": "pioneer",
+              "name": "Pioneer",
+              "description": "Colorations inspired by Pioneer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/pioneer/themes.json"
+            },
+            {
+              "id": "razer",
+              "name": "Razer",
+              "description": "Colorations inspired by Razer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/razer/themes.json"
+            },
+            {
+              "id": "rca",
+              "name": "RCA",
+              "description": "Colorations inspired by RCA gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/rca/themes.json"
+            },
+            {
+              "id": "snk",
+              "name": "SNK",
+              "description": "Colorations inspired by SNK gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/snk/themes.json"
+            },
+            {
+              "id": "tiger",
+              "name": "Tiger Electronics",
+              "description": "Colorations inspired by Tiger Electronics gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/tiger/themes.json"
+            },
+            {
+              "id": "valve",
+              "name": "Valve",
+              "description": "Colorations inspired by Valve gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/valve/themes.json"
+            },
+            {
+              "id": "vtech",
+              "name": "VTech",
+              "description": "Colorations inspired by VTech gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/vtech/themes.json"
+            },
+            {
+              "id": "watara",
+              "name": "Watara",
+              "description": "Colorations inspired by Watara gaming hardware, with light and dark interface colors and four decorative pop colors.",
+              "source": "gaming/consoles/watara/themes.json"
+            }
+          ]
+        },
+        {
+          "id": "computers",
+          "name": "Computers",
+          "description": "Colorations inspired by home and personal computers, with light and dark interface colors and four decorative pop colors.",
+          "source": "gaming/computers/themes.json"
+        },
+        {
+          "id": "arcade",
+          "name": "Arcade",
+          "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+          "source": "gaming/arcade/themes.json"
         }
       ]
     }

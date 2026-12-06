@@ -1,0 +1,188 @@
+/* Zevarix Themes: Gaming / Consoles / SNK
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Neo Geo light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #e9e7e3;
+  --card: #f8f7f4;
+  --panel: #d9d6cf;
+  --ink: #181613;
+  --ink-2: #4f4c46;
+  --ink-3: #807c74;
+  --line: #cfccc4;
+  --line-2: #b3afa4;
+  --sidebar: #0f0e0c;
+  --sidebar-2: #232220;
+  --sidebar-text: #c2bfb8;
+  --track: #d8d5cd;
+  --on-ink: #fff;
+  --ink-hover: #33312c;
+  --switch-off-bg: #c6c3ba;
+  --side-ink: #efede8;
+  --side-strong: #fff;
+  --side-dim: #a09c94;
+  --side-line: #34322c;
+  --detail: #c9a227;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #c9a227;
+  --pop-2: #e6c860;
+  --pop-3: #8a6d1a;
+  --pop-4: #111111;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121110;
+  --card: #1f1e1c;
+  --panel: #272624;
+  --ink: #f0eee9;
+  --ink-2: #b1aea6;
+  --ink-3: #7f7c74;
+  --line: #353331;
+  --line-2: #4c4a46;
+  --sidebar: #060605;
+  --sidebar-2: #141413;
+  --sidebar-text: #a5a29a;
+  --track: #2d2c2a;
+  --on-ink: #121110;
+  --ink-hover: #ddd9d0;
+  --switch-off-bg: #4c4a46;
+  --side-ink: #efede8;
+  --side-strong: #fff;
+  --side-dim: #8a877f;
+  --side-line: #2a2925;
+  --detail: #a8871f;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Neo Geo */
+
+:root[data-coloration="neoy"] {
+  --ground: #e9e7e3;
+  --card: #f8f7f4;
+  --panel: #d9d6cf;
+  --ink: #181613;
+  --ink-2: #4f4c46;
+  --ink-3: #807c74;
+  --line: #cfccc4;
+  --line-2: #b3afa4;
+  --sidebar: #0f0e0c;
+  --sidebar-2: #232220;
+  --sidebar-text: #c2bfb8;
+  --track: #d8d5cd;
+  --on-ink: #fff;
+  --ink-hover: #33312c;
+  --switch-off-bg: #c6c3ba;
+  --side-ink: #efede8;
+  --side-strong: #fff;
+  --side-dim: #a09c94;
+  --side-line: #34322c;
+  --detail: #c9a227;
+  --pop-1: #c9a227;
+  --pop-2: #e6c860;
+  --pop-3: #8a6d1a;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="neoy"] {
+  --ground: #121110;
+  --card: #1f1e1c;
+  --panel: #272624;
+  --ink: #f0eee9;
+  --ink-2: #b1aea6;
+  --ink-3: #7f7c74;
+  --line: #353331;
+  --line-2: #4c4a46;
+  --sidebar: #060605;
+  --sidebar-2: #141413;
+  --sidebar-text: #a5a29a;
+  --track: #2d2c2a;
+  --on-ink: #121110;
+  --ink-hover: #ddd9d0;
+  --switch-off-bg: #4c4a46;
+  --side-ink: #efede8;
+  --side-strong: #fff;
+  --side-dim: #8a877f;
+  --side-line: #2a2925;
+  --detail: #a8871f;
+}
+
+/* Neo Geo Pocket Color */
+
+:root[data-coloration="neogeopocket"] {
+  --ground: #e8e9eb;
+  --card: #f7f8f9;
+  --panel: #d6d9dc;
+  --ink: #1a1d20;
+  --ink-2: #4d535a;
+  --ink-3: #7f858d;
+  --line: #c9ced2;
+  --line-2: #aab1b8;
+  --sidebar: #15181b;
+  --sidebar-2: #272c31;
+  --sidebar-text: #a7b0b8;
+  --track: #d2d6d9;
+  --on-ink: #ffffff;
+  --ink-hover: #33383e;
+  --switch-off-bg: #c4c9cd;
+  --side-ink: #eceef0;
+  --side-strong: #ffffff;
+  --side-dim: #969ea6;
+  --side-line: #33393f;
+  --detail: #5b6b7a;
+  --pop-1: #c8ccd0;
+  --pop-2: #1e4fa3;
+  --pop-3: #1a1d20;
+  --pop-4: #e60012;
+}
+
+:root[data-theme="dark"][data-coloration="neogeopocket"] {
+  --ground: #14171a;
+  --card: #21262b;
+  --panel: #2a3036;
+  --ink: #eef1f3;
+  --ink-2: #aab2ba;
+  --ink-3: #7f858d;
+  --line: #383f46;
+  --line-2: #4b545d;
+  --sidebar: #080a0c;
+  --sidebar-2: #1c2126;
+  --sidebar-text: #9fa9b2;
+  --track: #2e343a;
+  --on-ink: #14171a;
+  --ink-hover: #d6dce0;
+  --switch-off-bg: #434a51;
+  --side-ink: #eceef0;
+  --side-strong: #ffffff;
+  --side-dim: #87919a;
+  --side-line: #2d3339;
+  --detail: #4d5f6e;
+}

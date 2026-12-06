@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-panasonic-colorations",
+  "description": "Colorations inspired by Panasonic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "threedo",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#221f1e",
+        "detail": "#6a645d",
+        "ground": "#151413",
+        "ink": "#f0ede9",
+        "ink-2": "#ada7a0",
+        "ink-3": "#7e7973",
+        "ink-hover": "#d8d3cc",
+        "line": "#3a3532",
+        "line-2": "#4e4843",
+        "on-ink": "#151413",
+        "panel": "#2b2725",
+        "side-dim": "#8a847c",
+        "side-ink": "#edeae6",
+        "side-line": "#2d2926",
+        "side-strong": "#fff",
+        "sidebar": "#080707",
+        "sidebar-2": "#1c1a19",
+        "sidebar-text": "#a39d95",
+        "switch-off-bg": "#45403b",
+        "track": "#302b29"
+      },
+      "id": "threedo",
+      "inspiration": "3DO Interactive Multiplayer",
+      "label": "3DO",
+      "light": {
+        "card": "#f7f5f2",
+        "detail": "#8a8378",
+        "ground": "#e8e6e3",
+        "ink": "#1b1a18",
+        "ink-2": "#4e4c48",
+        "ink-3": "#807d78",
+        "ink-hover": "#33302c",
+        "line": "#cbc6bf",
+        "line-2": "#aca49b",
+        "on-ink": "#fff",
+        "panel": "#d8d4cf",
+        "side-dim": "#9a958d",
+        "side-ink": "#edeae6",
+        "side-line": "#33302c",
+        "side-strong": "#fff",
+        "sidebar": "#141312",
+        "sidebar-2": "#282624",
+        "sidebar-text": "#bdb8b0",
+        "switch-off-bg": "#c3beb6",
+        "track": "#d4d0ca"
+      },
+      "pop": [
+        {
+          "hex": "#c9a227",
+          "label": "Panasonic gold"
+        },
+        {
+          "hex": "#d8cdb8",
+          "label": "Button beige"
+        },
+        {
+          "hex": "#d21f2b",
+          "label": "READY red"
+        },
+        {
+          "hex": "#2fae5f",
+          "label": "ACCESS green"
+        }
+      ],
+      "source": "The Panasonic R.E.A.L. 3DO FZ-1: black hi-fi slab with a gold Panasonic wordmark, beige A/B/C controller buttons, and red READY / green ACCESS lights."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-nec-colorations",
+  "description": "Colorations inspired by NEC gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "turby",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "turby",
+      "label": "TurboGrafx-16",
+      "inspiration": "TurboGrafx-16",
+      "source": "TurboGrafx-16: its orange logo, with the red, blue, and green of the PC Engine controller buttons it shares its library with.",
+      "light": {
+        "ground": "#eee9e3",
+        "card": "#f9f6f1",
+        "panel": "#e0d6ca",
+        "ink": "#211812",
+        "ink-2": "#5f4c3a",
+        "ink-3": "#8f7a63",
+        "line": "#d8cbb9",
+        "line-2": "#bfa888",
+        "sidebar": "#16100c",
+        "sidebar-2": "#2a2019",
+        "sidebar-text": "#cdb49c",
+        "track": "#e2d8ca",
+        "on-ink": "#fff",
+        "ink-hover": "#3a2c1e",
+        "switch-off-bg": "#cfbda6",
+        "side-ink": "#f4ece2",
+        "side-strong": "#fff",
+        "side-dim": "#ab9273",
+        "side-line": "#3d2e1e",
+        "detail": "#8a6a4a"
+      },
+      "dark": {
+        "ground": "#150e07",
+        "card": "#221709",
+        "panel": "#2b1e10",
+        "ink": "#f4ece2",
+        "ink-2": "#cdb49c",
+        "ink-3": "#9c8468",
+        "line": "#3a2a16",
+        "line-2": "#57431f",
+        "sidebar": "#0a0603",
+        "sidebar-2": "#191009",
+        "sidebar-text": "#bfa582",
+        "track": "#2e2113",
+        "on-ink": "#150e07",
+        "ink-hover": "#e9dcc8",
+        "switch-off-bg": "#57431f",
+        "side-ink": "#f4ece2",
+        "side-strong": "#fff",
+        "side-dim": "#9c8468",
+        "side-line": "#2e2113",
+        "detail": "#77603c"
+      },
+      "pop": [
+        {
+          "label": "Logo orange",
+          "hex": "#ff6a13"
+        },
+        {
+          "label": "Button red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "Button blue",
+          "hex": "#0068b7"
+        },
+        {
+          "label": "Button green",
+          "hex": "#009944"
+        }
+      ]
+    },
+    {
+      "dark": {
+        "card": "#1e2126",
+        "detail": "#5f6a76",
+        "ground": "#121418",
+        "ink": "#edf0f3",
+        "ink-2": "#aeb6bf",
+        "ink-3": "#7d8590",
+        "ink-hover": "#d5dbe2",
+        "line": "#363b44",
+        "line-2": "#4a505b",
+        "on-ink": "#121418",
+        "panel": "#282c33",
+        "side-dim": "#8794a1",
+        "side-ink": "#e8ecf0",
+        "side-line": "#2a2f37",
+        "side-strong": "#fff",
+        "sidebar": "#08090b",
+        "sidebar-2": "#1a1d22",
+        "sidebar-text": "#9aa6b2",
+        "switch-off-bg": "#42474f",
+        "track": "#2c3038"
+      },
+      "id": "supergrafx",
+      "inspiration": "NEC SuperGrafx",
+      "label": "SuperGrafx",
+      "light": {
+        "card": "#f6f7f8",
+        "detail": "#6f7a88",
+        "ground": "#e6e8ea",
+        "ink": "#16181c",
+        "ink-2": "#4a4e55",
+        "ink-3": "#7d828c",
+        "ink-hover": "#2e333b",
+        "line": "#c9ccd2",
+        "line-2": "#a9adb6",
+        "on-ink": "#fff",
+        "panel": "#d6d9dd",
+        "side-dim": "#93a0ae",
+        "side-ink": "#e8ecf0",
+        "side-line": "#2e343d",
+        "side-strong": "#fff",
+        "sidebar": "#101418",
+        "sidebar-2": "#232830",
+        "sidebar-text": "#aeb8c4",
+        "switch-off-bg": "#c2c6cc",
+        "track": "#d3d6da"
+      },
+      "pop": [
+        {
+          "hex": "#7ab8e6",
+          "label": "Logo light blue"
+        },
+        {
+          "hex": "#2fae5f",
+          "label": "Power-switch green"
+        },
+        {
+          "hex": "#111418",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#e07a2a",
+          "label": "Pad orange accent"
+        }
+      ],
+      "source": "The SuperGrafx: black console with 'SUPER GRAFX' in light blue, a green power switch, and pads with blue or orange accents."
+    },
+    {
+      "dark": {
+        "card": "#252525",
+        "detail": "#6b6b66",
+        "ground": "#181818",
+        "ink": "#f0f0ee",
+        "ink-2": "#afafaa",
+        "ink-3": "#7e7e79",
+        "ink-hover": "#d9d9d5",
+        "line": "#3b3b3b",
+        "line-2": "#4e4e4e",
+        "on-ink": "#181818",
+        "panel": "#2e2e2e",
+        "side-dim": "#8b8b86",
+        "side-ink": "#ededeb",
+        "side-line": "#2f2f2f",
+        "side-strong": "#fff",
+        "sidebar": "#0b0b0b",
+        "sidebar-2": "#1f1f1f",
+        "sidebar-text": "#a5a5a0",
+        "switch-off-bg": "#454545",
+        "track": "#313131"
+      },
+      "id": "pcfx",
+      "inspiration": "NEC PC-FX",
+      "label": "PC-FX",
+      "light": {
+        "card": "#f6f6f4",
+        "detail": "#8a8a85",
+        "ground": "#e8e6e0",
+        "ink": "#1d1d1d",
+        "ink-2": "#4e4e4e",
+        "ink-3": "#7f7f7a",
+        "ink-hover": "#333333",
+        "line": "#cbcbc6",
+        "line-2": "#acaca6",
+        "on-ink": "#fff",
+        "panel": "#d8d8d4",
+        "side-dim": "#9b9b96",
+        "side-ink": "#ededeb",
+        "side-line": "#333333",
+        "side-strong": "#fff",
+        "sidebar": "#2e2e2e",
+        "sidebar-2": "#454545",
+        "sidebar-text": "#bdbdbd",
+        "switch-off-bg": "#c4c4be",
+        "track": "#d4d4cf"
+      },
+      "pop": [
+        {
+          "hex": "#7a3fa0",
+          "label": "Spiral purple"
+        },
+        {
+          "hex": "#f2c200",
+          "label": "Box yellow"
+        },
+        {
+          "hex": "#d6336c",
+          "label": "Box magenta"
+        },
+        {
+          "hex": "#c9c4b4",
+          "label": "Tower beige"
+        }
+      ],
+      "source": "The PC-FX: a light grey/beige upright tower with a light-grey six-button pad; its box art carries a purple spiral over yellow and magenta blocks."
+    },
+    {
+      "dark": {
+        "card": "#222221",
+        "detail": "#4f6a4f",
+        "ground": "#141414",
+        "ink": "#f0f0ee",
+        "ink-2": "#adada9",
+        "ink-3": "#7d7d7a",
+        "ink-hover": "#d8d8d4",
+        "line": "#383836",
+        "line-2": "#4c4c48",
+        "on-ink": "#141414",
+        "panel": "#2a2a28",
+        "side-dim": "#8a8a86",
+        "side-ink": "#ededeb",
+        "side-line": "#2e2e2c",
+        "side-strong": "#ffffff",
+        "sidebar": "#080808",
+        "sidebar-2": "#1d1d1b",
+        "sidebar-text": "#a3a39f",
+        "switch-off-bg": "#444442",
+        "track": "#2f2f2d"
+      },
+      "id": "turboexpress",
+      "inspiration": "NEC TurboExpress",
+      "label": "NEC TurboExpress",
+      "light": {
+        "card": "#f7f7f5",
+        "detail": "#5f7a5f",
+        "ground": "#e8e8e6",
+        "ink": "#171717",
+        "ink-2": "#4c4c4a",
+        "ink-3": "#7d7d7a",
+        "ink-hover": "#333333",
+        "line": "#cbccc7",
+        "line-2": "#b0b1ac",
+        "on-ink": "#ffffff",
+        "panel": "#d8d8d4",
+        "side-dim": "#9a9a96",
+        "side-ink": "#ededeb",
+        "side-line": "#333333",
+        "side-strong": "#ffffff",
+        "sidebar": "#101010",
+        "sidebar-2": "#262624",
+        "sidebar-text": "#a8a8a4",
+        "switch-off-bg": "#c6c6c1",
+        "track": "#d5d5d0"
+      },
+      "pop": [
+        {
+          "hex": "#2e9e4f",
+          "label": "Power green"
+        },
+        {
+          "hex": "#111111",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#8a8a86",
+          "label": "Button grey"
+        },
+        {
+          "hex": "#333333",
+          "label": "Bezel dark grey"
+        }
+      ],
+      "source": "The black shell of the portable TurboGrafx-16, the green power switch on the top edge, the grey I and II buttons, and the white TurboExpress lettering of the 1990 handheld."
+    }
+  ]
+}

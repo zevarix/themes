@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="528" viewBox="0 0 948 528" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Sony — 7 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="382"/></clipPath></defs>
+<rect width="948" height="528" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Sony</text>
+<text x="28" y="73" font-size="14" fill="#546274">7 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-psx">
+<title>PlayStation 1</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 1</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e4e4e1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light ground: #e4e4e1</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f6f6f3" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light card: #f6f6f3</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1c1c1e" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light ink: #1c1c1e</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#2456c8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light detail: #2456c8</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#232327" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light sidebar: #232327</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#151516" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, dark ground: #151516</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#222223" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, dark card: #222223</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#eeeeeb" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, dark ink: #eeeeeb</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#4a74e0" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, dark detail: #4a74e0</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0b0b0c" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, dark sidebar: #0b0b0c</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Triangle green: #009944</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Circle red: #e60012</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>X blue: #0068b7</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#ed1e79" stroke="#8995a3" stroke-opacity=".35"><title>Square pink: #ed1e79</title></rect>
+</g>
+<g id="palette-psx2">
+<title>PlayStation 2</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 2</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx2</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e6ecf6" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light ground: #e6ecf6</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f8fafc" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light card: #f8fafc</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#0d1524" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light ink: #0d1524</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#5aa9e8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light detail: #5aa9e8</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#060a14" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light sidebar: #060a14</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#060a13" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, dark ground: #060a13</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#0f1622" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, dark card: #0f1622</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#e8f1fb" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, dark ink: #e8f1fb</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#1d5fa8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, dark detail: #1d5fa8</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#02050a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, dark sidebar: #02050a</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#0072ce" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0072ce</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#00c8ff" stroke="#8995a3" stroke-opacity=".35"><title>Logo cyan: #00c8ff</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#2a2a9e" stroke="#8995a3" stroke-opacity=".35"><title>Logo deep blue: #2a2a9e</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+</g>
+<g id="palette-psx3">
+<title>PlayStation 3</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 3</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx3</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e8e9eb" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light ground: #e8e9eb</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f8f8f9" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light card: #f8f8f9</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#17181a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light ink: #17181a</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#5a5e63" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light detail: #5a5e63</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#101113" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light sidebar: #101113</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#111214" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, dark ground: #111214</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#1d1f22" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, dark card: #1d1f22</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#eceef0" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, dark ink: #eceef0</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#5f6369" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, dark detail: #5f6369</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#070809" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, dark sidebar: #070809</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#0072ce" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0072ce</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Logo red: #e60012</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#b8bcc2" stroke="#8995a3" stroke-opacity=".35"><title>Chrome silver: #b8bcc2</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Piano black: #111111</title></rect>
+</g>
+<g id="palette-psx4">
+<title>PlayStation 4</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 4</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx4</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e4e9f5" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light ground: #e4e9f5</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f8fafd" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light card: #f8fafd</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#0a1226" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light ink: #0a1226</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#4d84d6" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light detail: #4d84d6</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#001233" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light sidebar: #001233</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#040a1c" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, dark ground: #040a1c</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#0c1730" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, dark card: #0c1730</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#e6eefc" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, dark ink: #e6eefc</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#1a4d94" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, dark detail: #1a4d94</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#01050e" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, dark sidebar: #01050e</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#00c8ff" stroke="#8995a3" stroke-opacity=".35"><title>Light bar cyan: #00c8ff</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#2ee66b" stroke="#8995a3" stroke-opacity=".35"><title>Light bar green: #2ee66b</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#ff3d7f" stroke="#8995a3" stroke-opacity=".35"><title>Light bar magenta: #ff3d7f</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#0070d1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0070d1</title></rect>
+</g>
+<g id="palette-psx5">
+<title>PlayStation 5</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 5</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx5</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#eef0f2" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light ground: #eef0f2</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light card: #ffffff</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#101216" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light ink: #101216</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#0070d1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light detail: #0070d1</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#0c0d10" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light sidebar: #0c0d10</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#0a0b0d" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, dark ground: #0a0b0d</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#16181b" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, dark card: #16181b</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#f2f3f5" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, dark ink: #f2f3f5</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#1d5fa8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, dark detail: #1d5fa8</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#040405" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, dark sidebar: #040405</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#0070d1" stroke="#8995a3" stroke-opacity=".35"><title>LED blue: #0070d1</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#00c8ff" stroke="#8995a3" stroke-opacity=".35"><title>LED cyan: #00c8ff</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#7d7d85" stroke="#8995a3" stroke-opacity=".35"><title>Trim grey: #7d7d85</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Core black: #111111</title></rect>
+</g>
+<g id="palette-porty">
+<title>PlayStation Portable</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation Portable</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">porty</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#e9eaec" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light ground: #e9eaec</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#f8f8f9" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light card: #f8f8f9</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#16171a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light ink: #16171a</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#3f434a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light detail: #3f434a</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#0e0e10" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light sidebar: #0e0e10</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#0f1012" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, dark ground: #0f1012</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#1a1b1e" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, dark card: #1a1b1e</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#edeef0" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, dark ink: #edeef0</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#4c5057" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, dark detail: #4c5057</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#050506" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, dark sidebar: #050506</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Piano black: #111111</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>UMD ring silver: #c0c4c8</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#0072ce" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0072ce</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#e75480" stroke="#8995a3" stroke-opacity=".35"><title>PSP pink: #e75480</title></rect>
+</g>
+<g id="palette-vity">
+<title>PlayStation Vita</title>
+<line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation Vita</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">vity</text>
+<rect x="270" y="432" width="28" height="28" rx="4" fill="#e5eef8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light ground: #e5eef8</title></rect>
+<rect x="304" y="432" width="28" height="28" rx="4" fill="#f8fbfe" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light card: #f8fbfe</title></rect>
+<rect x="338" y="432" width="28" height="28" rx="4" fill="#0c1622" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light ink: #0c1622</title></rect>
+<rect x="372" y="432" width="28" height="28" rx="4" fill="#5ab3e8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light detail: #5ab3e8</title></rect>
+<rect x="406" y="432" width="28" height="28" rx="4" fill="#070d16" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light sidebar: #070d16</title></rect>
+<rect x="462" y="432" width="28" height="28" rx="4" fill="#050a12" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, dark ground: #050a12</title></rect>
+<rect x="496" y="432" width="28" height="28" rx="4" fill="#0e1723" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, dark card: #0e1723</title></rect>
+<rect x="530" y="432" width="28" height="28" rx="4" fill="#e9f3fb" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, dark ink: #e9f3fb</title></rect>
+<rect x="564" y="432" width="28" height="28" rx="4" fill="#1d6fa8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, dark detail: #1d6fa8</title></rect>
+<rect x="598" y="432" width="28" height="28" rx="4" fill="#02060a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, dark sidebar: #02060a</title></rect>
+<rect x="672" y="432" width="56" height="28" rx="4" fill="#0070d1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0070d1</title></rect>
+<rect x="734" y="432" width="56" height="28" rx="4" fill="#00d4ff" stroke="#8995a3" stroke-opacity=".35"><title>PS button cyan: #00d4ff</title></rect>
+<rect x="796" y="432" width="56" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>White model: #e8e8e8</title></rect>
+<rect x="858" y="432" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Black model: #111111</title></rect>
+</g>
+<text x="28" y="505" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

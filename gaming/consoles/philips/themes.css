@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Philips
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* CD-i light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f5f6f7;
+  --detail: #7a7f85;
+  --ground: #e3e4e6;
+  --ink: #1a1c1e;
+  --ink-2: #4c5054;
+  --ink-3: #7f8388;
+  --ink-hover: #33383d;
+  --line: #c6c8cb;
+  --line-2: #a6a9ad;
+  --on-ink: #fff;
+  --panel: #d2d4d7;
+  --side-dim: #969da4;
+  --side-ink: #eaecee;
+  --side-line: #33383d;
+  --side-strong: #fff;
+  --sidebar: #22262a;
+  --sidebar-2: #34393e;
+  --sidebar-text: #b6bcc2;
+  --switch-off-bg: #bfc2c6;
+  --track: #d0d2d5;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #2e9e5b;
+  --pop-2: #2a5fb8;
+  --pop-3: #3a3d40;
+  --pop-4: #b9bcbf;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #212426;
+  --detail: #666c72;
+  --ground: #141617;
+  --ink: #eef0f1;
+  --ink-2: #adb3b8;
+  --ink-3: #7e848a;
+  --ink-hover: #d8dbdd;
+  --line: #383d41;
+  --line-2: #4c5257;
+  --on-ink: #141617;
+  --panel: #2a2e31;
+  --side-dim: #8a9197;
+  --side-ink: #eaecee;
+  --side-line: #2c3033;
+  --side-strong: #fff;
+  --sidebar: #0a0b0c;
+  --sidebar-2: #1c1f21;
+  --sidebar-text: #a2a9af;
+  --switch-off-bg: #44494d;
+  --track: #2f3336;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* CD-i */
+
+:root[data-coloration="cdi"] {
+  --card: #f5f6f7;
+  --detail: #7a7f85;
+  --ground: #e3e4e6;
+  --ink: #1a1c1e;
+  --ink-2: #4c5054;
+  --ink-3: #7f8388;
+  --ink-hover: #33383d;
+  --line: #c6c8cb;
+  --line-2: #a6a9ad;
+  --on-ink: #fff;
+  --panel: #d2d4d7;
+  --side-dim: #969da4;
+  --side-ink: #eaecee;
+  --side-line: #33383d;
+  --side-strong: #fff;
+  --sidebar: #22262a;
+  --sidebar-2: #34393e;
+  --sidebar-text: #b6bcc2;
+  --switch-off-bg: #bfc2c6;
+  --track: #d0d2d5;
+  --pop-1: #2e9e5b;
+  --pop-2: #2a5fb8;
+  --pop-3: #3a3d40;
+  --pop-4: #b9bcbf;
+}
+
+:root[data-theme="dark"][data-coloration="cdi"] {
+  --card: #212426;
+  --detail: #666c72;
+  --ground: #141617;
+  --ink: #eef0f1;
+  --ink-2: #adb3b8;
+  --ink-3: #7e848a;
+  --ink-hover: #d8dbdd;
+  --line: #383d41;
+  --line-2: #4c5257;
+  --on-ink: #141617;
+  --panel: #2a2e31;
+  --side-dim: #8a9197;
+  --side-ink: #eaecee;
+  --side-line: #2c3033;
+  --side-strong: #fff;
+  --sidebar: #0a0b0c;
+  --sidebar-2: #1c1f21;
+  --sidebar-text: #a2a9af;
+  --switch-off-bg: #44494d;
+  --track: #2f3336;
+}

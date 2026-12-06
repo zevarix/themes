@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="528" viewBox="0 0 948 528" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Atari — 7 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="382"/></clipPath></defs>
+<rect width="948" height="528" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Atari</text>
+<text x="28" y="73" font-size="14" fill="#546274">7 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-woody">
+<title>Atari 2600</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 2600</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">woody</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#efe6da" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light ground: #efe6da</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#faf5ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light card: #faf5ec</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#2b1c10" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light ink: #2b1c10</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a6a42" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light detail: #8a6a42</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#241407" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light sidebar: #241407</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#191009" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, dark ground: #191009</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#261a10" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, dark card: #261a10</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f3e8d8" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, dark ink: #f3e8d8</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#77603c" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, dark detail: #77603c</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0e0703" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, dark sidebar: #0e0703</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#e76f00" stroke="#8995a3" stroke-opacity=".35"><title>Stripe orange: #e76f00</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#ffb700" stroke="#8995a3" stroke-opacity=".35"><title>Stripe yellow: #ffb700</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#7b3f00" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain brown: #7b3f00</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#c1272d" stroke="#8995a3" stroke-opacity=".35"><title>Atari red: #c1272d</title></rect>
+</g>
+<g id="palette-fiftytwo">
+<title>Atari 5200</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 5200</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">fiftytwo</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e8e8ea" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light ground: #e8e8ea</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light card: #f7f7f8</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#17171a" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light ink: #17171a</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#7a7f87" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light detail: #7a7f87</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#0e0e10" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light sidebar: #0e0e10</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#111113" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, dark ground: #111113</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1e1e21" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, dark card: #1e1e21</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#eeeef0" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, dark ink: #eeeef0</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#5f646b" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, dark detail: #5f646b</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#050506" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, dark sidebar: #050506</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Lettering blue: #0068b7</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Stripe silver: #c0c4c8</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Button red: #e60012</title></rect>
+</g>
+<g id="palette-seventyeight">
+<title>Atari 7800</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 7800</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">seventyeight</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e5e5e2" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light ground: #e5e5e2</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f6f6f3" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light card: #f6f6f3</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#1b1b1d" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light ink: #1b1b1d</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light detail: #8a8a84</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#1d1d20" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light sidebar: #1d1d20</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#141415" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, dark ground: #141415</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#212123" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, dark card: #212123</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#ededeb" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, dark ink: #ededeb</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#6a6a66" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, dark detail: #6a6a66</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#09090a" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, dark sidebar: #09090a</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Stripe red: #e60012</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#e76f00" stroke="#8995a3" stroke-opacity=".35"><title>Stripe orange: #e76f00</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#ffb700" stroke="#8995a3" stroke-opacity=".35"><title>Stripe yellow: #ffb700</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
+</g>
+<g id="palette-lynxy">
+<title>Atari Lynx</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari Lynx</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">lynxy</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e4e7ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light ground: #e4e7ec</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f7f8fa" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light card: #f7f8fa</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#141920" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light ink: #141920</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#2456c8" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light detail: #2456c8</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#0d1117" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light sidebar: #0d1117</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#0c1016" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, dark ground: #0c1016</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#161d27" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, dark card: #161d27</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#eaf0f7" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, dark ink: #eaf0f7</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#4a74e0" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, dark detail: #4a74e0</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#04060a" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, dark sidebar: #04060a</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#0090ff" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0090ff</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#e76f00" stroke="#8995a3" stroke-opacity=".35"><title>Logo orange: #e76f00</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Logo green: #009944</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
+</g>
+<g id="palette-jaggy">
+<title>Atari Jaguar</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari Jaguar</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">jaggy</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#eae7e7" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light ground: #eae7e7</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#f8f6f6" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light card: #f8f6f6</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#1c1517" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light ink: #1c1517</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#8a7f83" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light detail: #8a7f83</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#100d0e" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light sidebar: #100d0e</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#130f11" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, dark ground: #130f11</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#201a1c" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, dark card: #201a1c</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#f1eaea" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, dark ink: #f1eaea</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#6e6266" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, dark detail: #6e6266</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#070506" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, dark sidebar: #070506</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Logo red: #e60012</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#007a33" stroke="#8995a3" stroke-opacity=".35"><title>Jaguar eye green: #007a33</title></rect>
+</g>
+<g id="palette-pong">
+<title>Atari Home Pong</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari Home Pong</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">pong</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#e6ddd0" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, light ground: #e6ddd0</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#f5f1e8" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, light card: #f5f1e8</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#2a1f14" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, light ink: #2a1f14</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#7a5c38" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, light detail: #7a5c38</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#2e2013" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, light sidebar: #2e2013</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#161009" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, dark ground: #161009</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#221a10" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, dark card: #221a10</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f0e7d6" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, dark ink: #f0e7d6</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#6a5132" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, dark detail: #6a5132</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#0c0805" stroke="#8995a3" stroke-opacity=".35"><title>Atari Home Pong, dark sidebar: #0c0805</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#6b4a2f" stroke="#8995a3" stroke-opacity=".35"><title>Top brown: #6b4a2f</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Knob black: #1a1a1a</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#e8dcc4" stroke="#8995a3" stroke-opacity=".35"><title>Cream panel: #e8dcc4</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#c8321e" stroke="#8995a3" stroke-opacity=".35"><title>Power dot red: #c8321e</title></rect>
+</g>
+<g id="palette-atarivcs">
+<title>Atari VCS</title>
+<line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari VCS</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">atarivcs</text>
+<rect x="270" y="432" width="28" height="28" rx="4" fill="#e8e4de" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, light ground: #e8e4de</title></rect>
+<rect x="304" y="432" width="28" height="28" rx="4" fill="#f7f4f0" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, light card: #f7f4f0</title></rect>
+<rect x="338" y="432" width="28" height="28" rx="4" fill="#171512" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, light ink: #171512</title></rect>
+<rect x="372" y="432" width="28" height="28" rx="4" fill="#8a7a68" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, light detail: #8a7a68</title></rect>
+<rect x="406" y="432" width="28" height="28" rx="4" fill="#141210" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, light sidebar: #141210</title></rect>
+<rect x="462" y="432" width="28" height="28" rx="4" fill="#161311" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, dark ground: #161311</title></rect>
+<rect x="496" y="432" width="28" height="28" rx="4" fill="#241f1b" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, dark card: #241f1b</title></rect>
+<rect x="530" y="432" width="28" height="28" rx="4" fill="#f0ede8" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, dark ink: #f0ede8</title></rect>
+<rect x="564" y="432" width="28" height="28" rx="4" fill="#6b5b4c" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, dark detail: #6b5b4c</title></rect>
+<rect x="598" y="432" width="28" height="28" rx="4" fill="#0a0806" stroke="#8995a3" stroke-opacity=".35"><title>Atari VCS, dark sidebar: #0a0806</title></rect>
+<rect x="672" y="432" width="56" height="28" rx="4" fill="#e61e25" stroke="#8995a3" stroke-opacity=".35"><title>Atari red: #e61e25</title></rect>
+<rect x="734" y="432" width="56" height="28" rx="4" fill="#6b4226" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain walnut: #6b4226</title></rect>
+<rect x="796" y="432" width="56" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #141414</title></rect>
+<rect x="858" y="432" width="56" height="28" rx="4" fill="#e64a19" stroke="#8995a3" stroke-opacity=".35"><title>Onyx red-orange: #e64a19</title></rect>
+</g>
+<text x="28" y="505" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-razer-colorations",
+  "description": "Colorations inspired by Razer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "razeredge",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#222322",
+        "detail": "#4f6a4f",
+        "ground": "#141514",
+        "ink": "#f0f1f0",
+        "ink-2": "#adadaa",
+        "ink-3": "#7e7f7e",
+        "ink-hover": "#d8d9d8",
+        "line": "#383938",
+        "line-2": "#4c4d4c",
+        "on-ink": "#141514",
+        "panel": "#2a2b2a",
+        "side-dim": "#8a8b8a",
+        "side-ink": "#ededed",
+        "side-line": "#2e2f2e",
+        "side-strong": "#ffffff",
+        "sidebar": "#080908",
+        "sidebar-2": "#1c1d1c",
+        "sidebar-text": "#a3a4a3",
+        "switch-off-bg": "#444544",
+        "track": "#2f302f"
+      },
+      "id": "razeredge",
+      "inspiration": "Razer Edge",
+      "label": "Razer Edge",
+      "light": {
+        "card": "#f7f8f7",
+        "detail": "#5f7a5f",
+        "ground": "#e8e9e8",
+        "ink": "#161716",
+        "ink-2": "#4d4e4d",
+        "ink-3": "#7e7f7e",
+        "ink-hover": "#333333",
+        "line": "#cbcbcb",
+        "line-2": "#afafaf",
+        "on-ink": "#ffffff",
+        "panel": "#d8d9d8",
+        "side-dim": "#9a9b9a",
+        "side-ink": "#ededed",
+        "side-line": "#333333",
+        "side-strong": "#ffffff",
+        "sidebar": "#0f100f",
+        "sidebar-2": "#262726",
+        "sidebar-text": "#a8a9a8",
+        "switch-off-bg": "#c6c7c6",
+        "track": "#d4d5d4"
+      },
+      "pop": [
+        {
+          "hex": "#00ff00",
+          "label": "Razer green"
+        },
+        {
+          "hex": "#111111",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#767676",
+          "label": "Grip grey"
+        },
+        {
+          "hex": "#ffffff",
+          "label": "White highlight"
+        }
+      ],
+      "source": "The black matte tablet and Kishi V2 Pro controller of the Razer Edge, the neon-green triple-snake Razer logo, and the grey grips of the 2023 handheld."
+    }
+  ]
+}

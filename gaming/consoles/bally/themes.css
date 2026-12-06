@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Bally
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Bally Astrocade light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f4f1ea;
+  --detail: #8a6f3f;
+  --ground: #e3ddd2;
+  --ink: #201a14;
+  --ink-2: #55493a;
+  --ink-3: #857a64;
+  --ink-hover: #33291a;
+  --line: #c6bca8;
+  --line-2: #a89a7c;
+  --on-ink: #fff;
+  --panel: #d2cab8;
+  --side-dim: #a08c68;
+  --side-ink: #eee7d6;
+  --side-line: #453a26;
+  --side-strong: #fff;
+  --sidebar: #1c1712;
+  --sidebar-2: #2e2718;
+  --sidebar-text: #bcab8c;
+  --switch-off-bg: #c2b89e;
+  --track: #d3ccba;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #1a1712;
+  --pop-2: #7a5a33;
+  --pop-3: #c2a24a;
+  --pop-4: #4a4238;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #201b14;
+  --detail: #6a5732;
+  --ground: #14110d;
+  --ink: #efe8d8;
+  --ink-2: #b3a684;
+  --ink-3: #857a5c;
+  --ink-hover: #d8cdae;
+  --line: #39301f;
+  --line-2: #4c4029;
+  --on-ink: #14110d;
+  --panel: #292218;
+  --side-dim: #8a7a56;
+  --side-ink: #eee7d6;
+  --side-line: #2d2417;
+  --side-strong: #fff;
+  --sidebar: #0b0906;
+  --sidebar-2: #1c1610;
+  --sidebar-text: #a89a76;
+  --switch-off-bg: #453a24;
+  --track: #2e2718;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Bally Astrocade */
+
+:root[data-coloration="astrocade"] {
+  --card: #f4f1ea;
+  --detail: #8a6f3f;
+  --ground: #e3ddd2;
+  --ink: #201a14;
+  --ink-2: #55493a;
+  --ink-3: #857a64;
+  --ink-hover: #33291a;
+  --line: #c6bca8;
+  --line-2: #a89a7c;
+  --on-ink: #fff;
+  --panel: #d2cab8;
+  --side-dim: #a08c68;
+  --side-ink: #eee7d6;
+  --side-line: #453a26;
+  --side-strong: #fff;
+  --sidebar: #1c1712;
+  --sidebar-2: #2e2718;
+  --sidebar-text: #bcab8c;
+  --switch-off-bg: #c2b89e;
+  --track: #d3ccba;
+  --pop-1: #1a1712;
+  --pop-2: #7a5a33;
+  --pop-3: #c2a24a;
+  --pop-4: #4a4238;
+}
+
+:root[data-theme="dark"][data-coloration="astrocade"] {
+  --card: #201b14;
+  --detail: #6a5732;
+  --ground: #14110d;
+  --ink: #efe8d8;
+  --ink-2: #b3a684;
+  --ink-3: #857a5c;
+  --ink-hover: #d8cdae;
+  --line: #39301f;
+  --line-2: #4c4029;
+  --on-ink: #14110d;
+  --panel: #292218;
+  --side-dim: #8a7a56;
+  --side-ink: #eee7d6;
+  --side-line: #2d2417;
+  --side-strong: #fff;
+  --sidebar: #0b0906;
+  --sidebar-2: #1c1610;
+  --sidebar-text: #a89a76;
+  --switch-off-bg: #453a24;
+  --track: #2e2718;
+}

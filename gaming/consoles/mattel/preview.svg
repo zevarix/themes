@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Mattel — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Mattel</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-intelly">
+<title>Intellivision</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Intellivision</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">intelly</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#f0e9db" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light ground: #f0e9db</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#faf6ec" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light card: #faf6ec</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#2a2010" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light ink: #2a2010</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a6f35" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light detail: #8a6f35</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#2b1e0c" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light sidebar: #2b1e0c</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#191307" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, dark ground: #191307</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#261d0e" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, dark card: #261d0e</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f4ecd9" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, dark ink: #f4ecd9</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#77653a" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, dark detail: #77653a</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0e0a03" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, dark sidebar: #0e0a03</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#c9a227" stroke="#8995a3" stroke-opacity=".35"><title>Disc gold: #c9a227</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0068b7</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#7b3f00" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain brown: #7b3f00</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

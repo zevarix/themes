@@ -7,7 +7,7 @@ import test from 'node:test';
 import { readCatalog, root, writeGeneratedFiles } from './build-preview.mjs';
 import { buildThemes, createThemeOutputs, renderCss, renderSvg } from './build-themes.mjs';
 
-const sourcePack = JSON.parse(await readFile(join(root, 'gaming/consoles/themes.json'), 'utf8'));
+const sourcePack = JSON.parse(await readFile(join(root, 'gaming/consoles/nintendo/themes.json'), 'utf8'));
 const simpleCatalog = { version: 1, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] };
 
 async function fixture(t, { pack = structuredClone(sourcePack), catalog = structuredClone(simpleCatalog) } = {}) {
@@ -41,17 +41,25 @@ async function createSymlink(t, target, path, type) {
   }
 }
 
-test('CSS preserves the published selector contract and every console color', async () => {
-  const css = renderCss(sourcePack, 'Gaming / Consoles', '../../LICENSE');
-  assert.equal(css, await readFile(join(root, 'gaming/consoles/themes.css'), 'utf8'));
-  for (const mode of ['light', 'dark']) {
-    const defaults = declarations(css, mode === 'light' ? ':root' : ':root[data-theme="dark"]');
-    for (const [name, value] of Object.entries(sourcePack.semantic[mode])) assert.equal(defaults[name], value);
-    for (const palette of sourcePack.colorations) {
-      const selector = mode === 'light' ? `:root[data-coloration="${palette.id}"]` : `:root[data-theme="dark"][data-coloration="${palette.id}"]`;
-      const actual = declarations(css, selector);
-      for (const [name, value] of Object.entries(palette[mode])) assert.equal(actual[name], value, `${palette.id}/${mode}/${name}`);
-      if (mode === 'light') palette.pop.forEach((pop, index) => assert.equal(actual[`pop-${index + 1}`], pop.hex));
+test('CSS preserves the published selector contract and every registered palette color', async () => {
+  const catalog = await readCatalog();
+  function* packs(nodes) {
+    for (const node of nodes) {
+      if (node.pack) yield node;
+      if (node.children) yield* packs(node.children);
+    }
+  }
+  for (const { source, pack } of packs(catalog.collections)) {
+    const css = await readFile(join(root, source.replace(/\.json$/, '.css')), 'utf8');
+    for (const mode of ['light', 'dark']) {
+      const defaults = declarations(css, mode === pack.defaultTheme ? ':root' : `:root[data-theme="${mode}"]`);
+      for (const [name, value] of Object.entries(pack.semantic[mode])) assert.equal(defaults[name], value, `${source}/${mode}/${name}`);
+      for (const palette of pack.colorations) {
+        const selector = mode === pack.defaultTheme ? `:root[data-coloration="${palette.id}"]` : `:root[data-theme="${mode}"][data-coloration="${palette.id}"]`;
+        const actual = declarations(css, selector);
+        for (const [name, value] of Object.entries(palette[mode])) assert.equal(actual[name], value, `${source}/${palette.id}/${mode}/${name}`);
+        if (mode === pack.defaultTheme) palette.pop.forEach((pop, index) => assert.equal(actual[`pop-${index + 1}`], pop.hex));
+      }
     }
   }
 });

@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-valve-colorations",
+  "description": "Colorations inspired by Valve gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "steamdeck",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#1f242a",
+        "detail": "#4c5f6d",
+        "ground": "#12151a",
+        "ink": "#edf1f4",
+        "ink-2": "#a8b2ba",
+        "ink-3": "#7e858b",
+        "ink-hover": "#d3dade",
+        "line": "#363d44",
+        "line-2": "#49525a",
+        "on-ink": "#12151a",
+        "panel": "#282e35",
+        "side-dim": "#859096",
+        "side-ink": "#eaedef",
+        "side-line": "#2b3137",
+        "side-strong": "#ffffff",
+        "sidebar": "#07090c",
+        "sidebar-2": "#1a1f24",
+        "sidebar-text": "#9da8b0",
+        "switch-off-bg": "#41484f",
+        "track": "#2c3238"
+      },
+      "id": "steamdeck",
+      "inspiration": "Steam Deck",
+      "label": "Steam Deck",
+      "light": {
+        "card": "#f7f8f9",
+        "detail": "#5c6e7c",
+        "ground": "#e7e9eb",
+        "ink": "#191d20",
+        "ink-2": "#4c5257",
+        "ink-3": "#7e858b",
+        "ink-hover": "#31373c",
+        "line": "#c7cbce",
+        "line-2": "#a8afb4",
+        "on-ink": "#ffffff",
+        "panel": "#d4d7da",
+        "side-dim": "#949ca2",
+        "side-ink": "#eaedef",
+        "side-line": "#31373c",
+        "side-strong": "#ffffff",
+        "sidebar": "#12151a",
+        "sidebar-2": "#252a30",
+        "sidebar-text": "#a5b0b8",
+        "switch-off-bg": "#c2c7ca",
+        "track": "#d0d4d7"
+      },
+      "pop": [
+        {
+          "hex": "#66c0f4",
+          "label": "Steam blue"
+        },
+        {
+          "hex": "#1b2838",
+          "label": "Steam navy"
+        },
+        {
+          "hex": "#111417",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#6e7478",
+          "label": "Trackpad grey"
+        }
+      ],
+      "source": "The black shell of Valve's handheld PC, the grey trackpads and thumbsticks, and the light blue and dark navy of the Steam logo of the 2022 handheld."
+    }
+  ]
+}

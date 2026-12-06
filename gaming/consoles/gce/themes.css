@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / GCE
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Vectrex light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f6f6f4;
+  --detail: #8a8a86;
+  --ground: #e8e8e6;
+  --ink: #141414;
+  --ink-2: #4a4a4a;
+  --ink-3: #7c7c7c;
+  --ink-hover: #333333;
+  --line: #cdcdc9;
+  --line-2: #b0b0ac;
+  --on-ink: #fff;
+  --panel: #dcdcd8;
+  --side-dim: #9c9c9c;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #242424;
+  --sidebar-text: #bdbdbd;
+  --switch-off-bg: #c8c8c4;
+  --track: #d7d7d2;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #0f0f0f;
+  --pop-2: #f5f5f0;
+  --pop-3: #d42a1e;
+  --pop-4: #2a5ad4;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #1e1e1e;
+  --detail: #666666;
+  --ground: #101010;
+  --ink: #f2f2ee;
+  --ink-2: #aeaeae;
+  --ink-3: #7e7e7e;
+  --ink-hover: #dcdcd6;
+  --line: #383838;
+  --line-2: #4b4b4b;
+  --on-ink: #101010;
+  --panel: #262626;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2c2c2c;
+  --side-strong: #fff;
+  --sidebar: #050505;
+  --sidebar-2: #181818;
+  --sidebar-text: #a4a4a4;
+  --switch-off-bg: #424242;
+  --track: #2c2c2c;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Vectrex */
+
+:root[data-coloration="vectrex"] {
+  --card: #f6f6f4;
+  --detail: #8a8a86;
+  --ground: #e8e8e6;
+  --ink: #141414;
+  --ink-2: #4a4a4a;
+  --ink-3: #7c7c7c;
+  --ink-hover: #333333;
+  --line: #cdcdc9;
+  --line-2: #b0b0ac;
+  --on-ink: #fff;
+  --panel: #dcdcd8;
+  --side-dim: #9c9c9c;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #242424;
+  --sidebar-text: #bdbdbd;
+  --switch-off-bg: #c8c8c4;
+  --track: #d7d7d2;
+  --pop-1: #0f0f0f;
+  --pop-2: #f5f5f0;
+  --pop-3: #d42a1e;
+  --pop-4: #2a5ad4;
+}
+
+:root[data-theme="dark"][data-coloration="vectrex"] {
+  --card: #1e1e1e;
+  --detail: #666666;
+  --ground: #101010;
+  --ink: #f2f2ee;
+  --ink-2: #aeaeae;
+  --ink-3: #7e7e7e;
+  --ink-hover: #dcdcd6;
+  --line: #383838;
+  --line-2: #4b4b4b;
+  --on-ink: #101010;
+  --panel: #262626;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2c2c2c;
+  --side-strong: #fff;
+  --sidebar: #050505;
+  --sidebar-2: #181818;
+  --sidebar-text: #a4a4a4;
+  --switch-off-bg: #424242;
+  --track: #2c2c2c;
+}

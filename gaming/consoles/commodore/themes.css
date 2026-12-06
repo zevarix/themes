@@ -1,0 +1,240 @@
+/* Zevarix Themes: Gaming / Consoles / Commodore
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Commodore MAX Machine light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e3e3e1;
+  --ink: #1d1d1d;
+  --ink-2: #4f4f4f;
+  --ink-3: #7e7e7e;
+  --ink-hover: #333333;
+  --line: #c9c9c5;
+  --line-2: #ababab;
+  --on-ink: #fff;
+  --panel: #d3d3cf;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #161616;
+  --sidebar-2: #2a2a2a;
+  --sidebar-text: #bbbbbb;
+  --switch-off-bg: #c7c7c3;
+  --track: #d5d5d1;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #c8c8c8;
+  --pop-2: #d42a1e;
+  --pop-3: #d8cbaa;
+  --pop-4: #2a4ad4;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #222222;
+  --detail: #6a6a6a;
+  --ground: #151515;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #151515;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Commodore MAX Machine */
+
+:root[data-coloration="maxmachine"] {
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e3e3e1;
+  --ink: #1d1d1d;
+  --ink-2: #4f4f4f;
+  --ink-3: #7e7e7e;
+  --ink-hover: #333333;
+  --line: #c9c9c5;
+  --line-2: #ababab;
+  --on-ink: #fff;
+  --panel: #d3d3cf;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #161616;
+  --sidebar-2: #2a2a2a;
+  --sidebar-text: #bbbbbb;
+  --switch-off-bg: #c7c7c3;
+  --track: #d5d5d1;
+  --pop-1: #c8c8c8;
+  --pop-2: #d42a1e;
+  --pop-3: #d8cbaa;
+  --pop-4: #2a4ad4;
+}
+
+:root[data-theme="dark"][data-coloration="maxmachine"] {
+  --card: #222222;
+  --detail: #6a6a6a;
+  --ground: #151515;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #151515;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+}
+
+/* C64 Games System */
+
+:root[data-coloration="c64gs"] {
+  --card: #efe9d6;
+  --detail: #7a7057;
+  --ground: #ddd5c2;
+  --ink: #1f1d18;
+  --ink-2: #55503f;
+  --ink-3: #8a8171;
+  --ink-hover: #333333;
+  --line: #c2b89e;
+  --line-2: #a89e7e;
+  --on-ink: #fff;
+  --panel: #cfc6a8;
+  --side-dim: #9c9c9c;
+  --side-ink: #ececec;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #1a1a1a;
+  --sidebar-2: #2e2e2e;
+  --sidebar-text: #c9c9c9;
+  --switch-off-bg: #bfb69a;
+  --track: #d0c7ab;
+  --pop-1: #111111;
+  --pop-2: #e8721c;
+  --pop-3: #2f9e5f;
+  --pop-4: #d8cdb0;
+}
+
+:root[data-theme="dark"][data-coloration="c64gs"] {
+  --card: #24231e;
+  --detail: #6a6350;
+  --ground: #171713;
+  --ink: #efe9d6;
+  --ink-2: #b3ab93;
+  --ink-3: #7d7a6a;
+  --ink-hover: #d8d0b8;
+  --line: #3d3a2e;
+  --line-2: #504c3c;
+  --on-ink: #171713;
+  --panel: #2e2c24;
+  --side-dim: #8a8a8a;
+  --side-ink: #ececec;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #0a0a0a;
+  --sidebar-2: #1e1e1e;
+  --sidebar-text: #a8a8a8;
+  --switch-off-bg: #45423a;
+  --track: #33302a;
+}
+
+/* CD32 */
+
+:root[data-coloration="cd32"] {
+  --card: #f7f5f3;
+  --detail: #8a847e;
+  --ground: #e7e5e2;
+  --ink: #1a1918;
+  --ink-2: #4d4b48;
+  --ink-3: #7f7c78;
+  --ink-hover: #33302d;
+  --line: #c9c5c0;
+  --line-2: #aaa49e;
+  --on-ink: #fff;
+  --panel: #d7d3cf;
+  --side-dim: #99938d;
+  --side-ink: #ece9e6;
+  --side-line: #33302d;
+  --side-strong: #fff;
+  --sidebar: #161513;
+  --sidebar-2: #2a2725;
+  --sidebar-text: #bcb7b1;
+  --switch-off-bg: #c2beb9;
+  --track: #d3cfcb;
+  --pop-1: #d21f2b;
+  --pop-2: #2a5fb8;
+  --pop-3: #f2c200;
+  --pop-4: #2fae5f;
+}
+
+:root[data-theme="dark"][data-coloration="cd32"] {
+  --card: #211f1e;
+  --detail: #69635d;
+  --ground: #141312;
+  --ink: #f0edea;
+  --ink-2: #ada7a1;
+  --ink-3: #7e7873;
+  --ink-hover: #d8d3ce;
+  --line: #393532;
+  --line-2: #4d4843;
+  --on-ink: #141312;
+  --panel: #2a2725;
+  --side-dim: #89837d;
+  --side-ink: #ece9e6;
+  --side-line: #2c2825;
+  --side-strong: #fff;
+  --sidebar: #080707;
+  --sidebar-2: #1c1a19;
+  --sidebar-text: #a29c96;
+  --switch-off-bg: #44403c;
+  --track: #2f2b29;
+}

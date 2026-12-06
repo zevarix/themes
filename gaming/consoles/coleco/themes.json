@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-coleco-colorations",
+  "description": "Colorations inspired by Coleco gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "colecy",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "colecy",
+      "label": "ColecoVision",
+      "inspiration": "ColecoVision",
+      "source": "The ColecoVision logo's rainbow: red, orange, green, and blue lettering on the black console.",
+      "light": {
+        "ground": "#e7e8ea",
+        "card": "#f7f7f8",
+        "panel": "#d7d8dc",
+        "ink": "#16171a",
+        "ink-2": "#4d5057",
+        "ink-3": "#7d8087",
+        "line": "#cecfd4",
+        "line-2": "#b1b4ba",
+        "sidebar": "#0d0e11",
+        "sidebar-2": "#212328",
+        "sidebar-text": "#bcc0c8",
+        "track": "#d6d7da",
+        "on-ink": "#fff",
+        "ink-hover": "#30323a",
+        "switch-off-bg": "#c4c6cc",
+        "side-ink": "#edeef1",
+        "side-strong": "#fff",
+        "side-dim": "#9a9ea8",
+        "side-line": "#30323a",
+        "detail": "#7d8087"
+      },
+      "dark": {
+        "ground": "#101113",
+        "card": "#1c1d20",
+        "panel": "#242529",
+        "ink": "#eceef1",
+        "ink-2": "#aaadb4",
+        "ink-3": "#7a7d84",
+        "line": "#313338",
+        "line-2": "#474a51",
+        "sidebar": "#050607",
+        "sidebar-2": "#121316",
+        "sidebar-text": "#a2a6ae",
+        "track": "#2b2c30",
+        "on-ink": "#101113",
+        "ink-hover": "#d8dbe1",
+        "switch-off-bg": "#474a51",
+        "side-ink": "#edeef1",
+        "side-strong": "#fff",
+        "side-dim": "#868a93",
+        "side-line": "#232428",
+        "detail": "#7a7d84"
+      },
+      "pop": [
+        {
+          "label": "Logo red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "Logo orange",
+          "hex": "#e76f00"
+        },
+        {
+          "label": "Logo green",
+          "hex": "#009944"
+        },
+        {
+          "label": "Logo blue",
+          "hex": "#0068b7"
+        }
+      ]
+    },
+    {
+      "dark": {
+        "card": "#241e16",
+        "detail": "#6a5a3a",
+        "ground": "#181410",
+        "ink": "#f1ecdf",
+        "ink-2": "#b3a888",
+        "ink-3": "#867c62",
+        "ink-hover": "#d9d0b8",
+        "line": "#3a3222",
+        "line-2": "#4d432c",
+        "on-ink": "#181410",
+        "panel": "#2d2619",
+        "side-dim": "#8a7c5c",
+        "side-ink": "#efead9",
+        "side-line": "#2e2618",
+        "side-strong": "#fff",
+        "sidebar": "#0e0b07",
+        "sidebar-2": "#1e1810",
+        "sidebar-text": "#a99d7c",
+        "switch-off-bg": "#463a26",
+        "track": "#2f2820"
+      },
+      "id": "telstar",
+      "inspiration": "Coleco Telstar (1976)",
+      "label": "Coleco Telstar",
+      "light": {
+        "card": "#f7f5ef",
+        "detail": "#8a6f45",
+        "ground": "#ece8df",
+        "ink": "#221c14",
+        "ink-2": "#57503f",
+        "ink-3": "#857c68",
+        "ink-hover": "#453521",
+        "line": "#cec6b2",
+        "line-2": "#b0a686",
+        "on-ink": "#fff",
+        "panel": "#ddd6c6",
+        "side-dim": "#a89a78",
+        "side-ink": "#efead9",
+        "side-line": "#4d3d28",
+        "side-strong": "#fff",
+        "sidebar": "#33261a",
+        "sidebar-2": "#46371f",
+        "sidebar-text": "#c9bda2",
+        "switch-off-bg": "#c9c1ab",
+        "track": "#d8d1bf"
+      },
+      "pop": [
+        {
+          "hex": "#f2efe6",
+          "label": "Case white"
+        },
+        {
+          "hex": "#7a5a33",
+          "label": "Woodgrain vinyl"
+        },
+        {
+          "hex": "#1c1c1c",
+          "label": "Black trim"
+        },
+        {
+          "hex": "#d42b1e",
+          "label": "Coleco red"
+        }
+      ],
+      "source": "The original Telstar model 6040: a white plastic case with woodgrain vinyl siding, black trim, and the red Coleco logo."
+    }
+  ]
+}
