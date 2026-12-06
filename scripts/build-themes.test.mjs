@@ -18,6 +18,11 @@ async function fixture(t, { pack = structuredClone(sourcePack), catalog = struct
   for (const filename of ['index.html', 'showcase.css', 'explorer-state.js', 'showcase.js']) {
     await copyFile(join(root, 'preview', filename), join(directory, 'preview', filename));
   }
+  await mkdir(join(directory, 'shared'));
+  for (const filename of ['theme-validation.js', 'design-tokens.js']) {
+    await copyFile(join(root, 'shared', filename), join(directory, 'shared', filename));
+  }
+  await copyFile(join(root, 'LICENSE'), join(directory, 'LICENSE'));
   await writeFile(join(directory, 'sample/themes.json'), `${JSON.stringify(pack, null, 2)}\n`);
   await writeFile(join(directory, 'collections.json'), JSON.stringify(catalog));
   return directory;
@@ -68,15 +73,21 @@ test('one build creates all artifacts, is deterministic, and never rewrites JSON
   const directory = await fixture(t);
   const source = await readFile(join(directory, 'sample/themes.json'), 'utf8');
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'index.html', 'browse/index.html', 'browse/sample/index.html', 'sitemap.xml', 'catalog.json', 'llms.txt']);
+  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'index.html', 'browse/index.html', 'browse/sample/index.html', 'sitemap.xml', 'catalog.json', 'llms.txt']);
   const first = await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8')));
   await buildThemes(directory);
   assert.deepEqual(await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8'))), first);
   await buildThemes(directory, { check: true });
   assert.equal(await readFile(join(directory, 'sample/themes.json'), 'utf8'), source);
-  const embedded = first[2].match(/<script[^>]+id="theme-catalog"[^>]*>([\s\S]*?)<\/script>/);
+  const explorer = first[paths.indexOf('index.html')];
+  const embedded = explorer.match(/<script[^>]+id="theme-catalog"[^>]*>([\s\S]*?)<\/script>/);
   assert.ok(embedded, 'The explorer embeds its catalog');
   assert.deepEqual(JSON.parse(embedded[1]).collections[0].pack, JSON.parse(source));
+  const license = JSON.parse(explorer.match(/<script[^>]+id="theme-license"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  assert.equal(license, await readFile(join(root, 'LICENSE'), 'utf8'));
+  const tokens = JSON.parse(first[paths.indexOf('sample/themes.tokens.json')]);
+  assert.deepEqual(Object.keys(tokens.palettes), sourcePack.colorations.map(palette => palette.id).sort());
+  assert.equal(tokens.$extensions['io.github.zevarix.themes'].license.text, license);
 });
 
 test('collections support arbitrary nesting, sources with children, and IDs reused in separate packs', async t => {
@@ -94,7 +105,7 @@ test('collections support arbitrary nesting, sources with children, and IDs reus
   await mkdir(join(directory, 'nature'));
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/extra.css', 'sample/extra.preview.svg', 'nature/themes.css', 'nature/preview.svg', 'index.html']);
+  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'sample/extra.css', 'sample/extra.preview.svg', 'sample/extra.tokens.json', 'nature/themes.css', 'nature/preview.svg', 'nature/themes.tokens.json', 'index.html']);
   assert.match(await readFile(join(directory, 'sample/extra.css'), 'utf8'), /Palette values mirror extra\.json/);
   const normalized = await readCatalog(directory);
   assert.equal(normalized.collections[0].children[0].children[0].path, 'retro/computers/home');
@@ -173,6 +184,17 @@ test('source paths cannot escape the repository or overwrite preview sources', a
   assert.equal(await readFile(join(directory, 'preview/showcase.css'), 'utf8'), styles);
 });
 
+test('generated token JSON cannot overwrite another registered palette source', async t => {
+  const catalog = structuredClone(simpleCatalog);
+  catalog.collections.push({ id: 'second', name: 'Second', source: 'sample/themes.tokens.json' });
+  const directory = await fixture(t, { catalog });
+  const protectedSource = await readFile(join(directory, 'sample/themes.json'), 'utf8');
+  await writeFile(join(directory, 'sample/themes.tokens.json'), protectedSource);
+  await assert.rejects(buildThemes(directory), /must not overwrite a registered palette source/);
+  assert.equal(await readFile(join(directory, 'sample/themes.tokens.json'), 'utf8'), protectedSource);
+  await assert.rejects(readFile(join(directory, 'sample/themes.css')), { code: 'ENOENT' });
+});
+
 test('all destinations are checked before writes, including links and case collisions', async t => {
   const directory = await fixture(t);
   const outside = join(await mkdtemp(join(tmpdir(), 'zevarix-protected-')), 'protected.css');
@@ -214,6 +236,8 @@ test('metadata cannot terminate CSS comments, SVG text, or embedded catalog scri
   const catalog = structuredClone(simpleCatalog);
   catalog.collections[0].name = 'Collection */ <script> &';
   const directory = await fixture(t, { pack, catalog });
+  const license = 'MIT notice </script><script>alert("license")</script>\u2028\u2029';
+  await writeFile(join(directory, 'LICENSE'), license);
   const outputs = await createThemeOutputs(directory, await readCatalog(directory));
   const css = outputs.find(output => output.path.endsWith('.css')).content;
   const svg = outputs.find(output => output.path.endsWith('.svg')).content;
@@ -228,6 +252,9 @@ test('metadata cannot terminate CSS comments, SVG text, or embedded catalog scri
   const embedded = html.match(/<script[^>]+id="theme-catalog"[^>]*>([\s\S]*?)<\/script>/)[1];
   assert.ok(!embedded.includes('<'));
   assert.equal(JSON.parse(embedded).collections[0].pack.colorations[0].label, label);
+  const embeddedLicense = html.match(/<script[^>]+id="theme-license"[^>]*>([\s\S]*?)<\/script>/)[1];
+  assert.equal(JSON.parse(embeddedLicense), license);
+  assert.ok(!embeddedLicense.includes('<'));
 });
 
 test('the CLI rejects unsupported flags without starting a build', () => {
@@ -250,7 +277,7 @@ test('missing output directories are created only after preflight and never duri
 });
 
 test('the generated discovery namespace cannot overwrite authoritative palette data', async t => {
-  for (const source of ['catalog.json', 'browse/themes.json', 'showcase/themes.json', 'workbench/themes.json', 'shared/themes.json']) {
+  for (const source of ['catalog.json', 'browse/themes.json', 'showcase/themes.json', 'workbench/themes.json', 'shared/themes.json', 'examples/themes.json']) {
     const catalog = structuredClone(simpleCatalog);
     catalog.collections[0].source = source;
     const directory = await fixture(t, { catalog });

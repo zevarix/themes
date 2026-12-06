@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-// JSON is the only color source. Publish CSS, an SVG overview, and the explorer
+// JSON is the only color source. Publish CSS, DTCG tokens, an SVG overview, and the explorer
 // together so a contribution cannot silently leave one of them behind.
-import { lstat, readdir, realpath } from 'node:fs/promises';
+import { lstat, readdir, readFile, realpath } from 'node:fs/promises';
 import { basename, dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkArgument, readCatalog, renderPreview, root, writeGeneratedFiles } from './build-preview.mjs';
@@ -10,6 +10,7 @@ import { createDiscoveryOutputs } from './build-discovery.mjs';
 import { createStarterOutputs } from './build-starter.mjs';
 import { createShowcaseOutputs } from './build-showcase.mjs';
 import { createWorkbenchOutputs } from './build-workbench.mjs';
+import designTokens from '../shared/design-tokens.js';
 
 const comment = value => value.replace(/\*\//g, '* /').replace(/[\r\n]/g, ' ');
 const portablePath = value => value.split(sep).join('/');
@@ -100,6 +101,7 @@ export function renderSvg(pack, title, sourceName) {
 
 export async function createThemeOutputs(rootDirectory, catalog) {
   const repositoryRoot = await realpath(rootDirectory);
+  const licenseText = await readFile(resolve(repositoryRoot, 'LICENSE'), 'utf8');
   const outputs = [];
   const sources = new Set();
   async function visit(nodes, ancestors = []) {
@@ -110,8 +112,8 @@ export async function createThemeOutputs(rootDirectory, catalog) {
         const actualFilename = await realpath(filename);
         if (actualFilename !== filename) throw new Error(`${node.source}: generated packs must use direct file paths, not symlinks.`);
         const source = portablePath(relative(repositoryRoot, filename));
-        if (/^(?:preview|scripts|shared|browse|starter|showcase|workbench)(?:\/|$)/i.test(source) || source.toLowerCase() === 'catalog.json' || source.split('/').some(part => part.startsWith('.'))) {
-          throw new Error(`${node.source}: keep palette packs outside preview, scripts, shared, browse, starter, showcase, workbench, hidden directories, and the generated catalog.json.`);
+        if (/^(?:preview|scripts|shared|browse|starter|showcase|workbench|examples)(?:\/|$)/i.test(source) || source.toLowerCase() === 'catalog.json' || source.split('/').some(part => part.startsWith('.'))) {
+          throw new Error(`${node.source}: keep palette packs outside preview, scripts, shared, browse, starter, showcase, workbench, examples, hidden directories, and the generated catalog.json.`);
         }
         if (!sources.has(actualFilename)) {
           sources.add(actualFilename);
@@ -122,6 +124,7 @@ export async function createThemeOutputs(rootDirectory, catalog) {
           const license = portablePath(relative(dirname(resolve(repositoryRoot, css)), resolve(repositoryRoot, 'LICENSE')));
           outputs.push({ path: css, content: renderCss(node.pack, trail.join(' / '), license, basename(source)) });
           outputs.push({ path: svg, content: renderSvg(node.pack, trail.join(' / '), basename(source)) });
+          outputs.push({ path: source.replace(/\.json$/, '.tokens.json'), content: designTokens.serializeDesignTokens(node.pack, { sourcePath: source, collectionPath: node.path, licenseText }) });
         }
       }
       if (node.children) await visit(node.children, trail);
@@ -131,10 +134,19 @@ export async function createThemeOutputs(rootDirectory, catalog) {
   outputs.push({ path: 'index.html', content: await renderPreview(repositoryRoot, catalog) });
   const showcaseOutputs = await createShowcaseOutputs(repositoryRoot, catalog);
   const workbenchOutputs = await createWorkbenchOutputs(repositoryRoot, catalog);
-  outputs.push(...createDiscoveryOutputs(catalog, { showcase: showcaseOutputs.length > 0, workbench: workbenchOutputs.length > 0 }));
+  const tailwind = await lstat(resolve(repositoryRoot, 'examples/tailwind/index.html')).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (tailwind && (!tailwind.isFile() || tailwind.isSymbolicLink())) throw new Error('The Tailwind example must use a direct regular index.html file.');
+  outputs.push(...createDiscoveryOutputs(catalog, { showcase: showcaseOutputs.length > 0, workbench: workbenchOutputs.length > 0, tailwind: Boolean(tailwind) }));
   outputs.push(...await createStarterOutputs(repositoryRoot, catalog));
   outputs.push(...showcaseOutputs);
   outputs.push(...workbenchOutputs);
+  const sourcePaths = new Set([...sources].map(filename => filename.toLowerCase()));
+  for (const output of outputs) {
+    if (sourcePaths.has(resolve(repositoryRoot, output.path).toLowerCase())) throw new Error(`${output.path}: generated assets must not overwrite a registered palette source.`);
+  }
   return outputs;
 }
 

@@ -25,6 +25,13 @@ to use the same color roles.
 
 ## Add a pack to an existing page
 
+For Tailwind **4.3.5**, start with the [runnable Tailwind example](../examples/tailwind/README.md)
+and its [live preview](https://zevarix.github.io/themes/examples/tailwind/).
+It maps theme variables to utility classes without duplicating palette values.
+For a design-token pipeline, use the [DTCG 2025.10 export](DESIGN_TOKENS.md)
+and the [verified Style Dictionary import](../examples/dtcg-import/README.md).
+The canonical source JSON remains the editable palette format.
+
 Download the complete theme archive from the same release. Find a pack through
 its `catalog.json`, or browse the collection folders. Each pack contains its
 authoritative JSON, generated CSS, and SVG swatch preview.

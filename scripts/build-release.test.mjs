@@ -169,6 +169,9 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
           assert.ok(full.has(`${prefix}/${path}`), `${path} is bundled`);
         }
         const data = JSON.parse(full.get(`${prefix}/${node.assets.json}`));
+        const tokens = JSON.parse(full.get(`${prefix}/${node.assets.dtcg}`));
+        assert.deepEqual(Object.keys(tokens.palettes), data.colorations.map(palette => palette.id).sort());
+        assert.equal(tokens.$extensions['io.github.zevarix.themes'].license.text, full.get(`${prefix}/LICENSE`).toString('utf8'));
         for (const palette of node.palettes) {
           palettes++;
           assert.ok(data.colorations.some(item => item.id === palette.id));

@@ -2,6 +2,7 @@
   "use strict";
 
   const catalog = JSON.parse(document.getElementById("theme-catalog").textContent);
+  const licenseText = JSON.parse(document.getElementById("theme-license").textContent);
   const root = document.documentElement;
   const storageKey = "zevarix-themes-preview:v1";
   const {
@@ -856,6 +857,7 @@
     if (button.dataset.export === "html") download(standaloneDocument(), "zevarix-theme-preview.html", "text/html;charset=utf-8");
     else if (button.dataset.export === "css") download(selectedCss(), `${exportName()}.css`, "text/css;charset=utf-8");
     else if (button.dataset.export === "json") download(JSON.stringify({ version: entry.pack.version, collection: entry.collection.path, semantic: entry.pack.semantic, coloration: entry.palette }, null, 2) + "\n", `${exportName()}.json`, "application/json");
+    else if (button.dataset.export === "dtcg") download(ThemeDesignTokens.serializeDesignTokens(entry.pack, { sourcePath: entry.collection.source, collectionPath: entry.collection.path, licenseText, paletteId: entry.palette.id }), `${exportName()}.tokens.json`, "application/design-tokens+json");
     else if (button.dataset.export === "collection") download(JSON.stringify(entry.pack, null, 2) + "\n", `${entry.collection.path.replaceAll("/", "-")}.json`, "application/json");
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));

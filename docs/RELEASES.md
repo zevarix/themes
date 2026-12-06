@@ -20,6 +20,12 @@ Each ZIP has one containing directory with the same name as the archive minus
 `starter/index.html` for the starter. In the standalone starter archive, open
 `index.html` directly. Opening either example requires no server or build step.
 
+On current `main`, the release builder also bundles generated DTCG 2025.10
+color-token files (`*.tokens.json`) and their [format guide](DESIGN_TOKENS.md).
+These are additive exports for future archives; already published release
+assets are unchanged. The live site exposes the current files through each
+collection's `assets.dtcg` catalog entry.
+
 ### Verify a download
 
 Download `SHA256SUMS.txt` alongside both ZIP files. On macOS or Linux, run from

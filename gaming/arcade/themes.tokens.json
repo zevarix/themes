@@ -1,0 +1,1768 @@
+{
+  "$description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+  "$extensions": {
+    "io.github.zevarix.themes": {
+      "specifications": {
+        "format": "https://www.designtokens.org/tr/2025.10/format/",
+        "color": "https://www.designtokens.org/tr/2025.10/color/"
+      },
+      "collectionPath": "gaming/arcade",
+      "source": {
+        "path": "gaming/arcade/themes.json",
+        "url": "https://github.com/zevarix/themes/blob/main/gaming/arcade/themes.json"
+      },
+      "credits": {
+        "collection": "https://github.com/zevarix/themes/blob/main/gaming/arcade/README.md",
+        "project": "https://github.com/zevarix/themes/blob/main/README.md"
+      },
+      "license": {
+        "id": "MIT",
+        "url": "https://github.com/zevarix/themes/blob/main/LICENSE",
+        "text": "MIT License\n\nCopyright (c) 2026 Peder Klockmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+      },
+      "pack": {
+        "defaultColoration": "cps2",
+        "defaultTheme": "light",
+        "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+        "name": "gaming-arcade-colorations",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "status": {
+    "$description": "Shared error, warning, success, and information colors. Select the same mode as the palette.",
+    "$extensions": {
+      "io.github.zevarix.themes": {
+        "semantic": {}
+      }
+    },
+    "light": {
+      "$description": "Shared status colors for light mode.",
+      "amber": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5411764705882353,
+            0.37254901960784315,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#8a5f00"
+        },
+        "$description": "Warning color."
+      },
+      "amber-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9725490196078431,
+            0.9294117647058824,
+            0.8274509803921568
+          ],
+          "alpha": 1,
+          "hex": "#f8edd3"
+        },
+        "$description": "Warning background."
+      },
+      "amber-line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.788235294117647,
+            0.6078431372549019,
+            0.1803921568627451
+          ],
+          "alpha": 1,
+          "hex": "#c99b2e"
+        },
+        "$description": "Warning border."
+      },
+      "green": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.11372549019607843,
+            0.47843137254901963,
+            0.2196078431372549
+          ],
+          "alpha": 1,
+          "hex": "#1d7a38"
+        },
+        "$description": "Success color."
+      },
+      "green-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8901960784313725,
+            0.9411764705882353,
+            0.9019607843137255
+          ],
+          "alpha": 1,
+          "hex": "#e3f0e6"
+        },
+        "$description": "Success background."
+      },
+      "green-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08235294117647059,
+            0.3607843137254902,
+            0.16470588235294117
+          ],
+          "alpha": 1,
+          "hex": "#155c2a"
+        },
+        "$description": "Strong success color."
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.3607843137254902,
+            0.8274509803921568
+          ],
+          "alpha": 1,
+          "hex": "#175cd3"
+        },
+        "$description": "Information color."
+      },
+      "info-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098039215686274,
+            0.9372549019607843,
+            0.9882352941176471
+          ],
+          "alpha": 1,
+          "hex": "#e8effc"
+        },
+        "$description": "Information background."
+      },
+      "info-line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5176470588235295,
+            0.6784313725490196,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#84adff"
+        },
+        "$description": "Information border."
+      },
+      "red": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941176470588236,
+            0.17647058823529413,
+            0.17254901960784313
+          ],
+          "alpha": 1,
+          "hex": "#e42d2c"
+        },
+        "$description": "Error color."
+      },
+      "red-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7372549019607844,
+            0.13725490196078433,
+            0.13333333333333333
+          ],
+          "alpha": 1,
+          "hex": "#bc2322"
+        },
+        "$description": "Strong error color."
+      },
+      "red-soft": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.984313725490196,
+            0.9176470588235294,
+            0.9137254901960784
+          ],
+          "alpha": 1,
+          "hex": "#fbeae9"
+        },
+        "$description": "Error background."
+      }
+    },
+    "dark": {
+      "$description": "Shared status colors for dark mode.",
+      "amber": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235294117647058,
+            0.6352941176470588,
+            0.2901960784313726
+          ],
+          "alpha": 1,
+          "hex": "#d2a24a"
+        },
+        "$description": "Warning color."
+      },
+      "amber-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.22745098039215686,
+            0.1843137254901961,
+            0.0784313725490196
+          ],
+          "alpha": 1,
+          "hex": "#3a2f14"
+        },
+        "$description": "Warning background."
+      },
+      "amber-line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5411764705882353,
+            0.42745098039215684,
+            0.16470588235294117
+          ],
+          "alpha": 1,
+          "hex": "#8a6d2a"
+        },
+        "$description": "Warning border."
+      },
+      "green": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2980392156862745,
+            0.6862745098039216,
+            0.41568627450980394
+          ],
+          "alpha": 1,
+          "hex": "#4caf6a"
+        },
+        "$description": "Success color."
+      },
+      "green-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.11764705882352941,
+            0.2,
+            0.1411764705882353
+          ],
+          "alpha": 1,
+          "hex": "#1e3324"
+        },
+        "$description": "Success background."
+      },
+      "green-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.22745098039215686,
+            0.5411764705882353,
+            0.3215686274509804
+          ],
+          "alpha": 1,
+          "hex": "#3a8a52"
+        },
+        "$description": "Strong success color."
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5176470588235295,
+            0.6784313725490196,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#84adff"
+        },
+        "$description": "Information color."
+      },
+      "info-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.15294117647058825,
+            0.24705882352941178
+          ],
+          "alpha": 1,
+          "hex": "#14273f"
+        },
+        "$description": "Information background."
+      },
+      "info-line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1803921568627451,
+            0.35294117647058826,
+            0.6588235294117647
+          ],
+          "alpha": 1,
+          "hex": "#2e5aa8"
+        },
+        "$description": "Information border."
+      },
+      "red": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764705882353,
+            0.3215686274509804,
+            0.30980392156862746
+          ],
+          "alpha": 1,
+          "hex": "#f0524f"
+        },
+        "$description": "Error color."
+      },
+      "red-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8392156862745098,
+            0.22745098039215686,
+            0.2196078431372549
+          ],
+          "alpha": 1,
+          "hex": "#d63a38"
+        },
+        "$description": "Strong error color."
+      },
+      "red-soft": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.23921568627450981,
+            0.13725490196078433,
+            0.13333333333333333
+          ],
+          "alpha": 1,
+          "hex": "#3d2322"
+        },
+        "$description": "Error background."
+      }
+    }
+  },
+  "palettes": {
+    "cps2": {
+      "$description": "Capcom CPS-2\n\nCapcom CPS-2 arcade board\n\nThe colour-coded plastic B-board cases — blue for the USA and Europe, green for Japan, orange for South America, grey for Asia — over the green A-board PCB inside.",
+      "$extensions": {
+        "io.github.zevarix.themes": {
+          "palette": {
+            "id": "cps2",
+            "inspiration": "Capcom CPS-2 arcade board",
+            "label": "Capcom CPS-2",
+            "source": "The colour-coded plastic B-board cases — blue for the USA and Europe, green for Japan, orange for South America, grey for Asia — over the green A-board PCB inside."
+          }
+        }
+      },
+      "light": {
+        "$description": "light mode. Combine these interface colors with status.light.",
+        "interface": {
+          "$description": "Interface colors. Canonical token names retain their application roles.",
+          "card": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9490196078431372,
+                0.9568627450980393,
+                0.9725490196078431
+              ],
+              "alpha": 1,
+              "hex": "#f2f4f8"
+            },
+            "$description": "Card surface."
+          },
+          "detail": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.41568627450980394,
+                0.47843137254901963,
+                0.5647058823529412
+              ],
+              "alpha": 1,
+              "hex": "#6a7a90"
+            },
+            "$description": "Decorative detail color; no status meaning."
+          },
+          "ground": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8745098039215686,
+                0.8941176470588236,
+                0.9333333333333333
+              ],
+              "alpha": 1,
+              "hex": "#dfe4ee"
+            },
+            "$description": "Page background."
+          },
+          "ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.06274509803921569,
+                0.0784313725490196,
+                0.09411764705882353
+              ],
+              "alpha": 1,
+              "hex": "#101418"
+            },
+            "$description": "Primary foreground and primary control background."
+          },
+          "ink-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2823529411764706,
+                0.3058823529411765,
+                0.34509803921568627
+              ],
+              "alpha": 1,
+              "hex": "#484e58"
+            },
+            "$description": "Secondary foreground."
+          },
+          "ink-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.47058823529411764,
+                0.4980392156862745,
+                0.5490196078431373
+              ],
+              "alpha": 1,
+              "hex": "#787f8c"
+            },
+            "$description": "Muted foreground."
+          },
+          "ink-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.17254901960784313,
+                0.20392156862745098,
+                0.25882352941176473
+              ],
+              "alpha": 1,
+              "hex": "#2c3442"
+            },
+            "$description": "Primary control hover background."
+          },
+          "line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7607843137254902,
+                0.792156862745098,
+                0.8470588235294118
+              ],
+              "alpha": 1,
+              "hex": "#c2cad8"
+            },
+            "$description": "Border."
+          },
+          "line-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6549019607843137,
+                0.6980392156862745,
+                0.7686274509803922
+              ],
+              "alpha": 1,
+              "hex": "#a7b2c4"
+            },
+            "$description": "Stronger border."
+          },
+          "on-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Foreground on an ink-colored control."
+          },
+          "panel": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.788235294117647,
+                0.8235294117647058,
+                0.8862745098039215
+              ],
+              "alpha": 1,
+              "hex": "#c9d2e2"
+            },
+            "$description": "Inset surface."
+          },
+          "side-dim": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5764705882352941,
+                0.6392156862745098,
+                0.7215686274509804
+              ],
+              "alpha": 1,
+              "hex": "#93a3b8"
+            },
+            "$description": "Muted sidebar foreground."
+          },
+          "side-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9098039215686274,
+                0.9294117647058824,
+                0.9607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#e8edf5"
+            },
+            "$description": "Sidebar foreground."
+          },
+          "side-line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.17254901960784313,
+                0.20392156862745098,
+                0.25882352941176473
+              ],
+              "alpha": 1,
+              "hex": "#2c3442"
+            },
+            "$description": "Sidebar border."
+          },
+          "side-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Emphasized sidebar foreground."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.07058823529411765,
+                0.19607843137254902,
+                0.3686274509803922
+              ],
+              "alpha": 1,
+              "hex": "#12325e"
+            },
+            "$description": "Navigation background."
+          },
+          "sidebar-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10588235294117647,
+                0.2901960784313726,
+                0.5411764705882353
+              ],
+              "alpha": 1,
+              "hex": "#1b4a8a"
+            },
+            "$description": "Secondary navigation background."
+          },
+          "sidebar-text": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7254901960784313,
+                0.796078431372549,
+                0.8941176470588236
+              ],
+              "alpha": 1,
+              "hex": "#b9cbe4"
+            },
+            "$description": "Navigation text."
+          },
+          "switch-off-bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7686274509803922,
+                0.803921568627451,
+                0.8627450980392157
+              ],
+              "alpha": 1,
+              "hex": "#c4cddc"
+            },
+            "$description": "Inactive switch background."
+          },
+          "track": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8235294117647058,
+                0.8470588235294118,
+                0.8941176470588236
+              ],
+              "alpha": 1,
+              "hex": "#d2d8e4"
+            },
+            "$description": "Inactive control track."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{palettes.cps2.light.interface.ink}",
+            "$description": "Alias of the primary interface color."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{palettes.cps2.light.interface.ink-hover}",
+            "$description": "Alias of the primary control hover color."
+          }
+        }
+      },
+      "dark": {
+        "$description": "dark mode. Combine these interface colors with status.dark.",
+        "interface": {
+          "$description": "Interface colors. Canonical token names retain their application roles.",
+          "card": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10588235294117647,
+                0.13333333333333333,
+                0.18823529411764706
+              ],
+              "alpha": 1,
+              "hex": "#1b2230"
+            },
+            "$description": "Card surface."
+          },
+          "detail": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.30196078431372547,
+                0.35294117647058826,
+                0.4235294117647059
+              ],
+              "alpha": 1,
+              "hex": "#4d5a6c"
+            },
+            "$description": "Decorative detail color; no status meaning."
+          },
+          "ground": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.06274509803921569,
+                0.08235294117647059,
+                0.11372549019607843
+              ],
+              "alpha": 1,
+              "hex": "#10151d"
+            },
+            "$description": "Page background."
+          },
+          "ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9333333333333333,
+                0.9490196078431372,
+                0.9725490196078431
+              ],
+              "alpha": 1,
+              "hex": "#eef2f8"
+            },
+            "$description": "Primary foreground and primary control background."
+          },
+          "ink-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6627450980392157,
+                0.6980392156862745,
+                0.7607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#a9b2c2"
+            },
+            "$description": "Secondary foreground."
+          },
+          "ink-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4823529411764706,
+                0.5176470588235295,
+                0.5803921568627451
+              ],
+              "alpha": 1,
+              "hex": "#7b8494"
+            },
+            "$description": "Muted foreground."
+          },
+          "ink-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8392156862745098,
+                0.8627450980392157,
+                0.9098039215686274
+              ],
+              "alpha": 1,
+              "hex": "#d6dce8"
+            },
+            "$description": "Primary control hover background."
+          },
+          "line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2,
+                0.23921568627450981,
+                0.3058823529411765
+              ],
+              "alpha": 1,
+              "hex": "#333d4e"
+            },
+            "$description": "Border."
+          },
+          "line-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2784313725490196,
+                0.3254901960784314,
+                0.41568627450980394
+              ],
+              "alpha": 1,
+              "hex": "#47536a"
+            },
+            "$description": "Stronger border."
+          },
+          "on-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.06274509803921569,
+                0.08235294117647059,
+                0.11372549019607843
+              ],
+              "alpha": 1,
+              "hex": "#10151d"
+            },
+            "$description": "Foreground on an ink-colored control."
+          },
+          "panel": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.13725490196078433,
+                0.17254901960784313,
+                0.23921568627450981
+              ],
+              "alpha": 1,
+              "hex": "#232c3d"
+            },
+            "$description": "Inset surface."
+          },
+          "side-dim": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5176470588235295,
+                0.5803921568627451,
+                0.6588235294117647
+              ],
+              "alpha": 1,
+              "hex": "#8494a8"
+            },
+            "$description": "Muted sidebar foreground."
+          },
+          "side-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9098039215686274,
+                0.9294117647058824,
+                0.9607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#e8edf5"
+            },
+            "$description": "Sidebar foreground."
+          },
+          "side-line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16470588235294117,
+                0.2,
+                0.27058823529411763
+              ],
+              "alpha": 1,
+              "hex": "#2a3345"
+            },
+            "$description": "Sidebar border."
+          },
+          "side-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Emphasized sidebar foreground."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0392156862745098,
+                0.07058823529411765,
+                0.12549019607843137
+              ],
+              "alpha": 1,
+              "hex": "#0a1220"
+            },
+            "$description": "Navigation background."
+          },
+          "sidebar-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.08627450980392157,
+                0.13725490196078433,
+                0.22745098039215686
+              ],
+              "alpha": 1,
+              "hex": "#16233a"
+            },
+            "$description": "Secondary navigation background."
+          },
+          "sidebar-text": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6235294117647059,
+                0.6901960784313725,
+                0.7843137254901961
+              ],
+              "alpha": 1,
+              "hex": "#9fb0c8"
+            },
+            "$description": "Navigation text."
+          },
+          "switch-off-bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.24313725490196078,
+                0.2823529411764706,
+                0.3607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#3e485c"
+            },
+            "$description": "Inactive switch background."
+          },
+          "track": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16470588235294117,
+                0.2,
+                0.27058823529411763
+              ],
+              "alpha": 1,
+              "hex": "#2a3345"
+            },
+            "$description": "Inactive control track."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{palettes.cps2.dark.interface.ink}",
+            "$description": "Alias of the primary interface color."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{palettes.cps2.dark.interface.ink-hover}",
+            "$description": "Alias of the primary control hover color."
+          }
+        }
+      },
+      "decorative": {
+        "$description": "Decorative swatches, identical in both modes. These colors do not encode status.",
+        "pop-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1411764705882353,
+              0.33725490196078434,
+              0.6509803921568628
+            ],
+            "alpha": 1,
+            "hex": "#2456a6"
+          },
+          "$description": "Blue case (USA/Europe)",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Blue case (USA/Europe)"
+              }
+            }
+          }
+        },
+        "pop-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.12156862745098039,
+              0.5411764705882353,
+              0.2980392156862745
+            ],
+            "alpha": 1,
+            "hex": "#1f8a4c"
+          },
+          "$description": "Green case (Japan)",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Green case (Japan)"
+              }
+            }
+          }
+        },
+        "pop-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9098039215686274,
+              0.4470588235294118,
+              0.16470588235294117
+            ],
+            "alpha": 1,
+            "hex": "#e8722a"
+          },
+          "$description": "Orange case (South America)",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Orange case (South America)"
+              }
+            }
+          }
+        },
+        "pop-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5411764705882353,
+              0.5529411764705883,
+              0.5686274509803921
+            ],
+            "alpha": 1,
+            "hex": "#8a8d91"
+          },
+          "$description": "Grey case (Asia)",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Grey case (Asia)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "naomi": {
+      "$description": "Sega NAOMI\n\nSega NAOMI arcade board\n\nThe white NAOMI mainboard case, the black NAOMI wordmark whose O is coloured with the Dreamcast swirl's blue, and Sega's blue.",
+      "$extensions": {
+        "io.github.zevarix.themes": {
+          "palette": {
+            "id": "naomi",
+            "inspiration": "Sega NAOMI arcade board",
+            "label": "Sega NAOMI",
+            "source": "The white NAOMI mainboard case, the black NAOMI wordmark whose O is coloured with the Dreamcast swirl's blue, and Sega's blue."
+          }
+        }
+      },
+      "light": {
+        "$description": "light mode. Combine these interface colors with status.light.",
+        "interface": {
+          "$description": "Interface colors. Canonical token names retain their application roles.",
+          "card": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9725490196078431,
+                0.9725490196078431,
+                0.9647058823529412
+              ],
+              "alpha": 1,
+              "hex": "#f8f8f6"
+            },
+            "$description": "Card surface."
+          },
+          "detail": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5607843137254902,
+                0.5607843137254902,
+                0.5490196078431373
+              ],
+              "alpha": 1,
+              "hex": "#8f8f8c"
+            },
+            "$description": "Decorative detail color; no status meaning."
+          },
+          "ground": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9294117647058824,
+                0.9294117647058824,
+                0.9215686274509803
+              ],
+              "alpha": 1,
+              "hex": "#ededeb"
+            },
+            "$description": "Page background."
+          },
+          "ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784313725490196,
+                0.0784313725490196,
+                0.0784313725490196
+              ],
+              "alpha": 1,
+              "hex": "#141414"
+            },
+            "$description": "Primary foreground and primary control background."
+          },
+          "ink-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2980392156862745,
+                0.2980392156862745,
+                0.2901960784313726
+              ],
+              "alpha": 1,
+              "hex": "#4c4c4a"
+            },
+            "$description": "Secondary foreground."
+          },
+          "ink-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.49019607843137253,
+                0.49019607843137253,
+                0.47843137254901963
+              ],
+              "alpha": 1,
+              "hex": "#7d7d7a"
+            },
+            "$description": "Muted foreground."
+          },
+          "ink-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.20392156862745098,
+                0.20392156862745098,
+                0.19607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#343432"
+            },
+            "$description": "Primary control hover background."
+          },
+          "line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.803921568627451,
+                0.803921568627451,
+                0.788235294117647
+              ],
+              "alpha": 1,
+              "hex": "#cdcdc9"
+            },
+            "$description": "Border."
+          },
+          "line-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6980392156862745,
+                0.6980392156862745,
+                0.6784313725490196
+              ],
+              "alpha": 1,
+              "hex": "#b2b2ad"
+            },
+            "$description": "Stronger border."
+          },
+          "on-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Foreground on an ink-colored control."
+          },
+          "panel": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8627450980392157,
+                0.8627450980392157,
+                0.8470588235294118
+              ],
+              "alpha": 1,
+              "hex": "#dcdcd8"
+            },
+            "$description": "Inset surface."
+          },
+          "side-dim": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.611764705882353,
+                0.611764705882353,
+                0.6
+              ],
+              "alpha": 1,
+              "hex": "#9c9c99"
+            },
+            "$description": "Muted sidebar foreground."
+          },
+          "side-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9333333333333333,
+                0.9333333333333333,
+                0.9254901960784314
+              ],
+              "alpha": 1,
+              "hex": "#eeeeec"
+            },
+            "$description": "Sidebar foreground."
+          },
+          "side-line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.20392156862745098,
+                0.20392156862745098,
+                0.19607843137254902
+              ],
+              "alpha": 1,
+              "hex": "#343432"
+            },
+            "$description": "Sidebar border."
+          },
+          "side-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Emphasized sidebar foreground."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09803921568627451,
+                0.09803921568627451,
+                0.09803921568627451
+              ],
+              "alpha": 1,
+              "hex": "#191919"
+            },
+            "$description": "Navigation background."
+          },
+          "sidebar-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16862745098039217,
+                0.16862745098039217,
+                0.16862745098039217
+              ],
+              "alpha": 1,
+              "hex": "#2b2b2b"
+            },
+            "$description": "Secondary navigation background."
+          },
+          "sidebar-text": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7254901960784313,
+                0.7254901960784313,
+                0.7137254901960784
+              ],
+              "alpha": 1,
+              "hex": "#b9b9b6"
+            },
+            "$description": "Navigation text."
+          },
+          "switch-off-bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.788235294117647,
+                0.788235294117647,
+                0.7725490196078432
+              ],
+              "alpha": 1,
+              "hex": "#c9c9c5"
+            },
+            "$description": "Inactive switch background."
+          },
+          "track": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8470588235294118,
+                0.8470588235294118,
+                0.8313725490196079
+              ],
+              "alpha": 1,
+              "hex": "#d8d8d4"
+            },
+            "$description": "Inactive control track."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{palettes.naomi.light.interface.ink}",
+            "$description": "Alias of the primary interface color."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{palettes.naomi.light.interface.ink-hover}",
+            "$description": "Alias of the primary control hover color."
+          }
+        }
+      },
+      "dark": {
+        "$description": "dark mode. Combine these interface colors with status.dark.",
+        "interface": {
+          "$description": "Interface colors. Canonical token names retain their application roles.",
+          "card": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1411764705882353,
+                0.1411764705882353,
+                0.1411764705882353
+              ],
+              "alpha": 1,
+              "hex": "#242424"
+            },
+            "$description": "Card surface."
+          },
+          "detail": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.41568627450980394,
+                0.41568627450980394,
+                0.4
+              ],
+              "alpha": 1,
+              "hex": "#6a6a66"
+            },
+            "$description": "Decorative detail color; no status meaning."
+          },
+          "ground": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09019607843137255,
+                0.09019607843137255,
+                0.09019607843137255
+              ],
+              "alpha": 1,
+              "hex": "#171717"
+            },
+            "$description": "Page background."
+          },
+          "ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9450980392156862,
+                0.9450980392156862,
+                0.9333333333333333
+              ],
+              "alpha": 1,
+              "hex": "#f1f1ee"
+            },
+            "$description": "Primary foreground and primary control background."
+          },
+          "ink-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6823529411764706,
+                0.6823529411764706,
+                0.6705882352941176
+              ],
+              "alpha": 1,
+              "hex": "#aeaeab"
+            },
+            "$description": "Secondary foreground."
+          },
+          "ink-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4980392156862745,
+                0.4980392156862745,
+                0.48627450980392156
+              ],
+              "alpha": 1,
+              "hex": "#7f7f7c"
+            },
+            "$description": "Muted foreground."
+          },
+          "ink-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8588235294117647,
+                0.8588235294117647,
+                0.8431372549019608
+              ],
+              "alpha": 1,
+              "hex": "#dbdbd7"
+            },
+            "$description": "Primary control hover background."
+          },
+          "line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.23137254901960785,
+                0.23137254901960785,
+                0.2196078431372549
+              ],
+              "alpha": 1,
+              "hex": "#3b3b38"
+            },
+            "$description": "Border."
+          },
+          "line-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.30980392156862746,
+                0.30980392156862746,
+                0.29411764705882354
+              ],
+              "alpha": 1,
+              "hex": "#4f4f4b"
+            },
+            "$description": "Stronger border."
+          },
+          "on-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09019607843137255,
+                0.09019607843137255,
+                0.09019607843137255
+              ],
+              "alpha": 1,
+              "hex": "#171717"
+            },
+            "$description": "Foreground on an ink-colored control."
+          },
+          "panel": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.17254901960784313,
+                0.17254901960784313,
+                0.17254901960784313
+              ],
+              "alpha": 1,
+              "hex": "#2c2c2c"
+            },
+            "$description": "Inset surface."
+          },
+          "side-dim": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5450980392156862,
+                0.5450980392156862,
+                0.5333333333333333
+              ],
+              "alpha": 1,
+              "hex": "#8b8b88"
+            },
+            "$description": "Muted sidebar foreground."
+          },
+          "side-ink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9333333333333333,
+                0.9333333333333333,
+                0.9254901960784314
+              ],
+              "alpha": 1,
+              "hex": "#eeeeec"
+            },
+            "$description": "Sidebar foreground."
+          },
+          "side-line": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.18823529411764706,
+                0.18823529411764706,
+                0.1803921568627451
+              ],
+              "alpha": 1,
+              "hex": "#30302e"
+            },
+            "$description": "Sidebar border."
+          },
+          "side-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "$description": "Emphasized sidebar foreground."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.043137254901960784,
+                0.043137254901960784,
+                0.043137254901960784
+              ],
+              "alpha": 1,
+              "hex": "#0b0b0b"
+            },
+            "$description": "Navigation background."
+          },
+          "sidebar-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.11764705882352941,
+                0.11764705882352941,
+                0.10980392156862745
+              ],
+              "alpha": 1,
+              "hex": "#1e1e1c"
+            },
+            "$description": "Secondary navigation background."
+          },
+          "sidebar-text": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6431372549019608,
+                0.6431372549019608,
+                0.6313725490196078
+              ],
+              "alpha": 1,
+              "hex": "#a4a4a1"
+            },
+            "$description": "Navigation text."
+          },
+          "switch-off-bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.27450980392156865,
+                0.27450980392156865,
+                0.26666666666666666
+              ],
+              "alpha": 1,
+              "hex": "#464644"
+            },
+            "$description": "Inactive switch background."
+          },
+          "track": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.19215686274509805,
+                0.19215686274509805,
+                0.18823529411764706
+              ],
+              "alpha": 1,
+              "hex": "#313130"
+            },
+            "$description": "Inactive control track."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{palettes.naomi.dark.interface.ink}",
+            "$description": "Alias of the primary interface color."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{palettes.naomi.dark.interface.ink-hover}",
+            "$description": "Alias of the primary control hover color."
+          }
+        }
+      },
+      "decorative": {
+        "$description": "Decorative swatches, identical in both modes. These colors do not encode status.",
+        "pop-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9490196078431372,
+              0.9490196078431372,
+              0.9490196078431372
+            ],
+            "alpha": 1,
+            "hex": "#f2f2f2"
+          },
+          "$description": "Board white",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Board white"
+              }
+            }
+          }
+        },
+        "pop-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.5882352941176471,
+              0.8627450980392157
+            ],
+            "alpha": 1,
+            "hex": "#0096dc"
+          },
+          "$description": "Dreamcast swirl blue",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Dreamcast swirl blue"
+              }
+            }
+          }
+        },
+        "pop-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.09019607843137255,
+              0.33725490196078434,
+              0.6078431372549019
+            ],
+            "alpha": 1,
+            "hex": "#17569b"
+          },
+          "$description": "Sega blue",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "Sega blue"
+              }
+            }
+          }
+        },
+        "pop-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.06666666666666667,
+              0.06666666666666667,
+              0.06666666666666667
+            ],
+            "alpha": 1,
+            "hex": "#111111"
+          },
+          "$description": "NAOMI black",
+          "$extensions": {
+            "io.github.zevarix.themes": {
+              "swatch": {
+                "label": "NAOMI black"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

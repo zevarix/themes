@@ -9,6 +9,8 @@ automation is needed to read the public files.
 | [Theme explorer](https://zevarix.github.io/themes/) | Try a palette in an interactive interface and inspect contrast pairs. |
 | [Theme workbench](https://zevarix.github.io/themes/workbench/) | Edit a palette in the browser, save a local draft, and export contribution-ready JSON. |
 | [Web starter](https://zevarix.github.io/themes/starter/) | Adapt a small, working interface that also opens offline. |
+| [Tailwind example](https://zevarix.github.io/themes/examples/tailwind/) | Use generated theme variables through Tailwind utilities, with palette and mode switching. |
+| [DTCG design tokens](DESIGN_TOKENS.md) | Import color tokens into a compatible design-token pipeline. |
 | [Integration walkthrough](INTEGRATION.md) | Download, adapt, and use themes in a project. |
 | [Browse catalog](https://zevarix.github.io/themes/browse/) | Read every collection and palette without JavaScript. |
 | [JSON catalog](https://zevarix.github.io/themes/catalog.json) | Discover stable IDs, live previews, and original JSON/CSS assets programmatically. |
@@ -38,6 +40,7 @@ Collections containing a pack also provide:
 | --- | --- |
 | `assets.json` | Original theme pack, including all palette and shared semantic colors. |
 | `assets.css` | Generated stylesheet for that pack. |
+| `assets.dtcg` | Generated DTCG 2025.10 color-token JSON for the complete pack, with both modes and source credits. |
 | `assets.preview` | Generated SVG swatch sheet. |
 | `defaultPalette`, `defaultMode` | Pack defaults. |
 | `palettes` | Palette entries with `id`, display `name`, optional `description`, anchored browse `url`, and `preview.light` / `preview.dark` explorer URLs. When the workbench is present, `edit` opens that palette as a starting point. |
@@ -148,7 +151,7 @@ the existing theme assets. `node scripts/build-themes.mjs --check` catches
 missing or stale generated files. Add new collections through `collections.json`
 and their source packs, then commit the rebuilt outputs.
 
-The generated `browse/` directory, `starter/`, `showcase/`, `workbench/`, `shared/`, and root `catalog.json` cannot
+The generated `browse/` directory, `starter/`, `showcase/`, `workbench/`, `shared/`, `examples/`, and root `catalog.json` cannot
 hold source packs. Removing or renaming a collection can leave obsolete browse files; both
 build and check reject them and list their paths. Review and remove the listed
 files, then rebuild. They are not deleted automatically.
@@ -170,6 +173,10 @@ then has an `edit` URL using its full collection path and palette ID. Editing
 changes a browser-local draft; it does not change the authoritative source pack.
 Exports retain shared semantic colors, source attribution, and the MIT notice.
 See the [workbench guide](WORKBENCH.md) for the export and contribution steps.
+
+The optional `examples.tailwind` object links the runnable Tailwind page (`url`)
+and its setup guide (`guideUrl`). The page reuses the starter's generated color
+variables and metadata. Its dependencies stay inside `examples/tailwind/`.
 
 `llms.txt` is optional navigation for tools that choose to read it. It does not
 grant access, override crawler rules, or promise inclusion in an assistant's
