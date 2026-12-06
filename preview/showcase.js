@@ -338,6 +338,7 @@
     $("browser-theme-color").content = currentTokens.ground;
     document.title = `${entry.palette.label} · Zevarix Themes`;
     $("palette-title").textContent = entry.palette.label;
+    $("edit-palette").href = `https://zevarix.github.io/themes/workbench/#collection=${encodeURIComponent(entry.collection.path)}&palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
     $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
     $("palette-id").textContent = entry.palette.id;
     $("collection-label").textContent = entry.trail.join(" / ");

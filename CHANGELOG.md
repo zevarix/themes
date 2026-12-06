@@ -7,6 +7,14 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Add a browser workbench for adapting any palette, with light/dark interface
+  colors, named decorative swatches, and the starting pack's locked status colors.
+- Keep a versioned local draft when browser storage is available, with resume,
+  validation feedback, and confirmation before replacing or resetting edits.
+- Download a validated one-palette JSON pack with original source notes,
+  collection credit links, adaptation notes, provenance, and the complete MIT
+  notice. Add a guide for reviewing the design and contributing it to an
+  existing or new pack.
 - Add a public showcase with credited palette selections, light/dark specimens,
   and a place for reviewed community projects. Project entries start empty.
 - Extend Show and tell with optional showcase permission and creator credit,

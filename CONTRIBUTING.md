@@ -14,6 +14,7 @@ styles are welcome.
 
 | I want to… | Start here |
 | --- | --- |
+| Design a palette in my browser | Open the [workbench](https://zevarix.github.io/themes/workbench/) and follow the [design and export guide](docs/WORKBENCH.md). |
 | Add or improve a palette | Read the [theme guide](docs/THEME_GUIDE.md), then open a pull request. |
 | Request a theme or collection without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml). A description is enough; references and colors are optional. |
 | Build a theme someone requested | Browse [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request), then follow [Pick up a request](#pick-up-a-request). |
@@ -32,6 +33,21 @@ For a substantial new collection, a schema change, or a large interface change,
 describe the idea in an issue or Discussion first so we can agree on its fit.
 You do not need advance permission for a small contribution. Draft pull requests
 are welcome if you want feedback while you work.
+
+## Design in your browser
+
+The [workbench](https://zevarix.github.io/themes/workbench/) lets you start from
+any palette, edit both interface modes and decorative swatches, and download a
+complete one-palette JSON pack. Shared status colors, original source notes,
+and credit links stay with the design. A local draft helps you return to
+unfinished work when browser storage is available; download a valid copy to
+keep it outside that browser.
+
+The [workbench guide](docs/WORKBENCH.md) takes you from the first edit to a
+reviewable contribution, including how to merge the exported palette into an
+existing source pack or register a new one. Downloading does not submit or
+publish your design. You can ask for help in a theme request or Discussion if
+you prefer not to prepare a pull request yourself.
 
 ## Share a project
 
@@ -101,9 +117,10 @@ file editor.
 
 3. Make a focused change. For colors, edit the collection's `themes.json`.
    For the explorer, edit the files in `preview/`. The root `index.html`,
-   collection CSS/SVG files, `browse/` pages, `showcase/index.html`, `catalog.json`,
-   `sitemap.xml`, and `llms.txt` are generated outputs; rebuild them from the
-   sources. Showcase metadata lives in `showcase/data.json`; see its
+   collection CSS/SVG files, `browse/` pages, `showcase/index.html`,
+   `workbench/index.html`, `catalog.json`, `sitemap.xml`, and `llms.txt` are
+   generated outputs; rebuild them from their sources. Showcase metadata lives
+   in `showcase/data.json`; see its
    [maintainer guide](docs/SHOWCASE.md#maintaining-the-gallery).
 4. From the repository root, build and check:
 

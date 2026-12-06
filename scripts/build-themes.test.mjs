@@ -250,7 +250,7 @@ test('missing output directories are created only after preflight and never duri
 });
 
 test('the generated discovery namespace cannot overwrite authoritative palette data', async t => {
-  for (const source of ['catalog.json', 'browse/themes.json', 'showcase/themes.json']) {
+  for (const source of ['catalog.json', 'browse/themes.json', 'showcase/themes.json', 'workbench/themes.json', 'shared/themes.json']) {
     const catalog = structuredClone(simpleCatalog);
     catalog.collections[0].source = source;
     const directory = await fixture(t, { catalog });

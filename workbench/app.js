@@ -1,0 +1,745 @@
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const modeName = mode => mode === "dark" ? "Dark" : "Light";
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const text = (node, value) => { if (node.textContent !== value) node.textContent = value; };
+  const roles = new Map([
+    ["ground", "Page background"], ["card", "Card surface"], ["panel", "Inset surface"],
+    ["ink", "Primary text & button"], ["ink-2", "Secondary text"], ["ink-3", "Muted text"],
+    ["line", "Soft border"], ["line-2", "Strong border"], ["on-ink", "Text on primary button"],
+    ["ink-hover", "Primary button hover"], ["sidebar", "Sidebar background"],
+    ["sidebar-2", "Selected sidebar item"], ["sidebar-text", "Sidebar text"],
+    ["side-ink", "Sidebar footer text"], ["side-strong", "Sidebar emphasis"],
+    ["side-dim", "Sidebar muted text"], ["side-line", "Sidebar border"],
+    ["track", "Progress track"], ["switch-off-bg", "Switch off background"], ["detail", "Small details"],
+  ]);
+  const semanticRoles = new Map([
+    ["red", "Error text"], ["red-dark", "Error emphasis"], ["red-soft", "Error background"],
+    ["amber", "Warning text"], ["amber-bg", "Warning background"], ["amber-line", "Warning border"],
+    ["green", "Success text"], ["green-dark", "Success emphasis"], ["green-bg", "Success background"],
+    ["info", "Information text"], ["info-bg", "Information background"], ["info-line", "Information border"],
+  ]);
+  const groups = [
+    { name: "Surfaces & borders", key: "surfaces", tokens: ["ground", "card", "panel", "line", "line-2"], open: true },
+    { name: "Text & actions", key: "text", tokens: ["ink", "ink-2", "ink-3", "on-ink", "ink-hover"], open: false },
+    { name: "Sidebar", key: "sidebar", tokens: ["sidebar", "sidebar-2", "sidebar-text", "side-ink", "side-strong", "side-dim", "side-line"], open: false },
+    { name: "Finishing touches", key: "details", tokens: ["track", "switch-off-bg", "detail"], open: false },
+  ];
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function icon(name) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    node.setAttribute("class", "icon");
+    node.setAttribute("aria-hidden", "true");
+    node.setAttribute("focusable", "false");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", `#icon-${name}`);
+    node.append(use);
+    return node;
+  }
+
+  function downloadFile(content, filename, type = "application/json") {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = element("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function initialize() {
+    const State = globalThis.ThemeWorkbenchState;
+    const Validation = globalThis.ThemeValidation;
+    const Explorer = globalThis.ThemeExplorerState;
+    if (!State || !Validation || !Explorer) throw new Error("The workbench helpers could not be loaded.");
+    const catalog = JSON.parse($("theme-catalog").textContent);
+    const license = JSON.parse($("theme-license").textContent);
+    if (typeof license !== "string" || !license.trim()) throw new Error("The original license notice is missing.");
+    const entries = State.indexCatalog(catalog);
+    if (!entries.size) throw new Error("No palettes are available in this catalog.");
+    const fields = new Map();
+    const collections = new Map();
+    for (const entry of entries.values()) if (!collections.has(entry.collection.path)) collections.set(entry.collection.path, entry);
+    const preferredKey = "palette:nature/landscapes:sonoran-dusk";
+    const defaultKey = entries.has(preferredKey) ? preferredKey : entries.keys().next().value;
+    let storage = null;
+    try { storage = window.localStorage; } catch { /* The editor and download work without local storage. */ }
+    const restored = State.loadDraft(storage, entries);
+    // Keep the exact read snapshot: a second read could accept another tab's
+    // newer saved draft while this editor still displays the older one.
+    let knownStoredRaw = typeof restored.raw === "string" ? restored.raw : null;
+    let protectedStorage = ["malformed", "stale"].includes(restored.status);
+    let protectedRaw = typeof restored.raw === "string" ? restored.raw : null;
+    let recovered = restored.status === "restored";
+    const selection = Explorer.resolveSelection({ hash: location.hash, saved: recovered ? { key: restored.entry.key } : {}, palettes: entries, defaultKey });
+    let chosenKey = selection.key;
+    let entry = recovered ? restored.entry : entries.get(chosenKey);
+    let draft = recovered ? restored.draft : State.createDraft(entry);
+    let mode = selection.mode;
+    let lastValid;
+    let pristineSnapshot = JSON.stringify(State.createDraft(entry));
+    let exportedSnapshot = null;
+    let unsaved = false;
+    let showErrorSummary = recovered && State.validateDraft(draft, entry).length > 0;
+    let errors = [];
+    let pendingConfirmation = null;
+    let downloadPrepared = false;
+    let appliedTokens = new Set();
+
+    function announce(message) { text($("action-status"), message); }
+    function isDirty() { return JSON.stringify(draft) !== pristineSnapshot; }
+    function setSaveStatus(message, status = "saved") {
+      text($("save-status"), message);
+      $("save-status").dataset.state = status;
+    }
+    function fullHex(value) {
+      if (value.length === 4) return `#${[...value.slice(1)].map(character => character + character).join("")}`;
+      return value;
+    }
+    function roleLabel(token) { return roles.get(token) || token.replaceAll("-", " "); }
+
+    function showNotice(title, message, protect = false) {
+      $("recovery-notice").hidden = false;
+      text($("recovery-title"), title);
+      text($("recovery-message"), message);
+      $("replace-saved").hidden = !protect;
+      $("download-saved").hidden = !protect || protectedRaw === null;
+    }
+
+    function protectSavedDraft(raw, message) {
+      protectedStorage = true;
+      protectedRaw = typeof raw === "string" ? raw : null;
+      knownStoredRaw = raw;
+      unsaved = isDirty();
+      showNotice("The saved draft needs your attention.", message, true);
+      setSaveStatus("Auto-save paused. Your current edits still work and can be downloaded.", "protected");
+    }
+
+    function persistDraft() {
+      if (protectedStorage) {
+        unsaved = true;
+        setSaveStatus("Auto-save paused to preserve the existing saved draft.", "protected");
+        return;
+      }
+      try {
+        if (storage) {
+          const current = storage.getItem(State.storageKey);
+          if (current !== knownStoredRaw) {
+            protectSavedDraft(current, "Another workbench changed the saved draft. Your current edits are still here. Download the saved data, or explicitly replace it to resume saving this version.");
+            return;
+          }
+        }
+      } catch {
+        // If existing data cannot be read, it cannot safely be replaced even
+        // when a browser happens to allow writes to the same store.
+        unsaved = true;
+        setSaveStatus("Local saving unavailable. Download your theme before leaving.", "unavailable");
+        return;
+      }
+      const result = State.saveDraft(storage, draft, entry);
+      unsaved = result.status !== "saved";
+      if (result.status === "saved") {
+        knownStoredRaw = JSON.stringify(draft);
+        setSaveStatus("Saved on this device · unfinished fields included.");
+      } else setSaveStatus(result.status === "invalid" ? result.message : "Local saving unavailable. Download your theme before leaving.", "unavailable");
+    }
+
+    function allowReplacement() {
+      protectedStorage = false;
+      protectedRaw = null;
+      try { knownStoredRaw = storage?.getItem(State.storageKey) ?? null; } catch { /* Saving can still fail gracefully. */ }
+      $("recovery-notice").hidden = true;
+    }
+
+    function returnFocus(trigger) {
+      if (trigger?.isConnected && !trigger.disabled && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+      else $(`mode-${mode}`).focus({ preventScroll: true });
+    }
+
+    function requestConfirmation(title, message, buttonLabel, callback) {
+      const dialog = $("confirm-dialog");
+      const trigger = document.activeElement;
+      text($("confirm-title"), title);
+      text($("confirm-message"), message);
+      text($("confirm-action"), buttonLabel);
+      if (typeof dialog.showModal !== "function") {
+        if (window.confirm(`${title}\n\n${message}`)) callback();
+        returnFocus(trigger);
+        return;
+      }
+      pendingConfirmation = { callback, trigger };
+      dialog.returnValue = "";
+      dialog.showModal();
+    }
+
+    $("confirm-dialog").addEventListener("close", () => {
+      const pending = pendingConfirmation;
+      pendingConfirmation = null;
+      if (!pending) return;
+      if ($("confirm-dialog").returnValue === "confirm") pending.callback();
+      returnFocus(pending.trigger);
+    });
+
+    function readHash() {
+      const parameters = new URLSearchParams(location.hash.replace(/^#/, ""));
+      const collection = parameters.get("collection");
+      const palette = parameters.get("palette");
+      const key = collection && palette ? `palette:${collection}:${palette}` : null;
+      return { key: entries.has(key) ? key : null, hasSelection: parameters.has("collection") || parameters.has("palette"), mode: parameters.get("mode") };
+    }
+
+    function updateHash() {
+      const selected = entries.get(chosenKey);
+      const parameters = new URLSearchParams({ collection: selected.collection.path, palette: selected.palette.id, mode });
+      try { history.replaceState(null, "", `#${parameters}`); } catch { /* Some local file viewers restrict history. */ }
+    }
+
+    function selectionNote() {
+      const chosen = entries.get(chosenKey);
+      if (chosenKey !== entry.key) text($("selection-note"), `${chosen.palette.label} is selected as a starting point. Your ${draft.label.trim() || "current"} draft stays open until you press Start.`);
+      else text($("selection-note"), "Choosing a starting point keeps your current draft until you press Start.");
+    }
+
+    function populatePaletteOptions(path, preferred) {
+      const select = $("palette-select");
+      select.replaceChildren();
+      for (const candidate of entries.values()) if (candidate.collection.path === path) {
+        const option = element("option", "", candidate.palette.label);
+        option.value = candidate.key;
+        select.append(option);
+      }
+      if ([...select.options].some(option => option.value === preferred)) select.value = preferred;
+      chosenKey = select.value;
+      selectionNote();
+    }
+
+    function selectStartingPoint(key) {
+      const selected = entries.get(key);
+      $("collection-select").value = selected.collection.path;
+      populatePaletteOptions(selected.collection.path, key);
+    }
+
+    for (const candidate of collections.values()) {
+      const option = element("option", "", candidate.trail.map(node => node.name).join(" / "));
+      option.value = candidate.collection.path;
+      $("collection-select").append(option);
+    }
+    $("collection-select").options[0].remove();
+    selectStartingPoint(chosenKey);
+    $("collection-select").addEventListener("change", () => populatePaletteOptions($("collection-select").value));
+    $("palette-select").addEventListener("change", () => { chosenKey = $("palette-select").value; selectionNote(); });
+
+    function seedLastValid() {
+      lastValid = { light: clone(entry.palette.light), dark: clone(entry.palette.dark), pop: [] };
+      for (const currentMode of Validation.modes) for (const [token, value] of Object.entries(draft[currentMode])) {
+        if (Validation.hexPattern.test(value)) lastValid[currentMode][token] = value;
+      }
+      lastValid.pop = draft.pop.map((swatch, index) => {
+        const fallback = Number.isInteger(swatch.baseIndex) ? entry.palette.pop[swatch.baseIndex] : entry.palette.pop[index] || entry.palette.pop[0];
+        return { label: swatch.label.trim() || fallback.label, hex: Validation.hexPattern.test(swatch.hex) ? swatch.hex : fallback.hex };
+      });
+    }
+
+    function registerField(path, input, error, label, picker = null, currentMode = null) {
+      fields.set(path, { input, error, label, picker, mode: currentMode });
+    }
+
+    function colorInputs(path, value, preview, label, inputId, currentMode) {
+      const container = element("div", "color-inputs");
+      const picker = element("input", "color-picker");
+      picker.type = "color";
+      picker.value = fullHex(preview);
+      picker.dataset.picker = path;
+      picker.setAttribute("aria-label", `${label} color picker`);
+      const input = element("input", "hex-input");
+      input.type = "text";
+      input.id = inputId;
+      input.dataset.field = path;
+      input.value = value;
+      input.maxLength = State.limits.color;
+      input.autocomplete = "off";
+      input.setAttribute("autocapitalize", "none");
+      input.spellcheck = false;
+      input.required = true;
+      const error = element("p", "field-error");
+      error.id = `${inputId}-error`;
+      error.hidden = true;
+      input.setAttribute("aria-describedby", error.id);
+      picker.setAttribute("aria-describedby", error.id);
+      container.append(picker, input);
+      registerField(path, input, error, label, picker, currentMode);
+      return { container, input, error };
+    }
+
+    function renderInterfaceFields() {
+      $("interface-fields").replaceChildren();
+      for (const currentMode of Validation.modes) {
+        const panel = element("div");
+        panel.dataset.editorMode = currentMode;
+        panel.hidden = currentMode !== mode;
+        const grouped = new Set(groups.flatMap(group => group.tokens));
+        const extra = Object.keys(draft[currentMode]).filter(token => !grouped.has(token));
+        const sections = [...groups, ...(extra.length ? [{ name: "Additional colors", key: "additional", tokens: extra, open: false }] : [])];
+        for (const group of sections) {
+          const tokens = group.tokens.filter(token => Object.hasOwn(draft[currentMode], token));
+          if (!tokens.length) continue;
+          const details = element("details", "editor-section");
+          details.id = `details-${currentMode}-${group.key}`;
+          details.open = group.open;
+          const summary = element("summary");
+          summary.append(element("span", "", group.name), element("span", "section-summary", `${tokens.length} colors`));
+          const body = element("div", "section-body color-fields");
+          for (const token of tokens) {
+            const path = `${currentMode}.${token}`;
+            const labelText = roleLabel(token);
+            const id = `color-${currentMode}-${token}`;
+            const row = element("div", "color-field");
+            const label = element("label", "", labelText);
+            label.htmlFor = id;
+            label.append(element("code", "", `--${token}`));
+            const control = colorInputs(path, draft[currentMode][token], lastValid[currentMode][token], `${modeName(currentMode)} · ${labelText}`, id, currentMode);
+            row.append(label, control.container, control.error);
+            body.append(row);
+          }
+          details.append(summary, body);
+          panel.append(details);
+        }
+        $("interface-fields").append(panel);
+      }
+    }
+
+    function renderPopFields() {
+      for (const path of fields.keys()) if (path.startsWith("pop[")) fields.delete(path);
+      $("pop-fields").replaceChildren();
+      for (const [index, swatch] of draft.pop.entries()) {
+        const box = element("div", "pop-field");
+        const namePath = `pop[${index}].label`;
+        const nameId = `pop-${index}-label`;
+        const label = element("label", "", `Swatch ${index + 1} name`);
+        label.htmlFor = nameId;
+        const input = element("input", "pop-label");
+        input.type = "text";
+        input.id = nameId;
+        input.dataset.field = namePath;
+        input.value = swatch.label;
+        input.maxLength = State.limits.label;
+        input.required = true;
+        input.autocomplete = "off";
+        const error = element("p", "field-error");
+        error.id = `${nameId}-error`;
+        error.hidden = true;
+        input.setAttribute("aria-describedby", error.id);
+        registerField(namePath, input, error, `Swatch ${index + 1} name`);
+        const remove = element("button", "remove-swatch");
+        remove.type = "button";
+        remove.dataset.removeSwatch = String(index);
+        remove.setAttribute("aria-label", `Remove swatch ${index + 1}`);
+        remove.title = draft.pop.length === 1 ? "Keep at least one signature color" : `Remove swatch ${index + 1}`;
+        remove.disabled = draft.pop.length <= 1;
+        remove.append(icon("close"));
+        const color = colorInputs(`pop[${index}].hex`, swatch.hex, lastValid.pop[index].hex, `Swatch ${index + 1}`, `pop-${index}-hex`, null);
+        color.input.setAttribute("aria-label", `Swatch ${index + 1} hex color`);
+        box.append(label, input, error, color.container, color.error, remove);
+        $("pop-fields").append(box);
+      }
+      text($("pop-count"), `${draft.pop.length} shared ${draft.pop.length === 1 ? "swatch" : "swatches"}`);
+      $("add-swatch").disabled = draft.pop.length >= State.limits.swatches;
+    }
+
+    function renderSemantics() {
+      $("semantic-colors").replaceChildren();
+      for (const [token, value] of Object.entries(entry.pack.semantic[mode])) {
+        const term = element("dt", "", semanticRoles.get(token) || token.replaceAll("-", " "));
+        term.append(element("code", "", `--${token}`));
+        const definition = element("dd");
+        const chip = element("span", "semantic-chip");
+        chip.style.backgroundColor = value;
+        chip.setAttribute("aria-hidden", "true");
+        definition.append(chip, element("span", "", value));
+        $("semantic-colors").append(term, definition);
+      }
+    }
+
+    function renderCredits() {
+      text($("original-credit"), `Adapted from ${entry.palette.label} · Zevarix Themes`);
+      text($("original-source"), entry.palette.source || "This palette does not include a separate source note. See its collection notes for the original context.");
+      $("source-facts").replaceChildren();
+      const facts = [["Original palette", entry.palette.id], ["Collection", entry.trail.map(node => node.name).join(" / ")]];
+      if (entry.palette.inspiration) facts.push(["Original inspiration", entry.palette.inspiration]);
+      for (const [label, value] of facts) $("source-facts").append(element("dt", "", label), element("dd", "", value));
+      const links = State.sourceLinks(entry);
+      $("source-json-link").href = links.sourceUrl;
+      $("source-readme-link").href = links.readmeUrl;
+    }
+
+    function previewEntry() {
+      return { ...entry, palette: { ...entry.palette, label: draft.label.trim() || "Untitled palette", light: lastValid.light, dark: lastValid.dark, pop: lastValid.pop.length ? lastValid.pop : entry.palette.pop } };
+    }
+
+    function renderPreview() {
+      const preview = previewEntry();
+      const tokens = Explorer.paletteTokens(preview, mode);
+      for (const token of appliedTokens) if (!Object.hasOwn(tokens, token)) $("specimen").style.removeProperty(`--sample-${token}`);
+      for (const [token, value] of Object.entries(tokens)) $("specimen").style.setProperty(`--sample-${token}`, value);
+      appliedTokens = new Set(Object.keys(tokens));
+      $("specimen").dataset.mode = mode;
+      text($("preview-mode"), `${modeName(mode)} preview`);
+      text($("sample-palette-name"), preview.palette.label);
+      $("sample-pops").replaceChildren();
+      for (const swatch of preview.palette.pop) {
+        const dot = element("span");
+        dot.style.backgroundColor = swatch.hex;
+        dot.title = `${swatch.label}: ${swatch.hex}`;
+        $("sample-pops").append(dot);
+      }
+      renderContrast(preview);
+    }
+
+    function renderContrast(preview) {
+      $("contrast-rows").replaceChildren();
+      let passed = 0;
+      const tokens = Object.fromEntries(Validation.modes.map(currentMode => [currentMode, Explorer.paletteTokens(preview, currentMode)]));
+      for (const [label, foreground, background] of Explorer.contrastPairs) {
+        const row = element("tr");
+        const heading = element("th", "", label);
+        heading.scope = "row";
+        heading.append(element("code", "", `${foreground} / ${background}`));
+        row.append(heading);
+        for (const currentMode of Validation.modes) {
+          const ratio = Explorer.contrastRatio(tokens[currentMode][foreground], tokens[currentMode][background]);
+          const normal = ratio >= 4.5;
+          if (normal) passed += 1;
+          const cell = element("td");
+          const score = element("strong", "contrast-ratio", `${ratio.toFixed(2)}:1`);
+          const result = element("span", `contrast-result${normal ? "" : " needs-work"}`, normal ? "AA normal" : "Below 4.5:1");
+          result.setAttribute("aria-label", normal ? "Normal text meets 4.5 to 1" : "Normal text below 4.5 to 1");
+          cell.append(score, result, element("small", "contrast-large", ratio >= 3 ? "Large: meets 3:1" : "Large: below 3:1"));
+          row.append(cell);
+        }
+        $("contrast-rows").append(row);
+      }
+      text($("contrast-count"), `${passed} / ${Explorer.contrastPairs.length * 2} meet AA`);
+    }
+
+    function friendlyError(error) {
+      if (/^(light|dark)\./.test(error.path) || /^pop\[\d+\]\.hex$/.test(error.path)) return "Enter a hex color such as #abc or #aabbcc.";
+      if (error.path === "label") return "Give this palette a name.";
+      if (/^pop\[\d+\]\.label$/.test(error.path)) return "Give this swatch a name.";
+      if (error.path === "id" && !Validation.idPattern.test(draft.id)) return "Use lowercase letters, numbers, and single hyphens, such as soft-moss.";
+      if (error.path === "pop") return "Keep at least one named signature color.";
+      return error.message;
+    }
+
+    function focusField(path) {
+      const field = fields.get(path);
+      if (field?.mode && field.mode !== mode) setMode(field.mode);
+      const target = field?.input || (path === "pop" ? $("add-swatch") : $("error-summary"));
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) if (parent.tagName === "DETAILS") parent.open = true;
+      target.focus();
+      target.scrollIntoView({ block: "center", behavior: "auto" });
+    }
+
+    function updateValidation(extraErrors = []) {
+      errors = [...State.validateDraft(draft, entry), ...extraErrors];
+      for (const field of fields.values()) {
+        field.input.removeAttribute("aria-invalid");
+        field.picker?.removeAttribute("aria-invalid");
+        field.error.hidden = true;
+      }
+      $("error-pop").hidden = true;
+      $("error-list").replaceChildren();
+      for (const error of errors) {
+        const field = fields.get(error.path);
+        const message = friendlyError(error);
+        if (field) {
+          field.input.setAttribute("aria-invalid", "true");
+          field.picker?.setAttribute("aria-invalid", "true");
+          field.error.textContent = message;
+          field.error.hidden = false;
+        } else if (error.path === "pop") {
+          text($("error-pop"), message);
+          $("error-pop").hidden = false;
+        }
+        const item = element("li");
+        const link = element("a", "", `${field ? `${field.label}: ` : ""}${message}`);
+        link.href = `#${field?.input.id || (error.path === "pop" ? "add-swatch" : "error-summary")}`;
+        link.addEventListener("click", event => { event.preventDefault(); focusField(error.path); });
+        item.append(link);
+        $("error-list").append(item);
+      }
+      $("download-theme").disabled = errors.length > 0;
+      $("review-errors").hidden = errors.length === 0;
+      $("error-summary").hidden = errors.length === 0 || !showErrorSummary;
+      text($("error-summary-title"), `${errors.length} ${errors.length === 1 ? "thing" : "things"} to finish`);
+      const filename = `${draft.id}.themes.json`;
+      text($("export-status"), errors.length ? `Finish ${errors.length} ${errors.length === 1 ? "field" : "fields"} to download. Your unfinished edits can still be saved locally.` : `${downloadPrepared ? "Download prepared" : "Ready to download"}: ${filename}`);
+      const incompleteColors = errors.some(error => /^(light|dark)\./.test(error.path) || /^pop\[\d+\]\.hex$/.test(error.path));
+      text($("preview-footnote"), incompleteColors ? "Some color values are unfinished. The specimen and contrast checks keep their last valid colors until you finish them." : "Your colors are scoped to this specimen. The editing controls keep their own readable colors.");
+    }
+
+    function renderDraftHeading() {
+      text($("draft-name"), draft.label.trim() || "Untitled palette");
+      text($("draft-badge"), isDirty() ? "Your adaptation" : "Fresh start");
+      $("reset-draft").disabled = !isDirty() && !protectedStorage;
+    }
+
+    function renderDraft() {
+      fields.clear();
+      for (const [path, label] of [["label", "Palette name"], ["id", "Palette ID"], ["inspiration", "Inspiration"], ["adaptation", "Your adaptation notes"]]) {
+        const input = $(`draft-${path}`);
+        input.value = draft[path];
+        input.maxLength = path === "id" ? State.limits.id : path === "label" ? State.limits.label : State.limits.note;
+        registerField(path, input, $(`error-${path}`), label);
+      }
+      renderInterfaceFields();
+      renderPopFields();
+      renderSemantics();
+      renderCredits();
+      renderDraftHeading();
+      updateValidation();
+      setMode(mode, false);
+    }
+
+    function setMode(nextMode, updateUrl = true) {
+      if (!Validation.modes.includes(nextMode)) return;
+      mode = nextMode;
+      for (const button of document.querySelectorAll("[data-mode]")) if (button.tagName === "BUTTON") button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+      for (const panel of document.querySelectorAll("[data-editor-mode]")) panel.hidden = panel.dataset.editorMode !== mode;
+      renderSemantics();
+      renderPreview();
+      if (updateUrl) updateHash();
+    }
+
+    function startDraft(nextEntry, reset = false, replaceSaved = false) {
+      entry = nextEntry;
+      draft = State.createDraft(entry);
+      pristineSnapshot = JSON.stringify(draft);
+      exportedSnapshot = null;
+      recovered = false;
+      showErrorSummary = false;
+      downloadPrepared = false;
+      // Only an explicit confirmation can adopt the current stored bytes as
+      // replaceable. A pristine Start keeps the prior snapshot so persistDraft
+      // still detects a newer save whose storage event has not arrived yet.
+      if (replaceSaved) allowReplacement();
+      else if (!protectedStorage) $("recovery-notice").hidden = true;
+      seedLastValid();
+      renderDraft();
+      selectStartingPoint(entry.key);
+      updateHash();
+      persistDraft();
+      renderDraftHeading();
+      announce(reset ? "Edits reset to the original palette. Your fresh draft is ready." : `Started ${draft.label}. Your new draft is ready.`);
+    }
+
+    $("start-palette").addEventListener("click", () => {
+      const nextEntry = entries.get(chosenKey);
+      if (isDirty() || protectedStorage) {
+        requestConfirmation("Start a new version?", `Starting from ${nextEntry.palette.label} replaces your current draft and its local save. Download anything you want to keep first.`, "Start new palette", () => startDraft(nextEntry, false, true));
+      } else startDraft(nextEntry);
+    });
+    $("reset-draft").addEventListener("click", () => {
+      if (!isDirty() && !protectedStorage) return;
+      requestConfirmation("Reset your edits?", `This returns all colors and notes to a fresh adaptation of ${entry.palette.label}, and replaces the saved draft. Download your current version first if you want to keep it.`, "Reset edits", () => startDraft(entry, true, true));
+    });
+    $("replace-saved").addEventListener("click", () => {
+      requestConfirmation("Replace the saved draft?", "Your current editor will become the saved draft on this device. The older saved data will be replaced. Download that data first if you want to keep it.", "Replace saved draft", () => {
+        allowReplacement();
+        persistDraft();
+        renderDraftHeading();
+        announce("The current draft is now selected for local saving.");
+      });
+    });
+    $("download-saved").addEventListener("click", () => {
+      if (protectedRaw === null) return;
+      try {
+        downloadFile(protectedRaw, "saved-workbench-draft.txt", "text/plain");
+        announce("A copy of the original saved data is ready to download. It has not been changed.");
+      } catch { announce("The saved data download could not be prepared. Its browser storage has been kept unchanged."); }
+    });
+
+    function updateValue(path, value) {
+      const color = /^(light|dark)\.(.+)$/.exec(path);
+      const pop = /^pop\[(\d+)\]\.(label|hex)$/.exec(path);
+      if (color) {
+        draft[color[1]][color[2]] = value;
+        if (Validation.hexPattern.test(value)) lastValid[color[1]][color[2]] = value;
+      } else if (pop) {
+        const index = Number(pop[1]);
+        draft.pop[index][pop[2]] = value;
+        if (pop[2] === "hex" && Validation.hexPattern.test(value)) lastValid.pop[index].hex = value;
+        if (pop[2] === "label" && value.trim()) lastValid.pop[index].label = value;
+      } else if (["id", "label", "inspiration", "adaptation"].includes(path)) draft[path] = value;
+      else return;
+      const field = fields.get(path);
+      if (field?.picker && Validation.hexPattern.test(value)) field.picker.value = fullHex(value);
+      downloadPrepared = false;
+      renderDraftHeading();
+      updateValidation();
+      renderPreview();
+      selectionNote();
+      persistDraft();
+    }
+
+    $("draft-form").addEventListener("input", event => {
+      const input = event.target;
+      const path = input.dataset.field || input.dataset.picker;
+      if (!path || !fields.has(path)) return;
+      if (input.dataset.picker) fields.get(path).input.value = input.value;
+      updateValue(path, input.value);
+    });
+    $("draft-form").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-swatch]");
+      if (!button || draft.pop.length <= 1) return;
+      const index = Number(button.dataset.removeSwatch);
+      draft.pop.splice(index, 1);
+      lastValid.pop.splice(index, 1);
+      downloadPrepared = false;
+      renderPopFields();
+      renderDraftHeading();
+      updateValidation();
+      renderPreview();
+      persistDraft();
+      const next = Math.min(index, draft.pop.length - 1);
+      $(`pop-${next}-label`).focus();
+      announce(`Swatch removed. ${draft.pop.length} signature ${draft.pop.length === 1 ? "color remains" : "colors remain"}.`);
+    });
+    $("add-swatch").addEventListener("click", () => {
+      if (draft.pop.length >= State.limits.swatches) return;
+      const swatch = { label: "New swatch", hex: lastValid.pop[0]?.hex || entry.palette.pop[0].hex };
+      draft.pop.push(clone(swatch));
+      lastValid.pop.push(clone(swatch));
+      downloadPrepared = false;
+      renderPopFields();
+      renderDraftHeading();
+      updateValidation();
+      renderPreview();
+      persistDraft();
+      const input = $(`pop-${draft.pop.length - 1}-label`);
+      input.focus();
+      input.select();
+      announce("A signature color was added. Give the new swatch a name.");
+    });
+    for (const button of [$("mode-light"), $("mode-dark")]) button.addEventListener("click", () => setMode(button.dataset.mode));
+    $("review-errors").addEventListener("click", () => {
+      showErrorSummary = true;
+      updateValidation();
+      $("error-summary").focus();
+    });
+    $("draft-form").addEventListener("submit", event => {
+      event.preventDefault();
+      updateValidation();
+      if (errors.length) {
+        showErrorSummary = true;
+        updateValidation();
+        $("error-summary").focus();
+        return;
+      }
+      try {
+        const pack = State.buildPack(draft, entry, license);
+        downloadFile(`${JSON.stringify(pack, null, 2)}\n`, `${draft.id}.themes.json`);
+        exportedSnapshot = JSON.stringify(draft);
+        downloadPrepared = true;
+        updateValidation();
+        announce(`Download prepared: ${draft.id}.themes.json. Both modes, the original source references, and the MIT license are included.`);
+      } catch (error) {
+        if (error.errors) {
+          showErrorSummary = true;
+          updateValidation(error.errors);
+          $("error-summary").focus();
+        } else {
+          downloadPrepared = false;
+          updateValidation();
+          const message = "The download could not be prepared. Your draft is still here; try downloading again.";
+          text($("export-status"), message);
+          announce(message);
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const selected = readHash();
+      if (selected.key) {
+        selectStartingPoint(selected.key);
+        announce("The linked starting palette is selected. Your current draft has not changed; press Start to use the selection.");
+      } else if (selected.hasSelection) text($("selection-note"), "This link does not match an available palette. Your current draft is still here; choose a starting point above.");
+      if (Validation.modes.includes(selected.mode)) setMode(selected.mode, false);
+    });
+    window.addEventListener("storage", event => {
+      if (event.storageArea !== storage || (event.key !== State.storageKey && event.key !== null)) return;
+      if (event.newValue === knownStoredRaw) return;
+      protectSavedDraft(event.newValue, "Another tab changed or cleared the saved draft. Auto-save is paused so neither version is silently replaced. Keep editing here, download the saved data, or choose Replace saved draft.");
+      renderDraftHeading();
+    });
+    window.addEventListener("beforeunload", event => {
+      if (unsaved && isDirty() && JSON.stringify(draft) !== exportedSnapshot) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    $("sample-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const idea = $("sample-idea").value.trim();
+      if (!idea) {
+        text($("sample-feedback"), "Give this sample idea a name, then try saving it.");
+        $("sample-idea").focus();
+        return;
+      }
+      text($("sample-project-title"), idea);
+      text($("sample-feedback"), "Saved in this sample workspace. Your palette draft is unchanged.");
+    });
+    $("sample-clear").addEventListener("click", () => {
+      $("sample-idea").value = "";
+      text($("sample-feedback"), "A fresh line for your next sample idea.");
+      $("sample-idea").focus();
+    });
+    $("sample-switch").addEventListener("click", () => {
+      const enabled = $("sample-switch").getAttribute("aria-checked") !== "true";
+      $("sample-switch").setAttribute("aria-checked", String(enabled));
+      text($("sample-feedback"), `Sample reminders ${enabled ? "on" : "off"}. This setting stays in the preview.`);
+    });
+    for (const checkbox of document.querySelectorAll("[data-sample-task]")) checkbox.addEventListener("change", () => {
+      const completed = document.querySelectorAll("[data-sample-task]:checked").length;
+      $("sample-progress-fill").style.width = `${completed / 3 * 100}%`;
+      $("sample-progress-fill").parentElement.setAttribute("aria-valuenow", String(completed));
+      text($("sample-progress-caption"), `${completed} of 3 little steps`);
+    });
+
+    seedLastValid();
+    renderDraft();
+    if (protectedStorage) {
+      showNotice("Your saved data has been kept.", `${restored.message} You can edit and download a new theme here; auto-save waits until you explicitly replace the old draft.`, true);
+      setSaveStatus("Auto-save paused to preserve the existing saved draft.", "protected");
+    } else if (recovered) {
+      showNotice("Your draft is back.", `Restored ${draft.label.trim() || "your palette"}, including unfinished edits. ${chosenKey !== entry.key ? "The linked palette is selected above; press Start only when you are ready to replace this draft." : "Pick up wherever you left off."}`);
+      setSaveStatus("Restored from this device · unfinished fields included.");
+    } else if (restored.status === "unavailable") setSaveStatus("Local saving unavailable. Editing and downloads still work.", "unavailable");
+    else setSaveStatus("Ready when you are · edits save automatically on this device.");
+    const initialHash = readHash();
+    if (initialHash.hasSelection && !initialHash.key) text($("selection-note"), "This link does not match an available palette. Choose a starting point above; any saved draft has been kept.");
+    $("collection-select").disabled = false;
+    $("palette-select").disabled = false;
+    $("start-palette").disabled = false;
+    $("workbench").hidden = false;
+    $("loading-status").hidden = true;
+  }
+
+  try { initialize(); }
+  catch (error) {
+    text($("loading-status"), "The workbench could not be prepared. Reload the page to try again, or use Browse palettes to download the original themes. Existing saved drafts have not been replaced.");
+    $("loading-status").setAttribute("role", "alert");
+    console.error("Workbench initialization failed:", error);
+  }
+})();
