@@ -7,7 +7,7 @@ import test from 'node:test';
 import { readCatalog, root, writeGeneratedFiles } from './build-preview.mjs';
 import { buildThemes, createThemeOutputs, renderCss, renderSvg } from './build-themes.mjs';
 
-const sourcePack = JSON.parse(await readFile(join(root, 'retro/consoles/themes.json'), 'utf8'));
+const sourcePack = JSON.parse(await readFile(join(root, 'gaming/consoles/themes.json'), 'utf8'));
 const simpleCatalog = { version: 1, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] };
 
 async function fixture(t, { pack = structuredClone(sourcePack), catalog = structuredClone(simpleCatalog) } = {}) {
@@ -42,8 +42,8 @@ async function createSymlink(t, target, path, type) {
 }
 
 test('CSS preserves the published selector contract and every console color', async () => {
-  const css = renderCss(sourcePack, 'Retro / Consoles', '../../LICENSE');
-  assert.equal(css, await readFile(join(root, 'retro/consoles/themes.css'), 'utf8'));
+  const css = renderCss(sourcePack, 'Gaming / Consoles', '../../LICENSE');
+  assert.equal(css, await readFile(join(root, 'gaming/consoles/themes.css'), 'utf8'));
   for (const mode of ['light', 'dark']) {
     const defaults = declarations(css, mode === 'light' ? ':root' : ':root[data-theme="dark"]');
     for (const [name, value] of Object.entries(sourcePack.semantic[mode])) assert.equal(defaults[name], value);

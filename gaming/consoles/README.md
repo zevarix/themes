@@ -1,11 +1,11 @@
 # Console Colorations
 
-36 console-inspired palettes, each with light and dark interface colors and four
-decorative pop colors. This **Consoles** subcollection belongs to **Retro** and
-contains 72 light/dark combinations.
+36 palettes inspired by home consoles and handhelds, each with light and dark
+interface colors and four decorative pop colors. This **Consoles** subcollection
+belongs to **Gaming** and contains 72 light/dark combinations.
 
 **[Explore these themes in use](https://zevarix.github.io/themes/)** — expand
-**Retro → Consoles** in the tree and select a palette. Switch modes to inspect
+**Gaming → Consoles** in the tree and select a palette. Switch modes to inspect
 sample components, exact tokens, and contrast pairs. **Export → Standalone
 preview** saves the complete explorer for offline use.
 
@@ -62,6 +62,7 @@ also available: `--accent: var(--ink)`, `--accent-hover: var(--ink-hover)`, and
 ## Use the JSON
 
 The data is versioned as `1.0.0`, with the name `retro-console-colorations`.
+That original pack identifier is retained; its catalog path is `gaming/consoles`.
 `defaultColoration` and `defaultTheme` identify the defaults. Each entry in
 `colorations` has an `id`, `label`, `inspiration`, optional `source` note, `light`
 and `dark` objects, and a four-entry `pop` array containing `label`/`hex` pairs.
@@ -172,7 +173,9 @@ changes to existing colors. Edit `themes.json`, then run
 SVG overview, and interactive page. `node scripts/build-themes.mjs --check`
 validates the data and checks those generated files without writing.
 
-New theme families can be registered as sibling Retro subcollections or separate
+New gaming theme families can be registered as sibling Gaming subcollections or separate
 collections in [collections.json](../../collections.json). See the
 [preview development guide](../../preview/README.md) for folder, schema, and
-hierarchy examples. Licensed under [MIT](../../LICENSE).
+hierarchy examples. If your archive uses the former `retro/consoles` location,
+follow the [older-archive guidance](../../docs/THEME_GUIDE.md#import-an-older-console-archive).
+Licensed under [MIT](../../LICENSE).

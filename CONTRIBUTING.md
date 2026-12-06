@@ -5,8 +5,8 @@ You can add a palette, improve an existing one, build a new collection, refine t
 preview, or make the documentation easier to follow.
 
 Start with the [theme explorer](https://zevarix.github.io/themes/) to see how the
-colors work together. **Retro → Consoles** is the first collection, not a limit on
-what belongs here.
+colors work together. **Gaming → Consoles** is the first collection and currently
+includes home consoles and handhelds. Other subjects and styles are welcome.
 
 ## Choose a starting point
 
@@ -71,6 +71,10 @@ For changes to build or validation code, also run the dependency-free test suite
 ```sh
 node --test scripts/*.test.mjs
 ```
+
+Bringing in a theme archive made before the collection moved? Follow the
+[older-archive guidance](docs/THEME_GUIDE.md#import-an-older-console-archive) to
+map its console pack to the current location and preserve existing palettes.
 
 ## What to include in a pull request
 
