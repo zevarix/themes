@@ -123,6 +123,12 @@ cards, a form, and status feedback. Download the starter ZIP from
 [Build with the themes](docs/INTEGRATION.md) ·
 [Versions and compatibility](docs/RELEASES.md)
 
+Using Tailwind? The **[Tailwind example](https://zevarix.github.io/themes/examples/tailwind/)**
+maps utility classes to the same generated colors. It includes palette and
+light/dark switching, a working form, and separate status and decorative colors.
+Its [setup guide](examples/tailwind/README.md) pins Tailwind **4.3.5** and
+explains the production build. Dependencies stay inside the example.
+
 ### Add colors to an existing project
 
 Copy [the Landscapes stylesheet](nature/landscapes/themes.css) into your project
@@ -169,6 +175,12 @@ you plan to use.
 **Using the palette files requires no build step or runtime dependency.**
 
 ### For tools and integrations
+
+Each source pack also has a generated **DTCG 2025.10 color-token export**, such
+as [Landscapes design tokens](nature/landscapes/themes.tokens.json). The explorer
+can download one selected palette in this format, including both modes and
+source credits. The [format guide](docs/DESIGN_TOKENS.md) explains group names,
+aliases, licensing, and the verified Style Dictionary **5.8.0** import.
 
 The [JSON catalog](https://zevarix.github.io/themes/catalog.json) lists the
 collection tree, palette IDs, previews, and original CSS/JSON files. Use it to
@@ -225,7 +237,7 @@ node scripts/build-themes.mjs --check
 
 No package installation is needed. Edit the palette JSON or preview sources,
 rebuild, and open `index.html` in your browser. Commit all generated outputs
-alongside your source changes: CSS, SVG overviews, the explorer, browse pages,
+alongside your source changes: CSS, DTCG token JSON, SVG overviews, the explorer, browse pages,
 the showcase, workbench, discovery files, and the starter's generated colors.
 Pull request checks validate the data, catch stale generated files, and build
 the release archives.
@@ -235,6 +247,11 @@ For changes to build or validation code, also run:
 ```sh
 node --test scripts/*.test.mjs
 ```
+
+The [Tailwind example](examples/tailwind/README.md) and
+[Style Dictionary consumer check](examples/dtcg-import/README.md) have their
+own pinned dependencies and build/test commands. CI verifies both separately;
+the core generator and plain web starter remain dependency-free.
 
 ## A shared project
 

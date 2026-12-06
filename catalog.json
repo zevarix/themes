@@ -17,6 +17,12 @@
     "url": "https://zevarix.github.io/themes/workbench/",
     "guideUrl": "https://github.com/zevarix/themes/blob/main/docs/WORKBENCH.md"
   },
+  "examples": {
+    "tailwind": {
+      "url": "https://zevarix.github.io/themes/examples/tailwind/",
+      "guideUrl": "https://github.com/zevarix/themes/blob/main/examples/tailwind/README.md"
+    }
+  },
   "collections": [
     {
       "id": "gaming",
@@ -41,6 +47,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/nintendo/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/nintendo/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/nintendo/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/nintendo/preview.svg"
               },
               "defaultPalette": "nessy",
@@ -222,6 +229,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/sega/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/sega/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/sega/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/sega/preview.svg"
               },
               "defaultPalette": "mastery",
@@ -348,6 +356,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/sony/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/sony/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/sony/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/sony/preview.svg"
               },
               "defaultPalette": "psx",
@@ -441,6 +450,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/atari/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/atari/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/atari/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/atari/preview.svg"
               },
               "defaultPalette": "woody",
@@ -534,6 +544,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/microsoft/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/microsoft/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/microsoft/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/microsoft/preview.svg"
               },
               "defaultPalette": "boxy",
@@ -594,6 +605,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/nec/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/nec/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/nec/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/nec/preview.svg"
               },
               "defaultPalette": "turby",
@@ -654,6 +666,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/amstrad/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/amstrad/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/amstrad/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/amstrad/preview.svg"
               },
               "defaultPalette": "gx4000",
@@ -681,6 +694,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/analogue/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/analogue/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/analogue/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/analogue/preview.svg"
               },
               "defaultPalette": "analoguepocket",
@@ -708,6 +722,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/apf/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/apf/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/apf/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/apf/preview.svg"
               },
               "defaultPalette": "apfm1000",
@@ -735,6 +750,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/asus/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/asus/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/asus/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/asus/preview.svg"
               },
               "defaultPalette": "rogally",
@@ -762,6 +778,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/bally/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/bally/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/bally/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/bally/preview.svg"
               },
               "defaultPalette": "astrocade",
@@ -789,6 +806,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/bandai/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/bandai/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/bandai/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/bandai/preview.svg"
               },
               "defaultPalette": "swanny",
@@ -816,6 +834,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/blaze/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/blaze/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/blaze/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/blaze/preview.svg"
               },
               "defaultPalette": "evercade",
@@ -843,6 +862,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/coleco/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/coleco/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/coleco/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/coleco/preview.svg"
               },
               "defaultPalette": "colecy",
@@ -881,6 +901,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/commodore/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/commodore/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/commodore/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/commodore/preview.svg"
               },
               "defaultPalette": "maxmachine",
@@ -930,6 +951,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/emerson/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/emerson/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/emerson/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/emerson/preview.svg"
               },
               "defaultPalette": "arcadia",
@@ -957,6 +979,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/epoch/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/epoch/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/epoch/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/epoch/preview.svg"
               },
               "defaultPalette": "tvtennis",
@@ -1006,6 +1029,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/fairchild/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/fairchild/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/fairchild/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/fairchild/preview.svg"
               },
               "defaultPalette": "channelf",
@@ -1033,6 +1057,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/gamepark/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/gamepark/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/gamepark/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/gamepark/preview.svg"
               },
               "defaultPalette": "gp32",
@@ -1060,6 +1085,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/gamepark-holdings/preview.svg"
               },
               "defaultPalette": "gp2x",
@@ -1087,6 +1113,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/gce/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/gce/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/gce/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/gce/preview.svg"
               },
               "defaultPalette": "vectrex",
@@ -1114,6 +1141,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/lenovo/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/lenovo/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/lenovo/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/lenovo/preview.svg"
               },
               "defaultPalette": "legiongo",
@@ -1141,6 +1169,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/logitech/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/logitech/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/logitech/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/logitech/preview.svg"
               },
               "defaultPalette": "gcloud",
@@ -1168,6 +1197,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/magnavox/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/magnavox/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/magnavox/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/magnavox/preview.svg"
               },
               "defaultPalette": "odyssey",
@@ -1206,6 +1236,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/mattel/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/mattel/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/mattel/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/mattel/preview.svg"
               },
               "defaultPalette": "intelly",
@@ -1233,6 +1264,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/msi/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/msi/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/msi/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/msi/preview.svg"
               },
               "defaultPalette": "msiclaw",
@@ -1260,6 +1292,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/openpandora/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/openpandora/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/openpandora/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/openpandora/preview.svg"
               },
               "defaultPalette": "pandora",
@@ -1287,6 +1320,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/ouya/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/ouya/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/ouya/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/ouya/preview.svg"
               },
               "defaultPalette": "ouya",
@@ -1314,6 +1348,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/panasonic/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/panasonic/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/panasonic/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/panasonic/preview.svg"
               },
               "defaultPalette": "threedo",
@@ -1341,6 +1376,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/panic/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/panic/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/panic/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/panic/preview.svg"
               },
               "defaultPalette": "playdate",
@@ -1368,6 +1404,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/philips/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/philips/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/philips/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/philips/preview.svg"
               },
               "defaultPalette": "cdi",
@@ -1395,6 +1432,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/pioneer/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/pioneer/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/pioneer/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/pioneer/preview.svg"
               },
               "defaultPalette": "laseractive",
@@ -1422,6 +1460,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/razer/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/razer/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/razer/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/razer/preview.svg"
               },
               "defaultPalette": "razeredge",
@@ -1449,6 +1488,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/rca/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/rca/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/rca/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/rca/preview.svg"
               },
               "defaultPalette": "studio2",
@@ -1476,6 +1516,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/snk/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/snk/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/snk/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/snk/preview.svg"
               },
               "defaultPalette": "neoy",
@@ -1514,6 +1555,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/tiger/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/tiger/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/tiger/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/tiger/preview.svg"
               },
               "defaultPalette": "gamecom",
@@ -1541,6 +1583,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/valve/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/valve/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/valve/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/valve/preview.svg"
               },
               "defaultPalette": "steamdeck",
@@ -1568,6 +1611,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/vtech/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/vtech/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/vtech/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/vtech/preview.svg"
               },
               "defaultPalette": "creativision",
@@ -1595,6 +1639,7 @@
               "assets": {
                 "json": "https://zevarix.github.io/themes/gaming/consoles/watara/themes.json",
                 "css": "https://zevarix.github.io/themes/gaming/consoles/watara/themes.css",
+                "dtcg": "https://zevarix.github.io/themes/gaming/consoles/watara/themes.tokens.json",
                 "preview": "https://zevarix.github.io/themes/gaming/consoles/watara/preview.svg"
               },
               "defaultPalette": "supervision",
@@ -1624,6 +1669,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/gaming/computers/themes.json",
             "css": "https://zevarix.github.io/themes/gaming/computers/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/gaming/computers/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/gaming/computers/preview.svg"
           },
           "defaultPalette": "c64",
@@ -1794,6 +1840,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/gaming/arcade/themes.json",
             "css": "https://zevarix.github.io/themes/gaming/arcade/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/gaming/arcade/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/gaming/arcade/preview.svg"
           },
           "defaultPalette": "cps2",
@@ -1841,6 +1888,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/nature/landscapes/themes.json",
             "css": "https://zevarix.github.io/themes/nature/landscapes/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/nature/landscapes/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/nature/landscapes/preview.svg"
           },
           "defaultPalette": "sonoran-dusk",
@@ -1932,6 +1980,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/materials/wood/themes.json",
             "css": "https://zevarix.github.io/themes/materials/wood/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/materials/wood/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/materials/wood/preview.svg"
           },
           "defaultPalette": "walnut",
@@ -1970,6 +2019,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/materials/stone/themes.json",
             "css": "https://zevarix.github.io/themes/materials/stone/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/materials/stone/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/materials/stone/preview.svg"
           },
           "defaultPalette": "slate",
@@ -2008,6 +2058,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/materials/metals/themes.json",
             "css": "https://zevarix.github.io/themes/materials/metals/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/materials/metals/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/materials/metals/preview.svg"
           },
           "defaultPalette": "brushed-aluminum",
@@ -2055,6 +2106,7 @@
           "assets": {
             "json": "https://zevarix.github.io/themes/retro/audio/themes.json",
             "css": "https://zevarix.github.io/themes/retro/audio/themes.css",
+            "dtcg": "https://zevarix.github.io/themes/retro/audio/themes.tokens.json",
             "preview": "https://zevarix.github.io/themes/retro/audio/preview.svg"
           },
           "defaultPalette": "silver-dial",

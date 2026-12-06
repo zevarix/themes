@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, working Tailwind CSS example with Zevarix Themes. Change the atmosphere, save a thought, and try the same interface in light and dark.">
+  <title>Little plans — Zevarix Themes + Tailwind</title>
+  <link rel="canonical" href="https://zevarix.github.io/themes/examples/tailwind/">
+  <link rel="stylesheet" href="../../starter/themes.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../starter/themes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="min-h-screen bg-ground font-sans text-ink antialiased">
+  <a class="fixed top-3 left-3 z-10 -translate-y-24 rounded-lg bg-action px-4 py-3 text-sm font-semibold text-on-action focus:translate-y-0" href="#main">Skip to your notes</a>
+  <div class="mx-auto max-w-6xl px-5 sm:px-10">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
+      <a class="inline-flex items-center gap-3 text-lg font-semibold tracking-tight" href="#main" aria-label="Little plans home">
+        <svg class="size-8" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.5"/><path d="M11 12h10M11 17h7M11 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Little plans<span class="size-1.5 rounded-full bg-pop-1" aria-hidden="true"></span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium sm:text-sm" aria-label="Example links">
+        <a class="underline-offset-4 hover:underline" href="../../">Explore themes</a>
+        <a class="inline-flex items-center gap-2 underline-offset-4 hover:underline" href="https://github.com/zevarix/themes/tree/main/examples/tailwind">Tailwind example <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <section class="flex flex-col justify-between gap-5 border-b border-line py-6 sm:flex-row sm:items-center" aria-label="Appearance">
+      <div>
+        <h2 class="text-sm font-semibold">A little change of atmosphere.</h2>
+        <p class="mt-1 text-xs text-muted">Same ideas. A different point of view.</p>
+      </div>
+      <div class="grid grid-cols-[minmax(0,1fr)_7rem] gap-3 sm:w-80">
+        <label class="grid gap-2 text-xs font-medium" for="palette">Palette
+          <select class="min-h-11 w-full rounded-lg border border-control-line bg-surface px-3 py-2 text-sm text-ink disabled:cursor-wait" id="palette" disabled><option>Choose a palette</option></select>
+        </label>
+        <label class="grid gap-2 text-xs font-medium" for="mode">Mode
+          <select class="min-h-11 w-full rounded-lg border border-control-line bg-surface px-3 py-2 text-sm text-ink disabled:cursor-wait" id="mode" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+      </div>
+    </section>
+
+    <main id="main" tabindex="-1">
+      <section class="grid items-center gap-10 py-12 md:grid-cols-[1.1fr_1fr] md:gap-14 md:py-16" aria-labelledby="page-title">
+        <div>
+          <h1 class="max-w-lg text-5xl leading-[1.07] font-medium tracking-[-0.055em] sm:text-6xl" id="page-title">Room for your<br>next idea.</h1>
+          <p class="mt-6 max-w-sm text-base leading-7 text-muted">Catch a thought, make a little plan, and give something good a place to begin.</p>
+          <a class="mt-7 inline-flex min-h-11 items-center gap-6 rounded-lg bg-action px-5 py-3 text-sm font-semibold text-on-action hover:bg-action-hover" href="#note-title">Write a note <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="min-w-0" aria-labelledby="palette-name">
+          <div class="relative aspect-[5/3] overflow-hidden rounded-t-[5rem] rounded-b-xl border border-line bg-panel" aria-hidden="true">
+            <div class="absolute top-[12%] left-[10%] aspect-square w-[35%] rounded-full bg-pop-1"></div>
+            <div class="absolute right-[12%] bottom-[14%] h-[70%] w-[29%] rounded-t-full bg-pop-2"></div>
+            <div class="absolute bottom-[14%] left-[10%] h-[25%] w-[45%] bg-pop-3"></div>
+            <div class="absolute right-[5%] bottom-[14%] h-[12%] w-[46%] bg-pop-4"></div>
+          </div>
+          <figcaption class="mt-4 flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-sm font-semibold" id="palette-name">Your palette</h2>
+              <p class="mt-1 text-xs leading-5 text-muted" id="palette-description">A few colors to make the day your own.</p>
+            </div>
+            <ul class="flex flex-wrap gap-1.5 pt-0.5" id="swatches" aria-label="Decorative palette colors"></ul>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="grid items-start gap-8 border-t border-line pt-9 pb-12 md:grid-cols-[0.85fr_1.15fr] md:gap-10" aria-label="Your notes">
+        <div class="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+          <h2 class="text-xl font-semibold tracking-tight">Save a thought</h2>
+          <p class="mt-2 text-sm leading-6 text-muted">It doesn’t have to be a big one.</p>
+          <form class="mt-6" id="note-form" novalidate>
+            <label class="block text-xs font-semibold" for="note-title">What would you like to try?</label>
+            <input class="mt-2 min-h-12 w-full rounded-lg border border-control-line bg-ground px-3 py-3 text-sm text-ink placeholder:text-muted aria-invalid:border-error" id="note-title" name="title" type="text" maxlength="80" required autocomplete="off" placeholder="Sketch a calmer homepage" aria-describedby="note-help feedback-message" disabled>
+            <p class="mt-2 text-xs leading-5 text-muted" id="note-help">A short note, up to 80 characters.</p>
+            <label class="mt-5 block text-xs font-semibold" for="note-state">Next step</label>
+            <select class="mt-2 min-h-12 w-full rounded-lg border border-control-line bg-ground px-3 py-3 text-sm text-ink" id="note-state" name="state" disabled><option value="idea">A first thought</option><option value="ready">Ready to try</option></select>
+            <button class="mt-6 inline-flex min-h-12 w-full items-center justify-between rounded-lg bg-action px-4 py-3 text-sm font-semibold text-on-action hover:bg-action-hover disabled:cursor-wait" type="submit" disabled>Add to my notes <span class="text-lg leading-none" aria-hidden="true">+</span></button>
+          </form>
+          <div class="mt-5 rounded-lg border border-info-line bg-info-surface px-3.5 py-3 text-xs leading-5 text-ink data-[tone=error]:border-error-strong data-[tone=error]:bg-error-surface data-[tone=warning]:border-warning-line data-[tone=warning]:bg-warning-surface data-[tone=success]:border-success-strong data-[tone=success]:bg-success-surface" id="feedback" data-tone="info" role="status" aria-live="polite" aria-atomic="true">
+            <span class="font-semibold" id="feedback-title">Ready when you are.</span>
+            <span id="feedback-message">Notes stay in this tab. Reload to start fresh.</span>
+          </div>
+          <noscript><p class="mt-4 text-sm leading-6">Enable JavaScript to change the palette and add notes. The shared theme and compiled styles are already loaded.</p></noscript>
+        </div>
+
+        <div class="min-w-0 py-2">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-5">
+            <div><h2 class="text-xl font-semibold tracking-tight">On your mind</h2><p class="mt-2 text-xs text-muted" id="note-count">Your notes will appear here.</p></div>
+            <button class="min-h-11 rounded-sm px-1 text-xs font-medium underline underline-offset-4 hover:text-muted" id="reset-notes" type="button" disabled>Reset notes</button>
+          </div>
+          <ul id="note-list" aria-label="Saved notes"></ul>
+          <p class="border-t border-line py-8 text-sm leading-6 text-muted" id="empty-state" hidden>A fresh page. Your next note will appear here.</p>
+          <p class="mt-5 flex items-start gap-2 text-xs leading-5 text-muted"><span class="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-info-surface text-xs font-semibold text-info" aria-hidden="true">i</span>Small steps count. Keep the first thought; the next step can come later.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="flex flex-col justify-between gap-5 border-t border-line py-7 text-xs leading-5 text-muted sm:flex-row">
+      <div class="max-w-lg"><p>Made with <a class="font-medium text-ink underline underline-offset-4" href="../../">Zevarix Themes</a> and Tailwind CSS.</p><p class="mt-1" id="palette-credit"></p></div>
+      <div class="flex flex-wrap items-start gap-x-5 gap-y-2">
+        <a class="underline-offset-4 hover:underline" id="palette-source" href="../../starter/CREDITS.md">Palette source</a>
+        <a class="underline-offset-4 hover:underline" href="../../starter/CREDITS.md">Credits</a>
+        <a class="underline-offset-4 hover:underline" href="../../LICENSE">MIT license</a>
+      </div>
+    </footer>
+  </div>
+
+  <template id="note-template">
+    <li class="flex items-start justify-between gap-3 border-t border-line py-5">
+      <div class="min-w-0">
+        <h3 class="text-sm leading-6 font-medium wrap-anywhere" data-note-title></h3>
+        <span class="group mt-2 inline-flex items-center gap-1.5 rounded-md bg-warning-surface px-2 py-1 text-[11px] leading-4 text-ink data-[state=ready]:bg-success-surface" data-note-state>
+          <span class="size-1.5 shrink-0 rounded-full bg-warning group-data-[state=ready]:bg-success" aria-hidden="true"></span><span data-note-label></span>
+        </span>
+      </div>
+      <button class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink" type="button" data-note-remove><svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </li>
+  </template>
+</body>
+</html>

@@ -21,6 +21,10 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Workbench guide](https://github.com/zevarix/themes/blob/main/docs/WORKBENCH.md): Editing, local draft recovery, export format, and contribution steps.
 
 - [Integration walkthrough](https://zevarix.github.io/themes/docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
+- [DTCG design-token export](https://zevarix.github.io/themes/docs/DESIGN_TOKENS.md): DTCG 2025.10 color tokens, explicit light/dark groups, credits, and verified consumer compatibility.
+- [Tailwind example](https://zevarix.github.io/themes/examples/tailwind/): A runnable Tailwind interface using the generated palette variables, with light/dark switching.
+- [Tailwind setup](https://github.com/zevarix/themes/blob/main/examples/tailwind/README.md): Exact dependency versions, token mapping, and production build commands.
+
 - [Versioned downloads](https://github.com/zevarix/themes/releases): Release archives, exact source revisions, and checksums.
 
 ## Collections

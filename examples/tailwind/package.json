@@ -1,0 +1,19 @@
+{
+  "name": "@zevarix/themes-tailwind-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A static Tailwind CSS example using the generated Zevarix Themes starter tokens.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./input.css -o ./styles.css --minify",
+    "watch": "tailwindcss -i ./input.css -o ./styles.css --watch",
+    "test": "node --test example.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

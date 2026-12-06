@@ -38,6 +38,7 @@ test('discovery index exposes every registered collection and palette without co
     if (!source.pack) continue;
     assert.equal(node.assets.json, `${siteUrl}${source.source}`);
     assert.equal(node.assets.css, `${siteUrl}${source.source.replace(/\.json$/, '.css')}`);
+    assert.equal(node.assets.dtcg, `${siteUrl}${source.source.replace(/\.json$/, '.tokens.json')}`);
     assert.deepEqual(node.palettes.map(palette => palette.id), source.pack.colorations.map(palette => palette.id));
     assert.equal(node.defaultPalette, source.pack.defaultColoration);
     assert.equal(node.defaultMode, source.pack.defaultTheme);
@@ -115,6 +116,7 @@ test('source paths are normalized and encoded without turning filename character
   assert.deepEqual(assets, {
     json: `${siteUrl}packs/odd%20%23%3F%25%26name.json`,
     css: `${siteUrl}packs/odd%20%23%3F%25%26name.css`,
+    dtcg: `${siteUrl}packs/odd%20%23%3F%25%26name.tokens.json`,
     preview: `${siteUrl}packs/odd%20%23%3F%25%26name.preview.svg`,
   });
   for (const source of ['../outside.json', '/absolute.json', 'https://example.com/pack.json', 'C:\\pack.json']) {
@@ -153,6 +155,17 @@ test('contributor text cannot inject HTML, JSON-LD script endings, or Markdown n
   const collectionLine = outputs.get('llms.txt').split('\n').find(line => line.includes('](https://zevarix.github.io/themes/browse/sample/)'));
   assert.ok(collectionLine.includes('\\[link\\]'));
   assert.ok(collectionLine.endsWith('next'));
+});
+
+test('Tailwind discovery links appear only when the example is available', () => {
+  const absent = outputMap(fixture());
+  assert.equal(JSON.parse(absent.get('catalog.json')).examples, undefined);
+  const present = new Map(createDiscoveryOutputs(fixture(), { tailwind: true }).map(output => [output.path, output.content]));
+  const example = JSON.parse(present.get('catalog.json')).examples.tailwind;
+  assert.equal(example.url, `${siteUrl}examples/tailwind/`);
+  assert.ok(present.get('sitemap.xml').includes(`<loc>${example.url}</loc>`));
+  assert.ok(present.get('browse/index.html').includes(`href="${example.url}"`));
+  assert.ok(present.get('llms.txt').includes(example.guideUrl));
 });
 
 test('discovery output is deterministic and llms navigation uses the current catalog', async () => {

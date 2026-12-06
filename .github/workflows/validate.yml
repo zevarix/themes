@@ -41,3 +41,38 @@ jobs:
           test -n "$theme_release_version"
           node scripts/build-release.mjs --version "$theme_release_version" --output "$RUNNER_TEMP/themes-release-check"
           for archive in "$RUNNER_TEMP"/themes-release-check/*.zip; do unzip -t "$archive"; done
+
+  examples:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - example: dtcg-import
+            name: Verify DTCG import with Style Dictionary
+          - example: tailwind
+            name: Validate Tailwind production example
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.example }}
+    steps:
+      - name: Check out the contribution
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install isolated example dependencies
+        run: npm ci --ignore-scripts
+      - name: Build the example
+        run: npm run build
+      - name: Test the example against canonical colors
+        run: npm test
+      - name: Check committed Tailwind CSS
+        if: matrix.example == 'tailwind'
+        run: git diff --exit-code -- styles.css

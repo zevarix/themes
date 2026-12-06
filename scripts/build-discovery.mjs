@@ -41,6 +41,7 @@ function assets(source) {
   return {
     json: publicUrl(path),
     css: publicUrl(path.replace(/\.json$/, '.css')),
+    dtcg: publicUrl(path.replace(/\.json$/, '.tokens.json')),
     preview: publicUrl(posix.join(posix.dirname(path), name === 'themes' ? 'preview.svg' : `${name}.preview.svg`)),
   };
 }
@@ -172,7 +173,7 @@ function paletteCard(node, palette, workbench = false) {
 function usage(node) {
   const files = assets(node.source);
   const snippet = `<html lang="en" data-theme="${node.pack.defaultTheme}" data-coloration="${node.pack.defaultColoration}">\n  <head>\n    <link rel="stylesheet" href="themes.css">\n  </head>\n</html>\n\n/* In your own stylesheet */\nbody { background: var(--ground); color: var(--ink); }\n.card { background: var(--card); border: 1px solid var(--line); }`;
-  return `<section class="usage" aria-labelledby="use-palette"><h2 id="use-palette">Make it your own.</h2><p>Copy this pack’s CSS into your project as <code>themes.css</code>. Set <code>data-theme</code> to <code>light</code> or <code>dark</code> and <code>data-coloration</code> to a palette ID. Load one pack at a time.</p><div class="actions"><a href="${files.css}">Pack CSS ${externalIcon}</a><a href="${files.json}">Source JSON ${externalIcon}</a><a href="${files.preview}">Swatch sheet ${externalIcon}</a><a href="${siteUrl}docs/THEME_GUIDE.md">Token guide ${externalIcon}</a></div><pre><code>${html(snippet)}</code></pre><p>For native apps and other integrations, take exact hex values from the JSON. The palette’s light/dark interface colors combine with the pack’s shared semantic colors for the same mode. Pop colors are decorative accents.</p></section>`;
+  return `<section class="usage" aria-labelledby="use-palette"><h2 id="use-palette">Make it your own.</h2><p>Copy this pack’s CSS into your project as <code>themes.css</code>. Set <code>data-theme</code> to <code>light</code> or <code>dark</code> and <code>data-coloration</code> to a palette ID. Load one pack at a time.</p><div class="actions"><a href="${files.css}">Pack CSS ${externalIcon}</a><a href="${files.json}">Source JSON ${externalIcon}</a><a href="${files.dtcg}">DTCG tokens ${externalIcon}</a><a href="${files.preview}">Swatch sheet ${externalIcon}</a><a href="${siteUrl}docs/THEME_GUIDE.md">Token guide ${externalIcon}</a><a href="${siteUrl}docs/DESIGN_TOKENS.md">DTCG format guide ${externalIcon}</a></div><pre><code>${html(snippet)}</code></pre><p>For native apps and other integrations, take exact hex values from the JSON. The palette’s light/dark interface colors combine with the pack’s shared semantic colors for the same mode. Pop colors are decorative accents.</p></section>`;
 }
 
 function llms(manifest) {
@@ -199,6 +200,10 @@ ${manifest.workbench ? `- [Theme workbench](${manifest.workbench.url}): Adapt a 
 - [Workbench guide](${manifest.workbench.guideUrl}): Editing, local draft recovery, export format, and contribution steps.
 ` : ''}
 - [Integration walkthrough](${siteUrl}docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
+- [DTCG design-token export](${siteUrl}docs/DESIGN_TOKENS.md): DTCG 2025.10 color tokens, explicit light/dark groups, credits, and verified consumer compatibility.
+${manifest.examples?.tailwind ? `- [Tailwind example](${manifest.examples.tailwind.url}): A runnable Tailwind interface using the generated palette variables, with light/dark switching.
+- [Tailwind setup](${manifest.examples.tailwind.guideUrl}): Exact dependency versions, token mapping, and production build commands.
+` : ''}
 - [Versioned downloads](${repository}/releases): Release archives, exact source revisions, and checksums.
 
 ## Collections
@@ -214,7 +219,7 @@ ${manifest.collections.map(node => `- [${markdown(node.name)}](${node.url}): ${m
 `;
 }
 
-export function createDiscoveryOutputs(catalog, { showcase = false, workbench = false } = {}) {
+export function createDiscoveryOutputs(catalog, { showcase = false, workbench = false, tailwind = false } = {}) {
   const nodes = [];
   function visit(collections, ancestors = []) {
     for (const node of collections) {
@@ -229,6 +234,7 @@ export function createDiscoveryOutputs(catalog, { showcase = false, workbench = 
     paletteCount, packCount: new Set(nodes.filter(({ node }) => node.pack).map(({ node }) => sourcePath(node.source))).size,
     ...(showcase ? { showcase: { url: `${siteUrl}showcase/`, metadataUrl: `${siteUrl}showcase/data.json`, guideUrl: `${repository}/blob/main/docs/SHOWCASE.md` } } : {}),
     ...(workbench ? { workbench: { url: `${siteUrl}workbench/`, guideUrl: `${repository}/blob/main/docs/WORKBENCH.md` } } : {}),
+    ...(tailwind ? { examples: { tailwind: { url: `${siteUrl}examples/tailwind/`, guideUrl: `${repository}/blob/main/examples/tailwind/README.md` } } } : {}),
     collections: catalog.collections.map(node => manifestNode(node, workbench)),
   };
   const indexUrl = `${siteUrl}browse/`;
@@ -238,7 +244,7 @@ export function createDiscoveryOutputs(catalog, { showcase = false, workbench = 
       title: 'Browse color palettes — Zevarix Themes', heading: 'Find your next palette.', description,
       url: indexUrl, ancestors: [], count: paletteCount, showcase, workbench,
       items: manifest.collections.map(node => ({ name: node.name, url: node.url })),
-      content: `<section aria-labelledby="collections"><div class="section-title"><h2 id="collections">The collections</h2><span class="count">${catalog.collections.length} collections · ${manifest.packCount} packs</span></div>${collectionCards(catalog.collections)}</section><section class="usage"><h2>From inspiration to interface.</h2><p>Compare light and dark modes, find exact color values, and take a palette into your own website or application. Each pack includes CSS custom properties, plain JSON, and a swatch sheet. The live explorer shows the same colors in working components.</p><div class="actions"><a href="${siteUrl}starter/">Start with a working app →</a><a href="${siteUrl}docs/DISCOVERY.md">Using themes with tools &amp; agents →</a><a href="${requestUrl}">Have an idea? Request a theme →</a></div></section>`,
+      content: `<section aria-labelledby="collections"><div class="section-title"><h2 id="collections">The collections</h2><span class="count">${catalog.collections.length} collections · ${manifest.packCount} packs</span></div>${collectionCards(catalog.collections)}</section><section class="usage"><h2>From inspiration to interface.</h2><p>Compare light and dark modes, find exact color values, and take a palette into your own website or application. Each pack includes CSS custom properties, source JSON, DTCG design tokens, and a swatch sheet. The live explorer shows the same colors in working components.</p><div class="actions"><a href="${siteUrl}starter/">Start with a working app →</a>${tailwind ? `<a href="${siteUrl}examples/tailwind/">Try the Tailwind example →</a>` : ''}<a href="${siteUrl}docs/DISCOVERY.md">Using themes with tools &amp; agents →</a><a href="${requestUrl}">Have an idea? Request a theme →</a></div></section>`,
     }),
   }];
   for (const { node, ancestors } of nodes) {
@@ -251,7 +257,7 @@ export function createDiscoveryOutputs(catalog, { showcase = false, workbench = 
       content: `${node.children ? `<section aria-labelledby="subcollections"><div class="section-title"><h2 id="subcollections">Explore ${html(node.name)}</h2><span class="count">${node.children.length} ${node.children.length === 1 ? 'collection' : 'collections'}</span></div>${collectionCards(node.children)}</section>` : ''}${node.pack ? `<section aria-labelledby="palettes"><div class="section-title"><h2 id="palettes">The palettes</h2><span class="count">${plural(node.pack.colorations.length)}</span></div><div class="palette-list">${node.pack.colorations.map(palette => paletteCard(node, palette, workbench)).join('\n')}</div></section>${usage(node)}` : ''}`,
     }) });
   }
-  const urls = [siteUrl, `${siteUrl}starter/`, ...(showcase ? [`${siteUrl}showcase/`] : []), ...(workbench ? [`${siteUrl}workbench/`] : []), indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
+  const urls = [siteUrl, `${siteUrl}starter/`, ...(showcase ? [`${siteUrl}showcase/`] : []), ...(workbench ? [`${siteUrl}workbench/`] : []), ...(tailwind ? [`${siteUrl}examples/tailwind/`] : []), indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
   outputs.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}\n</urlset>\n` });
   outputs.push({ path: 'catalog.json', content: `${JSON.stringify(manifest, null, 2)}\n` });
   outputs.push({ path: 'llms.txt', content: llms(manifest) });
