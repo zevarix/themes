@@ -8,3 +8,22 @@ updates:
     labels:
       - dependencies
       - github-actions
+  - package-ecosystem: npm
+    directory: /examples/dtcg-import
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+  - package-ecosystem: npm
+    directory: /examples/tailwind
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      tailwind:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/*"

@@ -73,6 +73,8 @@ jobs:
         run: npm run build
       - name: Test the example against canonical colors
         run: npm test
+      - name: Audit example dependencies
+        run: npm audit --audit-level=moderate
       - name: Check committed Tailwind CSS
         if: matrix.example == 'tailwind'
         run: git diff --exit-code -- styles.css

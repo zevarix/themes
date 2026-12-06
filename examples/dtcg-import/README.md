@@ -80,6 +80,28 @@ The test's diagnostic reports the number of packs, palettes, CSS values, and
 resolved aliases verified against the current catalog. It formats output in
 memory, so it does not overwrite any source or generated repository files.
 
+## Maintaining dependencies
+
+The example temporarily overrides the Glob dependency beneath
+`@bundled-es-modules/glob` to **14.0.7** and its Minimatch dependency to
+**11.0.10**. These versions address the published
+[Glob](https://github.com/advisories/GHSA-qxr8-q827-836c) and
+[Minimatch](https://github.com/advisories/GHSA-c859-jr93-m5j4) advisories while
+keeping the tested Style Dictionary version. The override crosses the
+wrapper's declared Glob major range, so the build and all-pack consumer test
+must pass when updating it. This example uses the wrapper's Node entry point;
+it does not test or patch the wrapper's prebuilt browser bundle.
+
+Remove the override when Style Dictionary and its wrapper select patched
+dependencies without it. Regenerate the lockfile, then verify the replacement:
+
+```sh
+npm --prefix examples/dtcg-import ci --ignore-scripts
+npm --prefix examples/dtcg-import run build
+npm --prefix examples/dtcg-import test
+npm --prefix examples/dtcg-import audit
+```
+
 ## Compatibility scope
 
 This verifies **Zevarix Themes' exported opaque sRGB color subset**:

@@ -7,6 +7,12 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Keep explorer CSS exports consistent with generated collection CSS in both
+  modes, including the accent mixture and resets for absent optional tokens.
+- Repair the Style Dictionary example's transitive dependency chain and check
+  both examples for moderate-or-higher dependency advisories in CI. Schedule
+  Dependabot npm updates for both examples alongside GitHub Actions updates.
+
 ## 1.1.0
 
 This release adds palette editing and reusable exports, with the workbench and

@@ -19,7 +19,7 @@ async function fixture(t, { pack = structuredClone(sourcePack), catalog = struct
     await copyFile(join(root, 'preview', filename), join(directory, 'preview', filename));
   }
   await mkdir(join(directory, 'shared'));
-  for (const filename of ['theme-validation.js', 'design-tokens.js']) {
+  for (const filename of ['theme-validation.js', 'theme-css.js', 'design-tokens.js']) {
     await copyFile(join(root, 'shared', filename), join(directory, 'shared', filename));
   }
   await copyFile(join(root, 'LICENSE'), join(directory, 'LICENSE'));
