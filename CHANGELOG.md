@@ -1,0 +1,46 @@
+# Changelog
+
+This file records changes to the released theme collection and its tools.
+See [releases and compatibility](docs/RELEASES.md) for the version policy and
+[GitHub Releases](https://github.com/zevarix/themes/releases) for downloadable
+archives and their exact source revisions.
+
+## 1.0.0
+
+The first complete release brings the palette collection, explorer, and a small
+working starter together in versioned downloads.
+
+### Collection and explorer
+
+- 121 palettes across Gaming, Nature, Materials, and Retro, with 242 light/dark
+  combinations in 46 source packs.
+- Shared interface and status token roles, original JSON, generated CSS, and SVG
+  swatch sheets.
+- A searchable collection tree, live workspace and component previews, token
+  inspection, specific color-pair contrast checks, and CSS/JSON exports.
+- A self-contained HTML explorer that also opens offline.
+- Crawlable collection pages, a public JSON catalog, sitemap, and concise tool
+  directory.
+
+### Start building
+
+- A small HTML/CSS/JavaScript starter using Sonoran Dusk and NES, with palette
+  and light/dark switching, a responsive layout, and working sample controls.
+- Starter colors generated from the authoritative packs, including each pack's
+  shared status colors.
+- A practical integration guide covering CSS use, token roles, JSON consumers,
+  license notices, and version pinning.
+
+### Downloads and community
+
+- Reproducible complete and starter ZIP archives with per-file release
+  manifests, exact source revisions, and published archive checksums.
+- A release catalog whose asset references resolve within the extracted
+  snapshot.
+- A compatibility policy for palette IDs, collection paths, tokens, and exports.
+- Contribution and theme-design guides, a request-a-theme issue form, bug and
+  feature forms, a pull request template, and community support policies.
+
+Gaming palette work is credited to Wren. Nature, Materials, and Retro Audio are
+original Zevarix Themes palettes developed with ChatGPT. See the included
+collection documentation and asset credits for provenance and notices.

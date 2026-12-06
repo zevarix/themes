@@ -23,6 +23,8 @@ files and catalog structure.
 | [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets, the explorer, and discovery files. |
 | [build-preview.mjs](../scripts/build-preview.mjs) | Validates the catalog and embeds the sources. |
 | [build-discovery.mjs](../scripts/build-discovery.mjs) | Renders collection pages, the JSON index, sitemap, and agent directory from the validated catalog. |
+| [Web starter](../starter/README.md) | Small, editable app demonstrating palette and mode switching without a build step. |
+| [build-starter.mjs](../scripts/build-starter.mjs) | Generates the starter's selected colors and metadata from authoritative theme packs. |
 | [Published index.html](../index.html) | Generated, self-contained page and offline document. |
 | [Browse directory](https://zevarix.github.io/themes/browse/) | Generated HTML pages for every collection, usable without JavaScript. |
 | [catalog.json](https://zevarix.github.io/themes/catalog.json) | Generated discovery index with palette IDs and public asset URLs. |
@@ -37,9 +39,9 @@ node scripts/build-themes.mjs --check
 ```
 
 No package install is needed. The first command generates collection CSS, SVG
-overviews, the root `index.html`, browse pages, `catalog.json`, `sitemap.xml`, and
-`llms.txt`. The second validates all registered data and reports whether
-generated files match their sources, without changing them.
+overviews, the root `index.html`, browse pages, `catalog.json`, `sitemap.xml`,
+`llms.txt`, and the starter's colors. The second validates all registered data
+and reports whether generated files match their sources, without changing them.
 Edit the source files, then rebuild; do not edit generated files directly.
 
 The lower-level `node scripts/build-preview.mjs` command only rebuilds the HTML
@@ -69,7 +71,7 @@ structured data, and canonical URLs consistent with the visible page content.
 The [integration and discovery guide](../docs/DISCOVERY.md) documents the public
 index and the GitHub Pages hosting boundary.
 
-Keep source packs outside the generated `browse/` directory and root
+Keep source packs outside the generated `browse/` directory, `starter/`, and root
 `catalog.json`. If a collection is removed or renamed, build and check report
 any leftover browse files by path. Review and remove those obsolete generated
 files, then rebuild; the builder does not silently delete them.

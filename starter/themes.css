@@ -1,0 +1,177 @@
+/* Generated from the original Zevarix Themes JSON packs.
+   Rebuild with node scripts/build-themes.mjs; do not edit these values.
+   MIT licensed; see LICENSE and CREDITS.md in this directory.
+   Full collection/palette identities keep packs separate. */
+
+:root,
+:root[data-palette="nature/landscapes/sonoran-dusk"][data-theme="light"] {
+  color-scheme: light;
+  --amber: #7d5600;
+  --amber-bg: #fff3d6;
+  --amber-line: #b08028;
+  --card: #fffaf2;
+  --detail: #b96242;
+  --green: #24633c;
+  --green-bg: #e7f3e9;
+  --green-dark: #1a4f2c;
+  --ground: #f4e9dc;
+  --info: #225c9e;
+  --info-bg: #e8f0fc;
+  --info-line: #4e7faf;
+  --ink: #3e2838;
+  --ink-2: #654052;
+  --ink-3: #76505d;
+  --ink-hover: #613e4f;
+  --line: #d3b7aa;
+  --line-2: #8c6b70;
+  --on-ink: #fff9ef;
+  --panel: #ead7c1;
+  --red: #a92a25;
+  --red-dark: #87211d;
+  --red-soft: #fcebe8;
+  --side-dim: #d9bfbc;
+  --side-ink: #fff4e5;
+  --side-line: #b395a3;
+  --side-strong: #fff9ef;
+  --sidebar: #4c2d42;
+  --sidebar-2: #684352;
+  --sidebar-text: #eeded0;
+  --switch-off-bg: #9d7a78;
+  --track: #dec3aa;
+  --pop-1: #c66b48;
+  --pop-2: #7b8862;
+  --pop-3: #cfa36c;
+  --pop-4: #8c77a8;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-palette="nature/landscapes/sonoran-dusk"][data-theme="dark"] {
+  color-scheme: dark;
+  --amber: #edc56d;
+  --amber-bg: #352b15;
+  --amber-line: #9e7d38;
+  --card: #2c212c;
+  --detail: #dd9c72;
+  --green: #8dd4a4;
+  --green-bg: #182f24;
+  --green-dark: #67b780;
+  --ground: #201923;
+  --info: #a7c8ff;
+  --info-bg: #1b2b45;
+  --info-line: #587fb7;
+  --ink: #f4e4d2;
+  --ink-2: #d4bcae;
+  --ink-3: #bd9f9f;
+  --ink-hover: #dfc5b4;
+  --line: #594452;
+  --line-2: #967a85;
+  --on-ink: #2c1b24;
+  --panel: #3a2b37;
+  --red: #ffa59d;
+  --red-dark: #e97870;
+  --red-soft: #3b2025;
+  --side-dim: #b99ba9;
+  --side-ink: #f7e8db;
+  --side-line: #94758f;
+  --side-strong: #fff7eb;
+  --sidebar: #1a1521;
+  --sidebar-2: #332637;
+  --sidebar-text: #d4bbc8;
+  --switch-off-bg: #896875;
+  --track: #4d3a47;
+  --pop-1: #c66b48;
+  --pop-2: #7b8862;
+  --pop-3: #cfa36c;
+  --pop-4: #8c77a8;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-palette="gaming/consoles/nintendo/nessy"][data-theme="light"] {
+  color-scheme: light;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --card: #f7f7f4;
+  --detail: #8a8a84;
+  --green: #1d7a38;
+  --green-bg: #e3f0e6;
+  --green-dark: #155c2a;
+  --ground: #e8e8e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --ink: #191919;
+  --ink-2: #4c4c4c;
+  --ink-3: #7d7d7d;
+  --ink-hover: #333333;
+  --line: #cfcfcb;
+  --line-2: #b3b3ae;
+  --on-ink: #fff;
+  --panel: #dededb;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --side-dim: #9c9c9c;
+  --side-ink: #edede9;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #101010;
+  --sidebar-2: #262626;
+  --sidebar-text: #bcbcbc;
+  --switch-off-bg: #c9c9c4;
+  --track: #d8d8d3;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #767676;
+  --pop-4: #c8c8c2;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-palette="gaming/consoles/nintendo/nessy"][data-theme="dark"] {
+  color-scheme: dark;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --card: #232323;
+  --detail: #6a6a6a;
+  --green: #4caf6a;
+  --green-bg: #1e3324;
+  --green-dark: #3a8a52;
+  --ground: #161616;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #161616;
+  --panel: #2b2b2b;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --side-dim: #8a8a8a;
+  --side-ink: #edede9;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --switch-off-bg: #454545;
+  --track: #303030;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #767676;
+  --pop-4: #c8c8c2;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
