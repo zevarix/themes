@@ -14,6 +14,9 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Theme token and contribution guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
 - [Interactive explorer](https://zevarix.github.io/themes/): Preview components, compare contrast, and export CSS or JSON.
 - [Web starter](https://zevarix.github.io/themes/starter/): A small working app with palette and mode switching; also opens offline.
+- [Showcase](https://zevarix.github.io/themes/showcase/): Featured palettes, creator credits, and approved community projects.
+- [Showcase metadata](https://zevarix.github.io/themes/showcase/data.json): Palette references and approved project records, including screenshot permission references. Screenshots retain creator rights; do not assume the palette MIT license covers them.
+
 - [Integration walkthrough](https://zevarix.github.io/themes/docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
 - [Versioned downloads](https://github.com/zevarix/themes/releases): Release archives, exact source revisions, and checksums.
 

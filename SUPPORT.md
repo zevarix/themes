@@ -14,6 +14,17 @@ Useful starting points:
 - [Making or improving a theme](docs/THEME_GUIDE.md)
 - [Contributing a change](CONTRIBUTING.md)
 - [Developing the preview](preview/README.md)
+- [Exploring the showcase](https://zevarix.github.io/themes/showcase/)
+- [Sharing a project and optional showcase submission](docs/SHOWCASE.md)
+
+## Showcase corrections and removal
+
+To update a featured project's credit, link, or screenshot, or to request its
+removal, comment on the original Show and tell Discussion or
+[open an issue](https://github.com/zevarix/themes/issues/new/choose) with the
+gallery link. A maintainer will confirm the request and update the current
+entry and affected image. See the [update and removal process](docs/SHOWCASE.md#update-or-remove-a-project),
+including the limits of removal from public Git history and caches.
 
 ## Bugs and concrete requests
 

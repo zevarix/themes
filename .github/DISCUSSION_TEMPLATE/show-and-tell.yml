@@ -3,6 +3,7 @@ body:
     attributes:
       value: |
         Show us what you are making with themes. Finished projects and experiments are both welcome.
+        Want to appear in the [showcase](https://zevarix.github.io/themes/showcase/)? Add the optional details and permission below. You can also just share your work or ask for feedback.
         Share only links or media you have permission to publish, and follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
   - type: textarea
     id: project
@@ -15,12 +16,29 @@ body:
     id: themes
     attributes:
       label: Themes or collections used
-      description: Optional. Name the palette and mode, or share an explorer link.
+      description: Optional. Name the palette, collection, and mode, or share an explorer link. Mention any colors you changed.
   - type: textarea
     id: preview
     attributes:
       label: Screenshots or project link
-      description: Optional. Attach a screenshot or link to a public demo, source, or write-up. Please remove private information.
+      description: Optional. Share a public demo, source, or write-up. For the showcase, attach a PNG, JPEG, or WebP up to 4 MiB and describe what it shows. Please remove private information.
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Optional. Your preferred public name and profile or website link. Add a separate screenshot credit if needed; no email address is required.
+  - type: checkboxes
+    id: showcase-permission
+    attributes:
+      label: Consider this project for the showcase
+      description: Optional. Maintainers review submissions before adding them. See the [showcase guide](https://github.com/zevarix/themes/blob/main/docs/SHOWCASE.md) for selection, corrections, and removal.
+      options:
+        - label: >-
+            I own this screenshot or can grant permission on its creator's behalf.
+            I allow Zevarix Themes to store it in this public repository and display
+            it on the GitHub Pages showcase with my requested credit. The creator
+            keeps ownership; this does not apply the MIT License to the image.
+          required: false
   - type: textarea
     id: notes
     attributes:
