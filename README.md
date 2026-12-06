@@ -46,10 +46,20 @@ dark, and keep the same sample content as you compare.
 | **Components** | Buttons, inputs, navigation, and other interface states together. |
 | **Colors & code** | Exact color values, token roles, and CSS or JSON exports. |
 | **Contrast** | Common foreground/background pairs and a custom token comparison. |
+| **Compare** | Pin a palette beside the one you are browsing, with matching components and color-pair checks. |
+
+Choose **Use as A** to pin a palette, then browse another for B. Compare them in
+either mode, swap sides, and use **Copy link** to share the exact pair.
+**Favorite** keeps a local shortlist; the navigator's **Favorites** filter
+helps you return to it. No account is needed.
+
+**[Compare NES and Sonoran Dusk](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=compare&compareCollection=gaming%2Fconsoles%2Fnintendo&comparePalette=nessy)**
 
 Take the explorer with you: **Export → Standalone preview** saves one HTML file
 that opens offline. The repository's [generated `index.html`](index.html) is the
 same self-contained document.
+An exported comparison remembers both palettes and the mode, without including
+your personal favorites. [Comparison, favorites, and offline details](preview/README.md#compare-palettes-and-keep-a-shortlist)
 
 ## Find your color
 
@@ -203,7 +213,7 @@ node --test scripts/*.test.mjs
 ## A shared project
 
 The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement)
-track the next additions, including palette comparison, a community showcase,
+track the next additions, including a community showcase,
 a visual theme workbench, and more integration formats. Pick a focused issue
 and discuss your approach before starting a larger contribution.
 

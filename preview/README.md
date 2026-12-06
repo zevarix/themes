@@ -20,6 +20,7 @@ files and catalog structure.
 | [index.html](index.html) | Editable document structure. |
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
+| [explorer-state.js](explorer-state.js) | Selection URLs, local favorites, isolated palette tokens, and shared contrast calculations. |
 | [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets, the explorer, and discovery files. |
 | [build-preview.mjs](../scripts/build-preview.mjs) | Validates the catalog and embeds the sources. |
 | [build-discovery.mjs](../scripts/build-discovery.mjs) | Renders collection pages, the JSON index, sitemap, and agent directory from the validated catalog. |
@@ -54,6 +55,45 @@ It opens directly in a browser without a server or network access. GitHub Pages
 publishes the same file from the root of `main`; the root `.nojekyll` file keeps
 it as ordinary static content. Commit the generated page with its source changes
 so subsequent Pages deployments include the update.
+
+## Compare palettes and keep a shortlist
+
+Select a palette and choose **Use as A** to keep it pinned. The **Compare** tab
+shows A beside the currently browsed palette, B. Choose B in the collection tree
+or use the labeled A/B selectors. **Swap** exchanges the two; clearing A returns
+to the comparison's starting prompt. The shared light/dark control applies to
+both panels, and the panels stack on narrow screens.
+
+Both panels use the same component examples and ten color-pair checks as the
+explorer. Their colors are scoped separately, including status colors and
+optional tokens. The checks describe individual foreground/background pairs;
+they are not a certification of an entire palette or application.
+
+**Copy link** includes both palette identities, mode, and the current view.
+The ordinary `collection` and `palette` parameters still identify B.
+`compareCollection` and `comparePalette` identify A when one is pinned.
+An unavailable comparison palette is cleared rather than replaced by an
+unrelated saved selection. CSS, palette JSON, and collection JSON exports
+continue to export the currently browsed palette or its pack.
+
+Use **Favorite** on a selected palette, then **Favorites** above the
+collection tree to browse your shortlist. Search works within that filter.
+Favorites are palette identities, not separate light/dark copies. They stay in
+this browser and are not uploaded or synced. If browser storage is unavailable,
+the shortlist remains usable for the current visit and the explorer explains
+that it cannot save it for later. Clearing site data removes stored favorites.
+
+**Export → Standalone preview** embeds the full catalog and the selected A/B
+pair, mode, and view. It does not embed your favorites list or the Favorites
+filter. Opening the file rebuilds those controls from that browser's storage;
+local-file storage availability and sharing vary between browsers. Clipboard
+restrictions are handled by the existing copy-text dialog.
+
+The generated document has no remote script, stylesheet, or catalog dependency.
+All comparison and favorites logic is embedded as classic JavaScript, so it
+does not require module loading or a local web server. **Copy link** creates a
+public explorer link even when used offline; sharing the HTML file instead
+preserves its embedded catalog snapshot.
 
 ## Discovery pages and integrations
 

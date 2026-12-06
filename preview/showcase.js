@@ -4,7 +4,11 @@
   const catalog = JSON.parse(document.getElementById("theme-catalog").textContent);
   const root = document.documentElement;
   const storageKey = "zevarix-themes-preview:v1";
-  const views = ["workspace", "components", "tokens", "contrast"];
+  const {
+    views, resolveSelection, selectionParameters: parametersForSelection,
+    loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
+    scopedPaletteTokens, contrastPairs, contrastRatio,
+  } = ThemeExplorerState;
   const treeIndex = new Map();
   const palettes = new Map();
   const allBranches = [];
@@ -57,23 +61,23 @@
   if (!firstPalette) throw new Error("The theme catalog contains no palettes.");
   let saved = {};
   let preset = {};
-  try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch { /* Storage is optional. */ }
+  let storage = null;
+  try { storage = window.localStorage; } catch { /* Some file viewers block storage access. */ }
+  try { saved = JSON.parse(storage?.getItem(storageKey) || "{}"); } catch { /* Storage is optional. */ }
   try { preset = JSON.parse(root.dataset.previewPreset || "{}"); } catch { /* Invalid snapshots use defaults. */ }
   if (!saved || typeof saved !== "object") saved = {};
   if (!preset || typeof preset !== "object") preset = {};
-  const hash = new URLSearchParams(location.hash.slice(1));
-  const hashKey = `palette:${hash.get("collection")}:${hash.get("palette")}`;
   const defaultKey = `palette:${firstPalette.collection.path}:${firstPalette.pack.defaultColoration}`;
-  const initialKey = [hashKey, preset.key, saved.key, defaultKey, firstPalette.key].find((key) => palettes.has(key));
-  const requestedMode = hash.get("mode") || preset.mode || saved.mode || palettes.get(initialKey).pack.defaultTheme;
-  const requestedView = hash.get("view") || preset.view || saved.view;
+  const initialSelection = resolveSelection({ hash: location.hash, preset, saved, palettes, defaultKey });
   const state = {
-    key: initialKey, mode: requestedMode === "dark" ? "dark" : "light",
-    view: views.includes(requestedView) ? requestedView : "workspace",
+    ...initialSelection,
     expanded: new Set(Array.isArray(saved.expanded) ? saved.expanded.filter((key) => allBranches.includes(key)) : []),
-    treeQuery: "", tokenQuery: "", focusKey: initialKey,
+    treeQuery: "", tokenQuery: "", focusKey: initialSelection.key, favoritesOnly: false,
   };
-  let appliedTokens = new Set();
+  const favoriteState = loadFavorites(storage, palettes);
+  const favorites = new Set(favoriteState.keys);
+  let favoritesAvailable = favoriteState.available;
+  const tokenNames = catalogTokenNames(palettes);
   let currentTokens = {};
   let toastTimeout;
   let typeAhead = "";
@@ -90,13 +94,12 @@
   }
 
   function selectionParameters() {
-    const entry = selectedEntry();
-    return new URLSearchParams({ collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, view: state.view });
+    return parametersForSelection(state, palettes);
   }
 
   function rememberSelection(updateUrl = true) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, expanded: [...state.expanded] }));
+      storage?.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, expanded: [...state.expanded] }));
     } catch { /* The explorer also works with storage disabled. */ }
     if (updateUrl) {
       try { history.replaceState(null, "", `#${selectionParameters()}`); } catch { /* Some file viewers restrict history. */ }
@@ -142,9 +145,10 @@
         ? `${node.name} ${node.palette.id} ${node.palette.inspiration || ""} ${node.trail.join(" ")}`
         : `${node.name} ${node.source.path}`;
       const matched = inheritedMatch || haystack.toLowerCase().includes(state.treeQuery);
-      if (node.type === "palette") return matched ? [node] : [];
+      if (node.type === "palette") return matched && (!state.favoritesOnly || favorites.has(node.key)) ? [node] : [];
       const children = filterTree(node.children, matched);
-      return children.length ? [{ ...node, children }] : [];
+      const count = state.favoritesOnly ? children.reduce((total, child) => total + (child.type === "palette" ? 1 : child.count), 0) : node.count;
+      return children.length ? [{ ...node, children, count }] : [];
     });
   }
 
@@ -180,6 +184,10 @@
           matchCount += 1;
           item.setAttribute("aria-selected", String(node.key === state.key));
           row.append(label);
+          if (favorites.has(node.key)) {
+            row.append(icon("star", "tree-favorite"));
+            item.setAttribute("aria-description", "Saved favorite");
+          }
           const swatches = element("span", "tree-pops");
           swatches.setAttribute("aria-hidden", "true");
           for (const color of node.palette.pop.slice(0, 4)) {
@@ -200,7 +208,11 @@
     focusTreeItem(target, moveFocus);
     $("tree-scroll").scrollTop = scrollTop;
     $("no-palettes").hidden = matchCount !== 0;
-    $("palette-count").textContent = state.treeQuery ? `${matchCount} / ${palettes.size}` : `${palettes.size} palettes`;
+    const emptyFavorites = state.favoritesOnly && favorites.size === 0;
+    $("no-palettes-text").textContent = emptyFavorites ? "No favorites yet. Save a palette to start a shortlist." : `No ${state.favoritesOnly ? "favorites" : "palettes"} match your search.`;
+    $("clear-search").textContent = emptyFavorites ? "Browse all palettes" : "Clear search";
+    const total = state.favoritesOnly ? favorites.size : palettes.size;
+    $("palette-count").textContent = state.treeQuery ? `${matchCount} / ${total}` : `${total} ${state.favoritesOnly ? "saved" : "palettes"}`;
   }
 
   function activateTreeItem(item) {
@@ -267,21 +279,58 @@
     renderTree();
   });
   $("clear-search").addEventListener("click", () => {
-    $("palette-search").value = ""; state.treeQuery = ""; renderTree(); $("palette-search").focus();
+    $("palette-search").value = ""; state.treeQuery = "";
+    if (state.favoritesOnly && favorites.size === 0) state.favoritesOnly = false;
+    renderFavoriteControls(); renderTree(); $("palette-search").focus();
   });
 
-  function paletteTokens(entry, mode) {
-    const tokens = { ...entry.palette[mode], ...entry.pack.semantic[mode] };
-    entry.palette.pop.forEach((color, index) => { tokens[`pop-${index + 1}`] = color.hex; });
-    return tokens;
+  function renderFavoriteControls() {
+    $("favorites-count").textContent = String(favorites.size);
+    $("show-all-palettes").setAttribute("aria-pressed", String(!state.favoritesOnly));
+    $("show-favorites").setAttribute("aria-pressed", String(state.favoritesOnly));
+    $("favorites-storage-note").hidden = favoritesAvailable;
+    const selectedFavorite = favorites.has(state.key);
+    $("toggle-favorite").setAttribute("aria-pressed", String(selectedFavorite));
+    $("toggle-favorite").querySelector("span").textContent = "Favorite";
+    $("toggle-favorite").setAttribute("aria-label", `Favorite ${selectedEntry().palette.label}`);
+    $("toggle-favorite").title = selectedFavorite ? "Remove from favorites" : "Save favorite";
+    for (const [slot, key] of [["a", state.compareKey], ["b", state.key]]) {
+      const button = $(`favorite-comparison-${slot}`);
+      const entry = palettes.get(key);
+      const isFavorite = favorites.has(key);
+      button.disabled = !entry;
+      button.setAttribute("aria-pressed", String(isFavorite));
+      button.setAttribute("aria-label", entry ? `Favorite ${entry.palette.label}, palette ${slot.toUpperCase()}` : `Favorite palette ${slot.toUpperCase()}`);
+      button.title = isFavorite ? "Remove from favorites" : "Save favorite";
+    }
+  }
+
+  function toggleFavorite(key) {
+    if (!palettes.has(key)) return;
+    const removing = favorites.has(key);
+    if (removing) favorites.delete(key); else favorites.add(key);
+    favoritesAvailable = saveFavorites(storage, [...favorites]);
+    renderFavoriteControls();
+    renderTree();
+    notify(`${palettes.get(key).palette.label} ${removing ? "removed from favorites" : "saved as a favorite"}.${favoritesAvailable ? "" : " Favorites are kept for this visit."}`);
+  }
+
+  $("toggle-favorite").addEventListener("click", () => toggleFavorite(state.key));
+  $("favorite-comparison-a").addEventListener("click", () => toggleFavorite(state.compareKey));
+  $("favorite-comparison-b").addEventListener("click", () => toggleFavorite(state.key));
+  for (const [id, favoritesOnly] of [["show-all-palettes", false], ["show-favorites", true]]) {
+    $(id).addEventListener("click", () => {
+      state.favoritesOnly = favoritesOnly;
+      renderFavoriteControls();
+      renderTree();
+    });
   }
 
   function applyPalette(updateUrl = true) {
     const entry = selectedEntry();
     currentTokens = paletteTokens(entry, state.mode);
-    for (const key of appliedTokens) root.style.removeProperty(`--${key}`);
-    for (const [key, color] of Object.entries(currentTokens)) root.style.setProperty(`--${key}`, color);
-    appliedTokens = new Set(Object.keys(currentTokens));
+    // Exported documents may already contain another palette's inline tokens.
+    for (const [key, color] of Object.entries(scopedPaletteTokens(entry, state.mode, tokenNames))) root.style.setProperty(`--${key}`, color);
     root.dataset.theme = state.mode;
     root.dataset.coloration = entry.palette.id;
     root.dataset.collection = entry.collection.path;
@@ -312,6 +361,8 @@
     });
     renderTokens();
     renderContrast();
+    renderComparison();
+    renderFavoriteControls();
     rememberSelection(updateUrl);
   }
 
@@ -329,6 +380,7 @@
       button.tabIndex = selected ? 0 : -1;
     }
     for (const name of views) $(`view-${name}`).hidden = name !== view;
+    updateDocumentTitle();
     rememberSelection(updateUrl);
   }
 
@@ -345,6 +397,7 @@
         event.preventDefault();
         tabs.forEach((tab) => { tab.tabIndex = tab === target ? 0 : -1; });
         target.focus();
+        target.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
     });
   });
@@ -395,21 +448,6 @@
     renderTokens();
   });
 
-  // W3C WCAG 2.2 relative luminance, using unrounded ratios for thresholds.
-  function luminance(hex) {
-    let value = hex.slice(1);
-    if (value.length === 3) value = [...value].map((digit) => digit + digit).join("");
-    const [r, g, b] = value.match(/../g).map((part) => {
-      const channel = parseInt(part, 16) / 255;
-      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  }
-
-  function contrastRatio(foreground, background) {
-    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
-    return (values[0] + 0.05) / (values[1] + 0.05);
-  }
   function ratioLabel(ratio) { return `${(Math.floor(ratio * 100) / 100).toFixed(2)}:1`; }
   function contrastBadge(ratio) {
     const badge = element("span", `badge ${ratio >= 4.5 ? "badge-success" : "badge-warning"}`);
@@ -418,14 +456,9 @@
   }
 
   function renderContrast() {
-    const pairs = [
-      ["Primary text", "ink", "card"], ["Secondary text", "ink-2", "card"], ["Muted text", "ink-3", "card"],
-      ["Primary button", "on-ink", "ink"], ["Sidebar text", "sidebar-text", "sidebar"], ["Sidebar emphasis", "side-strong", "sidebar"],
-      ["Success message", "green", "green-bg"], ["Warning message", "amber", "amber-bg"], ["Error message", "red", "red-soft"], ["Information message", "info", "info-bg"],
-    ];
     let passed = 0;
     $("contrast-pairs").replaceChildren();
-    for (const [name, foreground, background] of pairs) {
+    for (const [name, foreground, background] of contrastPairs) {
       const ratio = contrastRatio(currentTokens[foreground], currentTokens[background]);
       if (ratio >= 4.5) passed += 1;
       const card = element("article", "contrast-card");
@@ -440,7 +473,7 @@
       card.append(sample, result);
       $("contrast-pairs").append(card);
     }
-    $("contrast-passed").textContent = `${passed} / ${pairs.length}`;
+    $("contrast-passed").textContent = `${passed} / ${contrastPairs.length}`;
     for (const [id, defaultToken] of [["contrast-foreground", "ink"], ["contrast-background", "card"]]) {
       const select = $(id);
       const previous = select.value;
@@ -465,6 +498,150 @@
   }
   $("contrast-foreground").addEventListener("change", renderCustomContrast);
   $("contrast-background").addEventListener("change", renderCustomContrast);
+
+  function updateDocumentTitle() {
+    const pinned = palettes.get(state.compareKey);
+    document.title = state.view === "compare" && pinned
+      ? `${pinned.palette.label} + ${selectedEntry().palette.label} · Compare · Zevarix Themes`
+      : `${selectedEntry().palette.label} · Zevarix Themes`;
+  }
+
+  function comparisonNotice(message = "") {
+    $("comparison-status").textContent = message;
+    $("comparison-status").hidden = !message;
+  }
+
+  function reportComparisonRecovery() {
+    const message = state.invalidComparison ? "The shared comparison includes an unavailable palette. Pin a palette to start a new comparison." : "";
+    comparisonNotice(message);
+    if (message) notify(message);
+  }
+
+  function initializeComparison() {
+    for (const slot of ["a", "b"]) {
+      const scope = $(`comparison-${slot}-sample`);
+      scope.replaceChildren($("comparison-specimen").content.cloneNode(true));
+      // Each copy has its own labels and controls; recoloring never rebuilds them.
+      for (const node of scope.querySelectorAll("[id]")) node.id = `${slot}-${node.id}`;
+      for (const label of scope.querySelectorAll("label[for]")) label.htmlFor = `${slot}-${label.htmlFor}`;
+      const select = $(`comparison-${slot}-select`);
+      select.replaceChildren();
+      const groups = new Map();
+      for (const entry of palettes.values()) {
+        let group = groups.get(entry.collection.path);
+        if (!group) {
+          group = element("optgroup");
+          group.label = entry.trail.join(" / ");
+          groups.set(entry.collection.path, group);
+          select.append(group);
+        }
+        const option = element("option", "", entry.palette.label);
+        option.value = entry.key;
+        group.append(option);
+      }
+      scope.addEventListener("click", (event) => {
+        const toggle = event.target.closest("[data-comparison-switch]");
+        if (toggle) toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"));
+        const action = event.target.closest("[data-comparison-action]");
+        if (action) scope.querySelector(".comparison-feedback").textContent = `${action.dataset.comparisonAction} This is a sample in palette ${slot.toUpperCase()}.`;
+      });
+    }
+  }
+
+  function renderComparison() {
+    const pinned = palettes.get(state.compareKey);
+    $("comparison-empty").hidden = Boolean(pinned);
+    $("comparison-content").hidden = !pinned;
+    $("comparison-mode").textContent = `${state.mode === "dark" ? "Dark" : "Light"} mode · both palettes`;
+    updateDocumentTitle();
+    if (!pinned) return;
+    $("swap-comparison").disabled = state.compareKey === state.key;
+    for (const [slot, entry] of [["a", pinned], ["b", selectedEntry()]]) {
+      $(`comparison-${slot}-title`).textContent = entry.palette.label;
+      $(`comparison-${slot}-trail`).textContent = entry.trail.join(" / ");
+      $(`comparison-${slot}-select`).value = entry.key;
+      const scope = $(`comparison-${slot}-sample`);
+      const tokens = paletteTokens(entry, state.mode);
+      // Missing optional colors must not inherit the other palette from :root.
+      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, state.mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
+      scope.style.colorScheme = state.mode;
+      scope.dataset.theme = state.mode;
+      const swatches = scope.querySelector(".comparison-pops");
+      swatches.replaceChildren();
+      for (const color of entry.palette.pop) {
+        const swatch = element("button", "comparison-swatch");
+        swatch.type = "button";
+        swatch.style.background = color.hex;
+        swatch.setAttribute("aria-label", `Palette ${slot.toUpperCase()}: copy ${color.label}, ${color.hex}`);
+        swatch.title = `${color.label} · ${color.hex}`;
+        swatch.addEventListener("click", () => copyText(color.hex, `${color.hex} copied.`));
+        swatches.append(swatch);
+      }
+      let passed = 0;
+      const pairs = scope.querySelector(".comparison-contrast-pairs");
+      pairs.replaceChildren();
+      for (const [name, foreground, background] of contrastPairs) {
+        const ratio = contrastRatio(tokens[foreground], tokens[background]);
+        if (ratio >= 4.5) passed += 1;
+        const pair = element("div", "comparison-pair");
+        const label = element("dt", "", name);
+        label.append(element("small", "", `--${foreground} / --${background}`));
+        const result = element("dd");
+        result.append(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio), element("small", "", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+        pair.append(label, result);
+        pairs.append(pair);
+      }
+      scope.querySelector(".comparison-contrast-count").textContent = `${passed} / ${contrastPairs.length} meet 4.5:1`;
+    }
+  }
+
+  function pinCurrentPalette() {
+    state.compareKey = state.key;
+    state.invalidComparison = false;
+    renderComparison();
+    renderFavoriteControls();
+    selectView("compare");
+    comparisonNotice(`${selectedEntry().palette.label} is pinned as A. Choose another palette for B.`);
+    $("comparison-b-select").focus();
+  }
+  $("pin-comparison").addEventListener("click", pinCurrentPalette);
+  $("start-comparison").addEventListener("click", pinCurrentPalette);
+  $("comparison-a-select").addEventListener("change", (event) => {
+    if (!palettes.has(event.target.value)) return;
+    state.compareKey = event.target.value;
+    state.invalidComparison = false;
+    comparisonNotice();
+    renderComparison();
+    renderFavoriteControls();
+    rememberSelection();
+  });
+  $("comparison-b-select").addEventListener("change", (event) => {
+    if (!palettes.has(event.target.value)) return;
+    state.key = event.target.value;
+    state.invalidComparison = false;
+    comparisonNotice();
+    expandAncestors(state.key);
+    renderTree(state.key);
+    applyPalette();
+  });
+  $("swap-comparison").addEventListener("click", () => {
+    if (!palettes.has(state.compareKey)) return;
+    [state.key, state.compareKey] = [state.compareKey, state.key];
+    comparisonNotice();
+    expandAncestors(state.key);
+    renderTree(state.key);
+    applyPalette();
+    notify("Palettes A and B swapped.");
+  });
+  $("clear-comparison").addEventListener("click", () => {
+    state.compareKey = null;
+    state.invalidComparison = false;
+    comparisonNotice();
+    renderComparison();
+    renderFavoriteControls();
+    rememberSelection();
+    $("start-comparison").focus();
+  });
 
   const projects = [
     { id: "design", name: "Design system refresh", type: "Design systems", status: "progress", done: 8, total: 12, owner: "AM", description: "Bring the foundations together: color, type and components that feel like one system." },
@@ -647,11 +824,29 @@
 
   function standaloneDocument() {
     const snapshot = root.cloneNode(true);
-    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view });
+    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey });
     snapshot.querySelector("#sidebar-host").append(snapshot.querySelector("#sidebar"));
     snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
     snapshot.querySelector("#toast").classList.remove("is-visible");
     snapshot.querySelector("#toast").textContent = "";
+    // A shared document carries its comparison, never the sender's personal shortlist.
+    snapshot.querySelector("#collection-tree").replaceChildren();
+    snapshot.querySelector("#palette-count").textContent = "";
+    snapshot.querySelector("#favorites-count").textContent = "0";
+    snapshot.querySelector("#show-all-palettes").setAttribute("aria-pressed", "true");
+    snapshot.querySelector("#show-favorites").setAttribute("aria-pressed", "false");
+    snapshot.querySelector("#favorites-storage-note").hidden = true;
+    snapshot.querySelector("#no-palettes").hidden = true;
+    snapshot.querySelector("#palette-search").setAttribute("value", "");
+    snapshot.querySelector("#toggle-favorite span").textContent = "Favorite";
+    for (const button of snapshot.querySelectorAll(".favorite-button")) {
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", "Favorite");
+      button.removeAttribute("title");
+    }
+    snapshot.querySelector("#comparison-status").textContent = "";
+    snapshot.querySelector("#comparison-status").hidden = true;
+    for (const slot of ["a", "b"]) snapshot.querySelector(`#comparison-${slot}-sample`).replaceChildren();
     return `<!doctype html>\n${snapshot.outerHTML}`;
   }
 
@@ -663,7 +858,11 @@
     else if (button.dataset.export === "collection") download(JSON.stringify(entry.pack, null, 2) + "\n", `${entry.collection.path.replaceAll("/", "-")}.json`, "application/json");
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
-  $("copy-link").addEventListener("click", () => copyText(`https://zevarix.github.io/themes/#${selectionParameters()}`, "Link copied with this palette, mode and view."));
+  function copySelectionLink() {
+    return copyText(`https://zevarix.github.io/themes/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, mode and view.`);
+  }
+  $("copy-link").addEventListener("click", copySelectionLink);
+  $("copy-comparison").addEventListener("click", copySelectionLink);
   document.addEventListener("click", (event) => {
     if (!$("export-menu").contains(event.target)) $("export-menu").open = false;
   });
@@ -671,12 +870,12 @@
     if (event.key === "Escape") { $("export-menu").open = false; $("export-menu").querySelector("summary").focus(); }
   });
   window.addEventListener("hashchange", () => {
-    const params = new URLSearchParams(location.hash.slice(1));
-    const key = `palette:${params.get("collection")}:${params.get("palette")}`;
-    if (palettes.has(key)) { state.key = key; expandAncestors(key); renderTree(key); }
-    if (["light", "dark"].includes(params.get("mode"))) state.mode = params.get("mode");
-    if (views.includes(params.get("view"))) selectView(params.get("view"), false);
+    Object.assign(state, resolveSelection({ hash: location.hash, saved: state, palettes, defaultKey }));
+    expandAncestors(state.key);
+    renderTree(state.key);
+    selectView(state.view, false);
     applyPalette(false);
+    reportComparisonRecovery();
   });
 
   // Runtime content is rebuilt so downloaded snapshots remain reusable offline.
@@ -684,9 +883,11 @@
   $("token-search").value = "";
   $("project-search").value = "";
   $("project-filter").value = "all";
+  initializeComparison();
   expandAncestors(state.key);
   renderTree(state.key);
   renderWorkspace();
   applyPalette();
   selectView(state.view);
+  reportComparisonRecovery();
 })();

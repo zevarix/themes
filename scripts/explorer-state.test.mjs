@@ -1,0 +1,322 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { readCatalog, root } from './build-preview.mjs';
+
+// Exercise the actual classic script without a browser, DOM, or network API.
+const context = { URLSearchParams };
+runInNewContext(await readFile(join(root, 'preview/explorer-state.js'), 'utf8'), context, { filename: 'explorer-state.js' });
+const explorer = context.ThemeExplorerState;
+const plain = (value) => structuredClone(value);
+const favoritesStorageKey = 'zevarix-themes-favorites:v1';
+const catalog = await readCatalog();
+const palettes = new Map();
+function indexCollections(collections) {
+  for (const collection of collections) {
+    if (collection.pack) {
+      for (const palette of collection.pack.colorations) {
+        const key = `palette:${collection.path}:${palette.id}`;
+        palettes.set(key, { key, palette, pack: collection.pack, collection });
+      }
+    }
+    if (collection.children) indexCollections(collection.children);
+  }
+}
+indexCollections(catalog.collections);
+const sony = 'palette:gaming/consoles/sony:psx';
+const landscape = 'palette:nature/landscapes:sonoran-dusk';
+const audio = 'palette:retro/audio:silver-dial';
+const resolveSelection = (options = {}) => plain(explorer.resolveSelection({ palettes, defaultKey: sony, ...options }));
+
+test('classic-script API includes the comparison view and defaults to a current palette', () => {
+  assert.deepEqual(Array.from(explorer.views), ['workspace', 'components', 'tokens', 'contrast', 'compare']);
+  assert.deepEqual(resolveSelection(), { key: sony, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: false });
+  assert.equal(resolveSelection({ defaultKey: 'palette:removed:old' }).key, palettes.keys().next().value);
+  const dark = structuredClone(palettes.get(audio));
+  dark.pack.defaultTheme = 'dark';
+  assert.equal(resolveSelection({ palettes: new Map([[audio, dark]]), defaultKey: audio }).mode, 'dark');
+  assert.deepEqual(resolveSelection({ palettes: new Map() }), { key: null, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: false });
+});
+
+test('a complete comparison link round-trips two collections and overrides presets and local preferences', () => {
+  const selected = { key: sony, compareKey: landscape, mode: 'dark', view: 'compare' };
+  const params = explorer.selectionParameters(selected, palettes);
+  assert.equal(params.get('collection'), 'gaming/consoles/sony');
+  assert.equal(params.get('palette'), 'psx');
+  assert.equal(params.get('compareCollection'), 'nature/landscapes');
+  assert.equal(params.get('comparePalette'), 'sonoran-dusk');
+  const resolved = resolveSelection({
+    hash: `#${params}`,
+    preset: { key: audio, compareKey: audio, mode: 'light', view: 'tokens' },
+    saved: { key: landscape, compareKey: sony, mode: 'light', view: 'workspace' },
+  });
+  assert.deepEqual(resolved, { ...selected, invalidComparison: false });
+  assert.equal(explorer.selectionParameters(resolved, palettes).toString(), params.toString());
+});
+
+test('collection paths disambiguate palette IDs reused across packs', () => {
+  const original = palettes.get(sony);
+  const repeatedKey = 'palette:another/sony:psx';
+  const repeated = { ...original, key: repeatedKey, collection: { ...original.collection, path: 'another/sony' } };
+  const repeatedPalettes = new Map([[sony, original], [repeatedKey, repeated]]);
+  const state = { key: sony, compareKey: repeatedKey, mode: 'light', view: 'compare' };
+  const hash = explorer.selectionParameters(state, repeatedPalettes);
+  assert.deepEqual(resolveSelection({ hash, palettes: repeatedPalettes }), { ...state, invalidComparison: false });
+});
+
+test('each valid URL, preset, and saved selection field takes precedence in order', () => {
+  const saved = { key: audio, mode: 'dark', view: 'contrast', compareKey: landscape };
+  const preset = { key: landscape, mode: 'light', view: 'tokens', compareKey: sony };
+  assert.deepEqual(resolveSelection({ preset, saved }), { ...preset, invalidComparison: false });
+  assert.deepEqual(resolveSelection({ saved }), { ...saved, invalidComparison: false });
+  assert.deepEqual(resolveSelection({ hash: '#mode=dark&view=components', preset, saved }), {
+    ...preset, mode: 'dark', view: 'components', invalidComparison: false,
+  });
+  assert.deepEqual(resolveSelection({
+    hash: '#collection=missing&palette=gone&mode=invalid&view=invalid',
+    preset: { key: 'palette:missing:gone', mode: false, view: [] }, saved,
+  }), { key: audio, mode: 'dark', view: 'contrast', compareKey: null, invalidComparison: false });
+});
+
+test('malformed preference containers and stale fields safely fall back to current defaults', () => {
+  for (const malformed of [null, false, 7, 'palette', [sony], []]) {
+    assert.deepEqual(resolveSelection({ preset: malformed, saved: malformed }), resolveSelection());
+  }
+  assert.deepEqual(resolveSelection({
+    preset: { key: { toString: () => sony }, mode: ['dark'], view: { name: 'compare' } },
+    saved: { key: 'palette:removed:old', mode: 'auto', view: 'removed' },
+  }), resolveSelection());
+  assert.deepEqual(resolveSelection({ hash: { collection: 'gaming/consoles/sony', palette: 'psx' } }), resolveSelection());
+});
+
+test('existing single-palette links never restore a preset or saved comparison pin', () => {
+  for (const view of ['workspace', 'compare']) {
+    const params = explorer.selectionParameters({ key: audio, mode: 'light', view, compareKey: null }, palettes);
+    assert.equal(params.has('compareCollection'), false);
+    assert.equal(params.has('comparePalette'), false);
+    assert.deepEqual(resolveSelection({
+      hash: `#${params}`, preset: { compareKey: sony }, saved: { compareKey: landscape },
+    }), { key: audio, mode: 'light', view, compareKey: null, invalidComparison: false });
+  }
+});
+
+test('incomplete, empty, or stale comparison URL identities clear A and report invalidComparison', () => {
+  for (const comparison of [
+    'compareCollection=nature%2Flandscapes',
+    'comparePalette=sonoran-dusk',
+    'compareCollection=&comparePalette=',
+    'compareCollection=nature%2Flandscapes&comparePalette=removed',
+    'compareCollection=missing&comparePalette=sonoran-dusk',
+  ]) {
+    const resolved = resolveSelection({
+      hash: `#collection=gaming%2Fconsoles%2Fsony&palette=psx&view=compare&${comparison}`,
+      preset: { compareKey: audio }, saved: { compareKey: landscape },
+    });
+    assert.equal(resolved.key, sony, comparison);
+    assert.equal(resolved.compareKey, null, comparison);
+    assert.equal(resolved.invalidComparison, true, comparison);
+  }
+  assert.equal(resolveSelection({ hash: '#collection=removed', saved: { compareKey: landscape } }).compareKey, null);
+});
+
+test('shared comparisons require a complete URL B instead of pairing A with recipient preferences', () => {
+  const comparison = 'compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk';
+  const saved = { key: audio, compareKey: sony, mode: 'light', view: 'workspace' };
+  for (const selection of [
+    '',
+    'collection=gaming%2Fconsoles%2Fsony',
+    'palette=psx',
+    'collection=&palette=',
+    'collection=gaming%2Fconsoles%2Fsony&palette=removed',
+    'collection=removed&palette=psx',
+  ]) {
+    for (const fallback of [{ saved }, { preset: { key: audio, compareKey: sony }, saved: { key: sony } }]) {
+      const hash = `#${[selection, comparison, 'view=compare', 'mode=dark'].filter(Boolean).join('&')}`;
+      assert.deepEqual(resolveSelection({ hash, ...fallback }), {
+        key: audio, mode: 'dark', view: 'compare', compareKey: null, invalidComparison: true,
+      }, selection || 'Both B identity fields are absent');
+    }
+  }
+  assert.deepEqual(resolveSelection({
+    hash: `#collection=gaming%2Fconsoles%2Fsony&palette=psx&${comparison}&view=compare&mode=dark`, saved,
+  }), { key: sony, mode: 'dark', view: 'compare', compareKey: landscape, invalidComparison: false });
+  assert.deepEqual(resolveSelection({ hash: '#view=compare&mode=dark', saved }), {
+    ...saved, mode: 'dark', view: 'compare', invalidComparison: false,
+  });
+});
+
+test('an explicit null pin clears saved state, and invalid supplied pins never fall through', () => {
+  assert.equal(resolveSelection({ preset: { compareKey: null }, saved: { compareKey: landscape } }).compareKey, null);
+  assert.equal(resolveSelection({ saved: { compareKey: null } }).invalidComparison, false);
+  for (const compareKey of ['palette:removed:old', 1, false, [], {}, undefined]) {
+    assert.deepEqual(resolveSelection({ preset: { compareKey }, saved: { compareKey: landscape } }), {
+      key: sony, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: true,
+    });
+  }
+  assert.equal(resolveSelection({ saved: { compareKey: 'palette:removed:old' } }).invalidComparison, true);
+});
+
+test('ordinary fragment anchors and unrelated parameters preserve the current selection', () => {
+  const saved = { key: audio, mode: 'dark', view: 'compare', compareKey: landscape };
+  for (const hash of ['', '#tokens', '#palette', '#comparePalette', '#palette:gaming/consoles/sony:psx', '#unrelated=value']) {
+    assert.deepEqual(resolveSelection({ hash, saved }), { ...saved, invalidComparison: false }, hash);
+  }
+});
+
+test('hashchange resolution replaces a complete pair and clears the previous pin on a single-palette link', () => {
+  const current = { key: audio, compareKey: sony, mode: 'light', view: 'workspace' };
+  const next = { key: landscape, compareKey: audio, mode: 'dark', view: 'compare' };
+  const resolved = resolveSelection({ hash: explorer.selectionParameters(next, palettes), saved: current });
+  assert.deepEqual(resolved, { ...next, invalidComparison: false });
+  const single = { key: sony, compareKey: null, mode: 'light', view: 'tokens' };
+  assert.deepEqual(resolveSelection({ hash: explorer.selectionParameters(single, palettes), saved: resolved }), {
+    ...single, invalidComparison: false,
+  });
+});
+
+test('link serialization drops invalid pins and emits no identity for an invalid selection', () => {
+  const params = explorer.selectionParameters({ key: audio, compareKey: 'palette:missing:old', mode: false, view: 'missing' }, palettes);
+  assert.deepEqual(Object.fromEntries(params), { collection: 'retro/audio', palette: 'silver-dial', mode: 'light', view: 'workspace' });
+  assert.equal(explorer.selectionParameters({ key: 'palette:missing:old', compareKey: sony }, palettes).toString(), '');
+});
+
+test('favorites retain first occurrence order, discard stale IDs and malformed values, and do not mutate input', () => {
+  const keys = Object.freeze([landscape, sony, landscape, 'palette:removed:old', null, { key: sony }, [audio], 12, audio]);
+  assert.deepEqual(Array.from(explorer.normalizeFavorites(keys, palettes)), [landscape, sony, audio]);
+  assert.equal(keys.length, 9);
+  for (const malformed of [null, undefined, false, '[]', sony, { keys: [sony] }, { 0: sony, length: 1 }]) {
+    assert.deepEqual(Array.from(explorer.normalizeFavorites(malformed, palettes)), []);
+  }
+});
+
+test('favorite loading reads only its own key and gracefully recovers malformed stored JSON', () => {
+  for (const raw of [null, '', '{', 'null', 'false', '{}', JSON.stringify({ keys: [sony] })]) {
+    const calls = [];
+    const storage = { getItem(key) { calls.push(key); return raw; } };
+    assert.deepEqual(plain(explorer.loadFavorites(storage, palettes)), { keys: [], available: true });
+    assert.deepEqual(calls, [favoritesStorageKey]);
+  }
+  assert.deepEqual(plain(explorer.loadFavorites({ getItem: () => JSON.stringify([audio, audio, 'palette:removed:old', sony]) }, palettes)), {
+    keys: [audio, sony], available: true,
+  });
+});
+
+test('unavailable or blocked storage never prevents favorites from working in memory', () => {
+  for (const storage of [null, {}, { getItem() { throw new Error('Blocked'); } }, { get getItem() { throw new Error('Blocked'); } }]) {
+    assert.deepEqual(plain(explorer.loadFavorites(storage, palettes)), { keys: [], available: false });
+  }
+  const keys = Object.freeze([sony, audio]);
+  for (const storage of [null, {}, { setItem() { throw new Error('Quota exceeded'); } }, { get setItem() { throw new Error('Blocked'); } }]) {
+    assert.equal(explorer.saveFavorites(storage, keys), false);
+    assert.deepEqual(keys, [sony, audio]);
+  }
+});
+
+test('favorites persistence writes only the versioned key and supports a reload and an intentional empty list', () => {
+  const data = new Map([['other-application', 'preserve me']]);
+  const calls = [];
+  const storage = {
+    getItem(key) { calls.push(['get', key]); return data.get(key) ?? null; },
+    setItem(key, value) { calls.push(['set', key]); data.set(key, value); },
+  };
+  const keys = Object.freeze([audio, sony, audio]);
+  assert.equal(explorer.saveFavorites(storage, keys), true);
+  assert.deepEqual(plain(explorer.loadFavorites(storage, palettes)), { keys: [audio, sony], available: true });
+  assert.deepEqual(keys, [audio, sony, audio]);
+  assert.equal(explorer.saveFavorites(storage, []), true);
+  assert.deepEqual(plain(explorer.loadFavorites(storage, palettes)), { keys: [], available: true });
+  assert.equal(data.get('other-application'), 'preserve me');
+  assert.deepEqual(calls, [['set', favoritesStorageKey], ['get', favoritesStorageKey], ['set', favoritesStorageKey], ['get', favoritesStorageKey]]);
+  assert.equal(explorer.saveFavorites(storage, { keys: [sony] }), false);
+  assert.equal(explorer.saveFavorites(storage, [sony, {}]), false);
+  assert.equal(calls.length, 4, 'Malformed calls must not overwrite a stored list');
+});
+
+test('every published palette token preserves its exact JSON value in both modes', () => {
+  for (const [key, entry] of palettes) {
+    for (const mode of ['light', 'dark']) {
+      const tokens = explorer.paletteTokens(entry, mode);
+      const sourceColors = [...Object.entries(entry.palette[mode]), ...Object.entries(entry.pack.semantic[mode])];
+      assert.equal(Object.keys(tokens).length, sourceColors.length + entry.palette.pop.length, `${key}/${mode}`);
+      for (const [name, value] of sourceColors) assert.equal(tokens[name], value, `${key}/${mode}/${name}`);
+      entry.palette.pop.forEach((pop, index) => assert.equal(tokens[`pop-${index + 1}`], pop.hex, `${key}/${mode}/pop-${index + 1}`));
+    }
+  }
+});
+
+test('scoped tokens reset unequal optional and pop colors across packs and both modes', () => {
+  const a = structuredClone(palettes.get(sony));
+  const b = structuredClone(palettes.get(landscape));
+  a.palette.dark.texture = '#123456';
+  a.pack.semantic.light['notice-line'] = '#ABC';
+  a.palette.pop.push({ label: 'Fifth', hex: '#aBcDeF' });
+  b.palette.light.highlight = '#654321';
+  b.pack.semantic.dark['notice-shadow'] = '#def';
+  b.palette.pop = [{ label: 'Only', hex: '#123' }];
+  const fixture = new Map([[a.key, a], [b.key, b]]);
+  const names = explorer.catalogTokenNames(fixture);
+  assert.equal(new Set(names).size, names.length);
+  for (const name of ['texture', 'highlight', 'notice-line', 'notice-shadow', 'pop-5']) assert.ok(names.includes(name), name);
+
+  const aLight = explorer.scopedPaletteTokens(a, 'light', names);
+  const aDark = explorer.scopedPaletteTokens(a, 'dark', names);
+  const bLight = explorer.scopedPaletteTokens(b, 'light', names);
+  const bDark = explorer.scopedPaletteTokens(b, 'dark', names);
+  assert.equal(aLight.texture, 'initial');
+  assert.equal(aDark.texture, '#123456');
+  assert.equal(aLight['notice-line'], '#ABC');
+  assert.equal(aDark['notice-line'], 'initial');
+  assert.equal(aDark['notice-shadow'], 'initial');
+  assert.equal(bLight['notice-shadow'], 'initial');
+  assert.equal(bDark['notice-shadow'], '#def');
+  assert.equal(aLight.highlight, 'initial');
+  assert.equal(bLight.highlight, '#654321');
+  assert.equal(bDark.highlight, 'initial');
+  assert.equal(aLight['pop-5'], '#aBcDeF');
+  for (const tokens of [bLight, bDark]) {
+    assert.equal(tokens['pop-1'], '#123');
+    for (const name of ['pop-2', 'pop-3', 'pop-4', 'pop-5', 'texture', 'notice-line']) assert.equal(tokens[name], 'initial', name);
+    assert.deepEqual(Object.keys(tokens).sort(), Array.from(names).sort());
+  }
+  const sharedParentTokens = { ...aDark, ...bDark };
+  assert.equal(sharedParentTokens.texture, 'initial', 'The panel must replace an inherited optional color');
+  assert.equal(sharedParentTokens['pop-5'], 'initial', 'The panel must replace an inherited decorative color');
+  assert.equal(sharedParentTokens.ink, b.palette.dark.ink);
+  assert.equal(b.palette.dark.texture, undefined, 'Scoping must not modify palette data');
+});
+
+test('contrast pairs preserve the ten existing checks and reference real source values', () => {
+  assert.deepEqual(Array.from(explorer.contrastPairs, (pair) => Array.from(pair)), [
+    ['Primary text', 'ink', 'card'], ['Secondary text', 'ink-2', 'card'], ['Muted text', 'ink-3', 'card'],
+    ['Primary button', 'on-ink', 'ink'], ['Sidebar text', 'sidebar-text', 'sidebar'], ['Sidebar emphasis', 'side-strong', 'sidebar'],
+    ['Success message', 'green', 'green-bg'], ['Warning message', 'amber', 'amber-bg'], ['Error message', 'red', 'red-soft'], ['Information message', 'info', 'info-bg'],
+  ]);
+  for (const entry of palettes.values()) {
+    for (const mode of ['light', 'dark']) {
+      const tokens = explorer.paletteTokens(entry, mode);
+      for (const [name, foreground, background] of explorer.contrastPairs) {
+        const ratio = explorer.contrastRatio(tokens[foreground], tokens[background]);
+        assert.ok(Number.isFinite(ratio) && ratio >= 1 && ratio <= 21, `${entry.key}/${mode}/${name}`);
+      }
+    }
+  }
+});
+
+test('contrast retains known endpoints, short-hex equivalence, symmetry, and unrounded thresholds', () => {
+  assert.equal(explorer.contrastRatio('#000', '#fff'), 21);
+  assert.equal(explorer.contrastRatio('#abcdef', '#abcdef'), 1);
+  assert.equal(explorer.contrastRatio('#ABC', '#000'), explorer.contrastRatio('#aabbcc', '#000000'));
+  assert.equal(explorer.contrastRatio('#123456', '#abcdef'), explorer.contrastRatio('#abcdef', '#123456'));
+  assert.ok(explorer.contrastRatio('#767676', '#fff') > 4.5);
+  assert.ok(explorer.contrastRatio('#777777', '#fff') < 4.5);
+  const justBelowNormal = explorer.contrastRatio('#707972', '#fff');
+  assert.ok(Math.abs(justBelowNormal - 4.499795462746351) < 1e-12);
+  assert.equal(justBelowNormal.toFixed(2), '4.50');
+  assert.ok(justBelowNormal < 4.5, 'Display rounding must not turn a failing ratio into a passing one');
+  const justBelowLarge = explorer.contrastRatio('#909698', '#fff');
+  assert.ok(Math.abs(justBelowLarge - 2.9992302043476107) < 1e-12);
+  assert.equal(justBelowLarge.toFixed(2), '3.00');
+  assert.ok(justBelowLarge < 3);
+});

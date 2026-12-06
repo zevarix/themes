@@ -149,9 +149,10 @@ export async function readCatalog(rootDirectory = root) {
 }
 
 export async function renderPreview(rootDirectory, catalog) {
-  const [template, styles, script] = await Promise.all([
+  const [template, styles, explorerState, script] = await Promise.all([
     readFile(resolve(rootDirectory, 'preview/index.html'), 'utf8'),
     readFile(resolve(rootDirectory, 'preview/showcase.css'), 'utf8'),
+    readFile(resolve(rootDirectory, 'preview/explorer-state.js'), 'utf8'),
     readFile(resolve(rootDirectory, 'preview/showcase.js'), 'utf8'),
   ]);
   const embeddedData = JSON.stringify(catalog)
@@ -160,7 +161,7 @@ export async function renderPreview(rootDirectory, catalog) {
     .replace(/\u2029/g, '\\u2029');
   let html = replaceMarker(template, '/*__SHOWCASE_CSS__*/', styles);
   html = replaceMarker(html, '__THEME_CATALOG_JSON__', embeddedData);
-  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', script);
+  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', `${explorerState}\n\n${script}`);
   return html;
 }
 

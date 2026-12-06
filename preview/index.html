@@ -79,6 +79,10 @@
     <symbol id="icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m-6 0 6-6"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.4l-5.6 2.9 1.1-6.3L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="m8 3 8 0-1 6 4 4v2H5v-2l4-4ZM12 15v7"/></symbol>
+    <symbol id="icon-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></symbol>
+    <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
   </svg>
   <a class="skip-link" href="#main-content">Skip to preview</a>
   <div class="app-layout">
@@ -97,9 +101,14 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
           <input id="palette-search" type="search" placeholder="Find a palette…" autocomplete="off" spellcheck="false">
         </div>
+        <div class="tree-filter" role="group" aria-label="Palettes to browse">
+          <button type="button" id="show-all-palettes" aria-pressed="true">All palettes</button>
+          <button type="button" id="show-favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>Favorites <span id="favorites-count">0</span></button>
+        </div>
+        <p id="favorites-storage-note" class="favorites-storage-note" hidden>Favorites are kept for this visit.</p>
         <div class="tree-scroll" id="tree-scroll">
           <ul id="collection-tree" class="collection-tree" role="tree" aria-label="Theme collections"></ul>
-          <p id="no-palettes" class="no-palettes" hidden>No palettes match your search.<button type="button" id="clear-search">Clear search</button></p>
+          <p id="no-palettes" class="no-palettes" hidden><span id="no-palettes-text">No palettes match your search.</span><button type="button" id="clear-search">Clear search</button></p>
         </div>
         <div class="sidebar-bottom">
           <p id="selection-summary" class="selection-summary"></p>
@@ -119,7 +128,7 @@
           <nav id="breadcrumbs" class="breadcrumbs" aria-label="Selected collection"></nav>
         </div>
         <div class="topbar-actions">
-          <button type="button" class="button button-quiet" id="copy-link"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy link</span></button>
+          <button type="button" class="button button-quiet" id="copy-link" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy link</span></button>
           <details class="export-menu" id="export-menu">
             <summary class="button button-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export<svg class="icon export-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
             <div class="export-options">
@@ -134,7 +143,7 @@
       </header>
       <main id="main-content" tabindex="-1">
         <section class="palette-intro" aria-labelledby="palette-title">
-          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p></div>
+          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p><div class="palette-actions"><button type="button" class="button button-secondary favorite-button" id="toggle-favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span>Favorite</span></button><button type="button" class="button button-quiet" id="pin-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use as A</button></div></div>
           <div class="pop-overview"><span class="small-label">Signature colors</span><div id="hero-swatches" class="hero-swatches"></div><p>Decorative accents · same in both modes</p></div>
         </section>
         <div class="view-tabs" role="tablist" aria-label="Preview views">
@@ -142,6 +151,7 @@
           <button type="button" role="tab" id="tab-components" aria-selected="false" aria-controls="view-components" tabindex="-1" data-view="components"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg>Components</button>
           <button type="button" role="tab" id="tab-tokens" aria-selected="false" aria-controls="view-tokens" tabindex="-1" data-view="tokens"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Colors &amp; code</button>
           <button type="button" role="tab" id="tab-contrast" aria-selected="false" aria-controls="view-contrast" tabindex="-1" data-view="contrast"><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg>Contrast</button>
+          <button type="button" role="tab" id="tab-compare" aria-selected="false" aria-controls="view-compare" tabindex="-1" data-view="compare"><svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg>Compare</button>
         </div>
 
         <section id="view-workspace" class="view-panel" role="tabpanel" aria-labelledby="tab-workspace" tabindex="0">
@@ -183,6 +193,36 @@
           <div id="contrast-pairs" class="contrast-grid"></div>
           <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
         </section>
+        <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
+          <div class="section-caption comparison-caption"><p>One interface, two palettes. Keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">Light mode</span></div>
+          <p id="comparison-status" class="comparison-notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          <div id="comparison-empty" class="comparison-empty specimen-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg><h2>Find your favorite side by side.</h2><p>Pin the current palette as A, then choose another palette for B. Both previews use the same components and color-pair checks.</p><button type="button" class="button button-primary" id="start-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use current palette as A</button>
+          </div>
+          <div id="comparison-content" hidden>
+            <div class="comparison-toolbar"><p>Choose either palette below, or browse the collection tree to change B.</p><div class="comparison-actions"><button type="button" class="button button-secondary" id="swap-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>Swap A &amp; B</button><button type="button" class="button button-secondary" id="copy-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy comparison link</button><button type="button" class="button button-quiet" id="clear-comparison">Clear comparison</button></div></div>
+            <div class="comparison-grid">
+              <article class="comparison-panel" aria-labelledby="comparison-a-title">
+                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">A</span><div><p class="small-label">Pinned palette</p><h2 id="comparison-a-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-a" aria-label="Save palette A as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-a-trail"></p><label class="sr-only" for="comparison-a-select">Palette A, pinned</label><select id="comparison-a-select"></select></header>
+                <div id="comparison-a-sample" class="comparison-scope"></div>
+              </article>
+              <article class="comparison-panel" aria-labelledby="comparison-b-title">
+                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">B</span><div><p class="small-label">Browsing palette</p><h2 id="comparison-b-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-b" aria-label="Save palette B as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-b-trail"></p><label class="sr-only" for="comparison-b-select">Palette B, browsing</label><select id="comparison-b-select"></select></header>
+                <div id="comparison-b-sample" class="comparison-scope"></div>
+              </article>
+            </div>
+            <p class="comparison-footnote">Color-pair results cover the displayed text and backgrounds, not a complete accessibility audit. CSS and JSON exports use the current browsing palette, B. Favorites stay in your browser and are not included in shared links or standalone downloads.</p>
+          </div>
+        </section>
+        <template id="comparison-specimen">
+          <div class="sample-brandbar"><div class="sample-brand"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>Fieldnotes</div><span class="sample-team">Personal workspace</span><span class="avatar" aria-label="Sample user Alex Morgan">AM</span></div>
+          <div class="comparison-sample-body">
+            <section class="comparison-type"><p class="small-label">Room for your next idea</p><h3>A familiar palette.<br>A fresh perspective.</h3><p class="type-body">The same words, spacing and components. See what each theme brings to an interface.</p><div class="comparison-pops" aria-label="Signature colors"></div><div class="surface-stack"><span>Ground</span><span>Panel</span><span>Card</span></div></section>
+            <section class="specimen-card"><div class="card-heading"><h3>Buttons &amp; preferences</h3><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></div><div class="button-samples"><button type="button" class="button button-primary" data-comparison-action="Primary action completed.">Primary action</button><button type="button" class="button button-secondary" data-comparison-action="Secondary action completed.">Secondary</button><button type="button" class="button button-quiet" data-comparison-action="Quiet action completed.">Quiet action</button><button type="button" class="button button-primary" disabled>Disabled</button></div><div class="form-grid"><div class="field"><label for="compare-name">Display name</label><input id="compare-name" value="Alex Morgan" autocomplete="off"></div><div class="field"><label for="compare-role">Workspace role</label><select id="compare-role"><option>Designer</option><option>Developer</option><option>Reviewer</option></select></div></div><div class="preference-row"><span><strong>Weekly summary</strong><small>Try the active and inactive states.</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Weekly summary" data-comparison-switch><span></span></button></div><div class="inline-options"><label><input type="checkbox" checked>Show labels</label><label><input type="checkbox">Compact spacing</label></div><p class="comparison-feedback subtle-note" role="status" aria-live="polite">Sample controls · changes stay in this page.</p></section>
+            <section class="specimen-card"><div class="card-heading"><h3>Messages &amp; status</h3><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg></div><div class="message message-success"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg><div><strong>Changes saved</strong><p>Your example settings are up to date.</p></div></div><div class="message message-warning"><svg class="icon" aria-hidden="true"><use href="#icon-warning"/></svg><div><strong>Review needed</strong><p>One sample item needs your attention.</p></div></div><div class="message message-error"><svg class="icon" aria-hidden="true"><use href="#icon-error"/></svg><div><strong>Something needs fixing</strong><p>A descriptive error explains the next step.</p></div></div><div class="message message-info"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><div><strong>A little more context</strong><p>Color is supported by an icon and words.</p></div></div></section>
+            <details class="comparison-contrast specimen-card"><summary><span>Color-pair checks</span><strong class="comparison-contrast-count"></strong></summary><p class="subtle-note">Normal text needs 4.5:1 for WCAG AA; large text needs 3:1.</p><dl class="comparison-contrast-pairs"></dl></details>
+          </div>
+        </template>
         <footer class="main-footer">
           <p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p>
           <nav class="footer-links" aria-label="Theme community">
