@@ -625,11 +625,12 @@
 
   function selectedCss() {
     const entry = selectedEntry();
+    const heading = `${entry.trail.join(" / ")} · ${entry.palette.label}`.replaceAll("*/", "* /");
     function block(selector, mode) {
       const lines = Object.entries(paletteTokens(entry, mode)).map(([name, value]) => `  --${name}: ${value};`);
       return `${selector} {\n  color-scheme: ${mode};\n${lines.join("\n")}\n  --accent: var(--ink);\n  --accent-hover: var(--ink-hover);\n  --accent-soft: var(--panel);\n}\n`;
     }
-    return `/* Zevarix Themes · ${entry.trail.join(" / ")} · ${entry.palette.label.replaceAll("*/", "* /")}\n   MIT License: https://github.com/zevarix/themes/blob/main/LICENSE */\n\n${block(":root", "light")}\n${block(':root[data-theme="dark"]', "dark")}\n@supports (color: color-mix(in srgb, black, white)) {\n  :root { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }\n}\n`;
+    return `/* Zevarix Themes · ${heading}\n   MIT License: https://github.com/zevarix/themes/blob/main/LICENSE */\n\n${block(":root", "light")}\n${block(':root[data-theme="dark"]', "dark")}\n@supports (color: color-mix(in srgb, black, white)) {\n  :root { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }\n}\n`;
   }
 
   function download(content, filename, type) {
