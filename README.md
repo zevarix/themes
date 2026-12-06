@@ -19,6 +19,8 @@
   &nbsp; · &nbsp;
   <a href="https://zevarix.github.io/themes/starter/">Try the starter</a>
   &nbsp; · &nbsp;
+  <a href="https://zevarix.github.io/themes/showcase/">See the showcase</a>
+  &nbsp; · &nbsp;
   <a href="#use-a-palette">Use a palette</a>
   &nbsp; · &nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -174,6 +176,19 @@ preserve credits, and pin a version. A concise
 [llms.txt directory](https://zevarix.github.io/themes/llms.txt) links the same
 public resources for tools that use that convention.
 
+## Made with these themes
+
+The **[showcase](https://zevarix.github.io/themes/showcase/)** brings selected
+palettes into focus with light and dark specimens, inspiration notes, and
+original credits. It also has a home for reviewed community projects using
+the themes.
+
+Building an app, website, or experiment? Share it in
+[Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell).
+You can ask for feedback or opt in to be considered for the gallery. The
+[showcase guide](docs/SHOWCASE.md) explains screenshots, creator credit, and
+permission; sharing a project does not require joining the gallery.
+
 ## Make the collection your own
 
 Designers, developers, writers, and first-time contributors are welcome. A new
@@ -187,7 +202,8 @@ colors can all make the project better.
 | Add or improve a theme | [Contribution walkthrough](CONTRIBUTING.md) and [theme design guide](docs/THEME_GUIDE.md) |
 | Report a bug or suggest an explorer feature | [Issue forms](https://github.com/zevarix/themes/issues/new/choose) |
 | Improve the explorer | [Preview development guide](preview/README.md) |
-| Ask a question or share something you made | [Discussions](https://github.com/zevarix/themes/discussions) and [Show and tell](https://github.com/zevarix/themes/discussions/categories/show-and-tell) |
+| Share something you made with the themes | [Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell) and the [showcase guide](docs/SHOWCASE.md) |
+| Ask a question or discuss an idea | [Discussions](https://github.com/zevarix/themes/discussions) |
 
 ### Build a contribution
 
@@ -201,8 +217,9 @@ node scripts/build-themes.mjs --check
 No package installation is needed. Edit the palette JSON or preview sources,
 rebuild, and open `index.html` in your browser. Commit all generated outputs
 alongside your source changes: CSS, SVG overviews, the explorer, browse pages,
-discovery files, and the starter's generated colors. Pull request checks validate
-the data, catch stale generated files, and build the release archives.
+the showcase, discovery files, and the starter's generated colors. Pull request
+checks validate the data, catch stale generated files, and build the release
+archives.
 
 For changes to build or validation code, also run:
 
@@ -213,9 +230,9 @@ node --test scripts/*.test.mjs
 ## A shared project
 
 The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement)
-track the next additions, including a community showcase,
-a visual theme workbench, and more integration formats. Pick a focused issue
-and discuss your approach before starting a larger contribution.
+track the next additions, including a visual theme workbench and more
+integration formats. Pick a focused issue and discuss your approach before
+starting a larger contribution.
 
 Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
 for your ideas and contributions. Gaming palette work by **Wren**, shared as
@@ -228,6 +245,7 @@ palettes developed with **ChatGPT**.
 Theme data, code, and original documentation are available under the
 [MIT License](LICENSE). The Code of Conduct retains its separate Contributor
 Covenant attribution and Creative Commons license. See [asset credits](assets/README.md)
-for artwork provenance and the GitHub icon license. Hardware names describe the
-palettes' inspiration; these are independent interpretations, not official
-manufacturer color specifications or endorsements.
+for artwork provenance and the GitHub icon license. Community screenshots keep
+their creators' ownership and [recorded showcase permissions](docs/SHOWCASE.md#screenshot-permission).
+Hardware names describe the palettes' inspiration; these are independent
+interpretations, not official manufacturer color specifications or endorsements.

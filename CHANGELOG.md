@@ -7,6 +7,10 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Add a public showcase with credited palette selections, light/dark specimens,
+  and a place for reviewed community projects. Project entries start empty.
+- Extend Show and tell with optional showcase permission and creator credit,
+  plus guidance for submissions, curation, corrections, and removal.
 - Compare two palettes from any collections using the same component samples
   and color-pair checks, with a shared light/dark mode and a shareable pair URL.
 - Pin a palette while browsing alternatives, select either side directly, and

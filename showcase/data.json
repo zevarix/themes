@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "featured": [
+    {
+      "collection": "nature/landscapes",
+      "palette": "sonoran-dusk",
+      "credit": {
+        "name": "Zevarix Themes · developed with ChatGPT",
+        "url": "https://github.com/zevarix/themes/blob/main/nature/landscapes/README.md#credit-and-contribution"
+      },
+      "note": "Terracotta, sage, and violet bring the warmth of a desert evening to an everyday workspace."
+    },
+    {
+      "collection": "gaming/consoles/nintendo",
+      "palette": "snessy",
+      "credit": {
+        "name": "Wren",
+        "url": "https://github.com/zevarix/themes/blob/main/gaming/consoles/nintendo/README.md#credit-and-contribution"
+      },
+      "note": "Quiet console grays let the Super Famicom controller's four bright button colors stand out."
+    },
+    {
+      "collection": "materials/wood",
+      "palette": "walnut",
+      "credit": {
+        "name": "Zevarix Themes · developed with ChatGPT",
+        "url": "https://github.com/zevarix/themes/blob/main/materials/wood/README.md#credit-and-contribution"
+      },
+      "note": "Cream surfaces and deep heartwood give a reading or planning interface a warm, settled character."
+    },
+    {
+      "collection": "retro/audio",
+      "palette": "silver-dial",
+      "credit": {
+        "name": "Zevarix Themes · developed with ChatGPT",
+        "url": "https://github.com/zevarix/themes/blob/main/retro/audio/README.md#credit-and-contribution"
+      },
+      "note": "Brushed silver and a sea-green tuning glow offer a calm starting point for focused work."
+    }
+  ],
+  "projects": []
+}

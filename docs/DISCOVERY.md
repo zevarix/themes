@@ -147,7 +147,7 @@ the existing theme assets. `node scripts/build-themes.mjs --check` catches
 missing or stale generated files. Add new collections through `collections.json`
 and their source packs, then commit the rebuilt outputs.
 
-The generated `browse/` directory, `starter/`, and root `catalog.json` cannot
+The generated `browse/` directory, `starter/`, `showcase/`, and root `catalog.json` cannot
 hold source packs. Removing or renaming a collection can leave obsolete browse files; both
 build and check reject them and list their paths. Review and remove the listed
 files, then rebuild. They are not deleted automatically.
@@ -156,6 +156,13 @@ The sitemap lists canonical HTML pages, including collection pages. Explorer
 hash selections and palette anchors are states or sections within those pages,
 not separate sitemap entries. The build does not invent modification dates or
 publish duplicate pages for every light/dark selection.
+
+The optional `showcase` object in `catalog.json` links the public gallery, its
+palette-reference/project metadata, and its submission guide. The showcase is
+also linked from the browse pages, sitemap, and `llms.txt`. Its featured previews
+resolve colors from the same canonical packs. Project screenshots retain their
+creator's rights and recorded display permission; the palette MIT license does
+not automatically apply to them. See the [showcase guide](SHOWCASE.md).
 
 `llms.txt` is optional navigation for tools that choose to read it. It does not
 grant access, override crawler rules, or promise inclusion in an assistant's

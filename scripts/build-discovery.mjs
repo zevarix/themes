@@ -90,7 +90,7 @@ main,footer{max-width:1256px;margin:auto;padding-left:clamp(20px,5vw,68px);paddi
 @media(max-width:680px){.site-header{align-items:flex-start}.header-links{max-width:160px;justify-content:flex-end;gap:10px 15px;font-size:11px}.hero{padding-top:36px}h1{font-size:40px}.intro{font-size:15px}.mode-grid{grid-template-columns:1fr;gap:22px;padding:0 20px}.palette-head,.pops{padding-left:20px;padding-right:20px}.palette .actions{padding:18px 20px;gap:14px}.usage{padding:21px}.token-list{grid-template-columns:1fr 1fr}.section-title{align-items:flex-start}.brand{font-size:22px}.header-links a:last-child{display:none}}
 `;
 
-function page({ title, heading, description: pageDescription, url, ancestors, count, content, items }) {
+function page({ title, heading, description: pageDescription, url, ancestors, count, content, items, showcase = false }) {
   const breadcrumbs = [{ name: 'All palettes', url: `${siteUrl}browse/` }, ...ancestors];
   const schema = {
     '@context': 'https://schema.org',
@@ -132,7 +132,7 @@ function page({ title, heading, description: pageDescription, url, ancestors, co
   <a class="skip" href="#main">Skip to palettes</a>
   <header class="site-header">
     <a class="brand" href="${siteUrl}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>zevarix<small>Themes</small></span></a>
-    <nav class="header-links" aria-label="Main"><a href="${siteUrl}">Live explorer</a><a href="${siteUrl}browse/">All palettes</a><a href="${repository}">GitHub ${externalIcon}</a></nav>
+    <nav class="header-links" aria-label="Main"><a href="${siteUrl}">Live explorer</a><a href="${siteUrl}browse/">All palettes</a>${showcase ? `<a href="${siteUrl}showcase/">Showcase</a>` : ''}<a href="${repository}">GitHub ${externalIcon}</a></nav>
   </header>
   <main id="main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${breadcrumbs.map((item, index) => `<li>${index === breadcrumbs.length - 1 ? `<span aria-current="page">${html(item.name)}</span>` : `<a href="${html(item.url)}">${html(item.name)}</a>`}</li>`).join('')}</ol></nav>
@@ -187,6 +187,9 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Theme token and contribution guide](${siteUrl}docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
 - [Interactive explorer](${siteUrl}): Preview components, compare contrast, and export CSS or JSON.
 - [Web starter](${siteUrl}starter/): A small working app with palette and mode switching; also opens offline.
+${manifest.showcase ? `- [Showcase](${manifest.showcase.url}): Featured palettes, creator credits, and approved community projects.
+- [Showcase metadata](${manifest.showcase.metadataUrl}): Palette references and approved project records, including screenshot permission references. Screenshots retain creator rights; do not assume the palette MIT license covers them.
+` : ''}
 - [Integration walkthrough](${siteUrl}docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
 - [Versioned downloads](${repository}/releases): Release archives, exact source revisions, and checksums.
 
@@ -203,7 +206,7 @@ ${manifest.collections.map(node => `- [${markdown(node.name)}](${node.url}): ${m
 `;
 }
 
-export function createDiscoveryOutputs(catalog) {
+export function createDiscoveryOutputs(catalog, { showcase = false } = {}) {
   const nodes = [];
   function visit(collections, ancestors = []) {
     for (const node of collections) {
@@ -216,6 +219,7 @@ export function createDiscoveryOutputs(catalog) {
   const manifest = {
     schemaVersion: 1, name: 'Zevarix Themes', description, homepage: siteUrl, repository, license: 'MIT', licenseUrl,
     paletteCount, packCount: new Set(nodes.filter(({ node }) => node.pack).map(({ node }) => sourcePath(node.source))).size,
+    ...(showcase ? { showcase: { url: `${siteUrl}showcase/`, metadataUrl: `${siteUrl}showcase/data.json`, guideUrl: `${repository}/blob/main/docs/SHOWCASE.md` } } : {}),
     collections: catalog.collections.map(manifestNode),
   };
   const indexUrl = `${siteUrl}browse/`;
@@ -223,7 +227,7 @@ export function createDiscoveryOutputs(catalog) {
     path: 'browse/index.html',
     content: page({
       title: 'Browse color palettes — Zevarix Themes', heading: 'Find your next palette.', description,
-      url: indexUrl, ancestors: [], count: paletteCount,
+      url: indexUrl, ancestors: [], count: paletteCount, showcase,
       items: manifest.collections.map(node => ({ name: node.name, url: node.url })),
       content: `<section aria-labelledby="collections"><div class="section-title"><h2 id="collections">The collections</h2><span class="count">${catalog.collections.length} collections · ${manifest.packCount} packs</span></div>${collectionCards(catalog.collections)}</section><section class="usage"><h2>From inspiration to interface.</h2><p>Compare light and dark modes, find exact color values, and take a palette into your own website or application. Each pack includes CSS custom properties, plain JSON, and a swatch sheet. The live explorer shows the same colors in working components.</p><div class="actions"><a href="${siteUrl}starter/">Start with a working app →</a><a href="${siteUrl}docs/DISCOVERY.md">Using themes with tools &amp; agents →</a><a href="${requestUrl}">Have an idea? Request a theme →</a></div></section>`,
     }),
@@ -234,11 +238,11 @@ export function createDiscoveryOutputs(catalog) {
     const items = [...(node.children ?? []).map(child => ({ name: child.name, url: collectionUrl(child.path) })), ...(node.pack?.colorations ?? []).map(palette => ({ name: palette.label, url: `${url}#palette-${palette.id}` }))];
     outputs.push({ path: `browse/${node.path}/index.html`, content: page({
       title: `${node.name} color palettes — Zevarix Themes`, heading: `${node.name} palettes.`, description: pageDescription,
-      url, ancestors: [...ancestors, { name: node.name, url }], count: countPalettes(node), items,
+      url, ancestors: [...ancestors, { name: node.name, url }], count: countPalettes(node), items, showcase,
       content: `${node.children ? `<section aria-labelledby="subcollections"><div class="section-title"><h2 id="subcollections">Explore ${html(node.name)}</h2><span class="count">${node.children.length} ${node.children.length === 1 ? 'collection' : 'collections'}</span></div>${collectionCards(node.children)}</section>` : ''}${node.pack ? `<section aria-labelledby="palettes"><div class="section-title"><h2 id="palettes">The palettes</h2><span class="count">${plural(node.pack.colorations.length)}</span></div><div class="palette-list">${node.pack.colorations.map(palette => paletteCard(node, palette)).join('\n')}</div></section>${usage(node)}` : ''}`,
     }) });
   }
-  const urls = [siteUrl, `${siteUrl}starter/`, indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
+  const urls = [siteUrl, `${siteUrl}starter/`, ...(showcase ? [`${siteUrl}showcase/`] : []), indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
   outputs.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}\n</urlset>\n` });
   outputs.push({ path: 'catalog.json', content: `${JSON.stringify(manifest, null, 2)}\n` });
   outputs.push({ path: 'llms.txt', content: llms(manifest) });

@@ -8,6 +8,11 @@
   "licenseUrl": "https://zevarix.github.io/themes/LICENSE",
   "paletteCount": 121,
   "packCount": 46,
+  "showcase": {
+    "url": "https://zevarix.github.io/themes/showcase/",
+    "metadataUrl": "https://zevarix.github.io/themes/showcase/data.json",
+    "guideUrl": "https://github.com/zevarix/themes/blob/main/docs/SHOWCASE.md"
+  },
   "collections": [
     {
       "id": "gaming",

@@ -17,7 +17,8 @@ styles are welcome.
 | Add or improve a palette | Read the [theme guide](docs/THEME_GUIDE.md), then open a pull request. |
 | Request a theme or collection without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml). A description is enough; references and colors are optional. |
 | Build a theme someone requested | Browse [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request), then follow [Pick up a request](#pick-up-a-request). |
-| Ask a question or share a project using these themes | Join [Discussions](https://github.com/zevarix/themes/discussions). |
+| Share a project using these themes | Start a [Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell), with optional [showcase submission](docs/SHOWCASE.md). |
+| Ask a question or discuss an idea | Join [Discussions](https://github.com/zevarix/themes/discussions). |
 | Fix a bug or improve the explorer | Read the [preview development guide](preview/README.md). Small, focused fixes can go straight to a pull request. |
 | Report a security problem | Follow the private reporting instructions in [SECURITY.md](SECURITY.md). |
 
@@ -31,6 +32,16 @@ For a substantial new collection, a schema change, or a large interface change,
 describe the idea in an issue or Discussion first so we can agree on its fit.
 You do not need advance permission for a small contribution. Draft pull requests
 are welcome if you want feedback while you work.
+
+## Share a project
+
+An app, website, or experiment using the themes is welcome in
+[Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell).
+Describe what you made and the palettes you used. To be considered for the
+[showcase](https://zevarix.github.io/themes/showcase/), include a public project
+link, screenshot, preferred credit, and the optional screenshot permission.
+The [showcase guide](docs/SHOWCASE.md) covers selection, updates, and removal.
+You can share your work and ask for feedback without opting in to the gallery.
 
 ## Request a theme
 
@@ -90,8 +101,10 @@ file editor.
 
 3. Make a focused change. For colors, edit the collection's `themes.json`.
    For the explorer, edit the files in `preview/`. The root `index.html`,
-   collection CSS/SVG files, `browse/` pages, `catalog.json`, `sitemap.xml`, and
-   `llms.txt` are generated outputs; rebuild them from the sources.
+   collection CSS/SVG files, `browse/` pages, `showcase/index.html`, `catalog.json`,
+   `sitemap.xml`, and `llms.txt` are generated outputs; rebuild them from the
+   sources. Showcase metadata lives in `showcase/data.json`; see its
+   [maintainer guide](docs/SHOWCASE.md#maintaining-the-gallery).
 4. From the repository root, build and check:
 
    ```sh
@@ -141,10 +154,16 @@ not need access to the project's deployment settings or private infrastructure.
 
 ## Credit and licensing
 
-The project uses the [MIT License](LICENSE). By intentionally submitting a
-contribution, you agree that it may be distributed under that license and confirm
-that you have the right to submit it. No contributor license agreement (CLA) or
-signed-off-by/DCO process is required.
+Palette data, code, and original documentation use the [MIT License](LICENSE).
+By intentionally submitting those contributions, you agree that they may be
+distributed under that license and confirm that you have the right to submit
+them. No contributor license agreement (CLA) or signed-off-by/DCO process is
+required.
+
+Community project screenshots keep their creators' ownership. Their
+[recorded showcase permission](docs/SHOWCASE.md#screenshot-permission) allows
+public repository storage and display on the gallery; it does not automatically
+apply the MIT License to the image or the project it depicts.
 
 The [Code of Conduct](CODE_OF_CONDUCT.md) is adapted from Contributor Covenant
 and retains its separate Creative Commons license and attribution.
