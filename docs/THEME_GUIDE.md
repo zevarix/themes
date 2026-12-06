@@ -118,27 +118,15 @@ the catalog yourself.
 The [preview development guide](../preview/README.md) has another hierarchy
 example and explains how the catalog drives the tree.
 
-## Import an older console archive
+## Import a theme archive
 
-The console pack now lives at `gaming/consoles/themes.json`. An older archive
-may use `retro/consoles/themes.json`; its palette format is still compatible.
-
-1. Compare the archive's pack with the current console JSON. Merge new entries
-   by stable palette ID, preserving existing palettes and reviewing any changed
-   colors, defaults, shared semantic colors, or attribution. Avoid replacing the
-   current pack wholesale with an older export.
-2. Save the reviewed result under `gaming/consoles/themes.json`. Keep the
-   existing Gaming → Consoles catalog entry; do not register a duplicate pack
-   under Retro. Update the collection README and counts to match the result.
-3. Run the build and check commands below, then review the imported palettes in
-   both modes. Rebuild CSS, SVG, and HTML from the merged JSON instead of copying
-   older generated files from the archive.
-
-The pack retains its `retro-console-colorations` name and `1.0.0` version from
-the original export. Its catalog location is independently `gaming/consoles`.
-Existing explorer links with `collection=retro/consoles` and saved selections
-resolve to the new collection. Use `gaming/consoles` for new file references and
-shared links.
+Use the pack location registered in the current catalog. For an older console
+archive, map `retro/consoles/themes.json` to `gaming/consoles/themes.json`.
+Compare and merge entries by stable palette ID, preserving existing palettes
+and reviewing changes to colors, defaults, shared semantic colors, and credits.
+Update the collection README and counts, then run the build and check commands
+below and review both modes. Regenerate CSS, SVG, and HTML from the merged JSON
+instead of copying older generated files or replacing the current pack wholesale.
 
 ## Build the deliverables
 

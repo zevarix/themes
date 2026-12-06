@@ -53,19 +53,6 @@
   }
 
   const treeRoots = indexCollections(catalog.collections);
-
-  // Keep links and saved selections from the original Retro / Consoles collection.
-  function canonicalKey(key) {
-    if (typeof key !== "string" || treeIndex.has(key)) return key;
-    let migrated = key;
-    if (key === "collection:retro") migrated = "collection:gaming";
-    else if (key === "collection:retro/consoles") migrated = "collection:gaming/consoles";
-    else if (key.startsWith("palette:retro/consoles:")) {
-      migrated = `palette:gaming/consoles:${key.slice("palette:retro/consoles:".length)}`;
-    }
-    return treeIndex.has(migrated) ? migrated : key;
-  }
-
   const firstPalette = [...palettes.values()][0];
   if (!firstPalette) throw new Error("The theme catalog contains no palettes.");
   let saved = {};
@@ -77,13 +64,13 @@
   const hash = new URLSearchParams(location.hash.slice(1));
   const hashKey = `palette:${hash.get("collection")}:${hash.get("palette")}`;
   const defaultKey = `palette:${firstPalette.collection.path}:${firstPalette.pack.defaultColoration}`;
-  const initialKey = [hashKey, preset.key, saved.key, defaultKey, firstPalette.key].map(canonicalKey).find((key) => palettes.has(key));
+  const initialKey = [hashKey, preset.key, saved.key, defaultKey, firstPalette.key].find((key) => palettes.has(key));
   const requestedMode = hash.get("mode") || preset.mode || saved.mode || palettes.get(initialKey).pack.defaultTheme;
   const requestedView = hash.get("view") || preset.view || saved.view;
   const state = {
     key: initialKey, mode: requestedMode === "dark" ? "dark" : "light",
     view: views.includes(requestedView) ? requestedView : "workspace",
-    expanded: new Set(Array.isArray(saved.expanded) ? saved.expanded.map(canonicalKey).filter((key) => allBranches.includes(key)) : []),
+    expanded: new Set(Array.isArray(saved.expanded) ? saved.expanded.filter((key) => allBranches.includes(key)) : []),
     treeQuery: "", tokenQuery: "", focusKey: initialKey,
   };
   let appliedTokens = new Set();
@@ -685,12 +672,11 @@
   });
   window.addEventListener("hashchange", () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    const requestedKey = `palette:${params.get("collection")}:${params.get("palette")}`;
-    const key = canonicalKey(requestedKey);
+    const key = `palette:${params.get("collection")}:${params.get("palette")}`;
     if (palettes.has(key)) { state.key = key; expandAncestors(key); renderTree(key); }
     if (["light", "dark"].includes(params.get("mode"))) state.mode = params.get("mode");
     if (views.includes(params.get("view"))) selectView(params.get("view"), false);
-    applyPalette(key !== requestedKey);
+    applyPalette(false);
   });
 
   // Runtime content is rebuilt so downloaded snapshots remain reusable offline.

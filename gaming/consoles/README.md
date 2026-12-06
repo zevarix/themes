@@ -176,6 +176,6 @@ validates the data and checks those generated files without writing.
 New gaming theme families can be registered as sibling Gaming subcollections or separate
 collections in [collections.json](../../collections.json). See the
 [preview development guide](../../preview/README.md) for folder, schema, and
-hierarchy examples. If your archive uses the former `retro/consoles` location,
-follow the [older-archive guidance](../../docs/THEME_GUIDE.md#import-an-older-console-archive).
+hierarchy examples. For theme archives, follow the
+[import guidance](../../docs/THEME_GUIDE.md#import-a-theme-archive).
 Licensed under [MIT](../../LICENSE).

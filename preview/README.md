@@ -97,11 +97,8 @@ The build derives a collection path from its ancestor IDs, such as
 other collections. A selection is identified by its collection path and palette
 ID together. Keep these IDs stable when changing display names.
 
-The original `retro/consoles` explorer path is a compatibility alias for
-`gaming/consoles`. The explorer also migrates saved selection keys; newly copied
-links and exports use the canonical Gaming path. This migration applies to
-explorer selections. Update direct file references to `gaming/consoles/`.
-For older theme archives, see the [import guidance](../docs/THEME_GUIDE.md#import-an-older-console-archive).
+Use `gaming/consoles` in explorer links and file references. For theme archives,
+see the [import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
 
 ## Theme pack contract
 

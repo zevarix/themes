@@ -72,9 +72,9 @@ For changes to build or validation code, also run the dependency-free test suite
 node --test scripts/*.test.mjs
 ```
 
-Bringing in a theme archive made before the collection moved? Follow the
-[older-archive guidance](docs/THEME_GUIDE.md#import-an-older-console-archive) to
-map its console pack to the current location and preserve existing palettes.
+Importing a theme archive? Follow the
+[import guidance](docs/THEME_GUIDE.md#import-a-theme-archive) to merge its palettes
+into the current catalog.
 
 ## What to include in a pull request
 
