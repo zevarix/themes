@@ -1,0 +1,188 @@
+/* Zevarix Themes: Gaming / Consoles / Coleco
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* ColecoVision light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #e7e8ea;
+  --card: #f7f7f8;
+  --panel: #d7d8dc;
+  --ink: #16171a;
+  --ink-2: #4d5057;
+  --ink-3: #7d8087;
+  --line: #cecfd4;
+  --line-2: #b1b4ba;
+  --sidebar: #0d0e11;
+  --sidebar-2: #212328;
+  --sidebar-text: #bcc0c8;
+  --track: #d6d7da;
+  --on-ink: #fff;
+  --ink-hover: #30323a;
+  --switch-off-bg: #c4c6cc;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #9a9ea8;
+  --side-line: #30323a;
+  --detail: #7d8087;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #e60012;
+  --pop-2: #e76f00;
+  --pop-3: #009944;
+  --pop-4: #0068b7;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #101113;
+  --card: #1c1d20;
+  --panel: #242529;
+  --ink: #eceef1;
+  --ink-2: #aaadb4;
+  --ink-3: #7a7d84;
+  --line: #313338;
+  --line-2: #474a51;
+  --sidebar: #050607;
+  --sidebar-2: #121316;
+  --sidebar-text: #a2a6ae;
+  --track: #2b2c30;
+  --on-ink: #101113;
+  --ink-hover: #d8dbe1;
+  --switch-off-bg: #474a51;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #868a93;
+  --side-line: #232428;
+  --detail: #7a7d84;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* ColecoVision */
+
+:root[data-coloration="colecy"] {
+  --ground: #e7e8ea;
+  --card: #f7f7f8;
+  --panel: #d7d8dc;
+  --ink: #16171a;
+  --ink-2: #4d5057;
+  --ink-3: #7d8087;
+  --line: #cecfd4;
+  --line-2: #b1b4ba;
+  --sidebar: #0d0e11;
+  --sidebar-2: #212328;
+  --sidebar-text: #bcc0c8;
+  --track: #d6d7da;
+  --on-ink: #fff;
+  --ink-hover: #30323a;
+  --switch-off-bg: #c4c6cc;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #9a9ea8;
+  --side-line: #30323a;
+  --detail: #7d8087;
+  --pop-1: #e60012;
+  --pop-2: #e76f00;
+  --pop-3: #009944;
+  --pop-4: #0068b7;
+}
+
+:root[data-theme="dark"][data-coloration="colecy"] {
+  --ground: #101113;
+  --card: #1c1d20;
+  --panel: #242529;
+  --ink: #eceef1;
+  --ink-2: #aaadb4;
+  --ink-3: #7a7d84;
+  --line: #313338;
+  --line-2: #474a51;
+  --sidebar: #050607;
+  --sidebar-2: #121316;
+  --sidebar-text: #a2a6ae;
+  --track: #2b2c30;
+  --on-ink: #101113;
+  --ink-hover: #d8dbe1;
+  --switch-off-bg: #474a51;
+  --side-ink: #edeef1;
+  --side-strong: #fff;
+  --side-dim: #868a93;
+  --side-line: #232428;
+  --detail: #7a7d84;
+}
+
+/* Coleco Telstar */
+
+:root[data-coloration="telstar"] {
+  --ground: #ece8df;
+  --card: #f7f5ef;
+  --panel: #ddd6c6;
+  --ink: #221c14;
+  --ink-2: #57503f;
+  --ink-3: #857c68;
+  --line: #cec6b2;
+  --line-2: #b0a686;
+  --sidebar: #33261a;
+  --sidebar-2: #46371f;
+  --sidebar-text: #c9bda2;
+  --track: #d8d1bf;
+  --on-ink: #fff;
+  --ink-hover: #453521;
+  --switch-off-bg: #c9c1ab;
+  --side-ink: #efead9;
+  --side-strong: #fff;
+  --side-dim: #a89a78;
+  --side-line: #4d3d28;
+  --detail: #8a6f45;
+  --pop-1: #f2efe6;
+  --pop-2: #7a5a33;
+  --pop-3: #1c1c1c;
+  --pop-4: #d42b1e;
+}
+
+:root[data-theme="dark"][data-coloration="telstar"] {
+  --ground: #181410;
+  --card: #241e16;
+  --panel: #2d2619;
+  --ink: #f1ecdf;
+  --ink-2: #b3a888;
+  --ink-3: #867c62;
+  --line: #3a3222;
+  --line-2: #4d432c;
+  --sidebar: #0e0b07;
+  --sidebar-2: #1e1810;
+  --sidebar-text: #a99d7c;
+  --track: #2f2820;
+  --on-ink: #181410;
+  --ink-hover: #d9d0b8;
+  --switch-off-bg: #463a26;
+  --side-ink: #efead9;
+  --side-strong: #fff;
+  --side-dim: #8a7c5c;
+  --side-line: #2e2618;
+  --detail: #6a5a3a;
+}

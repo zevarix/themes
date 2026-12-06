@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-msi-colorations",
+  "description": "Colorations inspired by MSI gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "msiclaw",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#212529",
+        "detail": "#666b6f",
+        "ground": "#141619",
+        "ink": "#f0f1f2",
+        "ink-2": "#adafb2",
+        "ink-3": "#7e858a",
+        "ink-hover": "#d8dade",
+        "line": "#383e42",
+        "line-2": "#4c5257",
+        "on-ink": "#141619",
+        "panel": "#2a2f33",
+        "side-dim": "#8a8f93",
+        "side-ink": "#ededee",
+        "side-line": "#2e3336",
+        "side-strong": "#ffffff",
+        "sidebar": "#080a0c",
+        "sidebar-2": "#1c2124",
+        "sidebar-text": "#a3a9ad",
+        "switch-off-bg": "#44494d",
+        "track": "#2f3437"
+      },
+      "id": "msiclaw",
+      "inspiration": "MSI Claw",
+      "label": "MSI Claw",
+      "light": {
+        "card": "#f7f8f9",
+        "detail": "#6f7478",
+        "ground": "#e8e9ea",
+        "ink": "#17191b",
+        "ink-2": "#4d5256",
+        "ink-3": "#7e858a",
+        "ink-hover": "#33383b",
+        "line": "#caccce",
+        "line-2": "#afb4b8",
+        "on-ink": "#ffffff",
+        "panel": "#d7d9db",
+        "side-dim": "#9b9fa3",
+        "side-ink": "#ededee",
+        "side-line": "#33383b",
+        "side-strong": "#ffffff",
+        "sidebar": "#101315",
+        "sidebar-2": "#262b2e",
+        "sidebar-text": "#a9b0b4",
+        "switch-off-bg": "#c6cacc",
+        "track": "#d4d7d9"
+      },
+      "pop": [
+        {
+          "hex": "#111417",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#c8ccd0",
+          "label": "Dragon silver"
+        },
+        {
+          "hex": "#00d5e9",
+          "label": "RGB cyan"
+        },
+        {
+          "hex": "#8a8f93",
+          "label": "Button grey"
+        }
+      ],
+      "source": "The matte black shell of the MSI handheld PC, the silver dragon shield logo on the back, the grey D-pad, and the cyan of the RGB-lit sticks and ABXY buttons of the 2024 handheld."
+    }
+  ]
+}

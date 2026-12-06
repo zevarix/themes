@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / GamePark
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* GamePark GP32 light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f8f9f9;
+  --detail: #5f7d8c;
+  --ground: #e9ebec;
+  --ink: #1a1d1e;
+  --ink-2: #4d5356;
+  --ink-3: #7f868a;
+  --ink-hover: #33383b;
+  --line: #c9ced0;
+  --line-2: #aab1b4;
+  --on-ink: #ffffff;
+  --panel: #d7dadb;
+  --side-dim: #969ea2;
+  --side-ink: #ecedef;
+  --side-line: #33393d;
+  --side-strong: #ffffff;
+  --sidebar: #14171a;
+  --sidebar-2: #272c2f;
+  --sidebar-text: #a7b0b4;
+  --switch-off-bg: #c4c9cb;
+  --track: #d2d6d8;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #f2f2f0;
+  --pop-2: #2b6cb0;
+  --pop-3: #8a9094;
+  --pop-4: #6e7478;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #212629;
+  --detail: #4d6a78;
+  --ground: #14171a;
+  --ink: #eef1f2;
+  --ink-2: #aab2b6;
+  --ink-3: #7f868a;
+  --ink-hover: #d6dce0;
+  --line: #383f42;
+  --line-2: #4b5458;
+  --on-ink: #14171a;
+  --panel: #2a3033;
+  --side-dim: #879197;
+  --side-ink: #ecedef;
+  --side-line: #2d3336;
+  --side-strong: #ffffff;
+  --sidebar: #080a0b;
+  --sidebar-2: #1c2124;
+  --sidebar-text: #9fa9ad;
+  --switch-off-bg: #434a4d;
+  --track: #2e3437;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* GamePark GP32 */
+
+:root[data-coloration="gp32"] {
+  --card: #f8f9f9;
+  --detail: #5f7d8c;
+  --ground: #e9ebec;
+  --ink: #1a1d1e;
+  --ink-2: #4d5356;
+  --ink-3: #7f868a;
+  --ink-hover: #33383b;
+  --line: #c9ced0;
+  --line-2: #aab1b4;
+  --on-ink: #ffffff;
+  --panel: #d7dadb;
+  --side-dim: #969ea2;
+  --side-ink: #ecedef;
+  --side-line: #33393d;
+  --side-strong: #ffffff;
+  --sidebar: #14171a;
+  --sidebar-2: #272c2f;
+  --sidebar-text: #a7b0b4;
+  --switch-off-bg: #c4c9cb;
+  --track: #d2d6d8;
+  --pop-1: #f2f2f0;
+  --pop-2: #2b6cb0;
+  --pop-3: #8a9094;
+  --pop-4: #6e7478;
+}
+
+:root[data-theme="dark"][data-coloration="gp32"] {
+  --card: #212629;
+  --detail: #4d6a78;
+  --ground: #14171a;
+  --ink: #eef1f2;
+  --ink-2: #aab2b6;
+  --ink-3: #7f868a;
+  --ink-hover: #d6dce0;
+  --line: #383f42;
+  --line-2: #4b5458;
+  --on-ink: #14171a;
+  --panel: #2a3033;
+  --side-dim: #879197;
+  --side-ink: #ecedef;
+  --side-line: #2d3336;
+  --side-strong: #ffffff;
+  --sidebar: #080a0b;
+  --sidebar-2: #1c2124;
+  --sidebar-text: #9fa9ad;
+  --switch-off-bg: #434a4d;
+  --track: #2e3437;
+}

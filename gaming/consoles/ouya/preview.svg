@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / OUYA — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / OUYA</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-ouya">
+<title>Ouya</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Ouya</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">ouya</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, light ground: #e8e8e8</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f6f6f6" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, light card: #f6f6f6</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#171717" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, light ink: #171717</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#9a9a98" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, light detail: #9a9a98</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#1c1c1c" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, light sidebar: #1c1c1c</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, dark ground: #161616</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#242424" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, dark card: #242424</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f1f1ef" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, dark ink: #f1f1ef</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6e6e6c" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, dark detail: #6e6e6c</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0a0a0a" stroke="#8995a3" stroke-opacity=".35"><title>Ouya, dark sidebar: #0a0a0a</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#8dc63f" stroke="#8995a3" stroke-opacity=".35"><title>O-button green: #8dc63f</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#00aeef" stroke="#8995a3" stroke-opacity=".35"><title>U-button blue: #00aeef</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#fff200" stroke="#8995a3" stroke-opacity=".35"><title>Y-button yellow: #fff200</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#ed1c24" stroke="#8995a3" stroke-opacity=".35"><title>A-button red: #ed1c24</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

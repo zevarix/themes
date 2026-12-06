@@ -47,44 +47,52 @@ Take the explorer with you: **Export → Standalone preview** saves one HTML fil
 that opens offline. The repository's [generated `index.html`](index.html) is the
 same self-contained document.
 
-## Meet the first collection
+## Meet the Gaming collection
 
-**Gaming → Consoles** brings familiar console and handheld colors into everyday
-interfaces. It starts with **36 palettes**, each with light and dark modes:
-**72 light/dark combinations**.
+**103 palettes. 206 light/dark combinations.** Gaming brings the colors of home
+consoles, handhelds, computers, and arcade hardware into everyday interfaces.
+
+| Browse a branch | Palettes | Organization |
+| --- | ---: | --- |
+| **[Consoles](gaming/consoles/README.md)** | 87 | Home consoles and handhelds, grouped into 39 maker packs. |
+| **[Computers](gaming/computers/README.md)** | 14 | Home and gaming computers. |
+| **[Arcade](gaming/arcade/README.md)** | 2 | Arcade hardware palettes. |
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
-| **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=nessy&mode=dark&view=workspace) |
-| **Game Boy** | Four shades of screen green | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=dotty&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=dotty&mode=dark&view=workspace) |
-| **GameCube** | Console indigo and colorful controls | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=cubed&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=cubed&mode=dark&view=workspace) |
-| **Wii / Wii U** | Glacier blues and remote gray | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=wiid&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=wiid&mode=dark&view=workspace) |
+| **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
+| **GameCube** | Console indigo and colorful controls | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=dark&view=workspace) |
+| **Commodore 64** | Breadbox beige, orange keys, and screen blue | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=dark&view=workspace) |
+| **Capcom CPS-2** | Blue, green, and orange arcade-board cases | [Light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=dark&view=workspace) |
 
-Each console palette supplies 20 interface colors per mode and four decorative
-pop colors. Shared status colors keep error, warning, success, and information
-meanings consistent across palettes within each mode.
+Each palette supplies 20 interface colors per mode and decorative pop colors.
+Each pack also provides shared error, warning, success, and information colors
+for consistent status meanings within each mode.
 
-**[Browse all 36 palettes](gaming/consoles/README.md#palette-ids)** ·
-[Collection guide](gaming/consoles/README.md) ·
-[CSS](gaming/consoles/themes.css) · [JSON](gaming/consoles/themes.json)
+**[Browse all 103 palettes](gaming/SYSTEMS.md)** ·
+[Nintendo pack](gaming/consoles/nintendo/README.md) ·
+[Nintendo CSS](gaming/consoles/nintendo/themes.css) ·
+[Nintendo JSON](gaming/consoles/nintendo/themes.json)
 
 <details>
-<summary><strong>View the complete console swatch sheet</strong></summary>
+<summary><strong>Preview the 15 Nintendo palettes</strong></summary>
 
-![All 36 console-inspired palettes, showing light and dark interface colors and decorative pop colors](gaming/consoles/preview.svg)
+![Nintendo palettes, showing light and dark interface colors and decorative pop colors](gaming/consoles/nintendo/preview.svg)
+
+Every pack has its own swatch sheet. Find the others in the
+[complete system index](gaming/SYSTEMS.md).
 
 </details>
 
-Gaming is a collection; Consoles is a subcollection that currently includes
-home consoles and handhelds. The [catalog](collections.json) supports more Gaming
-branches, such as Computers, and entirely new collections. Retro is available
-for period-inspired collections such as vintage audio. Bring a different source
-of inspiration.
+Follow the tree from **Gaming → Consoles → Nintendo → GameCube**, or explore
+Computers and Arcade. The [catalog](collections.json) supports more branches and
+entirely new collections. Retro is available for period-inspired collections
+such as vintage audio. Bring a different source of inspiration.
 
 ## Use a palette
 
-Copy [the console stylesheet](gaming/consoles/themes.css) into your project and
-select a mode and coloration on the document root:
+Copy [the Nintendo stylesheet](gaming/consoles/nintendo/themes.css) into your
+project and select a mode and coloration on the document root:
 
 ```html
 <html lang="en" data-theme="dark" data-coloration="snessy">
@@ -117,10 +125,12 @@ between `light` and `dark`. Every palette exposes the same interface tokens,
 so your components can keep their styles.
 
 For native applications or a custom integration, use
-[the JSON data](gaming/consoles/themes.json): its colors are plain hex values.
-The [collection guide](gaming/consoles/README.md) covers all IDs, token meanings,
-shared semantic colors, and mode switching. The explorer's contrast view helps
-you check the combinations you plan to use.
+[the Nintendo JSON](gaming/consoles/nintendo/themes.json): its colors are plain
+hex values. Choose another maker or system-family pack from the
+[system index](gaming/SYSTEMS.md), and load one pack's stylesheet at a time.
+The [token guide](gaming/consoles/README.md#interface-tokens) explains the shared
+interface colors. The explorer's contrast view helps you check the combinations
+you plan to use.
 
 **Using the palette files requires no build step or runtime dependency.**
 
@@ -160,8 +170,8 @@ node --test scripts/*.test.mjs
 ## A shared project
 
 Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
-for your ideas and contributions. Original palette work by **Wren**, supplied
-as a theme export.
+for your ideas and contributions. Palette work by **Wren**, shared as theme
+exports.
 
 [Support](SUPPORT.md) · [Code of Conduct](CODE_OF_CONDUCT.md) ·
 [Private security reporting](SECURITY.md)
@@ -169,6 +179,6 @@ as a theme export.
 Theme data, code, and original documentation are available under the
 [MIT License](LICENSE). The Code of Conduct retains its separate Contributor
 Covenant attribution and Creative Commons license. See [asset credits](assets/README.md)
-for artwork provenance and the GitHub icon license. Console names describe the
+for artwork provenance and the GitHub icon license. System names describe the
 palettes' inspiration; these are independent interpretations, not official
 manufacturer color specifications or endorsements.

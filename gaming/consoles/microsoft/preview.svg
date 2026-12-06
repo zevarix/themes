@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="390" viewBox="0 0 948 390" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Microsoft — 4 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="244"/></clipPath></defs>
+<rect width="948" height="390" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Microsoft</text>
+<text x="28" y="73" font-size="14" fill="#546274">4 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-boxy">
+<title>Xbox</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">boxy</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e9f2e2" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light ground: #e9f2e2</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f8fbf4" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light card: #f8fbf4</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#14230f" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light ink: #14230f</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#3f6216" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light detail: #3f6216</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#0d1206" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light sidebar: #0d1206</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#0c1208" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, dark ground: #0c1208</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#16200f" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, dark card: #16200f</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#ecf5e2" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, dark ink: #ecf5e2</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#5c8a24" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, dark detail: #5c8a24</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#040603" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, dark sidebar: #040603</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#52b043" stroke="#8995a3" stroke-opacity=".35"><title>Jewel green: #52b043</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#107c10" stroke="#8995a3" stroke-opacity=".35"><title>Power green: #107c10</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
+</g>
+<g id="palette-threesixty">
+<title>Xbox 360</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox 360</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">threesixty</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#edf3e4" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light ground: #edf3e4</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#fdfffa" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light card: #fdfffa</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#1c2614" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light ink: #1c2614</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#a4bc7d" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light detail: #a4bc7d</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#f4f7ee" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light sidebar: #f4f7ee</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#0f120b" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, dark ground: #0f120b</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1a2013" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, dark card: #1a2013</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#eff5e4" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, dark ink: #eff5e4</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a8c35" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, dark detail: #6a8c35</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#060805" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, dark sidebar: #060805</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#52b043" stroke="#8995a3" stroke-opacity=".35"><title>Ring green: #52b043</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#9bf00b" stroke="#8995a3" stroke-opacity=".35"><title>Ring glow green: #9bf00b</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Tray silver: #c0c4c8</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Accent black: #111111</title></rect>
+</g>
+<g id="palette-xboxone">
+<title>Xbox One</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox One</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">xboxone</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e6e6e6" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, light ground: #e6e6e6</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f5f5f5" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, light card: #f5f5f5</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, light ink: #101010</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#6e6e6e" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, light detail: #6e6e6e</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, light sidebar: #101010</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, dark ground: #141414</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#222222" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, dark card: #222222</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#f0f0ee" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, dark ink: #f0f0ee</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#5a5a5a" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, dark detail: #5a5a5a</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Xbox One, dark sidebar: #080808</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#107c10" stroke="#8995a3" stroke-opacity=".35"><title>Xbox green: #107c10</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#8dc63f" stroke="#8995a3" stroke-opacity=".35"><title>A-button green: #8dc63f</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#ed1c24" stroke="#8995a3" stroke-opacity=".35"><title>B-button red: #ed1c24</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#00aeef" stroke="#8995a3" stroke-opacity=".35"><title>X-button blue: #00aeef</title></rect>
+</g>
+<g id="palette-xboxseries">
+<title>Xbox Series X|S</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox Series X|S</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">xboxseries</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#ececec" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, light ground: #ececec</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f7f7f7" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, light card: #f7f7f7</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, light ink: #101010</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, light detail: #8a8a8a</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#0f0f0f" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, light sidebar: #0f0f0f</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#121212" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, dark ground: #121212</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#202020" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, dark card: #202020</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#f1f1ef" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, dark ink: #f1f1ef</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#5c5c5c" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, dark detail: #5c5c5c</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#050505" stroke="#8995a3" stroke-opacity=".35"><title>Xbox Series X|S, dark sidebar: #050505</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#107c10" stroke="#8995a3" stroke-opacity=".35"><title>Xbox green: #107c10</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#0f0f0f" stroke="#8995a3" stroke-opacity=".35"><title>Series X black: #0f0f0f</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#f5f5f5" stroke="#8995a3" stroke-opacity=".35"><title>Series S white: #f5f5f5</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#9bf00b" stroke="#8995a3" stroke-opacity=".35"><title>Game Pass lime: #9bf00b</title></rect>
+</g>
+<text x="28" y="367" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

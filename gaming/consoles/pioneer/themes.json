@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-pioneer-colorations",
+  "description": "Colorations inspired by Pioneer gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "laseractive",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#202122",
+        "detail": "#676c70",
+        "ground": "#131415",
+        "ink": "#eff0f1",
+        "ink-2": "#aeb3b6",
+        "ink-3": "#7f8488",
+        "ink-hover": "#d9dbdc",
+        "line": "#393d3f",
+        "line-2": "#4d5255",
+        "on-ink": "#131415",
+        "panel": "#292b2d",
+        "side-dim": "#8b9095",
+        "side-ink": "#eceeef",
+        "side-line": "#2d3032",
+        "side-strong": "#fff",
+        "sidebar": "#090a0a",
+        "sidebar-2": "#1b1d1e",
+        "sidebar-text": "#a4a9ad",
+        "switch-off-bg": "#45494c",
+        "track": "#2e3133"
+      },
+      "id": "laseractive",
+      "inspiration": "Pioneer LaserActive",
+      "label": "LaserActive",
+      "light": {
+        "card": "#f5f5f6",
+        "detail": "#7b7f83",
+        "ground": "#e4e4e6",
+        "ink": "#1b1b1d",
+        "ink-2": "#4d4f52",
+        "ink-3": "#7f8386",
+        "ink-hover": "#33373a",
+        "line": "#c7c9cc",
+        "line-2": "#a8abad",
+        "on-ink": "#fff",
+        "panel": "#d3d4d6",
+        "side-dim": "#979da2",
+        "side-ink": "#eceeef",
+        "side-line": "#33373a",
+        "side-strong": "#fff",
+        "sidebar": "#1e2022",
+        "sidebar-2": "#33363a",
+        "sidebar-text": "#b9bec2",
+        "switch-off-bg": "#c0c2c5",
+        "track": "#d1d3d5"
+      },
+      "pop": [
+        {
+          "hex": "#c9a227",
+          "label": "PAC gold"
+        },
+        {
+          "hex": "#111111",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#c8ccd0",
+          "label": "Disc silver"
+        },
+        {
+          "hex": "#3a3d40",
+          "label": "Front-panel grey"
+        }
+      ],
+      "source": "The Pioneer LaserActive CLD-A100: a black LaserDisc player/console whose PAC controllers carry a gold Pioneer LaserActive logo, playing silver LaserDiscs."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-emerson-colorations",
+  "description": "Colorations inspired by Emerson gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "arcadia",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#201b14",
+        "detail": "#6a522c",
+        "ground": "#14110c",
+        "ink": "#f0e9d6",
+        "ink-2": "#b3a684",
+        "ink-3": "#857a5c",
+        "ink-hover": "#d8cdae",
+        "line": "#39301e",
+        "line-2": "#4d4128",
+        "on-ink": "#14110c",
+        "panel": "#292218",
+        "side-dim": "#8a7a56",
+        "side-ink": "#efe8d6",
+        "side-line": "#2d2417",
+        "side-strong": "#fff",
+        "sidebar": "#0b0906",
+        "sidebar-2": "#1d1710",
+        "sidebar-text": "#a89a76",
+        "switch-off-bg": "#453a24",
+        "track": "#2e2718"
+      },
+      "id": "arcadia",
+      "inspiration": "Emerson Arcadia 2001 (1982)",
+      "label": "Emerson Arcadia 2001",
+      "light": {
+        "card": "#f5f2ea",
+        "detail": "#7a5c30",
+        "ground": "#e5ded2",
+        "ink": "#221a12",
+        "ink-2": "#574a38",
+        "ink-3": "#867a62",
+        "ink-hover": "#362b1a",
+        "line": "#c8bda2",
+        "line-2": "#aa9c7a",
+        "on-ink": "#fff",
+        "panel": "#d4cbb6",
+        "side-dim": "#a08d68",
+        "side-ink": "#efe8d6",
+        "side-line": "#463a26",
+        "side-strong": "#fff",
+        "sidebar": "#1d1712",
+        "sidebar-2": "#2f2618",
+        "sidebar-text": "#bfae8c",
+        "switch-off-bg": "#c3b89c",
+        "track": "#d5ccb6"
+      },
+      "pop": [
+        {
+          "hex": "#1a1712",
+          "label": "Console black"
+        },
+        {
+          "hex": "#6b4a2f",
+          "label": "Walnut finish"
+        },
+        {
+          "hex": "#d42a1e",
+          "label": "Fire red"
+        },
+        {
+          "hex": "#f2c200",
+          "label": "Cart yellow"
+        }
+      ],
+      "source": "The Arcadia 2001: a compact black plastic and walnut-finish box, a red power LED, red fire buttons on the Intellivision-style controllers, and rainbow-lettered cartridge art."
+    }
+  ]
+}

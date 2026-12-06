@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-openpandora-colorations",
+  "description": "Colorations inspired by OpenPandora gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "pandora",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#212121",
+        "detail": "#656565",
+        "ground": "#131313",
+        "ink": "#efefef",
+        "ink-2": "#acacac",
+        "ink-3": "#7e7e7e",
+        "ink-hover": "#d7d7d7",
+        "line": "#373737",
+        "line-2": "#4b4b4b",
+        "on-ink": "#131313",
+        "panel": "#2a2a2a",
+        "side-dim": "#898989",
+        "side-ink": "#ececec",
+        "side-line": "#2d2d2d",
+        "side-strong": "#ffffff",
+        "sidebar": "#080808",
+        "sidebar-2": "#1c1c1c",
+        "sidebar-text": "#a2a2a2",
+        "switch-off-bg": "#434343",
+        "track": "#2e2e2e"
+      },
+      "id": "pandora",
+      "inspiration": "OpenPandora",
+      "label": "OpenPandora",
+      "light": {
+        "card": "#f7f7f7",
+        "detail": "#6e6e6e",
+        "ground": "#e8e8e8",
+        "ink": "#171717",
+        "ink-2": "#4d4d4d",
+        "ink-3": "#7e7e7e",
+        "ink-hover": "#333333",
+        "line": "#c9c9c9",
+        "line-2": "#aeaeae",
+        "on-ink": "#ffffff",
+        "panel": "#d7d7d7",
+        "side-dim": "#999999",
+        "side-ink": "#ececec",
+        "side-line": "#333333",
+        "side-strong": "#ffffff",
+        "sidebar": "#101010",
+        "sidebar-2": "#262626",
+        "sidebar-text": "#a7a7a7",
+        "switch-off-bg": "#c5c5c5",
+        "track": "#d3d3d3"
+      },
+      "pop": [
+        {
+          "hex": "#111111",
+          "label": "Shell black"
+        },
+        {
+          "hex": "#b8bcc0",
+          "label": "Silver grey"
+        },
+        {
+          "hex": "#8a8a8a",
+          "label": "Keyboard grey"
+        },
+        {
+          "hex": "#333333",
+          "label": "Bezel dark grey"
+        }
+      ],
+      "source": "The black clamshell of the open Linux handheld, the silver-grey keyboard surround, the grey D-pad and face buttons, and the dark screen bezel of the 2010 handheld."
+    }
+  ]
+}

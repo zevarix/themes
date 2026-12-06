@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="390" viewBox="0 0 948 390" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / NEC — 4 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="244"/></clipPath></defs>
+<rect width="948" height="390" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / NEC</text>
+<text x="28" y="73" font-size="14" fill="#546274">4 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-turby">
+<title>TurboGrafx-16</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">TurboGrafx-16</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">turby</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#eee9e3" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light ground: #eee9e3</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f9f6f1" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light card: #f9f6f1</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#211812" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light ink: #211812</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a6a4a" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light detail: #8a6a4a</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#16100c" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light sidebar: #16100c</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#150e07" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, dark ground: #150e07</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#221709" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, dark card: #221709</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f4ece2" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, dark ink: #f4ece2</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#77603c" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, dark detail: #77603c</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0a0603" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, dark sidebar: #0a0603</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#ff6a13" stroke="#8995a3" stroke-opacity=".35"><title>Logo orange: #ff6a13</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Button red: #e60012</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Button blue: #0068b7</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Button green: #009944</title></rect>
+</g>
+<g id="palette-supergrafx">
+<title>SuperGrafx</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">SuperGrafx</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">supergrafx</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e6e8ea" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, light ground: #e6e8ea</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f6f7f8" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, light card: #f6f7f8</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#16181c" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, light ink: #16181c</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#6f7a88" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, light detail: #6f7a88</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#101418" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, light sidebar: #101418</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#121418" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, dark ground: #121418</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1e2126" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, dark card: #1e2126</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#edf0f3" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, dark ink: #edf0f3</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#5f6a76" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, dark detail: #5f6a76</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#08090b" stroke="#8995a3" stroke-opacity=".35"><title>SuperGrafx, dark sidebar: #08090b</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#7ab8e6" stroke="#8995a3" stroke-opacity=".35"><title>Logo light blue: #7ab8e6</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#2fae5f" stroke="#8995a3" stroke-opacity=".35"><title>Power-switch green: #2fae5f</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#111418" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111418</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#e07a2a" stroke="#8995a3" stroke-opacity=".35"><title>Pad orange accent: #e07a2a</title></rect>
+</g>
+<g id="palette-pcfx">
+<title>PC-FX</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PC-FX</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">pcfx</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e8e6e0" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, light ground: #e8e6e0</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f6f6f4" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, light card: #f6f6f4</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#1d1d1d" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, light ink: #1d1d1d</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#8a8a85" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, light detail: #8a8a85</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#2e2e2e" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, light sidebar: #2e2e2e</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#181818" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, dark ground: #181818</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#252525" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, dark card: #252525</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#f0f0ee" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, dark ink: #f0f0ee</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#6b6b66" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, dark detail: #6b6b66</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#0b0b0b" stroke="#8995a3" stroke-opacity=".35"><title>PC-FX, dark sidebar: #0b0b0b</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#7a3fa0" stroke="#8995a3" stroke-opacity=".35"><title>Spiral purple: #7a3fa0</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#f2c200" stroke="#8995a3" stroke-opacity=".35"><title>Box yellow: #f2c200</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#d6336c" stroke="#8995a3" stroke-opacity=".35"><title>Box magenta: #d6336c</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#c9c4b4" stroke="#8995a3" stroke-opacity=".35"><title>Tower beige: #c9c4b4</title></rect>
+</g>
+<g id="palette-turboexpress">
+<title>NEC TurboExpress</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">NEC TurboExpress</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">turboexpress</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e8e8e6" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, light ground: #e8e8e6</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f7f7f5" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, light card: #f7f7f5</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#171717" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, light ink: #171717</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#5f7a5f" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, light detail: #5f7a5f</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, light sidebar: #101010</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, dark ground: #141414</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#222221" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, dark card: #222221</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#f0f0ee" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, dark ink: #f0f0ee</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#4f6a4f" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, dark detail: #4f6a4f</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>NEC TurboExpress, dark sidebar: #080808</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#2e9e4f" stroke="#8995a3" stroke-opacity=".35"><title>Power green: #2e9e4f</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#8a8a86" stroke="#8995a3" stroke-opacity=".35"><title>Button grey: #8a8a86</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#333333" stroke="#8995a3" stroke-opacity=".35"><title>Bezel dark grey: #333333</title></rect>
+</g>
+<text x="28" y="367" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

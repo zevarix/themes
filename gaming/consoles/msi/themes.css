@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / MSI
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* MSI Claw light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f7f8f9;
+  --detail: #6f7478;
+  --ground: #e8e9ea;
+  --ink: #17191b;
+  --ink-2: #4d5256;
+  --ink-3: #7e858a;
+  --ink-hover: #33383b;
+  --line: #caccce;
+  --line-2: #afb4b8;
+  --on-ink: #ffffff;
+  --panel: #d7d9db;
+  --side-dim: #9b9fa3;
+  --side-ink: #ededee;
+  --side-line: #33383b;
+  --side-strong: #ffffff;
+  --sidebar: #101315;
+  --sidebar-2: #262b2e;
+  --sidebar-text: #a9b0b4;
+  --switch-off-bg: #c6cacc;
+  --track: #d4d7d9;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #111417;
+  --pop-2: #c8ccd0;
+  --pop-3: #00d5e9;
+  --pop-4: #8a8f93;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #212529;
+  --detail: #666b6f;
+  --ground: #141619;
+  --ink: #f0f1f2;
+  --ink-2: #adafb2;
+  --ink-3: #7e858a;
+  --ink-hover: #d8dade;
+  --line: #383e42;
+  --line-2: #4c5257;
+  --on-ink: #141619;
+  --panel: #2a2f33;
+  --side-dim: #8a8f93;
+  --side-ink: #ededee;
+  --side-line: #2e3336;
+  --side-strong: #ffffff;
+  --sidebar: #080a0c;
+  --sidebar-2: #1c2124;
+  --sidebar-text: #a3a9ad;
+  --switch-off-bg: #44494d;
+  --track: #2f3437;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* MSI Claw */
+
+:root[data-coloration="msiclaw"] {
+  --card: #f7f8f9;
+  --detail: #6f7478;
+  --ground: #e8e9ea;
+  --ink: #17191b;
+  --ink-2: #4d5256;
+  --ink-3: #7e858a;
+  --ink-hover: #33383b;
+  --line: #caccce;
+  --line-2: #afb4b8;
+  --on-ink: #ffffff;
+  --panel: #d7d9db;
+  --side-dim: #9b9fa3;
+  --side-ink: #ededee;
+  --side-line: #33383b;
+  --side-strong: #ffffff;
+  --sidebar: #101315;
+  --sidebar-2: #262b2e;
+  --sidebar-text: #a9b0b4;
+  --switch-off-bg: #c6cacc;
+  --track: #d4d7d9;
+  --pop-1: #111417;
+  --pop-2: #c8ccd0;
+  --pop-3: #00d5e9;
+  --pop-4: #8a8f93;
+}
+
+:root[data-theme="dark"][data-coloration="msiclaw"] {
+  --card: #212529;
+  --detail: #666b6f;
+  --ground: #141619;
+  --ink: #f0f1f2;
+  --ink-2: #adafb2;
+  --ink-3: #7e858a;
+  --ink-hover: #d8dade;
+  --line: #383e42;
+  --line-2: #4c5257;
+  --on-ink: #141619;
+  --panel: #2a2f33;
+  --side-dim: #8a8f93;
+  --side-ink: #ededee;
+  --side-line: #2e3336;
+  --side-strong: #ffffff;
+  --sidebar: #080a0c;
+  --sidebar-2: #1c2124;
+  --sidebar-text: #a3a9ad;
+  --switch-off-bg: #44494d;
+  --track: #2f3437;
+}

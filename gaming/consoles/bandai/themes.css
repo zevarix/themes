@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Bandai
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* WonderSwan light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #edf1f5;
+  --card: #fcfdfe;
+  --panel: #dde5ec;
+  --ink: #1a2430;
+  --ink-2: #52657a;
+  --ink-3: #8496a9;
+  --line: #cfdae4;
+  --line-2: #aec2d4;
+  --sidebar: #232c36;
+  --sidebar-2: #36434f;
+  --sidebar-text: #bccad8;
+  --track: #dbe4ec;
+  --on-ink: #fff;
+  --ink-hover: #37434f;
+  --switch-off-bg: #c2d2e0;
+  --side-ink: #eaf1f8;
+  --side-strong: #fff;
+  --side-dim: #98a9ba;
+  --side-line: #414f5e;
+  --detail: #7fa8c9;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #4a90d9;
+  --pop-2: #ff9eb5;
+  --pop-3: #f7c500;
+  --pop-4: #111111;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #10151c;
+  --card: #1b222c;
+  --panel: #242e3a;
+  --ink: #eaf1f8;
+  --ink-2: #a9bccf;
+  --ink-3: #74879c;
+  --line: #2f3d4d;
+  --line-2: #46586c;
+  --sidebar: #06090d;
+  --sidebar-2: #131a21;
+  --sidebar-text: #a2b4c6;
+  --track: #26313d;
+  --on-ink: #10151c;
+  --ink-hover: #d6e4f2;
+  --switch-off-bg: #46586c;
+  --side-ink: #eaf1f8;
+  --side-strong: #fff;
+  --side-dim: #8496a9;
+  --side-line: #26313d;
+  --detail: #3d6a94;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* WonderSwan */
+
+:root[data-coloration="swanny"] {
+  --ground: #edf1f5;
+  --card: #fcfdfe;
+  --panel: #dde5ec;
+  --ink: #1a2430;
+  --ink-2: #52657a;
+  --ink-3: #8496a9;
+  --line: #cfdae4;
+  --line-2: #aec2d4;
+  --sidebar: #232c36;
+  --sidebar-2: #36434f;
+  --sidebar-text: #bccad8;
+  --track: #dbe4ec;
+  --on-ink: #fff;
+  --ink-hover: #37434f;
+  --switch-off-bg: #c2d2e0;
+  --side-ink: #eaf1f8;
+  --side-strong: #fff;
+  --side-dim: #98a9ba;
+  --side-line: #414f5e;
+  --detail: #7fa8c9;
+  --pop-1: #4a90d9;
+  --pop-2: #ff9eb5;
+  --pop-3: #f7c500;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="swanny"] {
+  --ground: #10151c;
+  --card: #1b222c;
+  --panel: #242e3a;
+  --ink: #eaf1f8;
+  --ink-2: #a9bccf;
+  --ink-3: #74879c;
+  --line: #2f3d4d;
+  --line-2: #46586c;
+  --sidebar: #06090d;
+  --sidebar-2: #131a21;
+  --sidebar-text: #a2b4c6;
+  --track: #26313d;
+  --on-ink: #10151c;
+  --ink-hover: #d6e4f2;
+  --switch-off-bg: #46586c;
+  --side-ink: #eaf1f8;
+  --side-strong: #fff;
+  --side-dim: #8496a9;
+  --side-line: #26313d;
+  --detail: #3d6a94;
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="298" viewBox="0 0 948 298" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Magnavox — 2 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="152"/></clipPath></defs>
+<rect width="948" height="298" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Magnavox</text>
+<text x="28" y="73" font-size="14" fill="#546274">2 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-odyssey">
+<title>Magnavox Odyssey</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Magnavox Odyssey</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">odyssey</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e9e4da" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, light ground: #e9e4da</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f4ec" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, light card: #f7f4ec</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#241a12" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, light ink: #241a12</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a6f4d" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, light detail: #8a6f4d</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#2b1d12" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, light sidebar: #2b1d12</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#171310" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, dark ground: #171310</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#221c16" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, dark card: #221c16</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0e9dc" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, dark ink: #f0e9dc</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6a5a44" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, dark detail: #6a5a44</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0d0a07" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey, dark sidebar: #0d0a07</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#6b4a2f" stroke="#8995a3" stroke-opacity=".35"><title>Box brown: #6b4a2f</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#f2ede3" stroke="#8995a3" stroke-opacity=".35"><title>Console white: #f2ede3</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Black trim: #1a1a1a</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#8a5a33" stroke="#8995a3" stroke-opacity=".35"><title>Knob brown: #8a5a33</title></rect>
+</g>
+<g id="palette-odyssey2">
+<title>Magnavox Odyssey²</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Magnavox Odyssey²</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">odyssey2</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e2e2e0" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², light ground: #e2e2e0</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f4f4f2" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², light card: #f4f4f2</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#1c1c1c" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², light ink: #1c1c1c</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², light detail: #8a8a84</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², light sidebar: #141414</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#151515" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², dark ground: #151515</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#222222" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², dark card: #222222</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², dark ink: #f0f0ec</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², dark detail: #6a6a6a</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Magnavox Odyssey², dark sidebar: #080808</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#c8c8c8" stroke="#8995a3" stroke-opacity=".35"><title>Console silver: #c8c8c8</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#d42a1e" stroke="#8995a3" stroke-opacity=".35"><title>Power red: #d42a1e</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#e85a1e" stroke="#8995a3" stroke-opacity=".35"><title>Box red-orange: #e85a1e</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Controller black: #111111</title></rect>
+</g>
+<text x="28" y="275" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

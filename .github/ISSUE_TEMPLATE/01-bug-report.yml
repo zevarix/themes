@@ -45,7 +45,7 @@ body:
     attributes:
       label: Theme, mode, and page link
       description: If relevant, use the explorer's Copy link button. For an offline preview, name the collection, palette, and mode.
-      placeholder: "gaming/consoles · nessy · dark · Components"
+      placeholder: "gaming/consoles/nintendo · nessy · dark · Components"
   - type: input
     id: environment
     attributes:

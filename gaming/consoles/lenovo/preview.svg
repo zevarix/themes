@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Lenovo — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Lenovo</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-legiongo">
+<title>Lenovo Legion Go</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Lenovo Legion Go</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">legiongo</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, light ground: #e8e8e8</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f7f7" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, light card: #f7f7f7</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, light ink: #161616</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#6e6e6e" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, light detail: #6e6e6e</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#0f0f0f" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, light sidebar: #0f0f0f</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, dark ground: #141414</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#222222" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, dark card: #222222</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0f0f0" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, dark ink: #f0f0f0</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, dark detail: #666666</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Lenovo Legion Go, dark sidebar: #080808</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shadow Black: #111111</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#e2231a" stroke="#8995a3" stroke-opacity=".35"><title>Legion red: #e2231a</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#767676" stroke="#8995a3" stroke-opacity=".35"><title>Controller grey: #767676</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#00d5e9" stroke="#8995a3" stroke-opacity=".35"><title>RGB cyan: #00d5e9</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-logitech-colorations",
+  "description": "Colorations inspired by Logitech gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "gcloud",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#222422",
+        "detail": "#666b64",
+        "ground": "#141614",
+        "ink": "#f0f1ee",
+        "ink-2": "#adafaa",
+        "ink-3": "#7f847f",
+        "ink-hover": "#d8d9d4",
+        "line": "#393b38",
+        "line-2": "#4d504b",
+        "on-ink": "#141614",
+        "panel": "#2b2d2a",
+        "side-dim": "#8a8e86",
+        "side-ink": "#edeee9",
+        "side-line": "#2e302c",
+        "side-strong": "#ffffff",
+        "sidebar": "#080908",
+        "sidebar-2": "#1d1f1c",
+        "sidebar-text": "#a3a79f",
+        "switch-off-bg": "#454842",
+        "track": "#30322e"
+      },
+      "id": "gcloud",
+      "inspiration": "Logitech G Cloud",
+      "label": "Logitech G Cloud",
+      "light": {
+        "card": "#f9faf8",
+        "detail": "#7a8078",
+        "ground": "#eef0ee",
+        "ink": "#1a1c1a",
+        "ink-2": "#4e524e",
+        "ink-3": "#7f847f",
+        "ink-hover": "#343834",
+        "line": "#ccd0c9",
+        "line-2": "#b0b5ad",
+        "on-ink": "#ffffff",
+        "panel": "#dde0da",
+        "side-dim": "#9b9f97",
+        "side-ink": "#edeee9",
+        "side-line": "#343834",
+        "side-strong": "#ffffff",
+        "sidebar": "#141614",
+        "sidebar-2": "#282a28",
+        "sidebar-text": "#a9ada6",
+        "switch-off-bg": "#c7cbc2",
+        "track": "#d6d9d2"
+      },
+      "pop": [
+        {
+          "hex": "#f2f2ef",
+          "label": "Shell white"
+        },
+        {
+          "hex": "#ffcf00",
+          "label": "Accent yellow"
+        },
+        {
+          "hex": "#1a1c1a",
+          "label": "Stick black"
+        },
+        {
+          "hex": "#00a9ce",
+          "label": "Logitech G blue"
+        }
+      ],
+      "source": "The matte white shell of the cloud handheld, the black thumbsticks, the yellow highlights under the sticks and on the accent buttons, and the blue Logitech G logo of the 2022 handheld."
+    }
+  ]
+}

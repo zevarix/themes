@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-panic-colorations",
+  "description": "Colorations inspired by Panic gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "playdate",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#26231a",
+        "detail": "#6e6845",
+        "ground": "#171510",
+        "ink": "#f2eed6",
+        "ink-2": "#b3ad8d",
+        "ink-3": "#837f66",
+        "ink-hover": "#ddd8b8",
+        "line": "#3d392a",
+        "line-2": "#524d38",
+        "on-ink": "#171510",
+        "panel": "#2f2c20",
+        "side-dim": "#938d6d",
+        "side-ink": "#f0e9c8",
+        "side-line": "#2c2920",
+        "side-strong": "#ffffff",
+        "sidebar": "#0c0b07",
+        "sidebar-2": "#211e14",
+        "sidebar-text": "#a8a27c",
+        "switch-off-bg": "#4a4632",
+        "track": "#333025"
+      },
+      "id": "playdate",
+      "inspiration": "Playdate",
+      "label": "Playdate",
+      "light": {
+        "card": "#fdfaf0",
+        "detail": "#8a7f4f",
+        "ground": "#f7f0d2",
+        "ink": "#1c1a12",
+        "ink-2": "#54503c",
+        "ink-3": "#837f66",
+        "ink-hover": "#38351f",
+        "line": "#d3c89a",
+        "line-2": "#b5aa7e",
+        "on-ink": "#ffffff",
+        "panel": "#e9dfb4",
+        "side-dim": "#a39c72",
+        "side-ink": "#f0e9c8",
+        "side-line": "#38351f",
+        "side-strong": "#ffffff",
+        "sidebar": "#1c1a12",
+        "sidebar-2": "#33301f",
+        "sidebar-text": "#b5aa7e",
+        "switch-off-bg": "#cfc49a",
+        "track": "#ddd2a6"
+      },
+      "pop": [
+        {
+          "hex": "#ffc700",
+          "label": "Crank yellow"
+        },
+        {
+          "hex": "#1c1a12",
+          "label": "Crank black"
+        },
+        {
+          "hex": "#f5f2e8",
+          "label": "Bezel white"
+        },
+        {
+          "hex": "#8a8570",
+          "label": "Button grey"
+        }
+      ],
+      "source": "The bright yellow shell of Panic's handheld, the black crank on its side, the black D-pad and A/B buttons, and the white screen bezel of the 2022 handheld."
+    }
+  ]
+}

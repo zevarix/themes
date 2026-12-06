@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-apf-colorations",
+  "description": "Colorations inspired by APF Electronics gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "apfm1000",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "dark": {
+        "card": "#201b13",
+        "detail": "#6a522c",
+        "ground": "#14110c",
+        "ink": "#f0e9d6",
+        "ink-2": "#b3a684",
+        "ink-3": "#857a5c",
+        "ink-hover": "#d8cdae",
+        "line": "#39301e",
+        "line-2": "#4d4128",
+        "on-ink": "#14110c",
+        "panel": "#292218",
+        "side-dim": "#8a7a56",
+        "side-ink": "#efe8d4",
+        "side-line": "#2d2417",
+        "side-strong": "#fff",
+        "sidebar": "#0b0906",
+        "sidebar-2": "#1d1710",
+        "sidebar-text": "#a89a76",
+        "switch-off-bg": "#453a24",
+        "track": "#2e2718"
+      },
+      "id": "apfm1000",
+      "inspiration": "APF-M1000 (1978)",
+      "label": "APF-M1000",
+      "light": {
+        "card": "#f4f1e8",
+        "detail": "#7a5c30",
+        "ground": "#e4ddcd",
+        "ink": "#211a12",
+        "ink-2": "#564a38",
+        "ink-3": "#867a62",
+        "ink-hover": "#352a1a",
+        "line": "#c7bca0",
+        "line-2": "#a99b78",
+        "on-ink": "#fff",
+        "panel": "#d3c9b0",
+        "side-dim": "#a08d68",
+        "side-ink": "#efe8d4",
+        "side-line": "#463a26",
+        "side-strong": "#fff",
+        "sidebar": "#1e1812",
+        "sidebar-2": "#302619",
+        "sidebar-text": "#bfae8c",
+        "switch-off-bg": "#c3b89c",
+        "track": "#d4ccb4"
+      },
+      "pop": [
+        {
+          "hex": "#1a1712",
+          "label": "Console black"
+        },
+        {
+          "hex": "#7a5a33",
+          "label": "Woodgrain base"
+        },
+        {
+          "hex": "#8a8a84",
+          "label": "Keypad grey"
+        },
+        {
+          "hex": "#c8321e",
+          "label": "Trigger red"
+        }
+      ],
+      "source": "The APF-M1000: a robust black console on a wooden base with woodgrain wrapping around the unit, and detachable controllers with numeric keypads and a trigger."
+    }
+  ]
+}

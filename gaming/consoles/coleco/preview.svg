@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="298" viewBox="0 0 948 298" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Coleco — 2 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="152"/></clipPath></defs>
+<rect width="948" height="298" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Coleco</text>
+<text x="28" y="73" font-size="14" fill="#546274">2 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-colecy">
+<title>ColecoVision</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">ColecoVision</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">colecy</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e7e8ea" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light ground: #e7e8ea</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light card: #f7f7f8</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#16171a" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light ink: #16171a</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#7d8087" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light detail: #7d8087</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#0d0e11" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light sidebar: #0d0e11</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#101113" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, dark ground: #101113</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#1c1d20" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, dark card: #1c1d20</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#eceef1" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, dark ink: #eceef1</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#7a7d84" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, dark detail: #7a7d84</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#050607" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, dark sidebar: #050607</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Logo red: #e60012</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#e76f00" stroke="#8995a3" stroke-opacity=".35"><title>Logo orange: #e76f00</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Logo green: #009944</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0068b7</title></rect>
+</g>
+<g id="palette-telstar">
+<title>Coleco Telstar</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Coleco Telstar</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">telstar</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#ece8df" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, light ground: #ece8df</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f7f5ef" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, light card: #f7f5ef</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#221c14" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, light ink: #221c14</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#8a6f45" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, light detail: #8a6f45</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#33261a" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, light sidebar: #33261a</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#181410" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, dark ground: #181410</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#241e16" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, dark card: #241e16</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f1ecdf" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, dark ink: #f1ecdf</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a5a3a" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, dark detail: #6a5a3a</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#0e0b07" stroke="#8995a3" stroke-opacity=".35"><title>Coleco Telstar, dark sidebar: #0e0b07</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#f2efe6" stroke="#8995a3" stroke-opacity=".35"><title>Case white: #f2efe6</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#7a5a33" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain vinyl: #7a5a33</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#1c1c1c" stroke="#8995a3" stroke-opacity=".35"><title>Black trim: #1c1c1c</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#d42b1e" stroke="#8995a3" stroke-opacity=".35"><title>Coleco red: #d42b1e</title></rect>
+</g>
+<text x="28" y="275" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

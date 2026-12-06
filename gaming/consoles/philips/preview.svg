@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="252" viewBox="0 0 948 252" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Philips — 1 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="106"/></clipPath></defs>
+<rect width="948" height="252" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Philips</text>
+<text x="28" y="73" font-size="14" fill="#546274">1 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-cdi">
+<title>CD-i</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">CD-i</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">cdi</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e3e4e6" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, light ground: #e3e4e6</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f5f6f7" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, light card: #f5f6f7</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1a1c1e" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, light ink: #1a1c1e</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#7a7f85" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, light detail: #7a7f85</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#22262a" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, light sidebar: #22262a</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#141617" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, dark ground: #141617</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#212426" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, dark card: #212426</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#eef0f1" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, dark ink: #eef0f1</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#666c72" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, dark detail: #666c72</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0a0b0c" stroke="#8995a3" stroke-opacity=".35"><title>CD-i, dark sidebar: #0a0b0c</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#2e9e5b" stroke="#8995a3" stroke-opacity=".35"><title>Display green: #2e9e5b</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#2a5fb8" stroke="#8995a3" stroke-opacity=".35"><title>Boot-screen blue: #2a5fb8</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#3a3d40" stroke="#8995a3" stroke-opacity=".35"><title>Shell dark grey: #3a3d40</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#b9bcbf" stroke="#8995a3" stroke-opacity=".35"><title>Disc silver: #b9bcbf</title></rect>
+</g>
+<text x="28" y="229" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

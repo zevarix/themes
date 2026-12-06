@@ -1,0 +1,292 @@
+/* Zevarix Themes: Gaming / Consoles / Microsoft
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Xbox light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #e9f2e2;
+  --card: #f8fbf4;
+  --panel: #d7e8c9;
+  --ink: #14230f;
+  --ink-2: #4a5f3d;
+  --ink-3: #7d9370;
+  --line: #c9dfb6;
+  --line-2: #a5c48b;
+  --sidebar: #0d1206;
+  --sidebar-2: #1d2a10;
+  --sidebar-text: #bcd3a4;
+  --track: #d8e8c8;
+  --on-ink: #fff;
+  --ink-hover: #2c421c;
+  --switch-off-bg: #bfd8a8;
+  --side-ink: #ecf5e0;
+  --side-strong: #fff;
+  --side-dim: #97b37c;
+  --side-line: #2c421c;
+  --detail: #3f6216;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #52b043;
+  --pop-2: #107c10;
+  --pop-3: #111111;
+  --pop-4: #c0c4c8;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0c1208;
+  --card: #16200f;
+  --panel: #1e2c14;
+  --ink: #ecf5e2;
+  --ink-2: #b3c69e;
+  --ink-3: #82996e;
+  --line: #2c421c;
+  --line-2: #40602a;
+  --sidebar: #040603;
+  --sidebar-2: #0f1708;
+  --sidebar-text: #a5bd8a;
+  --track: #243417;
+  --on-ink: #0c1208;
+  --ink-hover: #d9ecc6;
+  --switch-off-bg: #40602a;
+  --side-ink: #ecf5e0;
+  --side-strong: #fff;
+  --side-dim: #87a06c;
+  --side-line: #243417;
+  --detail: #5c8a24;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Xbox */
+
+:root[data-coloration="boxy"] {
+  --ground: #e9f2e2;
+  --card: #f8fbf4;
+  --panel: #d7e8c9;
+  --ink: #14230f;
+  --ink-2: #4a5f3d;
+  --ink-3: #7d9370;
+  --line: #c9dfb6;
+  --line-2: #a5c48b;
+  --sidebar: #0d1206;
+  --sidebar-2: #1d2a10;
+  --sidebar-text: #bcd3a4;
+  --track: #d8e8c8;
+  --on-ink: #fff;
+  --ink-hover: #2c421c;
+  --switch-off-bg: #bfd8a8;
+  --side-ink: #ecf5e0;
+  --side-strong: #fff;
+  --side-dim: #97b37c;
+  --side-line: #2c421c;
+  --detail: #3f6216;
+  --pop-1: #52b043;
+  --pop-2: #107c10;
+  --pop-3: #111111;
+  --pop-4: #c0c4c8;
+}
+
+:root[data-theme="dark"][data-coloration="boxy"] {
+  --ground: #0c1208;
+  --card: #16200f;
+  --panel: #1e2c14;
+  --ink: #ecf5e2;
+  --ink-2: #b3c69e;
+  --ink-3: #82996e;
+  --line: #2c421c;
+  --line-2: #40602a;
+  --sidebar: #040603;
+  --sidebar-2: #0f1708;
+  --sidebar-text: #a5bd8a;
+  --track: #243417;
+  --on-ink: #0c1208;
+  --ink-hover: #d9ecc6;
+  --switch-off-bg: #40602a;
+  --side-ink: #ecf5e0;
+  --side-strong: #fff;
+  --side-dim: #87a06c;
+  --side-line: #243417;
+  --detail: #5c8a24;
+}
+
+/* Xbox 360 */
+
+:root[data-coloration="threesixty"] {
+  --ground: #edf3e4;
+  --card: #fdfffa;
+  --panel: #dfe9cf;
+  --ink: #1c2614;
+  --ink-2: #55643f;
+  --ink-3: #85936e;
+  --line: #d2dfbc;
+  --line-2: #b3c794;
+  --sidebar: #f4f7ee;
+  --sidebar-2: #e1ebd1;
+  --sidebar-text: #5a6e48;
+  --track: #e0eacc;
+  --on-ink: #fff;
+  --ink-hover: #37451f;
+  --switch-off-bg: #ccd9b4;
+  --side-ink: #22300f;
+  --side-strong: #141f08;
+  --side-dim: #71855c;
+  --side-line: #d3dfc2;
+  --detail: #a4bc7d;
+  --pop-1: #52b043;
+  --pop-2: #9bf00b;
+  --pop-3: #c0c4c8;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="threesixty"] {
+  --ground: #0f120b;
+  --card: #1a2013;
+  --panel: #232b1a;
+  --ink: #eff5e4;
+  --ink-2: #bccba6;
+  --ink-3: #8a9c74;
+  --line: #32401f;
+  --line-2: #485c2c;
+  --sidebar: #060805;
+  --sidebar-2: #131a0c;
+  --sidebar-text: #a9bd90;
+  --track: #28331a;
+  --on-ink: #0f120b;
+  --ink-hover: #ddecc4;
+  --switch-off-bg: #485c2c;
+  --side-ink: #eff5e4;
+  --side-strong: #fff;
+  --side-dim: #8a9c74;
+  --side-line: #28331a;
+  --detail: #6a8c35;
+}
+
+/* Xbox One */
+
+:root[data-coloration="xboxone"] {
+  --ground: #e6e6e6;
+  --card: #f5f5f5;
+  --panel: #dcdcdc;
+  --ink: #101010;
+  --ink-2: #4a4a4a;
+  --ink-3: #7a7a7a;
+  --line: #c9c9c9;
+  --line-2: #aeaeae;
+  --sidebar: #101010;
+  --sidebar-2: #262626;
+  --sidebar-text: #b5b5b5;
+  --track: #d4d4d4;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c6c6c6;
+  --side-ink: #ececec;
+  --side-strong: #fff;
+  --side-dim: #9a9a9a;
+  --side-line: #333333;
+  --detail: #6e6e6e;
+  --pop-1: #107c10;
+  --pop-2: #8dc63f;
+  --pop-3: #ed1c24;
+  --pop-4: #00aeef;
+}
+
+:root[data-theme="dark"][data-coloration="xboxone"] {
+  --ground: #141414;
+  --card: #222222;
+  --panel: #2a2a2a;
+  --ink: #f0f0ee;
+  --ink-2: #ababab;
+  --ink-3: #7d7d7d;
+  --line: #383838;
+  --line-2: #4c4c4c;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a0a0a0;
+  --track: #2e2e2e;
+  --on-ink: #141414;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #444444;
+  --side-ink: #ececec;
+  --side-strong: #fff;
+  --side-dim: #888888;
+  --side-line: #2e2e2e;
+  --detail: #5a5a5a;
+}
+
+/* Xbox Series X|S */
+
+:root[data-coloration="xboxseries"] {
+  --ground: #ececec;
+  --card: #f7f7f7;
+  --panel: #dedede;
+  --ink: #101010;
+  --ink-2: #4b4b4b;
+  --ink-3: #7b7b7b;
+  --line: #cacaca;
+  --line-2: #afafaf;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #252525;
+  --sidebar-text: #b6b6b6;
+  --track: #d5d5d5;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c7c7c7;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #9b9b9b;
+  --side-line: #333333;
+  --detail: #8a8a8a;
+  --pop-1: #107c10;
+  --pop-2: #0f0f0f;
+  --pop-3: #f5f5f5;
+  --pop-4: #9bf00b;
+}
+
+:root[data-theme="dark"][data-coloration="xboxseries"] {
+  --ground: #121212;
+  --card: #202020;
+  --panel: #282828;
+  --ink: #f1f1ef;
+  --ink-2: #acacac;
+  --ink-3: #7e7e7e;
+  --line: #363636;
+  --line-2: #4a4a4a;
+  --sidebar: #050505;
+  --sidebar-2: #1a1a1a;
+  --sidebar-text: #a1a1a1;
+  --track: #2d2d2d;
+  --on-ink: #121212;
+  --ink-hover: #d9d9d3;
+  --switch-off-bg: #434343;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #898989;
+  --side-line: #2d2d2d;
+  --detail: #5c5c5c;
+}

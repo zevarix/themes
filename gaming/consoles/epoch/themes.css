@@ -1,0 +1,240 @@
+/* Zevarix Themes: Gaming / Consoles / Epoch
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* TV Tennis Electrotennis light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e4e4e2;
+  --ink: #1e1e1e;
+  --ink-2: #505050;
+  --ink-3: #7e7e7e;
+  --ink-hover: #343434;
+  --line: #c9c9c5;
+  --line-2: #acacac;
+  --on-ink: #fff;
+  --panel: #d4d4d0;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #1a1a1a;
+  --sidebar-2: #2c2c2c;
+  --sidebar-text: #bababa;
+  --switch-off-bg: #c7c7c3;
+  --track: #d6d6d2;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #b8b8b4;
+  --pop-2: #f2f2f0;
+  --pop-3: #1a1a1a;
+  --pop-4: #d42b1e;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #232323;
+  --detail: #6a6a6a;
+  --ground: #161616;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #161616;
+  --panel: #2b2b2b;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --switch-off-bg: #454545;
+  --track: #303030;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* TV Tennis Electrotennis */
+
+:root[data-coloration="tvtennis"] {
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e4e4e2;
+  --ink: #1e1e1e;
+  --ink-2: #505050;
+  --ink-3: #7e7e7e;
+  --ink-hover: #343434;
+  --line: #c9c9c5;
+  --line-2: #acacac;
+  --on-ink: #fff;
+  --panel: #d4d4d0;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #1a1a1a;
+  --sidebar-2: #2c2c2c;
+  --sidebar-text: #bababa;
+  --switch-off-bg: #c7c7c3;
+  --track: #d6d6d2;
+  --pop-1: #b8b8b4;
+  --pop-2: #f2f2f0;
+  --pop-3: #1a1a1a;
+  --pop-4: #d42b1e;
+}
+
+:root[data-theme="dark"][data-coloration="tvtennis"] {
+  --card: #232323;
+  --detail: #6a6a6a;
+  --ground: #161616;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #161616;
+  --panel: #2b2b2b;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --switch-off-bg: #454545;
+  --track: #303030;
+}
+
+/* Epoch Cassette Vision */
+
+:root[data-coloration="cassettevision"] {
+  --card: #f4f4f2;
+  --detail: #8a8a84;
+  --ground: #e2e2e0;
+  --ink: #1c1c1c;
+  --ink-2: #4e4e4e;
+  --ink-3: #7d7d7d;
+  --ink-hover: #333333;
+  --line: #c8c8c4;
+  --line-2: #ababab;
+  --on-ink: #fff;
+  --panel: #d2d2ce;
+  --side-dim: #9a9a9a;
+  --side-ink: #ececea;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #141414;
+  --sidebar-2: #282828;
+  --sidebar-text: #b8b8b8;
+  --switch-off-bg: #c6c6c2;
+  --track: #d4d4d0;
+  --pop-1: #b8b8b4;
+  --pop-2: #141414;
+  --pop-3: #e8641e;
+  --pop-4: #2ab8c8;
+}
+
+:root[data-theme="dark"][data-coloration="cassettevision"] {
+  --card: #222222;
+  --detail: #6a6a6a;
+  --ground: #151515;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #151515;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ececea;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+}
+
+/* Epoch Super Cassette Vision */
+
+:root[data-coloration="supercassettevision"] {
+  --card: #f5f5f3;
+  --detail: #8a8a86;
+  --ground: #e3e3e1;
+  --ink: #1d1d1d;
+  --ink-2: #4f4f4f;
+  --ink-3: #7e7e7e;
+  --ink-hover: #343434;
+  --line: #c9c9c5;
+  --line-2: #ababab;
+  --on-ink: #fff;
+  --panel: #d3d3cf;
+  --side-dim: #9b9b9b;
+  --side-ink: #ededeb;
+  --side-line: #333333;
+  --side-strong: #fff;
+  --sidebar: #171717;
+  --sidebar-2: #2b2b2b;
+  --sidebar-text: #bcbcbc;
+  --switch-off-bg: #c7c7c3;
+  --track: #d5d5d1;
+  --pop-1: #b8b8b4;
+  --pop-2: #171717;
+  --pop-3: #d42a1e;
+  --pop-4: #2a5ad4;
+}
+
+:root[data-theme="dark"][data-coloration="supercassettevision"] {
+  --card: #222222;
+  --detail: #6a6a6a;
+  --ground: #151515;
+  --ink: #f0f0ec;
+  --ink-2: #acacac;
+  --ink-3: #7d7d7d;
+  --ink-hover: #d8d8d2;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --on-ink: #151515;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededeb;
+  --side-line: #2e2e2e;
+  --side-strong: #fff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+}

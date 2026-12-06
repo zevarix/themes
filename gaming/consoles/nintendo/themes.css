@@ -1,0 +1,864 @@
+/* Zevarix Themes: Gaming / Consoles / Nintendo
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* NES light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #e8e8e6;
+  --card: #f7f7f4;
+  --panel: #dededb;
+  --ink: #191919;
+  --ink-2: #4c4c4c;
+  --ink-3: #7d7d7d;
+  --line: #cfcfcb;
+  --line-2: #b3b3ae;
+  --sidebar: #101010;
+  --sidebar-2: #262626;
+  --sidebar-text: #bcbcbc;
+  --track: #d8d8d3;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c9c9c4;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #9c9c9c;
+  --side-line: #333333;
+  --detail: #8a8a84;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #767676;
+  --pop-4: #c8c8c2;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #161616;
+  --card: #232323;
+  --panel: #2b2b2b;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --track: #303030;
+  --on-ink: #161616;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #454545;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #6a6a6a;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* NES */
+
+:root[data-coloration="nessy"] {
+  --ground: #e8e8e6;
+  --card: #f7f7f4;
+  --panel: #dededb;
+  --ink: #191919;
+  --ink-2: #4c4c4c;
+  --ink-3: #7d7d7d;
+  --line: #cfcfcb;
+  --line-2: #b3b3ae;
+  --sidebar: #101010;
+  --sidebar-2: #262626;
+  --sidebar-text: #bcbcbc;
+  --track: #d8d8d3;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c9c9c4;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #9c9c9c;
+  --side-line: #333333;
+  --detail: #8a8a84;
+  --pop-1: #e60012;
+  --pop-2: #111111;
+  --pop-3: #767676;
+  --pop-4: #c8c8c2;
+}
+
+:root[data-theme="dark"][data-coloration="nessy"] {
+  --ground: #161616;
+  --card: #232323;
+  --panel: #2b2b2b;
+  --ink: #f0f0ec;
+  --ink-2: #adadad;
+  --ink-3: #7d7d7d;
+  --line: #3a3a3a;
+  --line-2: #4d4d4d;
+  --sidebar: #080808;
+  --sidebar-2: #1d1d1d;
+  --sidebar-text: #a3a3a3;
+  --track: #303030;
+  --on-ink: #161616;
+  --ink-hover: #d8d8d2;
+  --switch-off-bg: #454545;
+  --side-ink: #edede9;
+  --side-strong: #fff;
+  --side-dim: #8a8a8a;
+  --side-line: #2e2e2e;
+  --detail: #6a6a6a;
+}
+
+/* SNES */
+
+:root[data-coloration="snessy"] {
+  --ground: #e7e3f1;
+  --card: #faf9fc;
+  --panel: #dcd5ee;
+  --ink: #2b2442;
+  --ink-2: #5a517c;
+  --ink-3: #8b82a8;
+  --line: #cec7e4;
+  --line-2: #b2a8d2;
+  --sidebar: #382c63;
+  --sidebar-2: #4a3a80;
+  --sidebar-text: #c6bce6;
+  --track: #d5cfe8;
+  --on-ink: #fff;
+  --ink-hover: #453a6e;
+  --switch-off-bg: #c2badd;
+  --side-ink: #ece7fa;
+  --side-strong: #fff;
+  --side-dim: #9d92c4;
+  --side-line: #554a80;
+  --detail: #8b82a8;
+  --pop-1: #e60012;
+  --pop-2: #f7c500;
+  --pop-3: #009944;
+  --pop-4: #0068b7;
+}
+
+:root[data-theme="dark"][data-coloration="snessy"] {
+  --ground: #1d1831;
+  --card: #282240;
+  --panel: #312a4d;
+  --ink: #ece8f8;
+  --ink-2: #b4abd3;
+  --ink-3: #877fa8;
+  --line: #413a66;
+  --line-2: #574e85;
+  --sidebar: #130e24;
+  --sidebar-2: #231b3e;
+  --sidebar-text: #aca2cc;
+  --track: #332c52;
+  --on-ink: #1d1831;
+  --ink-hover: #d9d2f2;
+  --switch-off-bg: #4a4272;
+  --side-ink: #ece7fa;
+  --side-strong: #fff;
+  --side-dim: #8f85b5;
+  --side-line: #372e59;
+  --detail: #877fa8;
+}
+
+/* Nintendo 64 */
+
+:root[data-coloration="sixyfour"] {
+  --ground: #e4e4e7;
+  --card: #f6f6f7;
+  --panel: #d9d9dd;
+  --ink: #1d1d20;
+  --ink-2: #4e4e54;
+  --ink-3: #7f7f86;
+  --line: #cfcfd4;
+  --line-2: #b4b4bb;
+  --sidebar: #28282c;
+  --sidebar-2: #3a3a40;
+  --sidebar-text: #bcbcc2;
+  --track: #d7d7db;
+  --on-ink: #fff;
+  --ink-hover: #34343a;
+  --switch-off-bg: #c6c6cb;
+  --side-ink: #ededf0;
+  --side-strong: #fff;
+  --side-dim: #9a9aa2;
+  --side-line: #43434a;
+  --detail: #2456c8;
+  --pop-1: #e60012;
+  --pop-2: #009944;
+  --pop-3: #0068b7;
+  --pop-4: #f7c500;
+}
+
+:root[data-theme="dark"][data-coloration="sixyfour"] {
+  --ground: #141416;
+  --card: #212124;
+  --panel: #29292d;
+  --ink: #eeeef0;
+  --ink-2: #ababaf;
+  --ink-3: #7c7c82;
+  --line: #37373b;
+  --line-2: #4c4c53;
+  --sidebar: #0b0b0c;
+  --sidebar-2: #1b1b1e;
+  --sidebar-text: #a2a2a8;
+  --track: #2e2e33;
+  --on-ink: #141416;
+  --ink-hover: #d9d9de;
+  --switch-off-bg: #45454b;
+  --side-ink: #ededf0;
+  --side-strong: #fff;
+  --side-dim: #88888f;
+  --side-line: #2c2c31;
+  --detail: #4a74e0;
+}
+
+/* GameCube */
+
+:root[data-coloration="cubed"] {
+  --ground: #e5e2f6;
+  --card: #faf9ff;
+  --panel: #d7d1f3;
+  --ink: #251d4e;
+  --ink-2: #554a8c;
+  --ink-3: #8a7fb8;
+  --line: #c7bff1;
+  --line-2: #aa9de7;
+  --sidebar: #2d2370;
+  --sidebar-2: #3f3196;
+  --sidebar-text: #c2baf0;
+  --track: #d3cdf0;
+  --on-ink: #fff;
+  --ink-hover: #3a2c78;
+  --switch-off-bg: #bcb2e6;
+  --side-ink: #eae6ff;
+  --side-strong: #fff;
+  --side-dim: #9a8fd0;
+  --side-line: #4c3fa0;
+  --detail: #2b2b30;
+  --pop-1: #009944;
+  --pop-2: #e60012;
+  --pop-3: #f7c500;
+  --pop-4: #5f4bb6;
+}
+
+:root[data-theme="dark"][data-coloration="cubed"] {
+  --ground: #161130;
+  --card: #221a47;
+  --panel: #2a2157;
+  --ink: #eae6ff;
+  --ink-2: #b3a9dd;
+  --ink-3: #857bb5;
+  --line: #3d3273;
+  --line-2: #52449c;
+  --sidebar: #0e0926;
+  --sidebar-2: #1d1542;
+  --sidebar-text: #a99dde;
+  --track: #2e2560;
+  --on-ink: #161130;
+  --ink-hover: #dcd4ff;
+  --switch-off-bg: #4a3d8a;
+  --side-ink: #eae6ff;
+  --side-strong: #fff;
+  --side-dim: #8a7fc0;
+  --side-line: #352a6e;
+  --detail: #8a8a92;
+}
+
+/* Wii / Wii U */
+
+:root[data-coloration="wiid"] {
+  --ground: #edf7fa;
+  --card: #ffffff;
+  --panel: #e1f2f8;
+  --ink: #22313a;
+  --ink-2: #56707e;
+  --ink-3: #87a3b0;
+  --line: #cfe6ee;
+  --line-2: #aed4e2;
+  --sidebar: #e9f5fa;
+  --sidebar-2: #d2e9f3;
+  --sidebar-text: #4a6a78;
+  --track: #d9edf4;
+  --on-ink: #fff;
+  --ink-hover: #37474f;
+  --switch-off-bg: #c3dde8;
+  --side-ink: #1d2f38;
+  --side-strong: #0d1d24;
+  --side-dim: #6d8b99;
+  --side-line: #c3dde8;
+  --detail: #7fcbe8;
+  --pop-1: #009ac7;
+  --pop-2: #5ac8fa;
+  --pop-3: #a8d8ea;
+  --pop-4: #3a444c;
+}
+
+:root[data-theme="dark"][data-coloration="wiid"] {
+  --ground: #0f151b;
+  --card: #1a212a;
+  --panel: #212b36;
+  --ink: #eaf4f9;
+  --ink-2: #a9c3d1;
+  --ink-3: #718b99;
+  --line: #2c3944;
+  --line-2: #3f5261;
+  --sidebar: #04070a;
+  --sidebar-2: #131b23;
+  --sidebar-text: #9db8c6;
+  --track: #26313c;
+  --on-ink: #0f151b;
+  --ink-hover: #d6ebf5;
+  --switch-off-bg: #3d4f5e;
+  --side-ink: #eaf4f9;
+  --side-strong: #fff;
+  --side-dim: #7e99a8;
+  --side-line: #26333f;
+  --detail: #1d7fa8;
+}
+
+/* Nintendo Switch */
+
+:root[data-coloration="switchy"] {
+  --ground: #eceff1;
+  --card: #fbfcfc;
+  --panel: #dde3e6;
+  --ink: #14181a;
+  --ink-2: #4c565c;
+  --ink-3: #7e8a90;
+  --line: #ccd4d8;
+  --line-2: #aeb9be;
+  --sidebar: #101214;
+  --sidebar-2: #1f2326;
+  --sidebar-text: #b9c2c7;
+  --track: #d7dde0;
+  --on-ink: #fff;
+  --ink-hover: #2e3438;
+  --switch-off-bg: #c2ccd0;
+  --side-ink: #eef2f4;
+  --side-strong: #fff;
+  --side-dim: #969fa5;
+  --side-line: #33383c;
+  --detail: #00a8cc;
+  --pop-1: #ff3c28;
+  --pop-2: #0ab9e6;
+  --pop-3: #e6ff00;
+  --pop-4: #2ee66b;
+}
+
+:root[data-theme="dark"][data-coloration="switchy"] {
+  --ground: #0b0d0f;
+  --card: #17191c;
+  --panel: #1f2226;
+  --ink: #f2f5f6;
+  --ink-2: #abb4b9;
+  --ink-3: #79838a;
+  --line: #2c3034;
+  --line-2: #41474d;
+  --sidebar: #040506;
+  --sidebar-2: #121518;
+  --sidebar-text: #a3adb3;
+  --track: #26292d;
+  --on-ink: #0b0d0f;
+  --ink-hover: #d9dfe2;
+  --switch-off-bg: #43484e;
+  --side-ink: #eef2f4;
+  --side-strong: #fff;
+  --side-dim: #868f96;
+  --side-line: #26292d;
+  --detail: #19c8ec;
+}
+
+/* Game Boy */
+
+:root[data-coloration="dotty"] {
+  --ground: #e6e6df;
+  --card: #f4f4ed;
+  --panel: #dbdbcf;
+  --ink: #1e1e22;
+  --ink-2: #4f4f4a;
+  --ink-3: #80807a;
+  --line: #cdcdc2;
+  --line-2: #b2b2a6;
+  --sidebar: #2b2b30;
+  --sidebar-2: #3d3d44;
+  --sidebar-text: #c2c2ba;
+  --track: #d6d6cc;
+  --on-ink: #fff;
+  --ink-hover: #34343a;
+  --switch-off-bg: #c6c6ba;
+  --side-ink: #eeeee7;
+  --side-strong: #fff;
+  --side-dim: #9e9e96;
+  --side-line: #45454c;
+  --detail: #8a8a80;
+  --pop-1: #0f380f;
+  --pop-2: #306230;
+  --pop-3: #8bac0f;
+  --pop-4: #9bbc0f;
+}
+
+:root[data-theme="dark"][data-coloration="dotty"] {
+  --ground: #18181d;
+  --card: #232329;
+  --panel: #2b2b33;
+  --ink: #eeeee7;
+  --ink-2: #adada6;
+  --ink-3: #7e7e78;
+  --line: #38383f;
+  --line-2: #4e4e56;
+  --sidebar: #0f0f12;
+  --sidebar-2: #1e1e23;
+  --sidebar-text: #a4a49c;
+  --track: #2e2e34;
+  --on-ink: #18181d;
+  --ink-hover: #d9d9d2;
+  --switch-off-bg: #46464e;
+  --side-ink: #eeeee7;
+  --side-strong: #fff;
+  --side-dim: #8a8a84;
+  --side-line: #2e2e35;
+  --detail: #6a6a64;
+}
+
+/* Game Boy Color */
+
+:root[data-coloration="colory"] {
+  --ground: #ece5f8;
+  --card: #faf7ff;
+  --panel: #ddcff3;
+  --ink: #2a1b47;
+  --ink-2: #5d4a85;
+  --ink-3: #8f7fb5;
+  --line: #d0c2ee;
+  --line-2: #b39fe0;
+  --sidebar: #472a85;
+  --sidebar-2: #5a37a1;
+  --sidebar-text: #d3c4f2;
+  --track: #ddd0f2;
+  --on-ink: #fff;
+  --ink-hover: #3c2566;
+  --switch-off-bg: #c4b0e8;
+  --side-ink: #f1eafa;
+  --side-strong: #fff;
+  --side-dim: #ab97d6;
+  --side-line: #62499f;
+  --detail: #6a3ec9;
+  --pop-1: #7e57c2;
+  --pop-2: #8bc34a;
+  --pop-3: #e91e63;
+  --pop-4: #ffca28;
+}
+
+:root[data-theme="dark"][data-coloration="colory"] {
+  --ground: #1b1132;
+  --card: #291b47;
+  --panel: #332357;
+  --ink: #f0e9fb;
+  --ink-2: #bdaee0;
+  --ink-3: #8f7fb5;
+  --line: #423073;
+  --line-2: #584494;
+  --sidebar: #110a24;
+  --sidebar-2: #20123c;
+  --sidebar-text: #b3a4d9;
+  --track: #32245a;
+  --on-ink: #1b1132;
+  --ink-hover: #e0d4f8;
+  --switch-off-bg: #4f3d85;
+  --side-ink: #f1eafa;
+  --side-strong: #fff;
+  --side-dim: #9484bd;
+  --side-line: #372a5e;
+  --detail: #8f6ae0;
+}
+
+/* Game Boy Advance */
+
+:root[data-coloration="advancey"] {
+  --ground: #e3e4f2;
+  --card: #f9f9fc;
+  --panel: #d1d2ea;
+  --ink: #20223e;
+  --ink-2: #51557c;
+  --ink-3: #8387a8;
+  --line: #c4c6e2;
+  --line-2: #a6a9cf;
+  --sidebar: #33386e;
+  --sidebar-2: #454a8c;
+  --sidebar-text: #c0c3e6;
+  --track: #d2d3ea;
+  --on-ink: #fff;
+  --ink-hover: #32355c;
+  --switch-off-bg: #b8bbdb;
+  --side-ink: #e9eaf6;
+  --side-strong: #fff;
+  --side-dim: #979bc4;
+  --side-line: #4d5290;
+  --detail: #3f4a9e;
+  --pop-1: #4b4e9e;
+  --pop-2: #e75480;
+  --pop-3: #a8d8ea;
+  --pop-4: #232323;
+}
+
+:root[data-theme="dark"][data-coloration="advancey"] {
+  --ground: #141630;
+  --card: #20233f;
+  --panel: #282c4d;
+  --ink: #e9eaf6;
+  --ink-2: #b0b3d4;
+  --ink-3: #8286ab;
+  --line: #363a5e;
+  --line-2: #4c5178;
+  --sidebar: #0c0e22;
+  --sidebar-2: #1a1d38;
+  --sidebar-text: #a6a9cc;
+  --track: #2c2f52;
+  --on-ink: #141630;
+  --ink-hover: #d7d9f0;
+  --switch-off-bg: #484c74;
+  --side-ink: #e9eaf6;
+  --side-strong: #fff;
+  --side-dim: #8a8eb2;
+  --side-line: #333761;
+  --detail: #5a68c9;
+}
+
+/* Nintendo DS */
+
+:root[data-coloration="dissy"] {
+  --ground: #eceff1;
+  --card: #fdfdfd;
+  --panel: #dde2e6;
+  --ink: #191d20;
+  --ink-2: #4d545a;
+  --ink-3: #7f878d;
+  --line: #ccd1d5;
+  --line-2: #b0b7bc;
+  --sidebar: #101214;
+  --sidebar-2: #222528;
+  --sidebar-text: #bcc1c6;
+  --track: #d8dde0;
+  --on-ink: #fff;
+  --ink-hover: #33373b;
+  --switch-off-bg: #c4c9cd;
+  --side-ink: #eef0f2;
+  --side-strong: #fff;
+  --side-dim: #9aa0a5;
+  --side-line: #33373b;
+  --detail: #8b939a;
+  --pop-1: #c1272d;
+  --pop-2: #0057a8;
+  --pop-3: #111111;
+  --pop-4: #c0c4c8;
+}
+
+:root[data-theme="dark"][data-coloration="dissy"] {
+  --ground: #121416;
+  --card: #1e2124;
+  --panel: #26292d;
+  --ink: #eef0f2;
+  --ink-2: #aab0b5;
+  --ink-3: #7a8086;
+  --line: #33373c;
+  --line-2: #484d53;
+  --sidebar: #070809;
+  --sidebar-2: #16181b;
+  --sidebar-text: #a2a8ad;
+  --track: #2b2e33;
+  --on-ink: #121416;
+  --ink-hover: #d8dce0;
+  --switch-off-bg: #454a50;
+  --side-ink: #eef0f2;
+  --side-strong: #fff;
+  --side-dim: #868c92;
+  --side-line: #26292d;
+  --detail: #5f666e;
+}
+
+/* Virtual Boy */
+
+:root[data-coloration="virby"] {
+  --ground: #efe8e8;
+  --card: #faf5f5;
+  --panel: #e2d3d3;
+  --ink: #2a0505;
+  --ink-2: #6e3a3a;
+  --ink-3: #9c7070;
+  --line: #dcc6c6;
+  --line-2: #c4a3a3;
+  --sidebar: #0d0000;
+  --sidebar-2: #200505;
+  --sidebar-text: #d8a7a7;
+  --track: #e2d2d2;
+  --on-ink: #fff;
+  --ink-hover: #450a0a;
+  --switch-off-bg: #cdb2b2;
+  --side-ink: #ffd9d9;
+  --side-strong: #fff;
+  --side-dim: #b57f7f;
+  --side-line: #330d0d;
+  --detail: #8f7268;
+  --pop-1: #ff0000;
+  --pop-2: #b30000;
+  --pop-3: #660000;
+  --pop-4: #111111;
+}
+
+:root[data-theme="dark"][data-coloration="virby"] {
+  --ground: #0a0000;
+  --card: #160404;
+  --panel: #200606;
+  --ink: #ffd7d7;
+  --ink-2: #d89a9a;
+  --ink-3: #a86a6a;
+  --line: #330d0d;
+  --line-2: #4d1414;
+  --sidebar: #000000;
+  --sidebar-2: #120202;
+  --sidebar-text: #c98a8a;
+  --track: #260808;
+  --on-ink: #0a0000;
+  --ink-hover: #ffb3b3;
+  --switch-off-bg: #4d1414;
+  --side-ink: #ffd9d9;
+  --side-strong: #fff;
+  --side-dim: #a86a6a;
+  --side-line: #260808;
+  --detail: #6e4a3f;
+}
+
+/* Nintendo Color TV-Game */
+
+:root[data-coloration="colortvgame"] {
+  --ground: #f0e6d8;
+  --card: #faf6ee;
+  --panel: #e3d3b8;
+  --ink: #2a1a10;
+  --ink-2: #5d4630;
+  --ink-3: #8a6f52;
+  --line: #d3c0a0;
+  --line-2: #b89e74;
+  --sidebar: #6e2c0a;
+  --sidebar-2: #8a3a10;
+  --sidebar-text: #f2c9a8;
+  --track: #dccbb2;
+  --on-ink: #fff;
+  --ink-hover: #3d2412;
+  --switch-off-bg: #cbb694;
+  --side-ink: #f6e3cd;
+  --side-strong: #fff;
+  --side-dim: #d8a87e;
+  --side-line: #7a3a12;
+  --detail: #c86a2a;
+  --pop-1: #e8641e;
+  --pop-2: #f2e8d8;
+  --pop-3: #1a1a1a;
+  --pop-4: #c8500f;
+}
+
+:root[data-theme="dark"][data-coloration="colortvgame"] {
+  --ground: #1c120a;
+  --card: #291b0f;
+  --panel: #332416;
+  --ink: #f5ead8;
+  --ink-2: #c2a888;
+  --ink-3: #8f7a5c;
+  --line: #45301c;
+  --line-2: #5a4026;
+  --sidebar: #120a05;
+  --sidebar-2: #241710;
+  --sidebar-text: #b89a74;
+  --track: #37291a;
+  --on-ink: #1c120a;
+  --ink-hover: #e0cbae;
+  --switch-off-bg: #4d3a24;
+  --side-ink: #f6e3cd;
+  --side-strong: #fff;
+  --side-dim: #a8855c;
+  --side-line: #332416;
+  --detail: #a85a20;
+}
+
+/* Famicom */
+
+:root[data-coloration="famicom"] {
+  --ground: #f2efe6;
+  --card: #fbfaf5;
+  --panel: #e3ddcc;
+  --ink: #1a1a1a;
+  --ink-2: #4d4d4d;
+  --ink-3: #8a8378;
+  --line: #d5cfbe;
+  --line-2: #b8b09a;
+  --sidebar: #7a0d18;
+  --sidebar-2: #9c1220;
+  --sidebar-text: #e8c9c9;
+  --track: #ddd6c2;
+  --on-ink: #fff;
+  --ink-hover: #333333;
+  --switch-off-bg: #c9c2ae;
+  --side-ink: #f6e8e8;
+  --side-strong: #fff;
+  --side-dim: #d89a9a;
+  --side-line: #b31220;
+  --detail: #b89b3c;
+  --pop-1: #b3121f;
+  --pop-2: #c9a227;
+  --pop-3: #1a1a1a;
+  --pop-4: #f5f0e1;
+}
+
+:root[data-theme="dark"][data-coloration="famicom"] {
+  --ground: #1c1214;
+  --card: #2a181b;
+  --panel: #332023;
+  --ink: #f5ecec;
+  --ink-2: #c9b3b3;
+  --ink-3: #8a7a7a;
+  --line: #453236;
+  --line-2: #5a454a;
+  --sidebar: #4d0810;
+  --sidebar-2: #6b0e18;
+  --sidebar-text: #d9a8a8;
+  --track: #3a2a2d;
+  --on-ink: #1c1214;
+  --ink-hover: #e8d8d8;
+  --switch-off-bg: #4a3a3d;
+  --side-ink: #f6e8e8;
+  --side-strong: #fff;
+  --side-dim: #c99a9a;
+  --side-line: #6b1a22;
+  --detail: #a8892e;
+}
+
+/* Nintendo Switch 2 */
+
+:root[data-coloration="switch2"] {
+  --ground: #e9e9e9;
+  --card: #f6f6f6;
+  --panel: #dddddd;
+  --ink: #161616;
+  --ink-2: #4c4c4c;
+  --ink-3: #7c7c7c;
+  --line: #cbcbcb;
+  --line-2: #b0b0b0;
+  --sidebar: #161616;
+  --sidebar-2: #2a2a2a;
+  --sidebar-text: #b8b8b8;
+  --track: #d6d6d6;
+  --on-ink: #fff;
+  --ink-hover: #343434;
+  --switch-off-bg: #c8c8c8;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #9c9c9c;
+  --side-line: #343434;
+  --detail: #8d8d8d;
+  --pop-1: #1a1a1a;
+  --pop-2: #7fc9e8;
+  --pop-3: #f08080;
+  --pop-4: #e60012;
+}
+
+:root[data-theme="dark"][data-coloration="switch2"] {
+  --ground: #151515;
+  --card: #232323;
+  --panel: #2b2b2b;
+  --ink: #f1f1ef;
+  --ink-2: #adadad;
+  --ink-3: #7e7e7e;
+  --line: #393939;
+  --line-2: #4d4d4d;
+  --sidebar: #070707;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a2a2a2;
+  --track: #2f2f2f;
+  --on-ink: #151515;
+  --ink-hover: #d9d9d3;
+  --switch-off-bg: #454545;
+  --side-ink: #ededed;
+  --side-strong: #fff;
+  --side-dim: #898989;
+  --side-line: #2e2e2e;
+  --detail: #5e5e5e;
+}
+
+/* Nintendo 3DS */
+
+:root[data-coloration="threeds"] {
+  --ground: #e6f2f7;
+  --card: #f8fbfc;
+  --panel: #d4e6ec;
+  --ink: #14181a;
+  --ink-2: #47545a;
+  --ink-3: #7a878d;
+  --line: #c2d3d9;
+  --line-2: #a3b8bf;
+  --sidebar: #101418;
+  --sidebar-2: #232a2e;
+  --sidebar-text: #a9b6bb;
+  --track: #cdd9dd;
+  --on-ink: #ffffff;
+  --ink-hover: #2c3438;
+  --switch-off-bg: #c3ced2;
+  --side-ink: #e8eef0;
+  --side-strong: #ffffff;
+  --side-dim: #8f9da3;
+  --side-line: #333b3f;
+  --detail: #6e8a94;
+  --pop-1: #0098d8;
+  --pop-2: #101418;
+  --pop-3: #c0c8cc;
+  --pop-4: #8a9499;
+}
+
+:root[data-theme="dark"][data-coloration="threeds"] {
+  --ground: #12181b;
+  --card: #1e262a;
+  --panel: #273136;
+  --ink: #eef4f6;
+  --ink-2: #a9b8bd;
+  --ink-3: #7a878d;
+  --line: #333f44;
+  --line-2: #47545a;
+  --sidebar: #080b0d;
+  --sidebar-2: #1a2124;
+  --sidebar-text: #9fb0b6;
+  --track: #2b3539;
+  --on-ink: #12181b;
+  --ink-hover: #d5e2e6;
+  --switch-off-bg: #414c51;
+  --side-ink: #e8eef0;
+  --side-strong: #ffffff;
+  --side-dim: #7f8f95;
+  --side-line: #2a3337;
+  --detail: #55707a;
+}

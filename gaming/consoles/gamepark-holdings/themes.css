@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / GamePark Holdings
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* GamePark Holdings GP2X light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f7f8f8;
+  --detail: #5a6e7a;
+  --ground: #e8e9ea;
+  --ink: #191c1e;
+  --ink-2: #4c5256;
+  --ink-3: #7e858a;
+  --ink-hover: #32373a;
+  --line: #c8cdd0;
+  --line-2: #a9b0b4;
+  --on-ink: #ffffff;
+  --panel: #d6d8da;
+  --side-dim: #959da2;
+  --side-ink: #ebedee;
+  --side-line: #32383c;
+  --side-strong: #ffffff;
+  --sidebar: #131619;
+  --sidebar-2: #262b2f;
+  --sidebar-text: #a6afb4;
+  --switch-off-bg: #c3c8cb;
+  --track: #d1d5d7;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #111417;
+  --pop-2: #1f6fb8;
+  --pop-3: #f2f2f0;
+  --pop-4: #8a9094;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #202529;
+  --detail: #4a606c;
+  --ground: #131619;
+  --ink: #eef1f2;
+  --ink-2: #a9b1b6;
+  --ink-3: #7e858a;
+  --ink-hover: #d5dbde;
+  --line: #373e42;
+  --line-2: #4a5156;
+  --on-ink: #131619;
+  --panel: #292f33;
+  --side-dim: #869096;
+  --side-ink: #ebedee;
+  --side-line: #2c3236;
+  --side-strong: #ffffff;
+  --sidebar: #080a0c;
+  --sidebar-2: #1b2023;
+  --sidebar-text: #9ea8ad;
+  --switch-off-bg: #42494d;
+  --track: #2d3336;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* GamePark Holdings GP2X */
+
+:root[data-coloration="gp2x"] {
+  --card: #f7f8f8;
+  --detail: #5a6e7a;
+  --ground: #e8e9ea;
+  --ink: #191c1e;
+  --ink-2: #4c5256;
+  --ink-3: #7e858a;
+  --ink-hover: #32373a;
+  --line: #c8cdd0;
+  --line-2: #a9b0b4;
+  --on-ink: #ffffff;
+  --panel: #d6d8da;
+  --side-dim: #959da2;
+  --side-ink: #ebedee;
+  --side-line: #32383c;
+  --side-strong: #ffffff;
+  --sidebar: #131619;
+  --sidebar-2: #262b2f;
+  --sidebar-text: #a6afb4;
+  --switch-off-bg: #c3c8cb;
+  --track: #d1d5d7;
+  --pop-1: #111417;
+  --pop-2: #1f6fb8;
+  --pop-3: #f2f2f0;
+  --pop-4: #8a9094;
+}
+
+:root[data-theme="dark"][data-coloration="gp2x"] {
+  --card: #202529;
+  --detail: #4a606c;
+  --ground: #131619;
+  --ink: #eef1f2;
+  --ink-2: #a9b1b6;
+  --ink-3: #7e858a;
+  --ink-hover: #d5dbde;
+  --line: #373e42;
+  --line-2: #4a5156;
+  --on-ink: #131619;
+  --panel: #292f33;
+  --side-dim: #869096;
+  --side-ink: #ebedee;
+  --side-line: #2c3236;
+  --side-strong: #ffffff;
+  --sidebar: #080a0c;
+  --sidebar-2: #1b2023;
+  --sidebar-text: #9ea8ad;
+  --switch-off-bg: #42494d;
+  --track: #2d3336;
+}

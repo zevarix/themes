@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Lenovo
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Lenovo Legion Go light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f7f7f7;
+  --detail: #6e6e6e;
+  --ground: #e8e8e8;
+  --ink: #161616;
+  --ink-2: #4d4d4d;
+  --ink-3: #7e7e7e;
+  --ink-hover: #333333;
+  --line: #cbcbcb;
+  --line-2: #afafaf;
+  --on-ink: #ffffff;
+  --panel: #d8d8d8;
+  --side-dim: #9a9a9a;
+  --side-ink: #ededed;
+  --side-line: #333333;
+  --side-strong: #ffffff;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #262626;
+  --sidebar-text: #a8a8a8;
+  --switch-off-bg: #c6c6c6;
+  --track: #d4d4d4;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #111111;
+  --pop-2: #e2231a;
+  --pop-3: #767676;
+  --pop-4: #00d5e9;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #222222;
+  --detail: #666666;
+  --ground: #141414;
+  --ink: #f0f0f0;
+  --ink-2: #adadad;
+  --ink-3: #7e7e7e;
+  --ink-hover: #d8d8d8;
+  --line: #383838;
+  --line-2: #4c4c4c;
+  --on-ink: #141414;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededed;
+  --side-line: #2e2e2e;
+  --side-strong: #ffffff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a3a3a3;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Lenovo Legion Go */
+
+:root[data-coloration="legiongo"] {
+  --card: #f7f7f7;
+  --detail: #6e6e6e;
+  --ground: #e8e8e8;
+  --ink: #161616;
+  --ink-2: #4d4d4d;
+  --ink-3: #7e7e7e;
+  --ink-hover: #333333;
+  --line: #cbcbcb;
+  --line-2: #afafaf;
+  --on-ink: #ffffff;
+  --panel: #d8d8d8;
+  --side-dim: #9a9a9a;
+  --side-ink: #ededed;
+  --side-line: #333333;
+  --side-strong: #ffffff;
+  --sidebar: #0f0f0f;
+  --sidebar-2: #262626;
+  --sidebar-text: #a8a8a8;
+  --switch-off-bg: #c6c6c6;
+  --track: #d4d4d4;
+  --pop-1: #111111;
+  --pop-2: #e2231a;
+  --pop-3: #767676;
+  --pop-4: #00d5e9;
+}
+
+:root[data-theme="dark"][data-coloration="legiongo"] {
+  --card: #222222;
+  --detail: #666666;
+  --ground: #141414;
+  --ink: #f0f0f0;
+  --ink-2: #adadad;
+  --ink-3: #7e7e7e;
+  --ink-hover: #d8d8d8;
+  --line: #383838;
+  --line-2: #4c4c4c;
+  --on-ink: #141414;
+  --panel: #2a2a2a;
+  --side-dim: #8a8a8a;
+  --side-ink: #ededed;
+  --side-line: #2e2e2e;
+  --side-strong: #ffffff;
+  --sidebar: #080808;
+  --sidebar-2: #1c1c1c;
+  --sidebar-text: #a3a3a3;
+  --switch-off-bg: #444444;
+  --track: #2f2f2f;
+}

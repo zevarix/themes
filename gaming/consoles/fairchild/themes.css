@@ -1,0 +1,136 @@
+/* Zevarix Themes: Gaming / Consoles / Fairchild
+   Palette values mirror themes.json. MIT licensed; see ../../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Fairchild Channel F light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --card: #f3efe4;
+  --detail: #7a5c2e;
+  --ground: #e3d9c4;
+  --ink: #241c12;
+  --ink-2: #5c513e;
+  --ink-3: #877a60;
+  --ink-hover: #3d2f1c;
+  --line: #c6b894;
+  --line-2: #a89a74;
+  --on-ink: #fff;
+  --panel: #d3c7ab;
+  --side-dim: #a08c66;
+  --side-ink: #eee7d2;
+  --side-line: #4a3a24;
+  --side-strong: #fff;
+  --sidebar: #2a2013;
+  --sidebar-2: #3b2e1c;
+  --sidebar-text: #c2b18e;
+  --switch-off-bg: #c2b693;
+  --track: #d4cbae;
+  --red: #e42d2c;
+  --red-dark: #bc2322;
+  --red-soft: #fbeae9;
+  --amber: #8a5f00;
+  --amber-bg: #f8edd3;
+  --amber-line: #c99b2e;
+  --green: #1d7a38;
+  --green-dark: #155c2a;
+  --green-bg: #e3f0e6;
+  --info: #175cd3;
+  --info-bg: #e8effc;
+  --info-line: #84adff;
+  --pop-1: #f2c200;
+  --pop-2: #7a5a33;
+  --pop-3: #2e2a24;
+  --pop-4: #e8641e;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #211b10;
+  --detail: #6a522c;
+  --ground: #151109;
+  --ink: #f0e9d6;
+  --ink-2: #b3a67e;
+  --ink-3: #857a5c;
+  --ink-hover: #d9cfb0;
+  --line: #39301e;
+  --line-2: #4d4128;
+  --on-ink: #151109;
+  --panel: #2a2314;
+  --side-dim: #8a7a56;
+  --side-ink: #eee7d2;
+  --side-line: #2e2516;
+  --side-strong: #fff;
+  --sidebar: #0c0905;
+  --sidebar-2: #1c1610;
+  --sidebar-text: #a89a74;
+  --switch-off-bg: #453a24;
+  --track: #2e2718;
+  --red: #f0524f;
+  --red-dark: #d63a38;
+  --red-soft: #3d2322;
+  --amber: #d2a24a;
+  --amber-bg: #3a2f14;
+  --amber-line: #8a6d2a;
+  --green: #4caf6a;
+  --green-dark: #3a8a52;
+  --green-bg: #1e3324;
+  --info: #84adff;
+  --info-bg: #14273f;
+  --info-line: #2e5aa8;
+}
+
+/* Fairchild Channel F */
+
+:root[data-coloration="channelf"] {
+  --card: #f3efe4;
+  --detail: #7a5c2e;
+  --ground: #e3d9c4;
+  --ink: #241c12;
+  --ink-2: #5c513e;
+  --ink-3: #877a60;
+  --ink-hover: #3d2f1c;
+  --line: #c6b894;
+  --line-2: #a89a74;
+  --on-ink: #fff;
+  --panel: #d3c7ab;
+  --side-dim: #a08c66;
+  --side-ink: #eee7d2;
+  --side-line: #4a3a24;
+  --side-strong: #fff;
+  --sidebar: #2a2013;
+  --sidebar-2: #3b2e1c;
+  --sidebar-text: #c2b18e;
+  --switch-off-bg: #c2b693;
+  --track: #d4cbae;
+  --pop-1: #f2c200;
+  --pop-2: #7a5a33;
+  --pop-3: #2e2a24;
+  --pop-4: #e8641e;
+}
+
+:root[data-theme="dark"][data-coloration="channelf"] {
+  --card: #211b10;
+  --detail: #6a522c;
+  --ground: #151109;
+  --ink: #f0e9d6;
+  --ink-2: #b3a67e;
+  --ink-3: #857a5c;
+  --ink-hover: #d9cfb0;
+  --line: #39301e;
+  --line-2: #4d4128;
+  --on-ink: #151109;
+  --panel: #2a2314;
+  --side-dim: #8a7a56;
+  --side-ink: #eee7d2;
+  --side-line: #2e2516;
+  --side-strong: #fff;
+  --sidebar: #0c0905;
+  --sidebar-2: #1c1610;
+  --sidebar-text: #a89a74;
+  --switch-off-bg: #453a24;
+  --track: #2e2718;
+}

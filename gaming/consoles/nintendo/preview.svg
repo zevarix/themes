@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="896" viewBox="0 0 948 896" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Nintendo — 15 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="750"/></clipPath></defs>
+<rect width="948" height="896" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Nintendo</text>
+<text x="28" y="73" font-size="14" fill="#546274">15 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-nessy">
+<title>NES</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">NES</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">nessy</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e8e8e6" stroke="#8995a3" stroke-opacity=".35"><title>NES, light ground: #e8e8e6</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f7f4" stroke="#8995a3" stroke-opacity=".35"><title>NES, light card: #f7f7f4</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>NES, light ink: #191919</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>NES, light detail: #8a8a84</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#101010" stroke="#8995a3" stroke-opacity=".35"><title>NES, light sidebar: #101010</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>NES, dark ground: #161616</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>NES, dark card: #232323</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>NES, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>NES, dark detail: #6a6a6a</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>NES, dark sidebar: #080808</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Button red: #e60012</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Controller black: #111111</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#767676" stroke="#8995a3" stroke-opacity=".35"><title>Shell grey: #767676</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#c8c8c2" stroke="#8995a3" stroke-opacity=".35"><title>Light grey: #c8c8c2</title></rect>
+</g>
+<g id="palette-snessy">
+<title>SNES</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">SNES</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">snessy</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e7e3f1" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light ground: #e7e3f1</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#faf9fc" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light card: #faf9fc</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#2b2442" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light ink: #2b2442</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#8b82a8" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light detail: #8b82a8</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#382c63" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light sidebar: #382c63</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#1d1831" stroke="#8995a3" stroke-opacity=".35"><title>SNES, dark ground: #1d1831</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#282240" stroke="#8995a3" stroke-opacity=".35"><title>SNES, dark card: #282240</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#ece8f8" stroke="#8995a3" stroke-opacity=".35"><title>SNES, dark ink: #ece8f8</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#877fa8" stroke="#8995a3" stroke-opacity=".35"><title>SNES, dark detail: #877fa8</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#130e24" stroke="#8995a3" stroke-opacity=".35"><title>SNES, dark sidebar: #130e24</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Face button red: #e60012</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Face button yellow: #f7c500</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Face button green: #009944</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Face button blue: #0068b7</title></rect>
+</g>
+<g id="palette-sixyfour">
+<title>Nintendo 64</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo 64</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">sixyfour</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e4e4e7" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light ground: #e4e4e7</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f6f6f7" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light card: #f6f6f7</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#1d1d20" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light ink: #1d1d20</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#2456c8" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light detail: #2456c8</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#28282c" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light sidebar: #28282c</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#141416" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, dark ground: #141416</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#212124" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, dark card: #212124</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#eeeef0" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, dark ink: #eeeef0</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#4a74e0" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, dark detail: #4a74e0</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#0b0b0c" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, dark sidebar: #0b0b0c</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Start red: #e60012</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>B button green: #009944</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>A button blue: #0068b7</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>C button yellow: #f7c500</title></rect>
+</g>
+<g id="palette-cubed">
+<title>GameCube</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">GameCube</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">cubed</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e5e2f6" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light ground: #e5e2f6</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#faf9ff" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light card: #faf9ff</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#251d4e" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light ink: #251d4e</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#2b2b30" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light detail: #2b2b30</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#2d2370" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light sidebar: #2d2370</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#161130" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, dark ground: #161130</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#221a47" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, dark card: #221a47</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#eae6ff" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, dark ink: #eae6ff</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#8a8a92" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, dark detail: #8a8a92</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#0e0926" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, dark sidebar: #0e0926</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>A button green: #009944</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>B button red: #e60012</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>C-stick yellow: #f7c500</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#5f4bb6" stroke="#8995a3" stroke-opacity=".35"><title>Console indigo: #5f4bb6</title></rect>
+</g>
+<g id="palette-wiid">
+<title>Wii / Wii U</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Wii / Wii U</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">wiid</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#edf7fa" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light ground: #edf7fa</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light card: #ffffff</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#22313a" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light ink: #22313a</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#7fcbe8" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light detail: #7fcbe8</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#e9f5fa" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light sidebar: #e9f5fa</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#0f151b" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, dark ground: #0f151b</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#1a212a" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, dark card: #1a212a</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#eaf4f9" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, dark ink: #eaf4f9</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#1d7fa8" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, dark detail: #1d7fa8</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#04070a" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, dark sidebar: #04070a</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#009ac7" stroke="#8995a3" stroke-opacity=".35"><title>Slot light blue: #009ac7</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#5ac8fa" stroke="#8995a3" stroke-opacity=".35"><title>Wii blue: #5ac8fa</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#a8d8ea" stroke="#8995a3" stroke-opacity=".35"><title>Glacier light blue: #a8d8ea</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#3a444c" stroke="#8995a3" stroke-opacity=".35"><title>Remote grey: #3a444c</title></rect>
+</g>
+<g id="palette-switchy">
+<title>Nintendo Switch</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo Switch</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">switchy</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#eceff1" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light ground: #eceff1</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#fbfcfc" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light card: #fbfcfc</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#14181a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light ink: #14181a</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#00a8cc" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light detail: #00a8cc</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#101214" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light sidebar: #101214</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#0b0d0f" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, dark ground: #0b0d0f</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#17191c" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, dark card: #17191c</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f2f5f6" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, dark ink: #f2f5f6</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#19c8ec" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, dark detail: #19c8ec</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#040506" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, dark sidebar: #040506</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#ff3c28" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon red: #ff3c28</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#0ab9e6" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon blue: #0ab9e6</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#e6ff00" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon yellow: #e6ff00</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#2ee66b" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon green: #2ee66b</title></rect>
+</g>
+<g id="palette-dotty">
+<title>Game Boy</title>
+<line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">dotty</text>
+<rect x="270" y="432" width="28" height="28" rx="4" fill="#e6e6df" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light ground: #e6e6df</title></rect>
+<rect x="304" y="432" width="28" height="28" rx="4" fill="#f4f4ed" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light card: #f4f4ed</title></rect>
+<rect x="338" y="432" width="28" height="28" rx="4" fill="#1e1e22" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light ink: #1e1e22</title></rect>
+<rect x="372" y="432" width="28" height="28" rx="4" fill="#8a8a80" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light detail: #8a8a80</title></rect>
+<rect x="406" y="432" width="28" height="28" rx="4" fill="#2b2b30" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light sidebar: #2b2b30</title></rect>
+<rect x="462" y="432" width="28" height="28" rx="4" fill="#18181d" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, dark ground: #18181d</title></rect>
+<rect x="496" y="432" width="28" height="28" rx="4" fill="#232329" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, dark card: #232329</title></rect>
+<rect x="530" y="432" width="28" height="28" rx="4" fill="#eeeee7" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, dark ink: #eeeee7</title></rect>
+<rect x="564" y="432" width="28" height="28" rx="4" fill="#6a6a64" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, dark detail: #6a6a64</title></rect>
+<rect x="598" y="432" width="28" height="28" rx="4" fill="#0f0f12" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, dark sidebar: #0f0f12</title></rect>
+<rect x="672" y="432" width="56" height="28" rx="4" fill="#0f380f" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — darkest: #0f380f</title></rect>
+<rect x="734" y="432" width="56" height="28" rx="4" fill="#306230" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — dark: #306230</title></rect>
+<rect x="796" y="432" width="56" height="28" rx="4" fill="#8bac0f" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — light: #8bac0f</title></rect>
+<rect x="858" y="432" width="56" height="28" rx="4" fill="#9bbc0f" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — lightest: #9bbc0f</title></rect>
+</g>
+<g id="palette-colory">
+<title>Game Boy Color</title>
+<line x1="28" y1="515" x2="920" y2="515" stroke="#e3e8ed"/>
+<text x="28" y="490" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy Color</text>
+<text x="28" y="506" font-size="11" fill="#637184" clip-path="url(#label-clip)">colory</text>
+<rect x="270" y="478" width="28" height="28" rx="4" fill="#ece5f8" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light ground: #ece5f8</title></rect>
+<rect x="304" y="478" width="28" height="28" rx="4" fill="#faf7ff" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light card: #faf7ff</title></rect>
+<rect x="338" y="478" width="28" height="28" rx="4" fill="#2a1b47" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light ink: #2a1b47</title></rect>
+<rect x="372" y="478" width="28" height="28" rx="4" fill="#6a3ec9" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light detail: #6a3ec9</title></rect>
+<rect x="406" y="478" width="28" height="28" rx="4" fill="#472a85" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light sidebar: #472a85</title></rect>
+<rect x="462" y="478" width="28" height="28" rx="4" fill="#1b1132" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, dark ground: #1b1132</title></rect>
+<rect x="496" y="478" width="28" height="28" rx="4" fill="#291b47" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, dark card: #291b47</title></rect>
+<rect x="530" y="478" width="28" height="28" rx="4" fill="#f0e9fb" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, dark ink: #f0e9fb</title></rect>
+<rect x="564" y="478" width="28" height="28" rx="4" fill="#8f6ae0" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, dark detail: #8f6ae0</title></rect>
+<rect x="598" y="478" width="28" height="28" rx="4" fill="#110a24" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, dark sidebar: #110a24</title></rect>
+<rect x="672" y="478" width="56" height="28" rx="4" fill="#7e57c2" stroke="#8995a3" stroke-opacity=".35"><title>Atomic Purple: #7e57c2</title></rect>
+<rect x="734" y="478" width="56" height="28" rx="4" fill="#8bc34a" stroke="#8995a3" stroke-opacity=".35"><title>Kiwi Green: #8bc34a</title></rect>
+<rect x="796" y="478" width="56" height="28" rx="4" fill="#e91e63" stroke="#8995a3" stroke-opacity=".35"><title>Berry Red: #e91e63</title></rect>
+<rect x="858" y="478" width="56" height="28" rx="4" fill="#ffca28" stroke="#8995a3" stroke-opacity=".35"><title>Dandelion Yellow: #ffca28</title></rect>
+</g>
+<g id="palette-advancey">
+<title>Game Boy Advance</title>
+<line x1="28" y1="561" x2="920" y2="561" stroke="#e3e8ed"/>
+<text x="28" y="536" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy Advance</text>
+<text x="28" y="552" font-size="11" fill="#637184" clip-path="url(#label-clip)">advancey</text>
+<rect x="270" y="524" width="28" height="28" rx="4" fill="#e3e4f2" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light ground: #e3e4f2</title></rect>
+<rect x="304" y="524" width="28" height="28" rx="4" fill="#f9f9fc" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light card: #f9f9fc</title></rect>
+<rect x="338" y="524" width="28" height="28" rx="4" fill="#20223e" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light ink: #20223e</title></rect>
+<rect x="372" y="524" width="28" height="28" rx="4" fill="#3f4a9e" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light detail: #3f4a9e</title></rect>
+<rect x="406" y="524" width="28" height="28" rx="4" fill="#33386e" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light sidebar: #33386e</title></rect>
+<rect x="462" y="524" width="28" height="28" rx="4" fill="#141630" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, dark ground: #141630</title></rect>
+<rect x="496" y="524" width="28" height="28" rx="4" fill="#20233f" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, dark card: #20233f</title></rect>
+<rect x="530" y="524" width="28" height="28" rx="4" fill="#e9eaf6" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, dark ink: #e9eaf6</title></rect>
+<rect x="564" y="524" width="28" height="28" rx="4" fill="#5a68c9" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, dark detail: #5a68c9</title></rect>
+<rect x="598" y="524" width="28" height="28" rx="4" fill="#0c0e22" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, dark sidebar: #0c0e22</title></rect>
+<rect x="672" y="524" width="56" height="28" rx="4" fill="#4b4e9e" stroke="#8995a3" stroke-opacity=".35"><title>Indigo shell: #4b4e9e</title></rect>
+<rect x="734" y="524" width="56" height="28" rx="4" fill="#e75480" stroke="#8995a3" stroke-opacity=".35"><title>Fuchsia shell: #e75480</title></rect>
+<rect x="796" y="524" width="56" height="28" rx="4" fill="#a8d8ea" stroke="#8995a3" stroke-opacity=".35"><title>Glacier shell: #a8d8ea</title></rect>
+<rect x="858" y="524" width="56" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Bezel black: #232323</title></rect>
+</g>
+<g id="palette-dissy">
+<title>Nintendo DS</title>
+<line x1="28" y1="607" x2="920" y2="607" stroke="#e3e8ed"/>
+<text x="28" y="582" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo DS</text>
+<text x="28" y="598" font-size="11" fill="#637184" clip-path="url(#label-clip)">dissy</text>
+<rect x="270" y="570" width="28" height="28" rx="4" fill="#eceff1" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light ground: #eceff1</title></rect>
+<rect x="304" y="570" width="28" height="28" rx="4" fill="#fdfdfd" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light card: #fdfdfd</title></rect>
+<rect x="338" y="570" width="28" height="28" rx="4" fill="#191d20" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light ink: #191d20</title></rect>
+<rect x="372" y="570" width="28" height="28" rx="4" fill="#8b939a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light detail: #8b939a</title></rect>
+<rect x="406" y="570" width="28" height="28" rx="4" fill="#101214" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light sidebar: #101214</title></rect>
+<rect x="462" y="570" width="28" height="28" rx="4" fill="#121416" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, dark ground: #121416</title></rect>
+<rect x="496" y="570" width="28" height="28" rx="4" fill="#1e2124" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, dark card: #1e2124</title></rect>
+<rect x="530" y="570" width="28" height="28" rx="4" fill="#eef0f2" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, dark ink: #eef0f2</title></rect>
+<rect x="564" y="570" width="28" height="28" rx="4" fill="#5f666e" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, dark detail: #5f666e</title></rect>
+<rect x="598" y="570" width="28" height="28" rx="4" fill="#070809" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, dark sidebar: #070809</title></rect>
+<rect x="672" y="570" width="56" height="28" rx="4" fill="#c1272d" stroke="#8995a3" stroke-opacity=".35"><title>Crimson Red: #c1272d</title></rect>
+<rect x="734" y="570" width="56" height="28" rx="4" fill="#0057a8" stroke="#8995a3" stroke-opacity=".35"><title>Cobalt Blue: #0057a8</title></rect>
+<rect x="796" y="570" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Onyx Black: #111111</title></rect>
+<rect x="858" y="570" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Hinge silver: #c0c4c8</title></rect>
+</g>
+<g id="palette-virby">
+<title>Virtual Boy</title>
+<line x1="28" y1="653" x2="920" y2="653" stroke="#e3e8ed"/>
+<text x="28" y="628" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Virtual Boy</text>
+<text x="28" y="644" font-size="11" fill="#637184" clip-path="url(#label-clip)">virby</text>
+<rect x="270" y="616" width="28" height="28" rx="4" fill="#efe8e8" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light ground: #efe8e8</title></rect>
+<rect x="304" y="616" width="28" height="28" rx="4" fill="#faf5f5" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light card: #faf5f5</title></rect>
+<rect x="338" y="616" width="28" height="28" rx="4" fill="#2a0505" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light ink: #2a0505</title></rect>
+<rect x="372" y="616" width="28" height="28" rx="4" fill="#8f7268" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light detail: #8f7268</title></rect>
+<rect x="406" y="616" width="28" height="28" rx="4" fill="#0d0000" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light sidebar: #0d0000</title></rect>
+<rect x="462" y="616" width="28" height="28" rx="4" fill="#0a0000" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, dark ground: #0a0000</title></rect>
+<rect x="496" y="616" width="28" height="28" rx="4" fill="#160404" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, dark card: #160404</title></rect>
+<rect x="530" y="616" width="28" height="28" rx="4" fill="#ffd7d7" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, dark ink: #ffd7d7</title></rect>
+<rect x="564" y="616" width="28" height="28" rx="4" fill="#6e4a3f" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, dark detail: #6e4a3f</title></rect>
+<rect x="598" y="616" width="28" height="28" rx="4" fill="#000000" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, dark sidebar: #000000</title></rect>
+<rect x="672" y="616" width="56" height="28" rx="4" fill="#ff0000" stroke="#8995a3" stroke-opacity=".35"><title>LED red: #ff0000</title></rect>
+<rect x="734" y="616" width="56" height="28" rx="4" fill="#b30000" stroke="#8995a3" stroke-opacity=".35"><title>Display red - mid: #b30000</title></rect>
+<rect x="796" y="616" width="56" height="28" rx="4" fill="#660000" stroke="#8995a3" stroke-opacity=".35"><title>Display red - dark: #660000</title></rect>
+<rect x="858" y="616" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Headset black: #111111</title></rect>
+</g>
+<g id="palette-colortvgame">
+<title>Nintendo Color TV-Game</title>
+<line x1="28" y1="699" x2="920" y2="699" stroke="#e3e8ed"/>
+<text x="28" y="674" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo Color TV-Game</text>
+<text x="28" y="690" font-size="11" fill="#637184" clip-path="url(#label-clip)">colortvgame</text>
+<rect x="270" y="662" width="28" height="28" rx="4" fill="#f0e6d8" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, light ground: #f0e6d8</title></rect>
+<rect x="304" y="662" width="28" height="28" rx="4" fill="#faf6ee" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, light card: #faf6ee</title></rect>
+<rect x="338" y="662" width="28" height="28" rx="4" fill="#2a1a10" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, light ink: #2a1a10</title></rect>
+<rect x="372" y="662" width="28" height="28" rx="4" fill="#c86a2a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, light detail: #c86a2a</title></rect>
+<rect x="406" y="662" width="28" height="28" rx="4" fill="#6e2c0a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, light sidebar: #6e2c0a</title></rect>
+<rect x="462" y="662" width="28" height="28" rx="4" fill="#1c120a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, dark ground: #1c120a</title></rect>
+<rect x="496" y="662" width="28" height="28" rx="4" fill="#291b0f" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, dark card: #291b0f</title></rect>
+<rect x="530" y="662" width="28" height="28" rx="4" fill="#f5ead8" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, dark ink: #f5ead8</title></rect>
+<rect x="564" y="662" width="28" height="28" rx="4" fill="#a85a20" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, dark detail: #a85a20</title></rect>
+<rect x="598" y="662" width="28" height="28" rx="4" fill="#120a05" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Color TV-Game, dark sidebar: #120a05</title></rect>
+<rect x="672" y="662" width="56" height="28" rx="4" fill="#e8641e" stroke="#8995a3" stroke-opacity=".35"><title>Shell orange: #e8641e</title></rect>
+<rect x="734" y="662" width="56" height="28" rx="4" fill="#f2e8d8" stroke="#8995a3" stroke-opacity=".35"><title>Cream white: #f2e8d8</title></rect>
+<rect x="796" y="662" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Dial black: #1a1a1a</title></rect>
+<rect x="858" y="662" width="56" height="28" rx="4" fill="#c8500f" stroke="#8995a3" stroke-opacity=".35"><title>Deep orange: #c8500f</title></rect>
+</g>
+<g id="palette-famicom">
+<title>Famicom</title>
+<line x1="28" y1="745" x2="920" y2="745" stroke="#e3e8ed"/>
+<text x="28" y="720" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Famicom</text>
+<text x="28" y="736" font-size="11" fill="#637184" clip-path="url(#label-clip)">famicom</text>
+<rect x="270" y="708" width="28" height="28" rx="4" fill="#f2efe6" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, light ground: #f2efe6</title></rect>
+<rect x="304" y="708" width="28" height="28" rx="4" fill="#fbfaf5" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, light card: #fbfaf5</title></rect>
+<rect x="338" y="708" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, light ink: #1a1a1a</title></rect>
+<rect x="372" y="708" width="28" height="28" rx="4" fill="#b89b3c" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, light detail: #b89b3c</title></rect>
+<rect x="406" y="708" width="28" height="28" rx="4" fill="#7a0d18" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, light sidebar: #7a0d18</title></rect>
+<rect x="462" y="708" width="28" height="28" rx="4" fill="#1c1214" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, dark ground: #1c1214</title></rect>
+<rect x="496" y="708" width="28" height="28" rx="4" fill="#2a181b" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, dark card: #2a181b</title></rect>
+<rect x="530" y="708" width="28" height="28" rx="4" fill="#f5ecec" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, dark ink: #f5ecec</title></rect>
+<rect x="564" y="708" width="28" height="28" rx="4" fill="#a8892e" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, dark detail: #a8892e</title></rect>
+<rect x="598" y="708" width="28" height="28" rx="4" fill="#4d0810" stroke="#8995a3" stroke-opacity=".35"><title>Famicom, dark sidebar: #4d0810</title></rect>
+<rect x="672" y="708" width="56" height="28" rx="4" fill="#b3121f" stroke="#8995a3" stroke-opacity=".35"><title>Shell red: #b3121f</title></rect>
+<rect x="734" y="708" width="56" height="28" rx="4" fill="#c9a227" stroke="#8995a3" stroke-opacity=".35"><title>Cartridge gold: #c9a227</title></rect>
+<rect x="796" y="708" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Controller black: #1a1a1a</title></rect>
+<rect x="858" y="708" width="56" height="28" rx="4" fill="#f5f0e1" stroke="#8995a3" stroke-opacity=".35"><title>Shell cream: #f5f0e1</title></rect>
+</g>
+<g id="palette-switch2">
+<title>Nintendo Switch 2</title>
+<line x1="28" y1="791" x2="920" y2="791" stroke="#e3e8ed"/>
+<text x="28" y="766" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo Switch 2</text>
+<text x="28" y="782" font-size="11" fill="#637184" clip-path="url(#label-clip)">switch2</text>
+<rect x="270" y="754" width="28" height="28" rx="4" fill="#e9e9e9" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, light ground: #e9e9e9</title></rect>
+<rect x="304" y="754" width="28" height="28" rx="4" fill="#f6f6f6" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, light card: #f6f6f6</title></rect>
+<rect x="338" y="754" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, light ink: #161616</title></rect>
+<rect x="372" y="754" width="28" height="28" rx="4" fill="#8d8d8d" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, light detail: #8d8d8d</title></rect>
+<rect x="406" y="754" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, light sidebar: #161616</title></rect>
+<rect x="462" y="754" width="28" height="28" rx="4" fill="#151515" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, dark ground: #151515</title></rect>
+<rect x="496" y="754" width="28" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, dark card: #232323</title></rect>
+<rect x="530" y="754" width="28" height="28" rx="4" fill="#f1f1ef" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, dark ink: #f1f1ef</title></rect>
+<rect x="564" y="754" width="28" height="28" rx="4" fill="#5e5e5e" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, dark detail: #5e5e5e</title></rect>
+<rect x="598" y="754" width="28" height="28" rx="4" fill="#070707" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch 2, dark sidebar: #070707</title></rect>
+<rect x="672" y="754" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con black: #1a1a1a</title></rect>
+<rect x="734" y="754" width="56" height="28" rx="4" fill="#7fc9e8" stroke="#8995a3" stroke-opacity=".35"><title>Light Blue accent: #7fc9e8</title></rect>
+<rect x="796" y="754" width="56" height="28" rx="4" fill="#f08080" stroke="#8995a3" stroke-opacity=".35"><title>Light Red accent: #f08080</title></rect>
+<rect x="858" y="754" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo red: #e60012</title></rect>
+</g>
+<g id="palette-threeds">
+<title>Nintendo 3DS</title>
+<line x1="28" y1="837" x2="920" y2="837" stroke="#e3e8ed"/>
+<text x="28" y="812" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo 3DS</text>
+<text x="28" y="828" font-size="11" fill="#637184" clip-path="url(#label-clip)">threeds</text>
+<rect x="270" y="800" width="28" height="28" rx="4" fill="#e6f2f7" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, light ground: #e6f2f7</title></rect>
+<rect x="304" y="800" width="28" height="28" rx="4" fill="#f8fbfc" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, light card: #f8fbfc</title></rect>
+<rect x="338" y="800" width="28" height="28" rx="4" fill="#14181a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, light ink: #14181a</title></rect>
+<rect x="372" y="800" width="28" height="28" rx="4" fill="#6e8a94" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, light detail: #6e8a94</title></rect>
+<rect x="406" y="800" width="28" height="28" rx="4" fill="#101418" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, light sidebar: #101418</title></rect>
+<rect x="462" y="800" width="28" height="28" rx="4" fill="#12181b" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, dark ground: #12181b</title></rect>
+<rect x="496" y="800" width="28" height="28" rx="4" fill="#1e262a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, dark card: #1e262a</title></rect>
+<rect x="530" y="800" width="28" height="28" rx="4" fill="#eef4f6" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, dark ink: #eef4f6</title></rect>
+<rect x="564" y="800" width="28" height="28" rx="4" fill="#55707a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, dark detail: #55707a</title></rect>
+<rect x="598" y="800" width="28" height="28" rx="4" fill="#080b0d" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 3DS, dark sidebar: #080b0d</title></rect>
+<rect x="672" y="800" width="56" height="28" rx="4" fill="#0098d8" stroke="#8995a3" stroke-opacity=".35"><title>Aqua Blue: #0098d8</title></rect>
+<rect x="734" y="800" width="56" height="28" rx="4" fill="#101418" stroke="#8995a3" stroke-opacity=".35"><title>Cosmo Black: #101418</title></rect>
+<rect x="796" y="800" width="56" height="28" rx="4" fill="#c0c8cc" stroke="#8995a3" stroke-opacity=".35"><title>Hinge silver: #c0c8cc</title></rect>
+<rect x="858" y="800" width="56" height="28" rx="4" fill="#8a9499" stroke="#8995a3" stroke-opacity=".35"><title>Button grey: #8a9499</title></rect>
+</g>
+<text x="28" y="873" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

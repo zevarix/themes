@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="666" viewBox="0 0 948 666" role="img" aria-labelledby="title description">
+<title id="title">Gaming / Consoles / Sega — 10 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="520"/></clipPath></defs>
+<rect width="948" height="666" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles / Sega</text>
+<text x="28" y="73" font-size="14" fill="#546274">10 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-mastery">
+<title>Master System</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Master System</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">mastery</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#eceae7" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light ground: #eceae7</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f8f7f4" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light card: #f8f7f4</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1a1512" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light ink: #1a1512</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#8a8072" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light detail: #8a8072</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#12100e" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light sidebar: #12100e</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#131110" stroke="#8995a3" stroke-opacity=".35"><title>Master System, dark ground: #131110</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#201c19" stroke="#8995a3" stroke-opacity=".35"><title>Master System, dark card: #201c19</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f0ebe6" stroke="#8995a3" stroke-opacity=".35"><title>Master System, dark ink: #f0ebe6</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#6e6455" stroke="#8995a3" stroke-opacity=".35"><title>Master System, dark detail: #6e6455</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#080706" stroke="#8995a3" stroke-opacity=".35"><title>Master System, dark sidebar: #080706</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Accent red: #e60012</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Sega blue: #0068b7</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#c0c0c0" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c0c0</title></rect>
+</g>
+<g id="palette-genny">
+<title>Genesis / Mega Drive</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Genesis / Mega Drive</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">genny</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#e7e7e9" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light ground: #e7e7e9</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light card: #f7f7f8</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#141416" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light ink: #141416</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#8a8a90" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light detail: #8a8a90</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#0a0a0c" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light sidebar: #0a0a0c</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#111113" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, dark ground: #111113</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#1e1e21" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, dark card: #1e1e21</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#eeeef0" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, dark ink: #eeeef0</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#6a6a70" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, dark detail: #6a6a70</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#040405" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, dark sidebar: #040405</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Sega blue: #0068b7</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Logo red: #e60012</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#c9a227" stroke="#8995a3" stroke-opacity=".35"><title>16-BIT gold: #c9a227</title></rect>
+</g>
+<g id="palette-geary">
+<title>Game Gear</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Gear</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">geary</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e4e9f1" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light ground: #e4e9f1</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f7f9fc" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light card: #f7f9fc</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#131a24" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light ink: #131a24</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#2456c8" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light detail: #2456c8</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#0d1420" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light sidebar: #0d1420</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#0c1220" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, dark ground: #0c1220</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#16202f" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, dark card: #16202f</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#eaf1f9" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, dark ink: #eaf1f9</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#4a74e0" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, dark detail: #4a74e0</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#050910" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, dark sidebar: #050910</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#0090ff" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0090ff</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Box art red: #e60012</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Box art green: #009944</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Box art yellow: #f7c500</title></rect>
+</g>
+<g id="palette-seedy">
+<title>Sega CD</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega CD</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">seedy</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#e3e4e7" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light ground: #e3e4e7</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#f6f6f7" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light card: #f6f6f7</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#17181b" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light ink: #17181b</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#767c89" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light detail: #767c89</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#0c0d10" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light sidebar: #0c0d10</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#0f1013" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, dark ground: #0f1013</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#1a1b1f" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, dark card: #1a1b1f</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#eceef2" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, dark ink: #eceef2</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#585e6b" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, dark detail: #585e6b</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#040405" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, dark sidebar: #040405</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0068b7</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#00a0e8" stroke="#8995a3" stroke-opacity=".35"><title>Tray light blue: #00a0e8</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Unit black: #111111</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#c0c0c0" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c0c0</title></rect>
+</g>
+<g id="palette-satty">
+<title>Saturn</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Saturn</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">satty</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#e6e7ea" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light ground: #e6e7ea</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#f7f7f9" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light card: #f7f7f9</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#16171b" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light ink: #16171b</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#8a919e" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light detail: #8a919e</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#101116" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light sidebar: #101116</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#111216" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, dark ground: #111216</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#1d1e24" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, dark card: #1d1e24</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#eceef2" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, dark ink: #eceef2</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#5f646e" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, dark detail: #5f646e</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#060708" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, dark sidebar: #060708</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0068b7</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#ff7eb9" stroke="#8995a3" stroke-opacity=".35"><title>Button pink: #ff7eb9</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#8a8f98" stroke="#8995a3" stroke-opacity=".35"><title>Shell grey: #8a8f98</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Pad black: #111111</title></rect>
+</g>
+<g id="palette-dreamy">
+<title>Dreamcast</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Dreamcast</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">dreamy</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#f2f0eb" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light ground: #f2f0eb</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light card: #ffffff</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#262019" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light ink: #262019</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#a89a80" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light detail: #a89a80</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#2b2622" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light sidebar: #2b2622</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#161210" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, dark ground: #161210</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#221d18" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, dark card: #221d18</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f4ede3" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, dark ink: #f4ede3</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#77694f" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, dark detail: #77694f</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#0c0908" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, dark sidebar: #0c0908</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#ff6a13" stroke="#8995a3" stroke-opacity=".35"><title>Swirl orange: #ff6a13</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Swirl / button blue: #0068b7</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Button green: #009944</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Button yellow: #f7c500</title></rect>
+</g>
+<g id="palette-sg1000">
+<title>Sega SG-1000</title>
+<line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega SG-1000</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">sg1000</text>
+<rect x="270" y="432" width="28" height="28" rx="4" fill="#e9e9e6" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, light ground: #e9e9e6</title></rect>
+<rect x="304" y="432" width="28" height="28" rx="4" fill="#f7f7f4" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, light card: #f7f7f4</title></rect>
+<rect x="338" y="432" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, light ink: #1a1a1a</title></rect>
+<rect x="372" y="432" width="28" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, light detail: #8a8a84</title></rect>
+<rect x="406" y="432" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, light sidebar: #141414</title></rect>
+<rect x="462" y="432" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, dark ground: #161616</title></rect>
+<rect x="496" y="432" width="28" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, dark card: #232323</title></rect>
+<rect x="530" y="432" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="432" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, dark detail: #6a6a6a</title></rect>
+<rect x="598" y="432" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Sega SG-1000, dark sidebar: #080808</title></rect>
+<rect x="672" y="432" width="56" height="28" rx="4" fill="#f2f2f0" stroke="#8995a3" stroke-opacity=".35"><title>Shell white: #f2f2f0</title></rect>
+<rect x="734" y="432" width="56" height="28" rx="4" fill="#d42a1e" stroke="#8995a3" stroke-opacity=".35"><title>Pause red: #d42a1e</title></rect>
+<rect x="796" y="432" width="56" height="28" rx="4" fill="#2a4ad4" stroke="#8995a3" stroke-opacity=".35"><title>Stripe blue: #2a4ad4</title></rect>
+<rect x="858" y="432" width="56" height="28" rx="4" fill="#f2c200" stroke="#8995a3" stroke-opacity=".35"><title>Box yellow: #f2c200</title></rect>
+</g>
+<g id="palette-markiii">
+<title>Sega Mark III</title>
+<line x1="28" y1="515" x2="920" y2="515" stroke="#e3e8ed"/>
+<text x="28" y="490" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega Mark III</text>
+<text x="28" y="506" font-size="11" fill="#637184" clip-path="url(#label-clip)">markiii</text>
+<rect x="270" y="478" width="28" height="28" rx="4" fill="#e9e9e6" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, light ground: #e9e9e6</title></rect>
+<rect x="304" y="478" width="28" height="28" rx="4" fill="#f7f7f4" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, light card: #f7f7f4</title></rect>
+<rect x="338" y="478" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, light ink: #1a1a1a</title></rect>
+<rect x="372" y="478" width="28" height="28" rx="4" fill="#8a8a84" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, light detail: #8a8a84</title></rect>
+<rect x="406" y="478" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, light sidebar: #1a1a1a</title></rect>
+<rect x="462" y="478" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, dark ground: #161616</title></rect>
+<rect x="496" y="478" width="28" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, dark card: #232323</title></rect>
+<rect x="530" y="478" width="28" height="28" rx="4" fill="#f0f0ec" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, dark ink: #f0f0ec</title></rect>
+<rect x="564" y="478" width="28" height="28" rx="4" fill="#6a6a6a" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, dark detail: #6a6a6a</title></rect>
+<rect x="598" y="478" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Sega Mark III, dark sidebar: #080808</title></rect>
+<rect x="672" y="478" width="56" height="28" rx="4" fill="#f2f2f0" stroke="#8995a3" stroke-opacity=".35"><title>Case white: #f2f2f0</title></rect>
+<rect x="734" y="478" width="56" height="28" rx="4" fill="#d42a1e" stroke="#8995a3" stroke-opacity=".35"><title>Mark III red: #d42a1e</title></rect>
+<rect x="796" y="478" width="56" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>Controller black: #1a1a1a</title></rect>
+<rect x="858" y="478" width="56" height="28" rx="4" fill="#1e50a2" stroke="#8995a3" stroke-opacity=".35"><title>Sega blue: #1e50a2</title></rect>
+</g>
+<g id="palette-thirtytwox">
+<title>32X</title>
+<line x1="28" y1="561" x2="920" y2="561" stroke="#e3e8ed"/>
+<text x="28" y="536" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">32X</text>
+<text x="28" y="552" font-size="11" fill="#637184" clip-path="url(#label-clip)">thirtytwox</text>
+<rect x="270" y="524" width="28" height="28" rx="4" fill="#e6e6e6" stroke="#8995a3" stroke-opacity=".35"><title>32X, light ground: #e6e6e6</title></rect>
+<rect x="304" y="524" width="28" height="28" rx="4" fill="#f6f6f6" stroke="#8995a3" stroke-opacity=".35"><title>32X, light card: #f6f6f6</title></rect>
+<rect x="338" y="524" width="28" height="28" rx="4" fill="#1a1a1a" stroke="#8995a3" stroke-opacity=".35"><title>32X, light ink: #1a1a1a</title></rect>
+<rect x="372" y="524" width="28" height="28" rx="4" fill="#7a7a7a" stroke="#8995a3" stroke-opacity=".35"><title>32X, light detail: #7a7a7a</title></rect>
+<rect x="406" y="524" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>32X, light sidebar: #141414</title></rect>
+<rect x="462" y="524" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>32X, dark ground: #141414</title></rect>
+<rect x="496" y="524" width="28" height="28" rx="4" fill="#212121" stroke="#8995a3" stroke-opacity=".35"><title>32X, dark card: #212121</title></rect>
+<rect x="530" y="524" width="28" height="28" rx="4" fill="#f0f0ee" stroke="#8995a3" stroke-opacity=".35"><title>32X, dark ink: #f0f0ee</title></rect>
+<rect x="564" y="524" width="28" height="28" rx="4" fill="#686868" stroke="#8995a3" stroke-opacity=".35"><title>32X, dark detail: #686868</title></rect>
+<rect x="598" y="524" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>32X, dark sidebar: #080808</title></rect>
+<rect x="672" y="524" width="56" height="28" rx="4" fill="#f2c200" stroke="#8995a3" stroke-opacity=".35"><title>Logo yellow 32: #f2c200</title></rect>
+<rect x="734" y="524" width="56" height="28" rx="4" fill="#d21f2b" stroke="#8995a3" stroke-opacity=".35"><title>Logo red X: #d21f2b</title></rect>
+<rect x="796" y="524" width="56" height="28" rx="4" fill="#1754a6" stroke="#8995a3" stroke-opacity=".35"><title>Sega blue: #1754a6</title></rect>
+<rect x="858" y="524" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
+</g>
+<g id="palette-nomad">
+<title>Sega Nomad</title>
+<line x1="28" y1="607" x2="920" y2="607" stroke="#e3e8ed"/>
+<text x="28" y="582" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega Nomad</text>
+<text x="28" y="598" font-size="11" fill="#637184" clip-path="url(#label-clip)">nomad</text>
+<rect x="270" y="570" width="28" height="28" rx="4" fill="#e9e9e9" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, light ground: #e9e9e9</title></rect>
+<rect x="304" y="570" width="28" height="28" rx="4" fill="#f7f7f7" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, light card: #f7f7f7</title></rect>
+<rect x="338" y="570" width="28" height="28" rx="4" fill="#161616" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, light ink: #161616</title></rect>
+<rect x="372" y="570" width="28" height="28" rx="4" fill="#6f6f6f" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, light detail: #6f6f6f</title></rect>
+<rect x="406" y="570" width="28" height="28" rx="4" fill="#0f0f0f" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, light sidebar: #0f0f0f</title></rect>
+<rect x="462" y="570" width="28" height="28" rx="4" fill="#141414" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, dark ground: #141414</title></rect>
+<rect x="496" y="570" width="28" height="28" rx="4" fill="#222222" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, dark card: #222222</title></rect>
+<rect x="530" y="570" width="28" height="28" rx="4" fill="#f0f0f0" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, dark ink: #f0f0f0</title></rect>
+<rect x="564" y="570" width="28" height="28" rx="4" fill="#666666" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, dark detail: #666666</title></rect>
+<rect x="598" y="570" width="28" height="28" rx="4" fill="#080808" stroke="#8995a3" stroke-opacity=".35"><title>Sega Nomad, dark sidebar: #080808</title></rect>
+<rect x="672" y="570" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>SEGA red: #e60012</title></rect>
+<rect x="734" y="570" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
+<rect x="796" y="570" width="56" height="28" rx="4" fill="#8a8a8a" stroke="#8995a3" stroke-opacity=".35"><title>D-pad grey: #8a8a8a</title></rect>
+<rect x="858" y="570" width="56" height="28" rx="4" fill="#c8c8c8" stroke="#8995a3" stroke-opacity=".35"><title>Light grey: #c8c8c8</title></rect>
+</g>
+<text x="28" y="643" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

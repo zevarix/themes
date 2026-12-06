@@ -1,0 +1,515 @@
+{
+  "version": "1.0.0",
+  "name": "gaming-consoles-sony-colorations",
+  "description": "Colorations inspired by Sony gaming hardware, with light and dark interface colors and four decorative pop colors.",
+  "defaultColoration": "psx",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#e42d2c",
+      "red-dark": "#bc2322",
+      "red-soft": "#fbeae9",
+      "amber": "#8a5f00",
+      "amber-bg": "#f8edd3",
+      "amber-line": "#c99b2e",
+      "green": "#1d7a38",
+      "green-dark": "#155c2a",
+      "green-bg": "#e3f0e6",
+      "info": "#175cd3",
+      "info-bg": "#e8effc",
+      "info-line": "#84adff"
+    },
+    "dark": {
+      "red": "#f0524f",
+      "red-dark": "#d63a38",
+      "red-soft": "#3d2322",
+      "amber": "#d2a24a",
+      "amber-bg": "#3a2f14",
+      "amber-line": "#8a6d2a",
+      "green": "#4caf6a",
+      "green-dark": "#3a8a52",
+      "green-bg": "#1e3324",
+      "info": "#84adff",
+      "info-bg": "#14273f",
+      "info-line": "#2e5aa8"
+    }
+  },
+  "colorations": [
+    {
+      "id": "psx",
+      "label": "PlayStation 1",
+      "inspiration": "PlayStation",
+      "source": "PlayStation controller four symbols",
+      "light": {
+        "ground": "#e4e4e1",
+        "card": "#f6f6f3",
+        "panel": "#d8d8d3",
+        "ink": "#1c1c1e",
+        "ink-2": "#4e4e4c",
+        "ink-3": "#7f7f7b",
+        "line": "#cfcfc9",
+        "line-2": "#b4b4ad",
+        "sidebar": "#232327",
+        "sidebar-2": "#34343a",
+        "sidebar-text": "#bcbcb6",
+        "track": "#d7d7d1",
+        "on-ink": "#fff",
+        "ink-hover": "#343438",
+        "switch-off-bg": "#c6c6c0",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#9c9c96",
+        "side-line": "#3d3d43",
+        "detail": "#2456c8"
+      },
+      "dark": {
+        "ground": "#151516",
+        "card": "#222223",
+        "panel": "#2a2a2c",
+        "ink": "#eeeeeb",
+        "ink-2": "#acaca8",
+        "ink-3": "#7d7d79",
+        "line": "#38383b",
+        "line-2": "#4e4e53",
+        "sidebar": "#0b0b0c",
+        "sidebar-2": "#1b1b1e",
+        "sidebar-text": "#a3a39f",
+        "track": "#2f2f32",
+        "on-ink": "#151516",
+        "ink-hover": "#d9d9d5",
+        "switch-off-bg": "#46464b",
+        "side-ink": "#edede9",
+        "side-strong": "#fff",
+        "side-dim": "#8a8a86",
+        "side-line": "#2d2d31",
+        "detail": "#4a74e0"
+      },
+      "pop": [
+        {
+          "label": "Triangle green",
+          "hex": "#009944"
+        },
+        {
+          "label": "Circle red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "X blue",
+          "hex": "#0068b7"
+        },
+        {
+          "label": "Square pink",
+          "hex": "#ed1e79"
+        }
+      ]
+    },
+    {
+      "id": "psx2",
+      "label": "PlayStation 2",
+      "inspiration": "PlayStation 2",
+      "source": "PlayStation 2 logo blue gradient and black console",
+      "light": {
+        "ground": "#e6ecf6",
+        "card": "#f8fafc",
+        "panel": "#d5e0f0",
+        "ink": "#0d1524",
+        "ink-2": "#43536e",
+        "ink-3": "#76879f",
+        "line": "#c6d4ea",
+        "line-2": "#a3b8d8",
+        "sidebar": "#060a14",
+        "sidebar-2": "#111a2e",
+        "sidebar-text": "#aec2de",
+        "track": "#d3ddef",
+        "on-ink": "#fff",
+        "ink-hover": "#1d2c47",
+        "switch-off-bg": "#b9cbe6",
+        "side-ink": "#e8f1fb",
+        "side-strong": "#fff",
+        "side-dim": "#8ba3c4",
+        "side-line": "#1d2c47",
+        "detail": "#5aa9e8"
+      },
+      "dark": {
+        "ground": "#060a13",
+        "card": "#0f1622",
+        "panel": "#16202f",
+        "ink": "#e8f1fb",
+        "ink-2": "#a9bcd6",
+        "ink-3": "#7186a1",
+        "line": "#22314a",
+        "line-2": "#31486b",
+        "sidebar": "#02050a",
+        "sidebar-2": "#0a111f",
+        "sidebar-text": "#9db1cc",
+        "track": "#1c2a42",
+        "on-ink": "#060a13",
+        "ink-hover": "#d4e6fa",
+        "switch-off-bg": "#31486b",
+        "side-ink": "#e8f1fb",
+        "side-strong": "#fff",
+        "side-dim": "#7e94b3",
+        "side-line": "#1a2942",
+        "detail": "#1d5fa8"
+      },
+      "pop": [
+        {
+          "label": "Logo blue",
+          "hex": "#0072ce"
+        },
+        {
+          "label": "Logo cyan",
+          "hex": "#00c8ff"
+        },
+        {
+          "label": "Logo deep blue",
+          "hex": "#2a2a9e"
+        },
+        {
+          "label": "Console black",
+          "hex": "#111111"
+        }
+      ]
+    },
+    {
+      "id": "psx3",
+      "label": "PlayStation 3",
+      "inspiration": "PlayStation 3",
+      "source": "PlayStation 3 piano black and chrome silver trim",
+      "light": {
+        "ground": "#e8e9eb",
+        "card": "#f8f8f9",
+        "panel": "#d9dade",
+        "ink": "#17181a",
+        "ink-2": "#4e5155",
+        "ink-3": "#7f8287",
+        "line": "#cfd0d3",
+        "line-2": "#b3b5b9",
+        "sidebar": "#101113",
+        "sidebar-2": "#232427",
+        "sidebar-text": "#bcbec2",
+        "track": "#d7d8da",
+        "on-ink": "#fff",
+        "ink-hover": "#33353a",
+        "switch-off-bg": "#c5c7ca",
+        "side-ink": "#edeef0",
+        "side-strong": "#fff",
+        "side-dim": "#9a9da1",
+        "side-line": "#33353a",
+        "detail": "#5a5e63"
+      },
+      "dark": {
+        "ground": "#111214",
+        "card": "#1d1f22",
+        "panel": "#25272b",
+        "ink": "#eceef0",
+        "ink-2": "#aaadb2",
+        "ink-3": "#7b7e84",
+        "line": "#33363b",
+        "line-2": "#484c52",
+        "sidebar": "#070809",
+        "sidebar-2": "#16181a",
+        "sidebar-text": "#a3a6ab",
+        "track": "#2b2d31",
+        "on-ink": "#111214",
+        "ink-hover": "#d8dade",
+        "switch-off-bg": "#45484e",
+        "side-ink": "#eceef0",
+        "side-strong": "#fff",
+        "side-dim": "#878b90",
+        "side-line": "#26282c",
+        "detail": "#5f6369"
+      },
+      "pop": [
+        {
+          "label": "PlayStation blue",
+          "hex": "#0072ce"
+        },
+        {
+          "label": "Logo red",
+          "hex": "#e60012"
+        },
+        {
+          "label": "Chrome silver",
+          "hex": "#b8bcc2"
+        },
+        {
+          "label": "Piano black",
+          "hex": "#111111"
+        }
+      ]
+    },
+    {
+      "id": "psx4",
+      "label": "PlayStation 4",
+      "inspiration": "PlayStation 4",
+      "source": "DualShock 4 light bar cyan, green, magenta",
+      "light": {
+        "ground": "#e4e9f5",
+        "card": "#f8fafd",
+        "panel": "#cfd9ec",
+        "ink": "#0a1226",
+        "ink-2": "#3f4f74",
+        "ink-3": "#72809e",
+        "line": "#c2cfe6",
+        "line-2": "#9db1d4",
+        "sidebar": "#001233",
+        "sidebar-2": "#0a2452",
+        "sidebar-text": "#a9bedd",
+        "track": "#d0daee",
+        "on-ink": "#fff",
+        "ink-hover": "#16294f",
+        "switch-off-bg": "#b4c6e2",
+        "side-ink": "#e6eefc",
+        "side-strong": "#fff",
+        "side-dim": "#87a0c2",
+        "side-line": "#1d3560",
+        "detail": "#4d84d6"
+      },
+      "dark": {
+        "ground": "#040a1c",
+        "card": "#0c1730",
+        "panel": "#122242",
+        "ink": "#e6eefc",
+        "ink-2": "#a5badd",
+        "ink-3": "#6f84a8",
+        "line": "#1e3560",
+        "line-2": "#2d4c85",
+        "sidebar": "#01050e",
+        "sidebar-2": "#081430",
+        "sidebar-text": "#97aed2",
+        "track": "#16294f",
+        "on-ink": "#040a1c",
+        "ink-hover": "#d2e2fa",
+        "switch-off-bg": "#2d4c85",
+        "side-ink": "#e6eefc",
+        "side-strong": "#fff",
+        "side-dim": "#7690b5",
+        "side-line": "#122242",
+        "detail": "#1a4d94"
+      },
+      "pop": [
+        {
+          "label": "Light bar cyan",
+          "hex": "#00c8ff"
+        },
+        {
+          "label": "Light bar green",
+          "hex": "#2ee66b"
+        },
+        {
+          "label": "Light bar magenta",
+          "hex": "#ff3d7f"
+        },
+        {
+          "label": "PlayStation blue",
+          "hex": "#0070d1"
+        }
+      ]
+    },
+    {
+      "id": "psx5",
+      "label": "PlayStation 5",
+      "inspiration": "PlayStation 5",
+      "source": "DualSense and PS5 blue LED strip",
+      "light": {
+        "ground": "#eef0f2",
+        "card": "#ffffff",
+        "panel": "#e0e3e7",
+        "ink": "#101216",
+        "ink-2": "#4b5058",
+        "ink-3": "#7d838d",
+        "line": "#ced2d8",
+        "line-2": "#b2b8c0",
+        "sidebar": "#0c0d10",
+        "sidebar-2": "#1e2024",
+        "sidebar-text": "#bcc0c7",
+        "track": "#d9dce0",
+        "on-ink": "#fff",
+        "ink-hover": "#2c2f36",
+        "switch-off-bg": "#c6cacf",
+        "side-ink": "#eff1f4",
+        "side-strong": "#fff",
+        "side-dim": "#9a9fa7",
+        "side-line": "#2e3138",
+        "detail": "#0070d1"
+      },
+      "dark": {
+        "ground": "#0a0b0d",
+        "card": "#16181b",
+        "panel": "#1e2024",
+        "ink": "#f2f3f5",
+        "ink-2": "#abb0b7",
+        "ink-3": "#7a7f87",
+        "line": "#2c2f34",
+        "line-2": "#43474e",
+        "sidebar": "#040405",
+        "sidebar-2": "#111316",
+        "sidebar-text": "#a2a7ae",
+        "track": "#26282d",
+        "on-ink": "#0a0b0d",
+        "ink-hover": "#d9dce1",
+        "switch-off-bg": "#43474e",
+        "side-ink": "#eff1f4",
+        "side-strong": "#fff",
+        "side-dim": "#858b93",
+        "side-line": "#222428",
+        "detail": "#1d5fa8"
+      },
+      "pop": [
+        {
+          "label": "LED blue",
+          "hex": "#0070d1"
+        },
+        {
+          "label": "LED cyan",
+          "hex": "#00c8ff"
+        },
+        {
+          "label": "Trim grey",
+          "hex": "#7d7d85"
+        },
+        {
+          "label": "Core black",
+          "hex": "#111111"
+        }
+      ]
+    },
+    {
+      "id": "porty",
+      "label": "PlayStation Portable",
+      "inspiration": "PlayStation Portable",
+      "source": "PSP Piano Black and silver ring",
+      "light": {
+        "ground": "#e9eaec",
+        "card": "#f8f8f9",
+        "panel": "#dbdde0",
+        "ink": "#16171a",
+        "ink-2": "#4d5054",
+        "ink-3": "#7e8186",
+        "line": "#ced0d4",
+        "line-2": "#b2b5ba",
+        "sidebar": "#0e0e10",
+        "sidebar-2": "#222326",
+        "sidebar-text": "#bcbec2",
+        "track": "#d7d8db",
+        "on-ink": "#fff",
+        "ink-hover": "#33353a",
+        "switch-off-bg": "#c5c7ca",
+        "side-ink": "#edeef0",
+        "side-strong": "#fff",
+        "side-dim": "#9a9da1",
+        "side-line": "#33353a",
+        "detail": "#3f434a"
+      },
+      "dark": {
+        "ground": "#0f1012",
+        "card": "#1a1b1e",
+        "panel": "#222327",
+        "ink": "#edeef0",
+        "ink-2": "#aaadb2",
+        "ink-3": "#7b7e84",
+        "line": "#303237",
+        "line-2": "#46484f",
+        "sidebar": "#050506",
+        "sidebar-2": "#131416",
+        "sidebar-text": "#a3a6ab",
+        "track": "#2a2b2f",
+        "on-ink": "#0f1012",
+        "ink-hover": "#d8dade",
+        "switch-off-bg": "#45484e",
+        "side-ink": "#edeef0",
+        "side-strong": "#fff",
+        "side-dim": "#878b90",
+        "side-line": "#242528",
+        "detail": "#4c5057"
+      },
+      "pop": [
+        {
+          "label": "Piano black",
+          "hex": "#111111"
+        },
+        {
+          "label": "UMD ring silver",
+          "hex": "#c0c4c8"
+        },
+        {
+          "label": "PlayStation blue",
+          "hex": "#0072ce"
+        },
+        {
+          "label": "PSP pink",
+          "hex": "#e75480"
+        }
+      ]
+    },
+    {
+      "id": "vity",
+      "label": "PlayStation Vita",
+      "inspiration": "PlayStation Vita",
+      "source": "PS Vita blue power light",
+      "light": {
+        "ground": "#e5eef8",
+        "card": "#f8fbfe",
+        "panel": "#d2e3f3",
+        "ink": "#0c1622",
+        "ink-2": "#42536a",
+        "ink-3": "#75879c",
+        "line": "#c4d8ee",
+        "line-2": "#a0bde0",
+        "sidebar": "#070d16",
+        "sidebar-2": "#122036",
+        "sidebar-text": "#adc4de",
+        "track": "#d1e1f2",
+        "on-ink": "#fff",
+        "ink-hover": "#1c2c47",
+        "switch-off-bg": "#b7cfe9",
+        "side-ink": "#e9f3fb",
+        "side-strong": "#fff",
+        "side-dim": "#8ba7c4",
+        "side-line": "#1d3049",
+        "detail": "#5ab3e8"
+      },
+      "dark": {
+        "ground": "#050a12",
+        "card": "#0e1723",
+        "panel": "#152233",
+        "ink": "#e9f3fb",
+        "ink-2": "#a8bed6",
+        "ink-3": "#7086a1",
+        "line": "#20334a",
+        "line-2": "#2f4c6e",
+        "sidebar": "#02060a",
+        "sidebar-2": "#0a1420",
+        "sidebar-text": "#9cb2cc",
+        "track": "#1b2a42",
+        "on-ink": "#050a12",
+        "ink-hover": "#d3e6fa",
+        "switch-off-bg": "#2f4c6e",
+        "side-ink": "#e9f3fb",
+        "side-strong": "#fff",
+        "side-dim": "#7d94b3",
+        "side-line": "#182a42",
+        "detail": "#1d6fa8"
+      },
+      "pop": [
+        {
+          "label": "PlayStation blue",
+          "hex": "#0070d1"
+        },
+        {
+          "label": "PS button cyan",
+          "hex": "#00d4ff"
+        },
+        {
+          "label": "White model",
+          "hex": "#e8e8e8"
+        },
+        {
+          "label": "Black model",
+          "hex": "#111111"
+        }
+      ]
+    }
+  ]
+}
