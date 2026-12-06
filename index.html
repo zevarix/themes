@@ -9,6 +9,21 @@
   <title>Zevarix Themes — Theme explorer</title>
   <link rel="icon" href="data:,">
   <link rel="canonical" href="https://zevarix.github.io/themes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zevarix Themes">
+  <meta property="og:title" content="Zevarix Themes — Open palettes for your next project">
+  <meta property="og:description" content="Find your next theme in a community collection of light and dark palettes. Try real interface components, inspect colors, and take the CSS or JSON with you.">
+  <meta property="og:url" content="https://zevarix.github.io/themes/">
+  <meta property="og:image" content="https://zevarix.github.io/themes/assets/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1774">
+  <meta property="og:image:height" content="887">
+  <meta property="og:image:alt" content="Zevarix Themes — open palettes for your next project, illustrated with colorful interface previews.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zevarix Themes — Open palettes for your next project">
+  <meta name="twitter:description" content="Community palettes. Light and dark modes. Live previews. CSS and JSON ready for your next project.">
+  <meta name="twitter:image" content="https://zevarix.github.io/themes/assets/social-preview.jpg">
+  <meta name="twitter:image:alt" content="Zevarix Themes — open palettes for your next project, illustrated with colorful interface previews.">
   <style>:root {
   color-scheme: light;
   --ground: Canvas; --card: Canvas; --panel: ButtonFace; --ink: CanvasText;
@@ -132,6 +147,7 @@ select { cursor: pointer; padding-right: 30px; }
 .breadcrumbs { font-size: 11px; color: var(--ink-2); flex-wrap: wrap; gap: 6px; }
 .breadcrumbs .icon { width: 11px; height: 11px; }
 .topbar-actions { gap: 7px; flex: 0 0 auto; }
+.repo-link .icon { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 .export-menu { position: relative; }
 .export-menu > summary { list-style: none; }
 .export-menu > summary::-webkit-details-marker { display: none; }
@@ -264,7 +280,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
 @media (min-width: 1600px) { main { padding: 45px 50px 28px; }.topbar { padding-inline: 50px; }.palette-intro { margin-bottom: 38px; }.workspace-heading { padding-top: 30px; padding-bottom: 25px; }.project-table td { padding-block: 19px; } }
 @media (max-width: 1200px) { .app-layout { grid-template-columns: 248px minmax(0, 1fr); }#sidebar-host, .sidebar { width: 248px; }main { padding: 28px 25px 22px; }.topbar { padding-inline: 25px; }.palette-intro { gap: 24px; }.workspace-stats { gap: 25px; }.stat-mini-chart { display: none; }.contrast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.token-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.toast { left: calc(50% + 124px); } }
 @media (max-width: 950px) { .app-layout { display: block; }#sidebar-host { display: none; }.mobile-menu, .sidebar-close { display: inline-flex; }.sidebar-close { color: var(--side-strong); }.sidebar-close:hover { background: var(--sidebar-2); color: var(--side-strong); }.topbar { padding: 10px 20px; }.topbar-label { display: none; }.topbar-separator { display: none; }.topbar-location { gap: 7px; }main { padding: 27px 22px 20px; }.palette-intro { gap: 22px; }.palette-description h1 { font-size: 37px; }.toast { left: 50%; }.brand-row { padding-top: 24px; }.palette-drawer .sidebar { width: 100%; } }
-@media (max-width: 650px) { .topbar { gap: 7px; padding: 9px 12px; min-height: 61px; }.topbar-actions { gap: 3px; }.topbar-actions .button-quiet span, .repo-link { display: none; }.topbar-actions .button-quiet { padding: 9px; }.breadcrumbs { font-size: 10px; gap: 3px; }.topbar-actions .button { min-height: 35px; font-size: 11px; }.export-menu .button { padding: 9px 10px; gap: 6px; }.export-options { width: 235px; }main { padding: 23px 15px 18px; }.palette-intro { display: block; margin-bottom: 21px; }.intro-meta { margin-bottom: 10px; }.palette-description h1 { font-size: 35px; }.palette-description > p { font-size: 12px; }.pop-overview { margin-top: 19px; max-width: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }.pop-overview > .small-label { font-size: 9px; }.hero-swatches { margin: 0; gap: 6px; }.hero-swatch { width: 29px; height: 29px; border-radius: 6px; }.pop-overview p { grid-column: 1/-1; font-size: 9px; }.view-tabs { gap: 22px; }.view-tabs > button { font-size: 11px; gap: 6px; min-height: 45px; padding-bottom: 12px; }.view-tabs .icon { width: 14px; height: 14px; }.view-panel { padding-top: 16px; }.section-caption { gap: 10px; font-size: 11px; align-items: flex-start; }.section-caption > .sample-tag { display: none; }.sample-brandbar { padding: 11px 15px; }.workspace-heading { padding: 20px 15px 17px; gap: 12px; }.workspace-heading h2 { font-size: 22px; }.workspace-heading p { font-size: 11px; max-width: 150px; }.workspace-heading .button { font-size: 11px; padding: 10px 11px; }.workspace-stats { padding: 0 15px 20px; gap: 24px; }.workspace-stats > div:nth-child(3) { margin-left: auto; max-width: 115px; }.workspace-stats .stat-word { font-size: 12px; line-height: 1.4; padding-top: 6px; }.workspace-stats strong { font-size: 24px; }.workspace-toolbar { padding: 12px 15px; flex-wrap: wrap; }.workspace-toolbar .input-with-icon { flex-basis: 100%; }.workspace-toolbar select { flex: 1; }.workspace-toolbar .button { font-size: 11px; }.project-table { min-width: 590px; }.project-table .checkbox-cell { padding-left: 15px; }.workspace-footer { padding: 11px 15px; gap: 8px; font-size: 9px; align-items: flex-start; }.workspace-footer > span:last-child { max-width: 140px; text-align: right; }.workspace-lower, .component-grid { grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }.specimen-card { padding: 20px; }.type-headline { font-size: 33px; }.token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.token-toolbar { gap: 12px; }.token-toolbar .input-with-icon { width: auto; flex: 1; }.token-count { font-size: 10px; }.token-color { height: 68px; }.contrast-intro { display: block; }.contrast-summary { text-align: left; display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }.contrast-summary strong { font-size: 30px; }.contrast-grid { gap: 10px; }.contrast-sample { padding: 17px 13px; }.contrast-result { padding: 12px; }.contrast-score { flex-wrap: wrap; gap: 8px; }.contrast-score strong { font-size: 20px; }.contrast-result > p { min-height: 29px; }.custom-contrast .form-grid { grid-template-columns: 1fr; gap: 0; }.custom-contrast-result { flex-wrap: wrap; }.main-footer { font-size: 9px; align-items: flex-start; gap: 14px; }.main-footer p { max-width: 200px; }.main-footer a { white-space: normal; }.code-example { padding: 18px; }.code-example .card-heading { align-items: flex-start; }.code-example pre { font-size: 10px; }.app-dialog { padding: 22px; }.dialog-heading h2 { font-size: 22px; } }
+@media (max-width: 650px) { .topbar { gap: 7px; padding: 9px 12px; min-height: 61px; }.topbar-actions { gap: 3px; }.topbar-actions .button-quiet span { display: none; }.topbar-actions .button-quiet { padding: 9px; }.breadcrumbs { font-size: 10px; gap: 3px; }.topbar-actions .button { min-height: 35px; font-size: 11px; }.export-menu .button { padding: 9px 10px; gap: 6px; }.export-options { width: 235px; }main { padding: 23px 15px 18px; }.palette-intro { display: block; margin-bottom: 21px; }.intro-meta { margin-bottom: 10px; }.palette-description h1 { font-size: 35px; }.palette-description > p { font-size: 12px; }.pop-overview { margin-top: 19px; max-width: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }.pop-overview > .small-label { font-size: 9px; }.hero-swatches { margin: 0; gap: 6px; }.hero-swatch { width: 29px; height: 29px; border-radius: 6px; }.pop-overview p { grid-column: 1/-1; font-size: 9px; }.view-tabs { gap: 22px; }.view-tabs > button { font-size: 11px; gap: 6px; min-height: 45px; padding-bottom: 12px; }.view-tabs .icon { width: 14px; height: 14px; }.view-panel { padding-top: 16px; }.section-caption { gap: 10px; font-size: 11px; align-items: flex-start; }.section-caption > .sample-tag { display: none; }.sample-brandbar { padding: 11px 15px; }.workspace-heading { padding: 20px 15px 17px; gap: 12px; }.workspace-heading h2 { font-size: 22px; }.workspace-heading p { font-size: 11px; max-width: 150px; }.workspace-heading .button { font-size: 11px; padding: 10px 11px; }.workspace-stats { padding: 0 15px 20px; gap: 24px; }.workspace-stats > div:nth-child(3) { margin-left: auto; max-width: 115px; }.workspace-stats .stat-word { font-size: 12px; line-height: 1.4; padding-top: 6px; }.workspace-stats strong { font-size: 24px; }.workspace-toolbar { padding: 12px 15px; flex-wrap: wrap; }.workspace-toolbar .input-with-icon { flex-basis: 100%; }.workspace-toolbar select { flex: 1; }.workspace-toolbar .button { font-size: 11px; }.project-table { min-width: 590px; }.project-table .checkbox-cell { padding-left: 15px; }.workspace-footer { padding: 11px 15px; gap: 8px; font-size: 9px; align-items: flex-start; }.workspace-footer > span:last-child { max-width: 140px; text-align: right; }.workspace-lower, .component-grid { grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }.specimen-card { padding: 20px; }.type-headline { font-size: 33px; }.token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.token-toolbar { gap: 12px; }.token-toolbar .input-with-icon { width: auto; flex: 1; }.token-count { font-size: 10px; }.token-color { height: 68px; }.contrast-intro { display: block; }.contrast-summary { text-align: left; display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }.contrast-summary strong { font-size: 30px; }.contrast-grid { gap: 10px; }.contrast-sample { padding: 17px 13px; }.contrast-result { padding: 12px; }.contrast-score { flex-wrap: wrap; gap: 8px; }.contrast-score strong { font-size: 20px; }.contrast-result > p { min-height: 29px; }.custom-contrast .form-grid { grid-template-columns: 1fr; gap: 0; }.custom-contrast-result { flex-wrap: wrap; }.main-footer { font-size: 9px; align-items: flex-start; gap: 14px; }.main-footer p { max-width: 200px; }.main-footer a { white-space: normal; }.code-example { padding: 18px; }.code-example .card-heading { align-items: flex-start; }.code-example pre { font-size: 10px; }.app-dialog { padding: 22px; }.dialog-heading h2 { font-size: 22px; } }
 @media (max-width: 370px) { .topbar .breadcrumbs span:first-child { display: none; }.topbar .breadcrumbs .icon:first-of-type { display: none; }.workspace-stats { gap: 18px; }.workspace-stats > div:nth-child(3) { max-width: 100px; }.view-tabs { gap: 18px; }.contrast-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .tree-leaf[aria-selected="true"] > .tree-row { outline: 1px solid Highlight; }.hero-swatch, .token-color, .contrast-sample, .custom-contrast-sample { forced-color-adjust: none; }.switch { border: 1px solid ButtonText; }.switch[aria-checked="true"] { background: Highlight; }.switch span { background: ButtonText; } }
@@ -283,6 +299,29 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
     <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+    <!--
+      GitHub mark: Primer Octicons (https://github.com/primer/octicons).
+      MIT License — Copyright (c) 2026 GitHub Inc.
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy
+      of this software and associated documentation files (the "Software"), to deal
+      in the Software without restriction, including without limitation the rights
+      to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+      copies of the Software, and to permit persons to whom the Software is
+      furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all
+      copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+      IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+      AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+      LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+      OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+      SOFTWARE.
+    -->
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
@@ -345,7 +384,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
               <button type="button" data-export="collection">Current collection · JSON<span>The complete source pack</span></button>
             </div>
           </details>
-          <a class="icon-button repo-link" href="https://github.com/zevarix/themes" aria-label="View repository on GitHub"><svg class="icon"><use href="#icon-external"/></svg></a>
+          <a class="button button-quiet repo-link" href="https://github.com/zevarix/themes" aria-label="View zevarix/themes on GitHub" title="View repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span>GitHub</span></a>
         </div>
       </header>
       <main id="main-content" tabindex="-1">
