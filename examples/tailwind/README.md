@@ -157,16 +157,23 @@ decorative red, green, or gold does not become an error, success, or warning
 color. Body text uses the interface text tokens on status surfaces. Review the
 actual text/background pairs in both modes when adapting the example.
 
+Buttons and the note shortcut move down 1px and scale to 98.5% while pressed,
+with a 90ms transition limited to transforms and colors. Reduced-motion
+preferences disable the movement and transitions; pressed colors still change
+immediately. The treatment uses CSS only and leaves the controls' layout, focus
+outlines, and touch targets intact.
+
 ## Files and verification
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Static content, accessible controls, and complete Tailwind utility classes. |
-| `input.css` | Tailwind imports, isolated source scanning, semantic aliases, and focus defaults. |
+| `input.css` | Tailwind imports, isolated source scanning, semantic aliases, focus defaults, and pressed feedback. |
 | `styles.css` | Committed, minified CLI output; regenerate instead of editing. |
 | `app.js` | Metadata-driven palette controls and the note interaction. |
 | `package.json`, `package-lock.json` | Isolated build scripts and pinned dependency graph. |
 | `example.test.mjs` | Checks the shared source boundary, semantic mappings, and compiled runtime references. |
+| `LICENSE-LUCIDE.txt` | Lucide ISC and inherited Feather MIT notices for the inline UI icons. |
 
 After a production build, this checks that the committed CSS is current:
 
@@ -193,6 +200,15 @@ See [starter credits](../../starter/CREDITS.md) for the current palettes and the
 sources; the page also shows the selected palette's generated credit and source
 link. Hardware names describe independent inspiration, without endorsement.
 Tailwind CSS is MIT licensed; its generated notice is retained in `styles.css`.
+
+The six inline UI icons (`notepad-text`, `arrow-up-right`, `arrow-down`, `plus`,
+`info`, and `x`) come from [Lucide](https://lucide.dev/), via the pinned
+[`@iconify-json/lucide` 1.2.100 package](https://www.npmjs.com/package/@iconify-json/lucide/v/1.2.100).
+Their SVG paths are unchanged; display sizes and decorative accessibility
+attributes are set in `index.html`. Each uses a 24×24 view box, `currentColor`,
+and the same rounded stroke treatment. The icons need no runtime package or
+network request. Retain [the upstream license notices](LICENSE-LUCIDE.txt),
+including the Feather MIT notice for the inherited icons, when copying them.
 
 Official Tailwind references:
 

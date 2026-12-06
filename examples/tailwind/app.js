@@ -73,7 +73,7 @@
         renderNotes();
         const buttons = $('note-list').querySelectorAll('button');
         (buttons[Math.min(index, buttons.length - 1)] ?? $('note-title')).focus();
-        feedback('info', 'A little more room.', `Removed “${note.title}”.`);
+        feedback('info', 'Note removed.', `“${note.title}”`);
       });
       return item;
     }));
@@ -87,12 +87,12 @@
     const title = $('note-title').value.trim();
     if (!title) {
       $('note-title').setAttribute('aria-invalid', 'true');
-      feedback('error', 'Give your note a name.', 'Write a thought before adding it to your notes.');
+      feedback('error', 'Title required.', 'Enter a title before adding a note.');
       $('note-title').focus();
       return;
     }
     if (notes.some(note => note.title.toLowerCase() === title.toLowerCase())) {
-      feedback('warning', 'That thought is already here.', 'Try a new idea, or make this one a little more specific.');
+      feedback('warning', 'Note already exists.', 'Enter a different title to add another note.');
       $('note-title').focus();
       return;
     }
@@ -101,7 +101,7 @@
     $('note-form').reset();
     $('note-title').removeAttribute('aria-invalid');
     $('note-title').focus();
-    feedback('success', 'A good place to begin.', `Added “${title}”.`);
+    feedback('success', 'Note added.', `“${title}”`);
   });
 
   $('reset-notes').addEventListener('click', () => {
@@ -109,7 +109,7 @@
     $('note-form').reset();
     $('note-title').removeAttribute('aria-invalid');
     renderNotes();
-    feedback('info', 'Back to a fresh start.', 'The three sample notes are restored.');
+    feedback('info', 'Sample notes restored.', 'Your list contains the three sample notes.');
   });
 
   renderNotes();

@@ -54,3 +54,24 @@
     display: none !important;
   }
 }
+
+@layer components {
+  .pressable {
+    transition: transform 90ms ease-out, background-color 90ms ease-out,
+      border-color 90ms ease-out, color 90ms ease-out;
+  }
+
+  .pressable:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pressable {
+      transition: none;
+    }
+
+    .pressable:not(:disabled):active {
+      transform: none;
+    }
+  }
+}
