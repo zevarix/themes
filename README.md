@@ -17,6 +17,8 @@
   &nbsp; · &nbsp;
   <a href="https://zevarix.github.io/themes/browse/">Browse the catalog</a>
   &nbsp; · &nbsp;
+  <a href="https://zevarix.github.io/themes/starter/">Try the starter</a>
+  &nbsp; · &nbsp;
   <a href="#use-a-palette">Use a palette</a>
   &nbsp; · &nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -93,6 +95,21 @@ The [catalog](collections.json) supports more branches and entirely new
 collections. Bring a different source of inspiration.
 
 ## Use a palette
+
+### Start with a working app
+
+The **[web starter](https://zevarix.github.io/themes/starter/)** is a small,
+editable workspace with **Sonoran Dusk** and **NES**, light/dark switching,
+cards, a form, and status feedback. Download the starter ZIP from
+[Releases](https://github.com/zevarix/themes/releases), extract it, and open
+`index.html`. It works offline with no installation or build step.
+
+**[Try it live](https://zevarix.github.io/themes/starter/)** ·
+[Download a release](https://github.com/zevarix/themes/releases) ·
+[Build with the themes](docs/INTEGRATION.md) ·
+[Versions and compatibility](docs/RELEASES.md)
+
+### Add colors to an existing project
 
 Copy [the Landscapes stylesheet](nature/landscapes/themes.css) into your project
 and select a mode and coloration on the document root:
@@ -174,8 +191,8 @@ node scripts/build-themes.mjs --check
 No package installation is needed. Edit the palette JSON or preview sources,
 rebuild, and open `index.html` in your browser. Commit all generated outputs
 alongside your source changes: CSS, SVG overviews, the explorer, browse pages,
-and discovery files. Pull request checks validate the data and catch stale
-generated files.
+discovery files, and the starter's generated colors. Pull request checks validate
+the data, catch stale generated files, and build the release archives.
 
 For changes to build or validation code, also run:
 
@@ -184,6 +201,11 @@ node --test scripts/*.test.mjs
 ```
 
 ## A shared project
+
+The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement)
+track the next additions, including palette comparison, a community showcase,
+a visual theme workbench, and more integration formats. Pick a focused issue
+and discuss your approach before starting a larger contribution.
 
 Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
 for your ideas and contributions. Gaming palette work by **Wren**, shared as

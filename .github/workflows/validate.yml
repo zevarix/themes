@@ -30,9 +30,14 @@ jobs:
           package-manager-cache: false
       - name: Check JavaScript syntax
         run: |
-          node --check preview/showcase.js
-          for file in scripts/*.mjs; do node --check "$file"; done
+          for file in preview/*.js starter/*.js scripts/*.mjs; do node --check "$file"; done
       - name: Test the contribution build
         run: node --test scripts/*.test.mjs
       - name: Validate colors and generated assets
         run: node scripts/build-themes.mjs --check
+      - name: Build and inspect release archives
+        run: |
+          theme_release_version="$(awk '/^## [0-9]+\.[0-9]+\.[0-9]+$/ { print $2; exit }' CHANGELOG.md)"
+          test -n "$theme_release_version"
+          node scripts/build-release.mjs --version "$theme_release_version" --output "$RUNNER_TEMP/themes-release-check"
+          for archive in "$RUNNER_TEMP"/themes-release-check/*.zip; do unzip -t "$archive"; done

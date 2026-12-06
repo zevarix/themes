@@ -61,7 +61,7 @@ test('static pages and sitemap share real canonical URLs and readable palette va
   const catalog = await readCatalog();
   const outputs = outputMap(catalog);
   const pages = [...outputs].filter(([path]) => path.endsWith('/index.html'));
-  const expectedUrls = [siteUrl, ...pages.map(([path]) => `${siteUrl}${path.slice(0, -'index.html'.length)}`)];
+  const expectedUrls = [siteUrl, `${siteUrl}starter/`, ...pages.map(([path]) => `${siteUrl}${path.slice(0, -'index.html'.length)}`)];
   const sitemap = outputs.get('sitemap.xml');
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(locations, expectedUrls);

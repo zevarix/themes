@@ -7,6 +7,8 @@ automation is needed to read the public files.
 | Start here | Use it for |
 | --- | --- |
 | [Theme explorer](https://zevarix.github.io/themes/) | Try a palette in an interactive interface and inspect contrast pairs. |
+| [Web starter](https://zevarix.github.io/themes/starter/) | Adapt a small, working interface that also opens offline. |
+| [Integration walkthrough](INTEGRATION.md) | Download, adapt, and use themes in a project. |
 | [Browse catalog](https://zevarix.github.io/themes/browse/) | Read every collection and palette without JavaScript. |
 | [JSON catalog](https://zevarix.github.io/themes/catalog.json) | Discover stable IDs, live previews, and original JSON/CSS assets programmatically. |
 | [Theme guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md) | Understand token roles and design or adapt a palette. |
@@ -110,6 +112,15 @@ color pairing meets a contrast requirement.
 
 ## Versions, credit, and contribution
 
+For a ready-to-use snapshot, download an archive from
+[Releases](https://github.com/zevarix/themes/releases). Each archive includes a
+`release-manifest.json` with the version, exact source commit, and file hashes.
+The full archive's `catalog.json` uses paths relative to the catalog for its
+bundled assets and offline explorer; resolve those paths against the extracted
+catalog's location. Its `urlBase` is `.`. Public project and repository links
+remain online. See [releases and compatibility](RELEASES.md) for the archive
+layout and verification commands.
+
 GitHub Pages follows `main`, so its catalog and files can change. For a
 reproducible integration, vendor the chosen pack files from a reviewed full Git
 commit SHA or check out the repository at that commit. Keep the files and
@@ -136,8 +147,8 @@ the existing theme assets. `node scripts/build-themes.mjs --check` catches
 missing or stale generated files. Add new collections through `collections.json`
 and their source packs, then commit the rebuilt outputs.
 
-The generated `browse/` directory and root `catalog.json` cannot hold source
-packs. Removing or renaming a collection can leave obsolete browse files; both
+The generated `browse/` directory, `starter/`, and root `catalog.json` cannot
+hold source packs. Removing or renaming a collection can leave obsolete browse files; both
 build and check reject them and list their paths. Review and remove the listed
 files, then rebuild. They are not deleted automatically.
 

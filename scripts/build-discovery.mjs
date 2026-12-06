@@ -186,6 +186,9 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Using themes with tools and agents](${siteUrl}docs/DISCOVERY.md): Index contract, source selection, and integration examples.
 - [Theme token and contribution guide](${siteUrl}docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
 - [Interactive explorer](${siteUrl}): Preview components, compare contrast, and export CSS or JSON.
+- [Web starter](${siteUrl}starter/): A small working app with palette and mode switching; also opens offline.
+- [Integration walkthrough](${siteUrl}docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
+- [Versioned downloads](${repository}/releases): Release archives, exact source revisions, and checksums.
 
 ## Collections
 
@@ -222,7 +225,7 @@ export function createDiscoveryOutputs(catalog) {
       title: 'Browse color palettes — Zevarix Themes', heading: 'Find your next palette.', description,
       url: indexUrl, ancestors: [], count: paletteCount,
       items: manifest.collections.map(node => ({ name: node.name, url: node.url })),
-      content: `<section aria-labelledby="collections"><div class="section-title"><h2 id="collections">The collections</h2><span class="count">${catalog.collections.length} collections · ${manifest.packCount} packs</span></div>${collectionCards(catalog.collections)}</section><section class="usage"><h2>From inspiration to interface.</h2><p>Compare light and dark modes, find exact color values, and take a palette into your own website or application. Each pack includes CSS custom properties, plain JSON, and a swatch sheet. The live explorer shows the same colors in working components.</p><div class="actions"><a href="${siteUrl}docs/DISCOVERY.md">Using themes with tools &amp; agents →</a><a href="${requestUrl}">Have an idea? Request a theme →</a></div></section>`,
+      content: `<section aria-labelledby="collections"><div class="section-title"><h2 id="collections">The collections</h2><span class="count">${catalog.collections.length} collections · ${manifest.packCount} packs</span></div>${collectionCards(catalog.collections)}</section><section class="usage"><h2>From inspiration to interface.</h2><p>Compare light and dark modes, find exact color values, and take a palette into your own website or application. Each pack includes CSS custom properties, plain JSON, and a swatch sheet. The live explorer shows the same colors in working components.</p><div class="actions"><a href="${siteUrl}starter/">Start with a working app →</a><a href="${siteUrl}docs/DISCOVERY.md">Using themes with tools &amp; agents →</a><a href="${requestUrl}">Have an idea? Request a theme →</a></div></section>`,
     }),
   }];
   for (const { node, ancestors } of nodes) {
@@ -235,7 +238,7 @@ export function createDiscoveryOutputs(catalog) {
       content: `${node.children ? `<section aria-labelledby="subcollections"><div class="section-title"><h2 id="subcollections">Explore ${html(node.name)}</h2><span class="count">${node.children.length} ${node.children.length === 1 ? 'collection' : 'collections'}</span></div>${collectionCards(node.children)}</section>` : ''}${node.pack ? `<section aria-labelledby="palettes"><div class="section-title"><h2 id="palettes">The palettes</h2><span class="count">${plural(node.pack.colorations.length)}</span></div><div class="palette-list">${node.pack.colorations.map(palette => paletteCard(node, palette)).join('\n')}</div></section>${usage(node)}` : ''}`,
     }) });
   }
-  const urls = [siteUrl, indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
+  const urls = [siteUrl, `${siteUrl}starter/`, indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
   outputs.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}\n</urlset>\n` });
   outputs.push({ path: 'catalog.json', content: `${JSON.stringify(manifest, null, 2)}\n` });
   outputs.push({ path: 'llms.txt', content: llms(manifest) });
