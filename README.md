@@ -210,10 +210,11 @@ palette, a clearer label, a better color pairing, or an idea with reference
 colors can all make the project better.
 
 Start in the **[browser workbench](https://zevarix.github.io/themes/workbench/)**:
-adapt a palette, preview light and dark, and download a complete JSON pack with
-its original source notes and credit links. No installation is needed. The
-[workbench guide](docs/WORKBENCH.md) covers local drafts and turning your design
-into a contribution.
+adapt a palette, preview light and dark, and download JSON to reopen later or
+CSS to use in a website. Both keep the original source notes, credit links,
+and MIT notice. No installation is needed. The
+[workbench guide](docs/WORKBENCH.md) covers local drafts, reopening exports,
+using the CSS, and turning your design into a contribution.
 
 | You want to… | Start here |
 | --- | --- |

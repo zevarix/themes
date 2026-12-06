@@ -2,8 +2,9 @@
 
 The **[theme workbench](https://zevarix.github.io/themes/workbench/)** lets you
 adapt any palette in the collection, try its colors in a live interface, and
-download a complete JSON file. You can design in your browser without installing
-anything or learning Git first.
+download JSON or CSS. Reopen the JSON whenever you want to continue editing;
+use the CSS directly in a website. You can design in your browser without
+installing anything or learning Git first.
 
 An export is a starting point for your own project or a contribution for review.
 Downloading it does not submit a pull request or publish a theme. If you would
@@ -83,14 +84,45 @@ blocked or full, editing remains available for the current page session, but
 you should not rely on resuming later.
 
 Your edits stay in the browser until you choose to download or share them.
-There is no account or cloud draft sync. Download a valid file for a portable
-copy of your work. The workbench does not import downloaded JSON files; use
-that copy in a project, review it in a text editor, or contribute it using the
-steps below.
+There is no account or cloud draft sync. Choose **Download JSON** for a portable,
+editable copy. CSS exports are useful in websites, but cannot restore an
+editable workbench draft.
+
+### Reopen an exported palette
+
+1. Select **Open palette JSON** and choose a `.themes.json` file previously
+   downloaded from the workbench. The file is read locally, without an upload.
+2. Review the palette name, ID, original collection, modes, and swatch count.
+   Read any compatibility warning before continuing.
+3. Select **Open palette** to replace the current editor and saved draft, or
+   **Keep editing** to cancel. Download the current JSON or protected saved data
+   first if you want to keep either version.
+4. Continue editing both modes, names, inspiration, adaptation notes, and
+   swatches. Download JSON again when you want another portable copy.
+
+The importer supports the workbench's own version-1, single-palette exports,
+up to **1 MiB**. It does not open arbitrary collection packs, DTCG token files,
+CSS, or the raw recovery file produced by **Download saved data**. It checks
+the original source identity, shared status colors, complete license, and
+metadata before opening a file. Repeated open/export cycles preserve the
+palette data and credits without appending the same adaptation note again.
+
+New exports include a source fingerprint in `workbench.source.signature`.
+If the original palette is unavailable or its source has changed, the
+workbench explains the mismatch and leaves the file, current editor, and
+saved draft intact. Older exports without this fingerprint can reopen when
+their remaining data matches the current source; a warning explains that the
+original source revision cannot be fully verified. Ambiguous source metadata
+also requires manual review instead of being silently reassigned.
+
+Malformed JSON, duplicate fields, unsupported versions, and changes to locked
+metadata are rejected without replacing your draft. If another tab changes
+the saved draft while the confirmation is open, opening is cancelled so you
+can review that newer save before trying again.
 
 ## Understand the download
 
-When the draft is valid, use the download button to save it. The filename uses
+When the draft is valid, use **Download JSON** to save it. The filename uses
 your palette ID, such as `soft-moss.themes.json`. It follows the repository's
 complete pack format and contains one entry in `colorations`.
 
@@ -100,7 +132,7 @@ complete pack format and contains one entry in `colorations`.
 | `colorations[0].source` | The original source note, links to the source file and collection README, and your adaptation notes. |
 | `semantic` | Both original shared status-color modes, unchanged. |
 | Pack defaults | `defaultColoration` set to your new ID and the starting pack's `defaultTheme`. |
-| `workbench.source` | The original repository, collection, palette, pack version, paths, and source notes. |
+| `workbench.source` | The original repository, collection, palette, pack version, paths, source notes, and source fingerprint. |
 | `workbench.adaptation` and `workbench.license` | Your adaptation notes and the original MIT notice, including its full text. |
 
 The export starts as a new pack at version `1.0.0`, with a pack name derived
@@ -109,6 +141,57 @@ not change the original collection's name, version, or defaults. Keep the
 license notice and provenance when redistributing the file. Preserve other
 authors' credit and only add references or material you have permission to
 contribute.
+
+## Use your palette as CSS
+
+Choose **Copy CSS** or **Download CSS** once the draft is valid. Both produce
+the same stylesheet, including light and dark interface colors, the source
+pack's shared status colors, numbered pop colors, and the existing `--accent`,
+`--accent-hover`, and `--accent-soft` aliases. The browser and repository build
+use one shared CSS renderer.
+
+The filename follows the palette ID, such as `soft-moss.css`. Put it beside your
+HTML file, load it in the head, and set the palette and mode on the root element:
+
+```html
+<!doctype html>
+<html lang="en" data-coloration="soft-moss" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="soft-moss.css">
+  </head>
+  <body>Your page content</body>
+</html>
+```
+
+Use its variables in your own stylesheet:
+
+```css
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+```
+
+Set `data-theme="dark"` to switch modes. Both modes are already in the CSS;
+the workbench's current preview mode does not restrict the export. The
+[integration guide](INTEGRATION.md) and [plain web starter](../starter/)
+show more ways to use the variables.
+
+The stylesheet header identifies the palette as an adaptation. It includes
+original source references, original and edited inspiration, adaptation notes,
+and the complete MIT notice. The original source link documents where the
+palette began; your accompanying JSON records the edited values.
+
+If clipboard access is unavailable or denied, the workbench shows selectable
+CSS and keeps **Download CSS** available. It reports a successful copy only
+after the browser confirms it. Keep the JSON file as well: copying or
+downloading CSS does not replace your editable backup.
 
 ## Contribute your design
 

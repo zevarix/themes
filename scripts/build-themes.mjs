@@ -11,50 +11,16 @@ import { createStarterOutputs } from './build-starter.mjs';
 import { createShowcaseOutputs } from './build-showcase.mjs';
 import { createWorkbenchOutputs } from './build-workbench.mjs';
 import designTokens from '../shared/design-tokens.js';
+import themeCss from '../shared/theme-css.js';
 
-const comment = value => value.replace(/\*\//g, '* /').replace(/[\r\n]/g, ' ');
+export const { renderCss } = themeCss;
+
 const portablePath = value => value.split(sep).join('/');
 const xml = value => String(value).toWellFormed()
   .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '\ufffd')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const shorten = (value, length) => Array.from(value).length > length ? `${Array.from(value).slice(0, length - 1).join('')}…` : value;
-
-export function renderCss(pack, title, licensePath, sourceName = 'themes.json') {
-  const baseMode = pack.defaultTheme;
-  const otherMode = baseMode === 'light' ? 'dark' : 'light';
-  const defaultPalette = pack.colorations.find(palette => palette.id === pack.defaultColoration);
-  const interfaceTokens = [...new Set(pack.colorations.flatMap(palette => ['light', 'dark'].flatMap(mode => Object.keys(palette[mode]))))];
-  const semanticTokens = [...new Set(['light', 'dark'].flatMap(mode => Object.keys(pack.semantic[mode])))];
-  const popCount = pack.colorations.reduce((largest, palette) => Math.max(largest, palette.pop.length), 0);
-  const colors = (values, keys) => keys.map(key => `  --${key}: ${values[key] ?? 'initial'};`);
-  const pops = palette => Array.from({ length: popCount }, (_, index) => `  --pop-${index + 1}: ${palette.pop[index]?.hex ?? 'initial'};`);
-  const block = (selector, lines) => `${selector} {\n${lines.join('\n')}\n}`;
-  const blocks = [
-    block(':root', [
-      `  color-scheme: ${baseMode};`,
-      ...colors(defaultPalette[baseMode], interfaceTokens),
-      ...colors(pack.semantic[baseMode], semanticTokens),
-      ...pops(defaultPalette),
-      '  --accent: var(--ink);',
-      '  --accent-hover: var(--ink-hover);',
-      '  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));',
-    ]),
-    block(`:root[data-theme="${otherMode}"]`, [
-      `  color-scheme: ${otherMode};`,
-      ...colors(defaultPalette[otherMode], interfaceTokens),
-      ...colors(pack.semantic[otherMode], semanticTokens),
-    ]),
-  ];
-  for (const palette of pack.colorations) {
-    blocks.push(`/* ${comment(palette.label)} */`);
-    blocks.push(block(`:root[data-coloration="${palette.id}"]`, [
-      ...colors(palette[baseMode], interfaceTokens), ...pops(palette),
-    ]));
-    blocks.push(block(`:root[data-theme="${otherMode}"][data-coloration="${palette.id}"]`, colors(palette[otherMode], interfaceTokens)));
-  }
-  return `/* Zevarix Themes: ${comment(title)}\n   Palette values mirror ${comment(sourceName)}. MIT licensed; see ${comment(licensePath)}.\n   Apply data-theme and data-coloration directly to the root element. */\n\n/* ${comment(defaultPalette.label)} ${baseMode} is the default. Shared semantic colors vary by mode only. */\n\n${blocks.join('\n\n')}\n`;
-}
 
 export function renderSvg(pack, title, sourceName) {
   const height = 206 + pack.colorations.reduce((total, palette) => total + 46 + 34 * (Math.ceil(palette.pop.length / 4) - 1), 0);

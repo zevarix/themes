@@ -10,8 +10,8 @@
   const version = 1;
   const storageKey = "zevarix-themes-workbench:v1";
   const repository = "https://github.com/zevarix/themes";
-  // These limits bound untrusted stored drafts, not the theme pack format.
-  const limits = Object.freeze({ storedCharacters: 262144, id: 200, label: 500, note: 16000, color: 128, swatches: 256 });
+  // These limits apply to workbench drafts and imports, not the theme pack format.
+  const limits = Object.freeze({ storedCharacters: 262144, importBytes: 1048576, id: 200, label: 500, note: 16000, color: 128, swatches: 256 });
   const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const clone = value => JSON.parse(JSON.stringify(value));
   const paletteKey = (collection, palette) => `palette:${collection}:${palette}`;
@@ -185,7 +185,7 @@
     pack.workbench = {
       version,
       source: {
-        repository, collection: entry.collection.path, palette: entry.palette.id,
+        repository, collection: entry.collection.path, palette: entry.palette.id, signature: draft.base.signature,
         packName: entry.pack.name, packVersion: entry.pack.version,
         sourcePath: entry.collection.source, ...sourceLinks(entry),
         originalSource: entry.palette.source ?? null,
@@ -200,6 +200,138 @@
     if (Object.hasOwn(entry.pack, "workbench")) pack.workbench.previous = clone(entry.pack.workbench);
     validation.assertPack(pack, "export");
     return pack;
+  }
+
+  function importError(path, message) {
+    throw new ValidationError([{ path, message }]);
+  }
+
+  function rejectDuplicateKeys(text) {
+    // JSON.parse has already validated the syntax. In valid JSON only a member
+    // name can precede a colon. Skip string contents before looking for braces.
+    const objects = [];
+    for (let i = 0; i < text.length; i += 1) {
+      if (text[i] === "{") {
+        if (objects.length >= 33) importError("$", "The JSON file is too deeply nested for this workbench.");
+        objects.push(new Set());
+      } else if (text[i] === "}") {
+        objects.pop();
+      } else if (text[i] === '"') {
+        const start = i++;
+        while (text[i] !== '"') {
+          if (text[i] === "\\") i += 1;
+          i += 1;
+        }
+        const end = i + 1;
+        while (i + 1 < text.length && /\s/.test(text[i + 1])) i += 1;
+        if (text[i + 1] !== ":") continue;
+        const key = JSON.parse(text.slice(start, end));
+        const keys = objects[objects.length - 1];
+        if (keys.has(key)) importError("$", "The JSON file contains a duplicate object member. Keep exactly one value for each field.");
+        keys.add(key);
+      }
+    }
+  }
+
+  function readImport(text) {
+    // UTF-8 needs at most three bytes per UTF-16 code unit. Only encode near the limit.
+    if (typeof text !== "string") importError("$", "Open a workbench export as JSON text.");
+    if (text.length > limits.importBytes ||
+        (text.length > limits.importBytes / 3 && new TextEncoder().encode(text).length > limits.importBytes)) {
+      importError("$", "This JSON file exceeds the workbench import limit of 1 MiB.");
+    }
+    let pack;
+    try { pack = JSON.parse(text); }
+    catch { importError("$", "The file is not valid JSON."); }
+
+    // Limit recursion and work before validating or comparing arbitrary source metadata.
+    const palette = pack?.colorations?.[0];
+    const colorMaps = [palette?.light, palette?.dark, pack?.semantic?.light, pack?.semantic?.dark];
+    let nodes = 0;
+    function inspect(value, depth) {
+      nodes += 1;
+      if (nodes > 16000 || depth > 32) importError("$", "The JSON file is too large or deeply nested for this workbench.");
+      if (typeof value === "number" && !Number.isFinite(value)) importError("$", "The JSON file contains an unsupported number.");
+      if (value === null || typeof value !== "object") return;
+      for (const key of Object.keys(value)) {
+        // "constructor" and "prototype" are also valid optional color-token names.
+        const reserved = key === "constructor" || key === "prototype";
+        const colorToken = colorMaps.includes(value) && typeof value[key] === "string" && hexPattern.test(value[key]);
+        if (key.length > 256 || key === "__proto__" || (reserved && !colorToken)) {
+          importError("$", "The JSON file contains an unsupported metadata key.");
+        }
+        inspect(value[key], depth + 1);
+      }
+    }
+    inspect(pack, 0);
+    rejectDuplicateKeys(text);
+    return pack;
+  }
+
+  function importedSwatches(swatches, originals) {
+    if (!Array.isArray(swatches) || swatches.length > limits.swatches) {
+      importError("pop", `The export must contain a pop list with up to ${limits.swatches} swatches.`);
+    }
+    const metadataKey = ({ label, hex, ...metadata }) => stableJson(metadata);
+    const groups = new Map();
+    for (const [index, original] of originals.entries()) {
+      const key = metadataKey(original);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(index);
+    }
+    return swatches.map((swatch, index) => {
+      if (!isRecord(swatch)) importError(`pop[${index}]`, "Each pop swatch must be an object.");
+      const { label, hex } = swatch;
+      const key = metadataKey(swatch);
+      const candidates = groups.get(key) || [];
+      const exact = candidates.filter(i => originals[i].hex === hex && originals[i].label === label);
+      if (exact.length === 1) return { label, hex, baseIndex: exact[0] };
+      const partial = candidates.filter(i => originals[i].hex === hex || originals[i].label === label);
+      if (partial.length === 1) return { label, hex, baseIndex: partial[0] };
+      if (key === "{}") return { label, hex }; // New or edited swatch, with no source metadata to carry.
+      if (candidates.length === 1) return { label, hex, baseIndex: candidates[0] };
+      importError(`pop[${index}]`, `Cannot match the source metadata of pop swatch ${index + 1} to a unique original swatch.`);
+    });
+  }
+
+  function importPack(text, entries, licenseText) {
+    const pack = readImport(text);
+    if (!isRecord(pack) || !isRecord(pack.workbench)) importError("workbench", "Choose a JSON pack exported by this workbench.");
+    if (pack.workbench.version !== version) importError("workbench.version", "This export uses an unsupported workbench version.");
+    if (!Array.isArray(pack.colorations) || pack.colorations.length !== 1 || !isRecord(pack.colorations[0])) {
+      importError("colorations", "The workbench can reopen only a single-palette export.");
+    }
+    const { source, license, adaptation } = pack.workbench;
+    if (!isRecord(source) || source.repository !== repository || typeof source.collection !== "string" || typeof source.palette !== "string") {
+      importError("workbench.source", "The export needs its original Zevarix Themes collection and palette identity.");
+    }
+    const entry = entries.get(paletteKey(source.collection, source.palette));
+    if (!entry || source.sourcePath !== entry.collection.source) {
+      importError("workbench.source", "The original source palette or collection path could not be found in this catalog.");
+    }
+    if (!isRecord(license) || license.spdx !== "MIT" || typeof licenseText !== "string" || !licenseText.trim() || license.text !== licenseText) {
+      importError("workbench.license", "The export must include the full original MIT license notice.");
+    }
+    const base = baseIdentity(entry);
+    const hasSignature = Object.hasOwn(source, "signature");
+    if (hasSignature && source.signature !== base.signature) {
+      importError("workbench.source.signature", "The source palette, shared colors, or source metadata have changed since this export.");
+    }
+    const [palette] = pack.colorations;
+    const draft = {
+      version, base, id: palette.id, label: palette.label, inspiration: palette.inspiration ?? "", adaptation,
+      light: palette.light, dark: palette.dark, pop: importedSwatches(palette.pop, entry.palette.pop),
+    };
+    // Rebuilding also validates editable fields. Comparing the complete export protects
+    // credits, semantic roles, license, and unknown metadata even in older exports.
+    const expected = buildPack(draft, entry, licenseText);
+    if (!hasSignature) delete expected.workbench.source.signature;
+    for (const key of new Set([...Object.keys(expected), ...Object.keys(pack)])) {
+      if (!Object.hasOwn(expected, key) || !Object.hasOwn(pack, key) || stableJson(expected[key]) !== stableJson(pack[key])) {
+        importError(key, `The export's ${key} data does not match the current source or workbench format. Its metadata cannot be restored faithfully.`);
+      }
+    }
+    return { draft, entry, warnings: hasSignature ? [] : ["This older export has no source signature. Its original source revision cannot be fully verified."] };
   }
 
   function previewEntry(draft, entry) {
@@ -267,5 +399,5 @@
     } catch { return { status: "unavailable", message: "The browser blocked clearing the saved local draft." }; }
   }
 
-  return Object.freeze({ version, storageKey, limits, indexCatalog, createDraft, validateDraft, buildPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
+  return Object.freeze({ version, storageKey, limits, indexCatalog, createDraft, validateDraft, buildPack, importPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
 });

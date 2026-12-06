@@ -38,10 +38,11 @@ are welcome if you want feedback while you work.
 
 The [workbench](https://zevarix.github.io/themes/workbench/) lets you start from
 any palette, edit both interface modes and decorative swatches, and download a
-complete one-palette JSON pack. Shared status colors, original source notes,
-and credit links stay with the design. A local draft helps you return to
-unfinished work when browser storage is available; download a valid copy to
-keep it outside that browser.
+complete one-palette JSON pack or ready-to-use CSS. Shared status colors,
+original source notes, and credit links stay with the design. A local draft
+helps you return to unfinished work when browser storage is available;
+download JSON to keep an editable copy outside that browser, then use
+**Open palette JSON** to resume it later.
 
 The [workbench guide](docs/WORKBENCH.md) takes you from the first edit to a
 reviewable contribution, including how to merge the exported palette into an

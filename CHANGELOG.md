@@ -7,6 +7,21 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Reopen a workbench JSON export with a preview and replacement confirmation,
+  preserving editable colors, notes, swatches, credits, and license. Check
+  source compatibility and keep existing drafts when a file cannot be opened
+  or another tab saves during review.
+- Copy or download a custom workbench palette as CSS with both modes, shared
+  status colors, decorative swatches, aliases, and full adaptation credits.
+  Reuse the repository's CSS renderer and offer selectable text when clipboard
+  access is unavailable.
+- Generate DTCG 2025.10 color-token exports for every source pack and selected
+  explorer palette, with provenance and a pinned Style Dictionary consumer
+  that checks the actual generated colors and aliases.
+- Add a Tailwind CSS 4.3.5 example using the generated theme variables, with
+  palette and mode switching, a working sample form, pinned dependencies, and
+  build tests. Refine its copy, icons, keyboard states, and reduced-motion
+  interaction feedback.
 - Add a browser workbench for adapting any palette, with light/dark interface
   colors, named decorative swatches, and the starting pack's locked status colors.
 - Keep a versioned local draft when browser storage is available, with resume,
