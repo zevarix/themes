@@ -8,6 +8,7 @@ const description = 'Open color palettes for apps and websites, with light and d
 const requestUrl = `${repository}/issues/new?template=02-theme-request.yml`;
 const licenseUrl = `${siteUrl}LICENSE`;
 const imageUrl = `${siteUrl}assets/social-preview.jpg`;
+const externalIcon = '<svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg>';
 const modes = ['light', 'dark'];
 const text = value => String(value).toWellFormed().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '\ufffd');
 const html = value => text(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -80,6 +81,7 @@ function manifestNode(node) {
 }
 
 const styles = `
+.external-icon{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-left:3px}
 :root{color-scheme:light;--ground:#f5f5f2;--paper:#fff;--ink:#252a32;--muted:#58616f;--line:#dcdedb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--ground);color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;min-width:320px}a{color:inherit;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #315cd5;outline-offset:5px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em}p{line-height:1.65}code,pre,.eyebrow,.count{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{overflow-wrap:anywhere}pre{overflow-x:auto;line-height:1.65;padding:22px;border-radius:12px;background:#202733;color:#f1f3f7;font-size:13px}pre code{overflow-wrap:normal}.skip{position:absolute;left:20px;top:12px;transform:translateY(-150%);background:var(--paper);padding:12px;z-index:2}.skip:focus{transform:none}
 .site-header{padding:25px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid var(--line);background:var(--paper)}.brand{text-decoration:none;display:flex;align-items:center;gap:13px;font-size:25px;font-weight:750;letter-spacing:-.05em}.brand small{display:block;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-top:2px}.mark{display:grid;grid-template-columns:11px 11px;gap:3px;transform:rotate(-8deg)}.mark i{width:11px;height:11px;border-radius:2px;background:#ba664f}.mark i:nth-child(2){background:#6b7957}.mark i:nth-child(3){background:#a299c2}.mark i:nth-child(4){background:#6dabb8}.header-links,.actions,.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:13px}.header-links a{text-decoration:none}.header-links a:hover{text-decoration:underline}
@@ -130,7 +132,7 @@ function page({ title, heading, description: pageDescription, url, ancestors, co
   <a class="skip" href="#main">Skip to palettes</a>
   <header class="site-header">
     <a class="brand" href="${siteUrl}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>zevarix<small>Themes</small></span></a>
-    <nav class="header-links" aria-label="Main"><a href="${siteUrl}">Live explorer</a><a href="${siteUrl}browse/">All palettes</a><a href="${repository}">GitHub ↗</a></nav>
+    <nav class="header-links" aria-label="Main"><a href="${siteUrl}">Live explorer</a><a href="${siteUrl}browse/">All palettes</a><a href="${repository}">GitHub ${externalIcon}</a></nav>
   </header>
   <main id="main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${breadcrumbs.map((item, index) => `<li>${index === breadcrumbs.length - 1 ? `<span aria-current="page">${html(item.name)}</span>` : `<a href="${html(item.url)}">${html(item.name)}</a>`}</li>`).join('')}</ol></nav>
@@ -159,13 +161,13 @@ function modePreview(palette, mode) {
 
 function paletteCard(node, palette) {
   const note = palette.source ?? palette.inspiration;
-  return `<article class="palette" id="palette-${palette.id}"><header class="palette-head"><span class="count">${html(node.name)} / ${html(palette.id)}</span><h3>${html(palette.label)}</h3>${note ? `<p>${html(note)}</p>` : ''}</header><div class="mode-grid">${modes.map(mode => modePreview(palette, mode)).join('')}</div><section class="pops" aria-label="Decorative pop colors"><h4>Decorative pop colors · shared by both modes</h4><div class="pop-list">${palette.pop.map(pop => `<span class="pop"><i aria-hidden="true" style="background:${pop.hex}"></i>${html(pop.label)}<code>${pop.hex}</code></span>`).join('')}</div></section><nav class="actions" aria-label="${html(palette.label)} preview"><a href="${html(explorerUrl(node, palette, 'light'))}">Try light mode ↗</a><a href="${html(explorerUrl(node, palette, 'dark'))}">Try dark mode ↗</a><a href="#palette-${palette.id}">Link to this palette</a></nav></article>`;
+  return `<article class="palette" id="palette-${palette.id}"><header class="palette-head"><span class="count">${html(node.name)} / ${html(palette.id)}</span><h3>${html(palette.label)}</h3>${note ? `<p>${html(note)}</p>` : ''}</header><div class="mode-grid">${modes.map(mode => modePreview(palette, mode)).join('')}</div><section class="pops" aria-label="Decorative pop colors"><h4>Decorative pop colors · shared by both modes</h4><div class="pop-list">${palette.pop.map(pop => `<span class="pop"><i aria-hidden="true" style="background:${pop.hex}"></i>${html(pop.label)}<code>${pop.hex}</code></span>`).join('')}</div></section><nav class="actions" aria-label="${html(palette.label)} preview"><a href="${html(explorerUrl(node, palette, 'light'))}">Try light mode ${externalIcon}</a><a href="${html(explorerUrl(node, palette, 'dark'))}">Try dark mode ${externalIcon}</a><a href="#palette-${palette.id}">Link to this palette</a></nav></article>`;
 }
 
 function usage(node) {
   const files = assets(node.source);
   const snippet = `<html lang="en" data-theme="${node.pack.defaultTheme}" data-coloration="${node.pack.defaultColoration}">\n  <head>\n    <link rel="stylesheet" href="themes.css">\n  </head>\n</html>\n\n/* In your own stylesheet */\nbody { background: var(--ground); color: var(--ink); }\n.card { background: var(--card); border: 1px solid var(--line); }`;
-  return `<section class="usage" aria-labelledby="use-palette"><h2 id="use-palette">Make it your own.</h2><p>Copy this pack’s CSS into your project as <code>themes.css</code>. Set <code>data-theme</code> to <code>light</code> or <code>dark</code> and <code>data-coloration</code> to a palette ID. Load one pack at a time.</p><div class="actions"><a href="${files.css}">Pack CSS ↗</a><a href="${files.json}">Source JSON ↗</a><a href="${files.preview}">Swatch sheet ↗</a><a href="${siteUrl}docs/THEME_GUIDE.md">Token guide ↗</a></div><pre><code>${html(snippet)}</code></pre><p>For native apps and other integrations, take exact hex values from the JSON. The palette’s light/dark interface colors combine with the pack’s shared semantic colors for the same mode. Pop colors are decorative accents.</p></section>`;
+  return `<section class="usage" aria-labelledby="use-palette"><h2 id="use-palette">Make it your own.</h2><p>Copy this pack’s CSS into your project as <code>themes.css</code>. Set <code>data-theme</code> to <code>light</code> or <code>dark</code> and <code>data-coloration</code> to a palette ID. Load one pack at a time.</p><div class="actions"><a href="${files.css}">Pack CSS ${externalIcon}</a><a href="${files.json}">Source JSON ${externalIcon}</a><a href="${files.preview}">Swatch sheet ${externalIcon}</a><a href="${siteUrl}docs/THEME_GUIDE.md">Token guide ${externalIcon}</a></div><pre><code>${html(snippet)}</code></pre><p>For native apps and other integrations, take exact hex values from the JSON. The palette’s light/dark interface colors combine with the pack’s shared semantic colors for the same mode. Pop colors are decorative accents.</p></section>`;
 }
 
 function llms(manifest) {
@@ -230,7 +232,7 @@ export function createDiscoveryOutputs(catalog) {
     outputs.push({ path: `browse/${node.path}/index.html`, content: page({
       title: `${node.name} color palettes — Zevarix Themes`, heading: `${node.name} palettes.`, description: pageDescription,
       url, ancestors: [...ancestors, { name: node.name, url }], count: countPalettes(node), items,
-      content: `${node.children ? `<section aria-labelledby="subcollections"><div class="section-title"><h2 id="subcollections">Explore ${html(node.name)}</h2><span class="count">${node.children.length} collections</span></div>${collectionCards(node.children)}</section>` : ''}${node.pack ? `<section aria-labelledby="palettes"><div class="section-title"><h2 id="palettes">The palettes</h2><span class="count">${plural(node.pack.colorations.length)}</span></div><div class="palette-list">${node.pack.colorations.map(palette => paletteCard(node, palette)).join('\n')}</div></section>${usage(node)}` : ''}`,
+      content: `${node.children ? `<section aria-labelledby="subcollections"><div class="section-title"><h2 id="subcollections">Explore ${html(node.name)}</h2><span class="count">${node.children.length} ${node.children.length === 1 ? 'collection' : 'collections'}</span></div>${collectionCards(node.children)}</section>` : ''}${node.pack ? `<section aria-labelledby="palettes"><div class="section-title"><h2 id="palettes">The palettes</h2><span class="count">${plural(node.pack.colorations.length)}</span></div><div class="palette-list">${node.pack.colorations.map(palette => paletteCard(node, palette)).join('\n')}</div></section>${usage(node)}` : ''}`,
     }) });
   }
   const urls = [siteUrl, indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
