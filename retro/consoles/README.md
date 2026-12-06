@@ -1,7 +1,13 @@
 # Console Colorations
 
 36 console-inspired palettes, each with light and dark interface colors and four
-decorative pop colors. The collection contains 72 light/dark combinations.
+decorative pop colors. This **Consoles** subcollection belongs to **Retro** and
+contains 72 light/dark combinations.
+
+**[Explore these themes in use](https://zevarix.github.io/themes/)** — expand
+**Retro → Consoles** in the tree and select a palette. Switch modes to inspect
+sample components, exact tokens, and contrast pairs. **Export → Standalone
+preview** saves the complete explorer for offline use.
 
 ![Console coloration preview](preview.svg)
 
@@ -13,7 +19,7 @@ decorative pop colors. The collection contains 72 light/dark combinations.
 | [themes.css](themes.css) | Matching CSS custom properties for a document root. |
 | [preview.svg](preview.svg) | Visual overview of the collection. |
 
-The files need no build step or runtime dependencies. CSS uses custom properties
+Using these palette files needs no build step or runtime dependencies. CSS uses custom properties
 and `color-mix()` for its optional soft accent alias.
 
 ## Use the CSS
@@ -159,4 +165,12 @@ of official manufacturer color accuracy or endorsement. Some entries omit a
 source note; their color values and pop labels are still complete.
 
 Keep IDs stable, preserve color values unless intentionally changing them, and
-update JSON, CSS, and the preview together. Licensed under [MIT](../../LICENSE).
+update JSON, CSS, and the previews together. After changing palette data, run
+`node scripts/build-preview.mjs` from the repository root to refresh the
+interactive page; `node scripts/build-preview.mjs --check` checks that it is
+current without writing.
+
+New theme families can be registered as sibling Retro subcollections or separate
+collections in [collections.json](../../collections.json). See the
+[preview development guide](../../preview/README.md) for folder, schema, and
+hierarchy examples. Licensed under [MIT](../../LICENSE).

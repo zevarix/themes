@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore Zevarix theme collections in a live interface. Compare light and dark palettes, try components, inspect colors, and export a theme.">
+  <meta name="theme-color" content="#e8e8e6" id="browser-theme-color">
+  <title>Zevarix Themes — Theme explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://zevarix.github.io/themes/">
+  <style>:root {
+  color-scheme: light;
+  --ground: Canvas; --card: Canvas; --panel: ButtonFace; --ink: CanvasText;
+  --ink-2: GrayText; --ink-3: GrayText; --line: ButtonBorder; --line-2: ButtonBorder;
+  --sidebar: CanvasText; --sidebar-2: ButtonFace; --sidebar-text: Canvas;
+  --side-ink: Canvas; --side-strong: Canvas; --side-dim: Canvas; --side-line: ButtonBorder;
+  --track: ButtonFace; --on-ink: Canvas; --ink-hover: CanvasText;
+  --switch-off-bg: ButtonFace; --detail: GrayText;
+  --accent: var(--ink); --accent-hover: var(--ink-hover); --accent-soft: var(--panel);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--font);
+  font-size: 14px;
+  background: var(--ground);
+  color: var(--ink);
+}
+@supports (color: color-mix(in srgb, black, white)) {
+  :root { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button, select, summary { -webkit-tap-highlight-color: transparent; }
+button, summary { cursor: pointer; }
+button { color: inherit; }
+button:disabled { cursor: not-allowed; opacity: .42; }
+button, input, select, textarea, summary, a { touch-action: manipulation; }
+a { color: inherit; text-underline-offset: 3px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -.035em; }
+h2 { font-size: 20px; font-weight: 650; line-height: 1.3; }
+h3 { font-size: 17px; font-weight: 650; line-height: 1.4; }
+p { line-height: 1.65; }
+code, pre { font-family: var(--mono); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%; min-height: 39px; border: 1px solid var(--line-2); border-radius: 6px;
+  background: var(--card); color: var(--ink); padding: 9px 11px; font-size: 13px; line-height: 1.4;
+}
+input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: .8; }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
+label { line-height: 1.45; }
+select { cursor: pointer; padding-right: 30px; }
+.icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 12px 18px; background: var(--ink); color: var(--on-ink); border-radius: 6px; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+.button, .icon-button {
+  border: 1px solid transparent; border-radius: 6px; min-height: 38px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 12px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.button { padding: 10px 14px; }
+.icon-button { background: transparent; width: 38px; padding: 8px; flex: 0 0 auto; }
+.button-primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.button-primary:hover:not(:disabled) { background: var(--ink-hover); border-color: var(--ink-hover); }
+.button-secondary, .outlined { background: var(--card); color: var(--ink); border-color: var(--line-2); }
+.button-secondary:hover:not(:disabled), .outlined:hover { background: var(--panel); }
+.button-quiet { background: transparent; color: var(--ink-2); }
+.button-quiet:hover, .icon-button:hover { background: var(--accent-soft); color: var(--ink); }
+.button-danger { background: var(--red-soft); border-color: var(--red); color: var(--ink); }
+.button-danger:hover { background: var(--red-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--red); }
+.small-label, .section-number { font-family: var(--mono); font-size: 10px; font-weight: 500; line-height: 1.5; letter-spacing: .055em; text-transform: uppercase; color: var(--ink-2); }
+.muted { color: var(--ink-2); font-size: 12px; }
+.subtle-note { color: var(--ink-2); font-size: 12px; line-height: 1.6; }
+.app-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+#sidebar-host { width: 270px; }
+.sidebar { position: fixed; z-index: 20; width: 270px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--sidebar); color: var(--sidebar-text); border-right: 1px solid var(--side-line); }
+.brand-row { display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 30px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--side-strong); text-decoration: none; font-size: 23px; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+.brand-sub { display: block; margin-top: 4px; font-size: 10px; font-family: var(--mono); font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--side-dim); }
+.brand-mark { display: grid; grid-template-columns: repeat(2, 11px); gap: 3px; transform: rotate(-8deg); }
+.brand-mark i { width: 11px; height: 11px; border-radius: 2px; background: var(--side-strong); }
+.brand-mark i:nth-child(2) { background: var(--pop-1, var(--side-strong)); }
+.brand-mark i:nth-child(3) { background: var(--pop-2, var(--side-strong)); }
+.brand-mark i:nth-child(4) { opacity: .48; }
+.sidebar-heading { padding: 0 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sidebar-heading h2 { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--side-dim); }
+.sidebar-count { font: 10px var(--mono); color: var(--side-dim); }
+.navigator-search { position: relative; margin: 0 16px 16px; }
+.navigator-search > .icon { position: absolute; top: 11px; left: 11px; width: 16px; height: 16px; color: var(--side-dim); }
+.navigator-search input { background: var(--sidebar-2) !important; color: var(--side-strong) !important; border-color: var(--side-line) !important; padding-left: 35px !important; }
+.navigator-search input::placeholder { color: var(--sidebar-text); }
+.sidebar :focus-visible { outline-color: var(--side-strong); }
+.tree-scroll { min-height: 80px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--side-dim) var(--sidebar); padding: 0 10px 18px; flex: 1; }
+.collection-tree, .collection-tree ul { list-style: none; margin: 0; padding: 0; }
+.collection-tree [role="treeitem"] { outline: none; }
+.tree-row { display: flex; align-items: center; min-height: 35px; gap: 7px; padding: 7px 9px 7px calc(8px + (var(--tree-depth, 1) - 1) * 13px); font-size: 12px; line-height: 1.5; border-radius: 5px; cursor: pointer; position: relative; }
+.tree-row:hover { background: var(--sidebar-2); color: var(--side-strong); }
+.tree-row .tree-chevron { width: 12px; height: 12px; opacity: .7; }
+[aria-expanded="true"] > .tree-row .tree-chevron { transform: rotate(90deg); }
+.tree-folder { width: 15px; height: 15px; }
+.tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-count { margin-left: auto; font: 10px var(--mono); color: var(--side-dim); }
+.tree-leaf .tree-row { min-height: 34px; padding-left: calc(18px + (var(--tree-depth, 1) - 1) * 13px); }
+.tree-leaf[aria-selected="true"] > .tree-row { background: var(--sidebar-2); color: var(--side-strong); font-weight: 650; }
+.tree-leaf[aria-selected="true"] > .tree-row::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2px; background: var(--side-strong); border-radius: 2px; }
+.collection-tree [role="treeitem"]:focus-visible > .tree-row { outline: 2px solid var(--side-strong); outline-offset: -2px; }
+.tree-pops { display: flex; gap: 2px; margin-left: auto; flex: 0 0 auto; opacity: .85; }
+.tree-pops i { width: 6px; height: 6px; border-radius: 1px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--side-line) 40%, transparent); }
+.no-palettes { padding: 14px; font-size: 12px; }
+.no-palettes button { display: block; margin-top: 10px; background: none; border: 0; padding: 4px 0; color: var(--side-strong); text-decoration: underline; font-size: 12px; }
+.sidebar-bottom { padding: 16px 18px 18px; border-top: 1px solid var(--side-line); }
+.selection-summary { font-size: 11px; color: var(--side-dim); margin-bottom: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mode-control { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--side-line); border-radius: 7px; background: var(--sidebar); gap: 3px; }
+.mode-control button { border: 0; background: none; border-radius: 4px; min-height: 32px; color: var(--sidebar-text); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.mode-control button .icon { width: 15px; height: 15px; }
+.mode-control button[aria-pressed="true"] { background: var(--sidebar-2); color: var(--side-strong); box-shadow: inset 0 0 0 1px var(--side-line); }
+.sidebar-footnote { display: flex; justify-content: space-between; gap: 10px; color: var(--side-dim); font-size: 10px; margin-top: 15px; }
+.sidebar-close, .mobile-menu { display: none; }
+.main-shell { min-width: 0; }
+.topbar { min-height: 69px; border-bottom: 1px solid var(--line); padding: 12px 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--ground); }
+.topbar-location, .topbar-actions, .breadcrumbs { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-label { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.topbar-separator { color: var(--ink-3); }
+.breadcrumbs { font-size: 11px; color: var(--ink-2); flex-wrap: wrap; gap: 6px; }
+.breadcrumbs .icon { width: 11px; height: 11px; }
+.topbar-actions { gap: 7px; flex: 0 0 auto; }
+.export-menu { position: relative; }
+.export-menu > summary { list-style: none; }
+.export-menu > summary::-webkit-details-marker { display: none; }
+.export-chevron { width: 12px; height: 12px; transform: rotate(90deg); }
+.export-options { position: absolute; z-index: 25; top: calc(100% + 8px); right: 0; width: 248px; background: var(--card); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px; box-shadow: 0 12px 36px #0002; }
+.export-options button { display: block; width: 100%; padding: 11px 10px; text-align: left; border: 0; background: none; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.export-options button:hover { background: var(--panel); }
+.export-options button span { display: block; font-size: 11px; font-weight: 400; color: var(--ink-2); margin-top: 4px; }
+main { max-width: 1460px; margin: 0 auto; padding: 38px 36px 24px; }
+main:focus { outline: none; }
+.palette-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 42px; align-items: center; margin-bottom: 30px; }
+.intro-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 11px; color: var(--ink-2); }
+.intro-meta code { font-size: 10px; padding: 3px 6px; border: 1px solid var(--line-2); border-radius: 4px; }
+.palette-description h1 { font-size: clamp(32px, 3.3vw, 48px); line-height: 1.08; letter-spacing: -.055em; font-weight: 650; margin-bottom: 13px; }
+.palette-description > p { max-width: 640px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.pop-overview { min-width: 190px; max-width: 320px; }
+.hero-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 8px; }
+.hero-swatch { width: 42px; height: 42px; border-radius: 9px; border: 1px solid var(--line-2); padding: 0; transition: transform .15s ease; }
+.hero-swatch:hover { transform: translateY(-3px); }
+.pop-overview p { font-size: 10px; color: var(--ink-2); }
+.view-tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.view-tabs > button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: none; border: 0; border-radius: 3px 3px 0 0; color: var(--ink-2); min-height: 47px; padding: 9px 0 14px; white-space: nowrap; font-size: 12px; font-weight: 500; }
+.view-tabs > button .icon { width: 16px; height: 16px; }
+.view-tabs > button[aria-selected="true"] { color: var(--ink); font-weight: 650; }
+.view-tabs > button[aria-selected="true"]::after { content: ""; position: absolute; height: 2px; background: var(--ink); bottom: 0; left: 0; right: 0; }
+.view-tabs > button:focus-visible { outline-offset: -3px; }
+.view-panel { padding-top: 22px; }
+.section-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; color: var(--ink-2); font-size: 12px; }
+.sample-tag { font-size: 10px; white-space: nowrap; font-family: var(--mono); }
+.sample-workspace { border: 1px solid var(--line-2); border-radius: 10px; overflow: clip; background: var(--card); box-shadow: 0 2px 3px #00000005; }
+.sample-brandbar { display: flex; align-items: center; gap: 18px; padding: 12px 22px; background: var(--sidebar); color: var(--side-ink); }
+.sample-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; letter-spacing: -.025em; color: var(--side-strong); }
+.sample-team { font-size: 11px; color: var(--sidebar-text); margin-left: auto; }
+.avatar { display: inline-flex; justify-content: center; align-items: center; width: 29px; height: 29px; border-radius: 50%; background: var(--sidebar-2); border: 1px solid var(--side-line); color: var(--side-strong); font-size: 9px; font-weight: 650; }
+.workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 24px 20px; }
+.workspace-heading h2 { font-size: 25px; letter-spacing: -.04em; }
+.workspace-heading p { font-size: 12px; color: var(--ink-2); margin-top: 5px; }
+.workspace-stats { display: flex; align-items: center; gap: 45px; padding: 0 24px 22px; border-bottom: 1px solid var(--line); }
+.workspace-stats > div:not(.stat-mini-chart) > span { display: block; color: var(--ink-2); font-size: 10px; margin-bottom: 8px; }
+.workspace-stats strong { display: block; font-size: 27px; font-weight: 550; letter-spacing: -.055em; line-height: 1.2; }
+.workspace-stats strong span { font-size: 14px; font-weight: 400; color: var(--ink-2); letter-spacing: -.01em; }
+.workspace-stats .stat-word { font-size: 16px; letter-spacing: -.025em; line-height: 32px; }
+.stat-mini-chart { display: flex; gap: 6px; align-items: flex-end; height: 40px; margin-left: auto; }
+.stat-mini-chart i { width: 9px; background: var(--detail); border-radius: 2px 2px 0 0; height: 30%; }
+.stat-mini-chart i:nth-child(2n) { height: 45%; }.stat-mini-chart i:nth-child(3n) { height: 72%; }.stat-mini-chart i:nth-child(4n) { height: 56%; }.stat-mini-chart i:nth-child(7) { height: 87%; }.stat-mini-chart i:last-child { height: 100%; }
+.workspace-toolbar { display: flex; gap: 10px; align-items: center; padding: 15px 24px; }
+.input-with-icon { position: relative; min-width: 0; }
+.input-with-icon > .icon { position: absolute; left: 11px; top: 11px; width: 16px; height: 16px; color: var(--ink-2); pointer-events: none; }
+.input-with-icon input { padding-left: 35px !important; }
+.workspace-toolbar .input-with-icon { flex: 1; }
+.workspace-toolbar select { width: 148px; }
+.workspace-toolbar .button { min-height: 39px; }
+#selected-count:not(:empty) { padding: 1px 5px; font: 10px var(--mono); border-radius: 3px; background: var(--panel); }
+.project-table-wrap { overflow-x: auto; scrollbar-width: thin; }
+.project-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; white-space: nowrap; }
+.project-table th { background: var(--panel); color: var(--ink-2); padding: 11px 16px; font-size: 10px; font-weight: 500; border-block: 1px solid var(--line); }
+.project-table td { padding: 16px; border-bottom: 1px solid var(--line); }
+.project-table tr:last-child td { border-bottom: 0; }
+.project-table .checkbox-cell { width: 45px; padding-left: 24px; padding-right: 0; }
+.project-table tbody tr:hover, .project-table tr.is-focused { background: var(--accent-soft); }
+.project-name { background: none; border: 0; padding: 0; text-align: left; display: block; color: var(--ink); font-size: 12px; font-weight: 600; }
+.project-type { display: block; margin-top: 5px; color: var(--ink-2); font-size: 10px; }
+.project-owner { width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel); border: 1px solid var(--line-2); border-radius: 50%; font: 9px var(--mono); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; line-height: 1.2; padding: 5px 7px; border-radius: 4px; font-weight: 500; white-space: nowrap; }
+.badge .icon { width: 12px; height: 12px; }
+.badge-neutral { background: var(--panel); color: var(--ink-2); border: 1px solid var(--line); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-success { background: var(--green-bg); color: var(--green); }
+.badge-warning { background: var(--amber-bg); color: var(--amber); }
+.badge-error { background: var(--red-soft); color: var(--red); }
+.progress-cell { display: flex; gap: 9px; align-items: center; }
+.progress-cell span { font: 10px var(--mono); color: var(--ink-2); min-width: 28px; }
+progress { border: 0; appearance: none; width: 80px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--track); color: var(--ink); accent-color: var(--ink); }
+progress::-webkit-progress-bar { background: var(--track); }
+progress::-webkit-progress-value { background: var(--ink); }
+progress::-moz-progress-bar { background: var(--ink); }
+.workspace-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 24px; font-size: 10px; color: var(--ink-2); }
+.table-empty { padding: 32px 20px; text-align: center; }
+.table-empty > .icon { width: 24px; height: 24px; color: var(--ink-2); margin-bottom: 10px; }
+.table-empty p { font-size: 12px; color: var(--ink-2); margin: 8px 0 14px; }
+.workspace-lower { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-top: 20px; }
+.specimen-card { background: var(--card); border: 1px solid var(--line-2); border-radius: 8px; padding: 23px; min-width: 0; }
+.card-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 21px; }
+.card-heading h2 { font-size: 14px; letter-spacing: -.02em; }
+.card-heading > .icon { color: var(--ink-2); width: 17px; height: 17px; }
+.type-headline { font-size: 31px; line-height: 1.12; font-weight: 550; letter-spacing: -.055em; margin: 25px 0 18px; }
+.type-body { font-size: 12px; color: var(--ink-2); max-width: 365px; }
+.surface-stack { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 22px; border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; }
+.surface-stack span { padding: 13px 9px; font-size: 10px; text-align: center; border-right: 1px solid var(--line-2); }
+.surface-stack span:first-child { background: var(--ground); }.surface-stack span:nth-child(2) { background: var(--panel); }.surface-stack span:last-child { border-right: 0; background: var(--card); }
+.project-detail h3 { margin-top: 4px; }.project-detail > p { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.detail-progress { margin: 17px 0; }.detail-progress .progress-cell progress { flex: 1; height: 5px; }
+.detail-tasks { display: grid; gap: 10px; margin: 16px 0 22px; }.detail-tasks label { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+.component-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }.component-description { color: var(--ink-2); font-size: 12px; margin-bottom: 20px; }
+.button-samples { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 15px 0; }.button-samples + .subtle-note { margin-top: 23px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }.field { margin-bottom: 16px; }.field label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 500; }
+.preference-row { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 16px 0; border-block: 1px solid var(--line); margin: 2px 0 17px; }
+.preference-row strong { font-size: 12px; font-weight: 550; }.preference-row small { font-size: 11px; color: var(--ink-2); display: block; margin-top: 6px; }
+.switch { border: 1px solid var(--line-2); border-radius: 20px; background: var(--switch-off-bg); padding: 3px; width: 38px; height: 23px; flex: 0 0 auto; }
+.switch span { display: block; width: 15px; height: 15px; background: var(--card); border-radius: 50%; transition: transform .15s ease; }
+.switch[aria-checked="true"] { background: var(--ink); border-color: var(--ink); }.switch[aria-checked="true"] span { transform: translateX(14px); background: var(--on-ink); }
+.inline-options { display: flex; flex-wrap: wrap; gap: 20px; font-size: 12px; margin: 15px 0 20px; }.inline-options label { display: flex; align-items: center; gap: 8px; }
+.invalid-example { margin-bottom: 0; }.invalid-example input { border-color: var(--red) !important; }.invalid-example small { display: flex; align-items: center; gap: 6px; color: var(--red); font-size: 11px; margin-top: 7px; }.invalid-example small .icon { width: 13px; height: 13px; }
+.message { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border-radius: 6px; margin: 10px 0; border: 1px solid transparent; }.message > .icon { width: 17px; height: 17px; margin-top: 1px; }.message strong { font-size: 12px; font-weight: 600; }.message p { font-size: 11px; margin-top: 4px; line-height: 1.6; }
+.message-success { background: var(--green-bg); color: var(--green); }.message-warning { background: var(--amber-bg); color: var(--amber); }.message-error { background: var(--red-soft); color: var(--red); }.message-info { background: var(--info-bg); color: var(--info); }
+.empty-specimen { text-align: center; border: 1px dashed var(--line-2); background: var(--panel); padding: 25px 14px; border-radius: 7px; }.empty-specimen > .icon { width: 31px; height: 31px; color: var(--ink-2); margin-bottom: 12px; }.empty-specimen h3 { font-size: 17px; }.empty-specimen p { font-size: 12px; color: var(--ink-2); margin: 7px 0 16px; }
+.sample-disclosure { border-block: 1px solid var(--line); padding: 15px 0; margin-top: 20px; font-size: 12px; }.sample-disclosure summary { font-weight: 550; }.sample-disclosure p { color: var(--ink-2); margin: 12px 0; }.sample-disclosure label { display: flex; align-items: center; gap: 8px; }
+.token-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 22px 0 28px; }.token-toolbar .input-with-icon { width: 300px; max-width: 100%; }
+.token-section { margin: 26px 0 30px; }.token-section h2 { font-size: 16px; margin-bottom: 7px; }.token-section > p { color: var(--ink-2); font-size: 12px; margin-bottom: 16px; }
+.token-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.token-card { background: var(--card); border: 1px solid var(--line-2); padding: 0; border-radius: 7px; overflow: hidden; text-align: left; min-width: 0; }
+.token-color { height: 68px; display: block; border-bottom: 1px solid var(--line); }.token-info { display: flex; flex-direction: column; gap: 7px; padding: 12px; }.token-name { font-family: var(--mono); font-size: 10px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.token-value { display: flex; align-items: center; justify-content: space-between; font: 11px var(--mono); color: var(--ink-2); }.token-value .icon { width: 13px; height: 13px; }.token-card:hover { border-color: var(--ink); }
+.code-example { padding: 21px 23px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); }.code-example pre { font-size: 12px; line-height: 1.7; overflow-x: auto; margin: 0 0 16px; }.code-example p { font-size: 11px; color: var(--ink-2); }.code-example .card-heading { margin-bottom: 16px; }
+.empty-copy { padding: 40px 20px; text-align: center; color: var(--ink-2); }.text-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; }.text-link .icon { width: 13px; height: 13px; }
+.contrast-intro { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; margin-bottom: 20px; }.contrast-intro h2 { font-size: 20px; margin-bottom: 10px; }.contrast-intro p { font-size: 12px; color: var(--ink-2); max-width: 650px; }.contrast-summary { text-align: right; min-width: 140px; }.contrast-summary strong { display: block; font-size: 36px; font-weight: 550; letter-spacing: -.05em; }.contrast-summary span { display: block; font-size: 10px; color: var(--ink-2); margin-top: 6px; }
+.contrast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }.contrast-card { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--card); }.contrast-sample { padding: 22px 17px; border-bottom: 1px solid var(--line); }.contrast-sample strong { display: block; font-size: 29px; letter-spacing: -.06em; font-weight: 500; margin-bottom: 10px; }.contrast-sample p { font-size: 12px; }.contrast-result { padding: 14px; }.contrast-result h3 { font-size: 12px; margin-bottom: 6px; letter-spacing: 0; }.contrast-result > p { font: 9px var(--mono); color: var(--ink-2); margin-bottom: 12px; line-height: 1.6; overflow-wrap: anywhere; }.contrast-score { display: flex; align-items: center; justify-content: space-between; gap: 8px; }.contrast-score strong { font-size: 21px; font-weight: 550; letter-spacing: -.04em; }.contrast-score .badge { font-size: 9px; padding: 5px; }.contrast-result small { display: block; font-size: 10px; color: var(--ink-2); margin-top: 9px; }
+.custom-contrast { margin-top: 24px; }.custom-contrast .form-grid { max-width: 600px; }.custom-contrast-sample { padding: 23px; border: 1px solid var(--line); border-radius: 6px; }.custom-contrast-sample span { font-size: 44px; font-weight: 550; letter-spacing: -.04em; display: block; margin-bottom: 8px; }.custom-contrast-sample p { font-size: 16px; }.custom-contrast-result { margin-top: 15px; display: flex; gap: 12px; align-items: center; font-size: 12px; }.custom-contrast-result strong { font-size: 23px; letter-spacing: -.04em; }
+.main-footer { display: flex; justify-content: space-between; gap: 18px; padding-top: 29px; margin-top: 10px; color: var(--ink-2); font-size: 10px; }.main-footer a { display: flex; align-items: center; gap: 6px; white-space: nowrap; }.main-footer .icon { width: 12px; height: 12px; }
+dialog { color: var(--ink); background: var(--card); border: 1px solid var(--line-2); }
+dialog::backdrop { background: #0007; backdrop-filter: blur(3px); }
+dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:modal::backdrop { overflow: hidden; }
+.app-dialog { width: min(480px, calc(100% - 32px)); max-height: 90vh; max-height: 90dvh; overflow-y: auto; border-radius: 12px; padding: 26px; box-shadow: 0 20px 80px #0003; }
+.dialog-heading { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 15px; }.dialog-heading h2 { font-size: 25px; margin-top: 4px; line-height: 1.25; }.dialog-heading .icon-button { margin-top: -5px; margin-right: -8px; }.dialog-heading .small-label { display: block; margin-bottom: 7px; }
+.app-dialog p { font-size: 12px; color: var(--ink-2); margin-bottom: 23px; }.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 23px; padding-top: 18px; border-top: 1px solid var(--line); }.app-dialog textarea { min-height: 160px; resize: vertical; font: 11px/1.6 var(--mono); }
+.palette-drawer { width: min(310px, calc(100% - 44px)); max-width: none; max-height: 100vh; max-height: 100dvh; height: 100vh; height: 100dvh; padding: 0; margin: 0; border: 0; border-right: 1px solid var(--side-line); background: var(--sidebar); overflow: hidden; }
+.palette-drawer .sidebar { width: 100%; position: relative; }
+.toast { position: fixed; z-index: 40; bottom: 22px; left: calc(50% + 135px); transform: translateX(-50%) translateY(20px); max-width: min(500px, calc(100vw - 40px)); background: var(--ink); color: var(--on-ink); border: 1px solid var(--line-2); border-radius: 7px; padding: 13px 19px; box-shadow: 0 8px 24px #0002; font-size: 12px; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, transform .15s, visibility .15s; }
+.toast.is-visible { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.noscript { position: fixed; bottom: 0; left: 0; right: 0; padding: 16px; background: Canvas; color: CanvasText; border-top: 2px solid; text-align: center; }
+@media (min-width: 1600px) { main { padding: 45px 50px 28px; }.topbar { padding-inline: 50px; }.palette-intro { margin-bottom: 38px; }.workspace-heading { padding-top: 30px; padding-bottom: 25px; }.project-table td { padding-block: 19px; } }
+@media (max-width: 1200px) { .app-layout { grid-template-columns: 248px minmax(0, 1fr); }#sidebar-host, .sidebar { width: 248px; }main { padding: 28px 25px 22px; }.topbar { padding-inline: 25px; }.palette-intro { gap: 24px; }.workspace-stats { gap: 25px; }.stat-mini-chart { display: none; }.contrast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.token-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.toast { left: calc(50% + 124px); } }
+@media (max-width: 950px) { .app-layout { display: block; }#sidebar-host { display: none; }.mobile-menu, .sidebar-close { display: inline-flex; }.sidebar-close { color: var(--side-strong); }.sidebar-close:hover { background: var(--sidebar-2); color: var(--side-strong); }.topbar { padding: 10px 20px; }.topbar-label { display: none; }.topbar-separator { display: none; }.topbar-location { gap: 7px; }main { padding: 27px 22px 20px; }.palette-intro { gap: 22px; }.palette-description h1 { font-size: 37px; }.toast { left: 50%; }.brand-row { padding-top: 24px; }.palette-drawer .sidebar { width: 100%; } }
+@media (max-width: 650px) { .topbar { gap: 7px; padding: 9px 12px; min-height: 61px; }.topbar-actions { gap: 3px; }.topbar-actions .button-quiet span, .repo-link { display: none; }.topbar-actions .button-quiet { padding: 9px; }.breadcrumbs { font-size: 10px; gap: 3px; }.topbar-actions .button { min-height: 35px; font-size: 11px; }.export-menu .button { padding: 9px 10px; gap: 6px; }.export-options { width: 235px; }main { padding: 23px 15px 18px; }.palette-intro { display: block; margin-bottom: 21px; }.intro-meta { margin-bottom: 10px; }.palette-description h1 { font-size: 35px; }.palette-description > p { font-size: 12px; }.pop-overview { margin-top: 19px; max-width: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }.pop-overview > .small-label { font-size: 9px; }.hero-swatches { margin: 0; gap: 6px; }.hero-swatch { width: 29px; height: 29px; border-radius: 6px; }.pop-overview p { grid-column: 1/-1; font-size: 9px; }.view-tabs { gap: 22px; }.view-tabs > button { font-size: 11px; gap: 6px; min-height: 45px; padding-bottom: 12px; }.view-tabs .icon { width: 14px; height: 14px; }.view-panel { padding-top: 16px; }.section-caption { gap: 10px; font-size: 11px; align-items: flex-start; }.section-caption > .sample-tag { display: none; }.sample-brandbar { padding: 11px 15px; }.workspace-heading { padding: 20px 15px 17px; gap: 12px; }.workspace-heading h2 { font-size: 22px; }.workspace-heading p { font-size: 11px; max-width: 150px; }.workspace-heading .button { font-size: 11px; padding: 10px 11px; }.workspace-stats { padding: 0 15px 20px; gap: 24px; }.workspace-stats > div:nth-child(3) { margin-left: auto; max-width: 115px; }.workspace-stats .stat-word { font-size: 12px; line-height: 1.4; padding-top: 6px; }.workspace-stats strong { font-size: 24px; }.workspace-toolbar { padding: 12px 15px; flex-wrap: wrap; }.workspace-toolbar .input-with-icon { flex-basis: 100%; }.workspace-toolbar select { flex: 1; }.workspace-toolbar .button { font-size: 11px; }.project-table { min-width: 590px; }.project-table .checkbox-cell { padding-left: 15px; }.workspace-footer { padding: 11px 15px; gap: 8px; font-size: 9px; align-items: flex-start; }.workspace-footer > span:last-child { max-width: 140px; text-align: right; }.workspace-lower, .component-grid { grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }.specimen-card { padding: 20px; }.type-headline { font-size: 33px; }.token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.token-toolbar { gap: 12px; }.token-toolbar .input-with-icon { width: auto; flex: 1; }.token-count { font-size: 10px; }.token-color { height: 68px; }.contrast-intro { display: block; }.contrast-summary { text-align: left; display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }.contrast-summary strong { font-size: 30px; }.contrast-grid { gap: 10px; }.contrast-sample { padding: 17px 13px; }.contrast-result { padding: 12px; }.contrast-score { flex-wrap: wrap; gap: 8px; }.contrast-score strong { font-size: 20px; }.contrast-result > p { min-height: 29px; }.custom-contrast .form-grid { grid-template-columns: 1fr; gap: 0; }.custom-contrast-result { flex-wrap: wrap; }.main-footer { font-size: 9px; align-items: flex-start; gap: 14px; }.main-footer p { max-width: 200px; }.main-footer a { white-space: normal; }.code-example { padding: 18px; }.code-example .card-heading { align-items: flex-start; }.code-example pre { font-size: 10px; }.app-dialog { padding: 22px; }.dialog-heading h2 { font-size: 22px; } }
+@media (max-width: 370px) { .topbar .breadcrumbs span:first-child { display: none; }.topbar .breadcrumbs .icon:first-of-type { display: none; }.workspace-stats { gap: 18px; }.workspace-stats > div:nth-child(3) { max-width: 100px; }.view-tabs { gap: 18px; }.contrast-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .tree-leaf[aria-selected="true"] > .tree-row { outline: 1px solid Highlight; }.hero-swatch, .token-color, .contrast-sample, .custom-contrast-sample { forced-color-adjust: none; }.switch { border: 1px solid ButtonText; }.switch[aria-checked="true"] { background: Highlight; }.switch span { background: ButtonText; } }
+</style>
+  <script id="theme-catalog" type="application/json">{"version":1,"collections":[{"id":"retro","name":"Retro","description":"Colorations inspired by the hardware and visual culture of earlier eras.","children":[{"id":"consoles","name":"Consoles","description":"Game console and handheld colorations, with light and dark variants.","source":"retro/consoles/themes.json","path":"retro/consoles","pack":{"version":"1.0.0","name":"retro-console-colorations","description":"Console-inspired color palettes for independent applications and websites.","defaultColoration":"nessy","defaultTheme":"light","semantic":{"light":{"red":"#e42d2c","red-dark":"#bc2322","red-soft":"#fbeae9","amber":"#8a5f00","amber-bg":"#f8edd3","amber-line":"#c99b2e","green":"#1d7a38","green-dark":"#155c2a","green-bg":"#e3f0e6","info":"#175cd3","info-bg":"#e8effc","info-line":"#84adff"},"dark":{"red":"#f0524f","red-dark":"#d63a38","red-soft":"#3d2322","amber":"#d2a24a","amber-bg":"#3a2f14","amber-line":"#8a6d2a","green":"#4caf6a","green-dark":"#3a8a52","green-bg":"#1e3324","info":"#84adff","info-bg":"#14273f","info-line":"#2e5aa8"}},"colorations":[{"id":"nessy","label":"NES","inspiration":"Nintendo Entertainment System","source":"The NES controller: its red buttons and lettering, the black controller face, and the greys of the console shell.","light":{"ground":"#e8e8e6","card":"#f7f7f4","panel":"#dededb","ink":"#191919","ink-2":"#4c4c4c","ink-3":"#7d7d7d","line":"#cfcfcb","line-2":"#b3b3ae","sidebar":"#101010","sidebar-2":"#262626","sidebar-text":"#bcbcbc","track":"#d8d8d3","on-ink":"#fff","ink-hover":"#333333","switch-off-bg":"#c9c9c4","side-ink":"#edede9","side-strong":"#fff","side-dim":"#9c9c9c","side-line":"#333333","detail":"#8a8a84"},"dark":{"ground":"#161616","card":"#232323","panel":"#2b2b2b","ink":"#f0f0ec","ink-2":"#adadad","ink-3":"#7d7d7d","line":"#3a3a3a","line-2":"#4d4d4d","sidebar":"#080808","sidebar-2":"#1d1d1d","sidebar-text":"#a3a3a3","track":"#303030","on-ink":"#161616","ink-hover":"#d8d8d2","switch-off-bg":"#454545","side-ink":"#edede9","side-strong":"#fff","side-dim":"#8a8a8a","side-line":"#2e2e2e","detail":"#6a6a6a"},"pop":[{"label":"Button red","hex":"#e60012"},{"label":"Controller black","hex":"#111111"},{"label":"Shell grey","hex":"#767676"},{"label":"Light grey","hex":"#c8c8c2"}]},{"id":"snessy","label":"SNES","inspiration":"Super Nintendo Entertainment System","source":"The Super Famicom controller's four coloured face buttons — red, yellow, green, and blue on the grey pad.","light":{"ground":"#e7e3f1","card":"#faf9fc","panel":"#dcd5ee","ink":"#2b2442","ink-2":"#5a517c","ink-3":"#8b82a8","line":"#cec7e4","line-2":"#b2a8d2","sidebar":"#382c63","sidebar-2":"#4a3a80","sidebar-text":"#c6bce6","track":"#d5cfe8","on-ink":"#fff","ink-hover":"#453a6e","switch-off-bg":"#c2badd","side-ink":"#ece7fa","side-strong":"#fff","side-dim":"#9d92c4","side-line":"#554a80","detail":"#8b82a8"},"dark":{"ground":"#1d1831","card":"#282240","panel":"#312a4d","ink":"#ece8f8","ink-2":"#b4abd3","ink-3":"#877fa8","line":"#413a66","line-2":"#574e85","sidebar":"#130e24","sidebar-2":"#231b3e","sidebar-text":"#aca2cc","track":"#332c52","on-ink":"#1d1831","ink-hover":"#d9d2f2","switch-off-bg":"#4a4272","side-ink":"#ece7fa","side-strong":"#fff","side-dim":"#8f85b5","side-line":"#372e59","detail":"#877fa8"},"pop":[{"label":"Face button red","hex":"#e60012"},{"label":"Face button yellow","hex":"#f7c500"},{"label":"Face button green","hex":"#009944"},{"label":"Face button blue","hex":"#0068b7"}]},{"id":"sixyfour","label":"Nintendo 64","inspiration":"Nintendo 64","source":"The Nintendo 64 controller's buttons: the red Start button, green B, blue A, and the yellow C buttons.","light":{"ground":"#e4e4e7","card":"#f6f6f7","panel":"#d9d9dd","ink":"#1d1d20","ink-2":"#4e4e54","ink-3":"#7f7f86","line":"#cfcfd4","line-2":"#b4b4bb","sidebar":"#28282c","sidebar-2":"#3a3a40","sidebar-text":"#bcbcc2","track":"#d7d7db","on-ink":"#fff","ink-hover":"#34343a","switch-off-bg":"#c6c6cb","side-ink":"#ededf0","side-strong":"#fff","side-dim":"#9a9aa2","side-line":"#43434a","detail":"#2456c8"},"dark":{"ground":"#141416","card":"#212124","panel":"#29292d","ink":"#eeeef0","ink-2":"#ababaf","ink-3":"#7c7c82","line":"#37373b","line-2":"#4c4c53","sidebar":"#0b0b0c","sidebar-2":"#1b1b1e","sidebar-text":"#a2a2a8","track":"#2e2e33","on-ink":"#141416","ink-hover":"#d9d9de","switch-off-bg":"#45454b","side-ink":"#ededf0","side-strong":"#fff","side-dim":"#88888f","side-line":"#2c2c31","detail":"#4a74e0"},"pop":[{"label":"Start red","hex":"#e60012"},{"label":"B button green","hex":"#009944"},{"label":"A button blue","hex":"#0068b7"},{"label":"C button yellow","hex":"#f7c500"}]},{"id":"cubed","label":"GameCube","inspiration":"Nintendo GameCube","source":"The GameCube controller: green A, red B, the yellow C-stick, and the indigo of the console and Z button.","light":{"ground":"#e5e2f6","card":"#faf9ff","panel":"#d7d1f3","ink":"#251d4e","ink-2":"#554a8c","ink-3":"#8a7fb8","line":"#c7bff1","line-2":"#aa9de7","sidebar":"#2d2370","sidebar-2":"#3f3196","sidebar-text":"#c2baf0","track":"#d3cdf0","on-ink":"#fff","ink-hover":"#3a2c78","switch-off-bg":"#bcb2e6","side-ink":"#eae6ff","side-strong":"#fff","side-dim":"#9a8fd0","side-line":"#4c3fa0","detail":"#2b2b30"},"dark":{"ground":"#161130","card":"#221a47","panel":"#2a2157","ink":"#eae6ff","ink-2":"#b3a9dd","ink-3":"#857bb5","line":"#3d3273","line-2":"#52449c","sidebar":"#0e0926","sidebar-2":"#1d1542","sidebar-text":"#a99dde","track":"#2e2560","on-ink":"#161130","ink-hover":"#dcd4ff","switch-off-bg":"#4a3d8a","side-ink":"#eae6ff","side-strong":"#fff","side-dim":"#8a7fc0","side-line":"#352a6e","detail":"#8a8a92"},"pop":[{"label":"A button green","hex":"#009944"},{"label":"B button red","hex":"#e60012"},{"label":"C-stick yellow","hex":"#f7c500"},{"label":"Console indigo","hex":"#5f4bb6"}]},{"id":"wiid","label":"Wii / Wii U","inspiration":"Wii / Wii U","source":"The Wii's glowing blue disc-slot light and its lighter blues, with the dark grey of the remote's accents.","light":{"ground":"#edf7fa","card":"#ffffff","panel":"#e1f2f8","ink":"#22313a","ink-2":"#56707e","ink-3":"#87a3b0","line":"#cfe6ee","line-2":"#aed4e2","sidebar":"#e9f5fa","sidebar-2":"#d2e9f3","sidebar-text":"#4a6a78","track":"#d9edf4","on-ink":"#fff","ink-hover":"#37474f","switch-off-bg":"#c3dde8","side-ink":"#1d2f38","side-strong":"#0d1d24","side-dim":"#6d8b99","side-line":"#c3dde8","detail":"#7fcbe8"},"dark":{"ground":"#0f151b","card":"#1a212a","panel":"#212b36","ink":"#eaf4f9","ink-2":"#a9c3d1","ink-3":"#718b99","line":"#2c3944","line-2":"#3f5261","sidebar":"#04070a","sidebar-2":"#131b23","sidebar-text":"#9db8c6","track":"#26313c","on-ink":"#0f151b","ink-hover":"#d6ebf5","switch-off-bg":"#3d4f5e","side-ink":"#eaf4f9","side-strong":"#fff","side-dim":"#7e99a8","side-line":"#26333f","detail":"#1d7fa8"},"pop":[{"label":"Slot light blue","hex":"#009ac7"},{"label":"Wii blue","hex":"#5ac8fa"},{"label":"Glacier light blue","hex":"#a8d8ea"},{"label":"Remote grey","hex":"#3a444c"}]},{"id":"switchy","label":"Nintendo Switch","inspiration":"Nintendo Switch","source":"The neon Joy-Con: neon red and neon blue, plus the neon yellow and neon green Joy-Con shells.","light":{"ground":"#eceff1","card":"#fbfcfc","panel":"#dde3e6","ink":"#14181a","ink-2":"#4c565c","ink-3":"#7e8a90","line":"#ccd4d8","line-2":"#aeb9be","sidebar":"#101214","sidebar-2":"#1f2326","sidebar-text":"#b9c2c7","track":"#d7dde0","on-ink":"#fff","ink-hover":"#2e3438","switch-off-bg":"#c2ccd0","side-ink":"#eef2f4","side-strong":"#fff","side-dim":"#969fa5","side-line":"#33383c","detail":"#00a8cc"},"dark":{"ground":"#0b0d0f","card":"#17191c","panel":"#1f2226","ink":"#f2f5f6","ink-2":"#abb4b9","ink-3":"#79838a","line":"#2c3034","line-2":"#41474d","sidebar":"#040506","sidebar-2":"#121518","sidebar-text":"#a3adb3","track":"#26292d","on-ink":"#0b0d0f","ink-hover":"#d9dfe2","switch-off-bg":"#43484e","side-ink":"#eef2f4","side-strong":"#fff","side-dim":"#868f96","side-line":"#26292d","detail":"#19c8ec"},"pop":[{"label":"Joy-Con neon red","hex":"#ff3c28"},{"label":"Joy-Con neon blue","hex":"#0ab9e6"},{"label":"Joy-Con neon yellow","hex":"#e6ff00"},{"label":"Joy-Con neon green","hex":"#2ee66b"}]},{"id":"dotty","label":"Game Boy","inspiration":"Game Boy","source":"The Game Boy screen itself: the four shades of green the DMG display can show, darkest to lightest.","light":{"ground":"#e6e6df","card":"#f4f4ed","panel":"#dbdbcf","ink":"#1e1e22","ink-2":"#4f4f4a","ink-3":"#80807a","line":"#cdcdc2","line-2":"#b2b2a6","sidebar":"#2b2b30","sidebar-2":"#3d3d44","sidebar-text":"#c2c2ba","track":"#d6d6cc","on-ink":"#fff","ink-hover":"#34343a","switch-off-bg":"#c6c6ba","side-ink":"#eeeee7","side-strong":"#fff","side-dim":"#9e9e96","side-line":"#45454c","detail":"#8a8a80"},"dark":{"ground":"#18181d","card":"#232329","panel":"#2b2b33","ink":"#eeeee7","ink-2":"#adada6","ink-3":"#7e7e78","line":"#38383f","line-2":"#4e4e56","sidebar":"#0f0f12","sidebar-2":"#1e1e23","sidebar-text":"#a4a49c","track":"#2e2e34","on-ink":"#18181d","ink-hover":"#d9d9d2","switch-off-bg":"#46464e","side-ink":"#eeeee7","side-strong":"#fff","side-dim":"#8a8a84","side-line":"#2e2e35","detail":"#6a6a64"},"pop":[{"label":"Screen green — darkest","hex":"#0f380f"},{"label":"Screen green — dark","hex":"#306230"},{"label":"Screen green — light","hex":"#8bac0f"},{"label":"Screen green — lightest","hex":"#9bbc0f"}]},{"id":"colory","label":"Game Boy Color","inspiration":"Game Boy Color","source":"Game Boy Color shell colours: Atomic Purple, Kiwi Green, Berry Red, and Dandelion Yellow.","light":{"ground":"#ece5f8","card":"#faf7ff","panel":"#ddcff3","ink":"#2a1b47","ink-2":"#5d4a85","ink-3":"#8f7fb5","line":"#d0c2ee","line-2":"#b39fe0","sidebar":"#472a85","sidebar-2":"#5a37a1","sidebar-text":"#d3c4f2","track":"#ddd0f2","on-ink":"#fff","ink-hover":"#3c2566","switch-off-bg":"#c4b0e8","side-ink":"#f1eafa","side-strong":"#fff","side-dim":"#ab97d6","side-line":"#62499f","detail":"#6a3ec9"},"dark":{"ground":"#1b1132","card":"#291b47","panel":"#332357","ink":"#f0e9fb","ink-2":"#bdaee0","ink-3":"#8f7fb5","line":"#423073","line-2":"#584494","sidebar":"#110a24","sidebar-2":"#20123c","sidebar-text":"#b3a4d9","track":"#32245a","on-ink":"#1b1132","ink-hover":"#e0d4f8","switch-off-bg":"#4f3d85","side-ink":"#f1eafa","side-strong":"#fff","side-dim":"#9484bd","side-line":"#372a5e","detail":"#8f6ae0"},"pop":[{"label":"Atomic Purple","hex":"#7e57c2"},{"label":"Kiwi Green","hex":"#8bc34a"},{"label":"Berry Red","hex":"#e91e63"},{"label":"Dandelion Yellow","hex":"#ffca28"}]},{"id":"advancey","label":"Game Boy Advance","inspiration":"Game Boy Advance","source":"Game Boy Advance shell colours: Indigo, Fuchsia, and the translucent Glacier, with the black of the screen bezel.","light":{"ground":"#e3e4f2","card":"#f9f9fc","panel":"#d1d2ea","ink":"#20223e","ink-2":"#51557c","ink-3":"#8387a8","line":"#c4c6e2","line-2":"#a6a9cf","sidebar":"#33386e","sidebar-2":"#454a8c","sidebar-text":"#c0c3e6","track":"#d2d3ea","on-ink":"#fff","ink-hover":"#32355c","switch-off-bg":"#b8bbdb","side-ink":"#e9eaf6","side-strong":"#fff","side-dim":"#979bc4","side-line":"#4d5290","detail":"#3f4a9e"},"dark":{"ground":"#141630","card":"#20233f","panel":"#282c4d","ink":"#e9eaf6","ink-2":"#b0b3d4","ink-3":"#8286ab","line":"#363a5e","line-2":"#4c5178","sidebar":"#0c0e22","sidebar-2":"#1a1d38","sidebar-text":"#a6a9cc","track":"#2c2f52","on-ink":"#141630","ink-hover":"#d7d9f0","switch-off-bg":"#484c74","side-ink":"#e9eaf6","side-strong":"#fff","side-dim":"#8a8eb2","side-line":"#333761","detail":"#5a68c9"},"pop":[{"label":"Indigo shell","hex":"#4b4e9e"},{"label":"Fuchsia shell","hex":"#e75480"},{"label":"Glacier shell","hex":"#a8d8ea"},{"label":"Bezel black","hex":"#232323"}]},{"id":"dissy","label":"Nintendo DS","inspiration":"Nintendo DS","source":"Nintendo DS Lite shell colours","light":{"ground":"#eceff1","card":"#fdfdfd","panel":"#dde2e6","ink":"#191d20","ink-2":"#4d545a","ink-3":"#7f878d","line":"#ccd1d5","line-2":"#b0b7bc","sidebar":"#101214","sidebar-2":"#222528","sidebar-text":"#bcc1c6","track":"#d8dde0","on-ink":"#fff","ink-hover":"#33373b","switch-off-bg":"#c4c9cd","side-ink":"#eef0f2","side-strong":"#fff","side-dim":"#9aa0a5","side-line":"#33373b","detail":"#8b939a"},"dark":{"ground":"#121416","card":"#1e2124","panel":"#26292d","ink":"#eef0f2","ink-2":"#aab0b5","ink-3":"#7a8086","line":"#33373c","line-2":"#484d53","sidebar":"#070809","sidebar-2":"#16181b","sidebar-text":"#a2a8ad","track":"#2b2e33","on-ink":"#121416","ink-hover":"#d8dce0","switch-off-bg":"#454a50","side-ink":"#eef0f2","side-strong":"#fff","side-dim":"#868c92","side-line":"#26292d","detail":"#5f666e"},"pop":[{"label":"Crimson Red","hex":"#c1272d"},{"label":"Cobalt Blue","hex":"#0057a8"},{"label":"Onyx Black","hex":"#111111"},{"label":"Hinge silver","hex":"#c0c4c8"}]},{"id":"virby","label":"Virtual Boy","inspiration":"Virtual Boy","source":"Virtual Boy red LED display on black","light":{"ground":"#efe8e8","card":"#faf5f5","panel":"#e2d3d3","ink":"#2a0505","ink-2":"#6e3a3a","ink-3":"#9c7070","line":"#dcc6c6","line-2":"#c4a3a3","sidebar":"#0d0000","sidebar-2":"#200505","sidebar-text":"#d8a7a7","track":"#e2d2d2","on-ink":"#fff","ink-hover":"#450a0a","switch-off-bg":"#cdb2b2","side-ink":"#ffd9d9","side-strong":"#fff","side-dim":"#b57f7f","side-line":"#330d0d","detail":"#8f7268"},"dark":{"ground":"#0a0000","card":"#160404","panel":"#200606","ink":"#ffd7d7","ink-2":"#d89a9a","ink-3":"#a86a6a","line":"#330d0d","line-2":"#4d1414","sidebar":"#000000","sidebar-2":"#120202","sidebar-text":"#c98a8a","track":"#260808","on-ink":"#0a0000","ink-hover":"#ffb3b3","switch-off-bg":"#4d1414","side-ink":"#ffd9d9","side-strong":"#fff","side-dim":"#a86a6a","side-line":"#260808","detail":"#6e4a3f"},"pop":[{"label":"LED red","hex":"#ff0000"},{"label":"Display red - mid","hex":"#b30000"},{"label":"Display red - dark","hex":"#660000"},{"label":"Headset black","hex":"#111111"}]},{"id":"psx","label":"PlayStation 1","inspiration":"PlayStation","source":"PlayStation controller four symbols","light":{"ground":"#e4e4e1","card":"#f6f6f3","panel":"#d8d8d3","ink":"#1c1c1e","ink-2":"#4e4e4c","ink-3":"#7f7f7b","line":"#cfcfc9","line-2":"#b4b4ad","sidebar":"#232327","sidebar-2":"#34343a","sidebar-text":"#bcbcb6","track":"#d7d7d1","on-ink":"#fff","ink-hover":"#343438","switch-off-bg":"#c6c6c0","side-ink":"#edede9","side-strong":"#fff","side-dim":"#9c9c96","side-line":"#3d3d43","detail":"#2456c8"},"dark":{"ground":"#151516","card":"#222223","panel":"#2a2a2c","ink":"#eeeeeb","ink-2":"#acaca8","ink-3":"#7d7d79","line":"#38383b","line-2":"#4e4e53","sidebar":"#0b0b0c","sidebar-2":"#1b1b1e","sidebar-text":"#a3a39f","track":"#2f2f32","on-ink":"#151516","ink-hover":"#d9d9d5","switch-off-bg":"#46464b","side-ink":"#edede9","side-strong":"#fff","side-dim":"#8a8a86","side-line":"#2d2d31","detail":"#4a74e0"},"pop":[{"label":"Triangle green","hex":"#009944"},{"label":"Circle red","hex":"#e60012"},{"label":"X blue","hex":"#0068b7"},{"label":"Square pink","hex":"#ed1e79"}]},{"id":"psx2","label":"PlayStation 2","inspiration":"PlayStation 2","source":"PlayStation 2 logo blue gradient and black console","light":{"ground":"#e6ecf6","card":"#f8fafc","panel":"#d5e0f0","ink":"#0d1524","ink-2":"#43536e","ink-3":"#76879f","line":"#c6d4ea","line-2":"#a3b8d8","sidebar":"#060a14","sidebar-2":"#111a2e","sidebar-text":"#aec2de","track":"#d3ddef","on-ink":"#fff","ink-hover":"#1d2c47","switch-off-bg":"#b9cbe6","side-ink":"#e8f1fb","side-strong":"#fff","side-dim":"#8ba3c4","side-line":"#1d2c47","detail":"#5aa9e8"},"dark":{"ground":"#060a13","card":"#0f1622","panel":"#16202f","ink":"#e8f1fb","ink-2":"#a9bcd6","ink-3":"#7186a1","line":"#22314a","line-2":"#31486b","sidebar":"#02050a","sidebar-2":"#0a111f","sidebar-text":"#9db1cc","track":"#1c2a42","on-ink":"#060a13","ink-hover":"#d4e6fa","switch-off-bg":"#31486b","side-ink":"#e8f1fb","side-strong":"#fff","side-dim":"#7e94b3","side-line":"#1a2942","detail":"#1d5fa8"},"pop":[{"label":"Logo blue","hex":"#0072ce"},{"label":"Logo cyan","hex":"#00c8ff"},{"label":"Logo deep blue","hex":"#2a2a9e"},{"label":"Console black","hex":"#111111"}]},{"id":"psx3","label":"PlayStation 3","inspiration":"PlayStation 3","source":"PlayStation 3 piano black and chrome silver trim","light":{"ground":"#e8e9eb","card":"#f8f8f9","panel":"#d9dade","ink":"#17181a","ink-2":"#4e5155","ink-3":"#7f8287","line":"#cfd0d3","line-2":"#b3b5b9","sidebar":"#101113","sidebar-2":"#232427","sidebar-text":"#bcbec2","track":"#d7d8da","on-ink":"#fff","ink-hover":"#33353a","switch-off-bg":"#c5c7ca","side-ink":"#edeef0","side-strong":"#fff","side-dim":"#9a9da1","side-line":"#33353a","detail":"#5a5e63"},"dark":{"ground":"#111214","card":"#1d1f22","panel":"#25272b","ink":"#eceef0","ink-2":"#aaadb2","ink-3":"#7b7e84","line":"#33363b","line-2":"#484c52","sidebar":"#070809","sidebar-2":"#16181a","sidebar-text":"#a3a6ab","track":"#2b2d31","on-ink":"#111214","ink-hover":"#d8dade","switch-off-bg":"#45484e","side-ink":"#eceef0","side-strong":"#fff","side-dim":"#878b90","side-line":"#26282c","detail":"#5f6369"},"pop":[{"label":"PlayStation blue","hex":"#0072ce"},{"label":"Logo red","hex":"#e60012"},{"label":"Chrome silver","hex":"#b8bcc2"},{"label":"Piano black","hex":"#111111"}]},{"id":"psx4","label":"PlayStation 4","inspiration":"PlayStation 4","source":"DualShock 4 light bar cyan, green, magenta","light":{"ground":"#e4e9f5","card":"#f8fafd","panel":"#cfd9ec","ink":"#0a1226","ink-2":"#3f4f74","ink-3":"#72809e","line":"#c2cfe6","line-2":"#9db1d4","sidebar":"#001233","sidebar-2":"#0a2452","sidebar-text":"#a9bedd","track":"#d0daee","on-ink":"#fff","ink-hover":"#16294f","switch-off-bg":"#b4c6e2","side-ink":"#e6eefc","side-strong":"#fff","side-dim":"#87a0c2","side-line":"#1d3560","detail":"#4d84d6"},"dark":{"ground":"#040a1c","card":"#0c1730","panel":"#122242","ink":"#e6eefc","ink-2":"#a5badd","ink-3":"#6f84a8","line":"#1e3560","line-2":"#2d4c85","sidebar":"#01050e","sidebar-2":"#081430","sidebar-text":"#97aed2","track":"#16294f","on-ink":"#040a1c","ink-hover":"#d2e2fa","switch-off-bg":"#2d4c85","side-ink":"#e6eefc","side-strong":"#fff","side-dim":"#7690b5","side-line":"#122242","detail":"#1a4d94"},"pop":[{"label":"Light bar cyan","hex":"#00c8ff"},{"label":"Light bar green","hex":"#2ee66b"},{"label":"Light bar magenta","hex":"#ff3d7f"},{"label":"PlayStation blue","hex":"#0070d1"}]},{"id":"psx5","label":"PlayStation 5","inspiration":"PlayStation 5","source":"DualSense and PS5 blue LED strip","light":{"ground":"#eef0f2","card":"#ffffff","panel":"#e0e3e7","ink":"#101216","ink-2":"#4b5058","ink-3":"#7d838d","line":"#ced2d8","line-2":"#b2b8c0","sidebar":"#0c0d10","sidebar-2":"#1e2024","sidebar-text":"#bcc0c7","track":"#d9dce0","on-ink":"#fff","ink-hover":"#2c2f36","switch-off-bg":"#c6cacf","side-ink":"#eff1f4","side-strong":"#fff","side-dim":"#9a9fa7","side-line":"#2e3138","detail":"#0070d1"},"dark":{"ground":"#0a0b0d","card":"#16181b","panel":"#1e2024","ink":"#f2f3f5","ink-2":"#abb0b7","ink-3":"#7a7f87","line":"#2c2f34","line-2":"#43474e","sidebar":"#040405","sidebar-2":"#111316","sidebar-text":"#a2a7ae","track":"#26282d","on-ink":"#0a0b0d","ink-hover":"#d9dce1","switch-off-bg":"#43474e","side-ink":"#eff1f4","side-strong":"#fff","side-dim":"#858b93","side-line":"#222428","detail":"#1d5fa8"},"pop":[{"label":"LED blue","hex":"#0070d1"},{"label":"LED cyan","hex":"#00c8ff"},{"label":"Trim grey","hex":"#7d7d85"},{"label":"Core black","hex":"#111111"}]},{"id":"porty","label":"PlayStation Portable","inspiration":"PlayStation Portable","source":"PSP Piano Black and silver ring","light":{"ground":"#e9eaec","card":"#f8f8f9","panel":"#dbdde0","ink":"#16171a","ink-2":"#4d5054","ink-3":"#7e8186","line":"#ced0d4","line-2":"#b2b5ba","sidebar":"#0e0e10","sidebar-2":"#222326","sidebar-text":"#bcbec2","track":"#d7d8db","on-ink":"#fff","ink-hover":"#33353a","switch-off-bg":"#c5c7ca","side-ink":"#edeef0","side-strong":"#fff","side-dim":"#9a9da1","side-line":"#33353a","detail":"#3f434a"},"dark":{"ground":"#0f1012","card":"#1a1b1e","panel":"#222327","ink":"#edeef0","ink-2":"#aaadb2","ink-3":"#7b7e84","line":"#303237","line-2":"#46484f","sidebar":"#050506","sidebar-2":"#131416","sidebar-text":"#a3a6ab","track":"#2a2b2f","on-ink":"#0f1012","ink-hover":"#d8dade","switch-off-bg":"#45484e","side-ink":"#edeef0","side-strong":"#fff","side-dim":"#878b90","side-line":"#242528","detail":"#4c5057"},"pop":[{"label":"Piano black","hex":"#111111"},{"label":"UMD ring silver","hex":"#c0c4c8"},{"label":"PlayStation blue","hex":"#0072ce"},{"label":"PSP pink","hex":"#e75480"}]},{"id":"vity","label":"PlayStation Vita","inspiration":"PlayStation Vita","source":"PS Vita blue power light","light":{"ground":"#e5eef8","card":"#f8fbfe","panel":"#d2e3f3","ink":"#0c1622","ink-2":"#42536a","ink-3":"#75879c","line":"#c4d8ee","line-2":"#a0bde0","sidebar":"#070d16","sidebar-2":"#122036","sidebar-text":"#adc4de","track":"#d1e1f2","on-ink":"#fff","ink-hover":"#1c2c47","switch-off-bg":"#b7cfe9","side-ink":"#e9f3fb","side-strong":"#fff","side-dim":"#8ba7c4","side-line":"#1d3049","detail":"#5ab3e8"},"dark":{"ground":"#050a12","card":"#0e1723","panel":"#152233","ink":"#e9f3fb","ink-2":"#a8bed6","ink-3":"#7086a1","line":"#20334a","line-2":"#2f4c6e","sidebar":"#02060a","sidebar-2":"#0a1420","sidebar-text":"#9cb2cc","track":"#1b2a42","on-ink":"#050a12","ink-hover":"#d3e6fa","switch-off-bg":"#2f4c6e","side-ink":"#e9f3fb","side-strong":"#fff","side-dim":"#7d94b3","side-line":"#182a42","detail":"#1d6fa8"},"pop":[{"label":"PlayStation blue","hex":"#0070d1"},{"label":"PS button cyan","hex":"#00d4ff"},{"label":"White model","hex":"#e8e8e8"},{"label":"Black model","hex":"#111111"}]},{"id":"mastery","label":"Master System","inspiration":"Sega Master System","source":"Master System red accents and Sega blue","light":{"ground":"#eceae7","card":"#f8f7f4","panel":"#ddd9d2","ink":"#1a1512","ink-2":"#51493f","ink-3":"#837768","line":"#d2ccc2","line-2":"#b6ac9c","sidebar":"#12100e","sidebar-2":"#262320","sidebar-text":"#c2bcb2","track":"#d9d4cb","on-ink":"#fff","ink-hover":"#37322b","switch-off-bg":"#c8c1b4","side-ink":"#efeae2","side-strong":"#fff","side-dim":"#a29a8c","side-line":"#37322b","detail":"#8a8072"},"dark":{"ground":"#131110","card":"#201c19","panel":"#292420","ink":"#f0ebe6","ink-2":"#b3aa9e","ink-3":"#837768","line":"#38322b","line-2":"#50463a","sidebar":"#080706","sidebar-2":"#171512","sidebar-text":"#a89f92","track":"#2e2921","on-ink":"#131110","ink-hover":"#ddd6cb","switch-off-bg":"#4a4238","side-ink":"#efeae2","side-strong":"#fff","side-dim":"#8f8678","side-line":"#2b2620","detail":"#6e6455"},"pop":[{"label":"Accent red","hex":"#e60012"},{"label":"Sega blue","hex":"#0068b7"},{"label":"Console black","hex":"#111111"},{"label":"Trim silver","hex":"#c0c0c0"}]},{"id":"genny","label":"Genesis / Mega Drive","inspiration":"Sega Genesis / Mega Drive","light":{"ground":"#e7e7e9","card":"#f7f7f8","panel":"#d7d7da","ink":"#141416","ink-2":"#4c4c50","ink-3":"#7e7e84","line":"#cfcfd3","line-2":"#b3b3b9","sidebar":"#0a0a0c","sidebar-2":"#1e1e22","sidebar-text":"#bcbcc0","track":"#d7d7da","on-ink":"#fff","ink-hover":"#2e2e33","switch-off-bg":"#c6c6ca","side-ink":"#eeeef0","side-strong":"#fff","side-dim":"#9a9aa0","side-line":"#2e2e33","detail":"#8a8a90"},"dark":{"ground":"#111113","card":"#1e1e21","panel":"#26262a","ink":"#eeeef0","ink-2":"#ababaf","ink-3":"#7c7c82","line":"#343439","line-2":"#4a4a51","sidebar":"#040405","sidebar-2":"#121215","sidebar-text":"#a2a2a8","track":"#2d2d31","on-ink":"#111113","ink-hover":"#d9d9de","switch-off-bg":"#45454b","side-ink":"#eeeef0","side-strong":"#fff","side-dim":"#88888f","side-line":"#26262a","detail":"#6a6a70"},"pop":[{"label":"Sega blue","hex":"#0068b7"},{"label":"Logo red","hex":"#e60012"},{"label":"Console black","hex":"#111111"},{"label":"16-BIT gold","hex":"#c9a227"}]},{"id":"geary","label":"Game Gear","inspiration":"Sega Game Gear","light":{"ground":"#e4e9f1","card":"#f7f9fc","panel":"#d1dbee","ink":"#131a24","ink-2":"#46536a","ink-3":"#75839c","line":"#c5d1e4","line-2":"#a2b4d1","sidebar":"#0d1420","sidebar-2":"#1c2a42","sidebar-text":"#b0c0d8","track":"#d2dbee","on-ink":"#fff","ink-hover":"#2c3a52","switch-off-bg":"#b9c8de","side-ink":"#eaf1f9","side-strong":"#fff","side-dim":"#8da0ba","side-line":"#2a3c5c","detail":"#2456c8"},"dark":{"ground":"#0c1220","card":"#16202f","panel":"#1e2c40","ink":"#eaf1f9","ink-2":"#aabdd6","ink-3":"#7286a1","line":"#2a3c55","line-2":"#3d5578","sidebar":"#050910","sidebar-2":"#0f1929","sidebar-text":"#9db1cc","track":"#22314a","on-ink":"#0c1220","ink-hover":"#d4e4f7","switch-off-bg":"#3d5578","side-ink":"#eaf1f9","side-strong":"#fff","side-dim":"#7e94b3","side-line":"#1e2f47","detail":"#4a74e0"},"pop":[{"label":"Logo blue","hex":"#0090ff"},{"label":"Box art red","hex":"#e60012"},{"label":"Box art green","hex":"#009944"},{"label":"Box art yellow","hex":"#f7c500"}]},{"id":"seedy","label":"Sega CD","inspiration":"Sega CD","light":{"ground":"#e3e4e7","card":"#f6f6f7","panel":"#d2d3d7","ink":"#17181b","ink-2":"#4c4f57","ink-3":"#7d8087","line":"#cbccd1","line-2":"#aeafb7","sidebar":"#0c0d10","sidebar-2":"#1f2126","sidebar-text":"#bcc0c9","track":"#d5d6da","on-ink":"#fff","ink-hover":"#30323a","switch-off-bg":"#c3c5cb","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#9a9ea9","side-line":"#30323a","detail":"#767c89"},"dark":{"ground":"#0f1013","card":"#1a1b1f","panel":"#222329","ink":"#eceef2","ink-2":"#aaadb5","ink-3":"#7a7d85","line":"#30323a","line-2":"#454854","sidebar":"#040405","sidebar-2":"#111215","sidebar-text":"#a2a6b0","track":"#2b2c33","on-ink":"#0f1013","ink-hover":"#d8dbe2","switch-off-bg":"#454854","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#868a94","side-line":"#24252b","detail":"#585e6b"},"pop":[{"label":"Logo blue","hex":"#0068b7"},{"label":"Tray light blue","hex":"#00a0e8"},{"label":"Unit black","hex":"#111111"},{"label":"Trim silver","hex":"#c0c0c0"}]},{"id":"satty","label":"Saturn","inspiration":"Sega Saturn","light":{"ground":"#e6e7ea","card":"#f7f7f9","panel":"#d6d8dd","ink":"#16171b","ink-2":"#4d5058","ink-3":"#7e8189","line":"#cdcfd5","line-2":"#b1b4bc","sidebar":"#101116","sidebar-2":"#23242c","sidebar-text":"#bcc0ca","track":"#d6d8dd","on-ink":"#fff","ink-hover":"#30323a","switch-off-bg":"#c4c6cd","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#9a9ea9","side-line":"#31333c","detail":"#8a919e"},"dark":{"ground":"#111216","card":"#1d1e24","panel":"#26272e","ink":"#eceef2","ink-2":"#aaadb5","ink-3":"#7a7d85","line":"#33353d","line-2":"#494b55","sidebar":"#060708","sidebar-2":"#131419","sidebar-text":"#a2a6b0","track":"#2c2d34","on-ink":"#111216","ink-hover":"#d8dbe2","switch-off-bg":"#494b55","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#868a94","side-line":"#24252b","detail":"#5f646e"},"pop":[{"label":"Logo blue","hex":"#0068b7"},{"label":"Button pink","hex":"#ff7eb9"},{"label":"Shell grey","hex":"#8a8f98"},{"label":"Pad black","hex":"#111111"}]},{"id":"dreamy","label":"Dreamcast","inspiration":"Sega Dreamcast","light":{"ground":"#f2f0eb","card":"#ffffff","panel":"#e7e2d6","ink":"#262019","ink-2":"#6b5d4a","ink-3":"#9a8a72","line":"#ddd5c4","line-2":"#c9bda4","sidebar":"#2b2622","sidebar-2":"#40382f","sidebar-text":"#d3c6b4","track":"#e6dfd2","on-ink":"#fff","ink-hover":"#453b2e","switch-off-bg":"#d3c6ae","side-ink":"#f5efe4","side-strong":"#fff","side-dim":"#b3a48c","side-line":"#4d4234","detail":"#a89a80"},"dark":{"ground":"#161210","card":"#221d18","panel":"#2b241d","ink":"#f4ede3","ink-2":"#c9bba6","ink-3":"#9a8a72","line":"#3a3227","line-2":"#544839","sidebar":"#0c0908","sidebar-2":"#1b1511","sidebar-text":"#bfb09a","track":"#2e2822","on-ink":"#161210","ink-hover":"#e8ddcb","switch-off-bg":"#544839","side-ink":"#f5efe4","side-strong":"#fff","side-dim":"#a08e72","side-line":"#33291d","detail":"#77694f"},"pop":[{"label":"Swirl orange","hex":"#ff6a13"},{"label":"Swirl / button blue","hex":"#0068b7"},{"label":"Button green","hex":"#009944"},{"label":"Button yellow","hex":"#f7c500"}]},{"id":"woody","label":"Atari 2600","inspiration":"Atari 2600","light":{"ground":"#efe6da","card":"#faf5ec","panel":"#e2d2ba","ink":"#2b1c10","ink-2":"#6d5138","ink-3":"#9a7c5c","line":"#d8c6a9","line-2":"#bfa37e","sidebar":"#241407","sidebar-2":"#3a2412","sidebar-text":"#d3bda3","track":"#e4d6c2","on-ink":"#fff","ink-hover":"#453019","switch-off-bg":"#d0bd9c","side-ink":"#f3e7d3","side-strong":"#fff","side-dim":"#b39a78","side-line":"#4d3418","detail":"#8a6a42"},"dark":{"ground":"#191009","card":"#261a10","panel":"#312216","ink":"#f3e8d8","ink-2":"#cbb191","ink-3":"#9a7c5c","line":"#42301c","line-2":"#5d452a","sidebar":"#0e0703","sidebar-2":"#1f130a","sidebar-text":"#c2a87f","track":"#332619","on-ink":"#191009","ink-hover":"#e8d9bf","switch-off-bg":"#5d452a","side-ink":"#f3e7d3","side-strong":"#fff","side-dim":"#a68a5f","side-line":"#33240f","detail":"#77603c"},"pop":[{"label":"Stripe orange","hex":"#e76f00"},{"label":"Stripe yellow","hex":"#ffb700"},{"label":"Woodgrain brown","hex":"#7b3f00"},{"label":"Atari red","hex":"#c1272d"}]},{"id":"fiftytwo","label":"Atari 5200","inspiration":"Atari 5200","light":{"ground":"#e8e8ea","card":"#f7f7f8","panel":"#d8d8dc","ink":"#17171a","ink-2":"#4e4e52","ink-3":"#7e7e84","line":"#cfcfd3","line-2":"#b3b3b9","sidebar":"#0e0e10","sidebar-2":"#222226","sidebar-text":"#bcbcc0","track":"#d7d7da","on-ink":"#fff","ink-hover":"#303034","switch-off-bg":"#c6c6ca","side-ink":"#eeeef0","side-strong":"#fff","side-dim":"#9a9aa0","side-line":"#303034","detail":"#7a7f87"},"dark":{"ground":"#111113","card":"#1e1e21","panel":"#26262a","ink":"#eeeef0","ink-2":"#ababaf","ink-3":"#7c7c82","line":"#343438","line-2":"#4a4a50","sidebar":"#050506","sidebar-2":"#131315","sidebar-text":"#a2a2a8","track":"#2d2d31","on-ink":"#111113","ink-hover":"#d9d9de","switch-off-bg":"#45454b","side-ink":"#eeeef0","side-strong":"#fff","side-dim":"#88888f","side-line":"#26262a","detail":"#5f646b"},"pop":[{"label":"Lettering blue","hex":"#0068b7"},{"label":"Stripe silver","hex":"#c0c4c8"},{"label":"Console black","hex":"#111111"},{"label":"Button red","hex":"#e60012"}]},{"id":"seventyeight","label":"Atari 7800","inspiration":"Atari 7800","light":{"ground":"#e5e5e2","card":"#f6f6f3","panel":"#d6d6d1","ink":"#1b1b1d","ink-2":"#4e4e4c","ink-3":"#7f7f7b","line":"#cdcdc7","line-2":"#b2b2ac","sidebar":"#1d1d20","sidebar-2":"#303034","sidebar-text":"#bcbcb8","track":"#d6d6d0","on-ink":"#fff","ink-hover":"#343438","switch-off-bg":"#c5c5bf","side-ink":"#edede9","side-strong":"#fff","side-dim":"#9c9c98","side-line":"#3d3d41","detail":"#8a8a84"},"dark":{"ground":"#141415","card":"#212123","panel":"#29292c","ink":"#ededeb","ink-2":"#acaca8","ink-3":"#7d7d79","line":"#37373b","line-2":"#4d4d53","sidebar":"#09090a","sidebar-2":"#19191b","sidebar-text":"#a3a3a0","track":"#2e2e31","on-ink":"#141415","ink-hover":"#d9d9d5","switch-off-bg":"#46464b","side-ink":"#edede9","side-strong":"#fff","side-dim":"#8a8a87","side-line":"#2c2c2f","detail":"#6a6a66"},"pop":[{"label":"Stripe red","hex":"#e60012"},{"label":"Stripe orange","hex":"#e76f00"},{"label":"Stripe yellow","hex":"#ffb700"},{"label":"Trim silver","hex":"#c0c4c8"}]},{"id":"lynxy","label":"Atari Lynx","inspiration":"Atari Lynx","light":{"ground":"#e4e7ec","card":"#f7f8fa","panel":"#d1d7e1","ink":"#141920","ink-2":"#49525e","ink-3":"#7a8593","line":"#c7cfda","line-2":"#aab4c2","sidebar":"#0d1117","sidebar-2":"#1d2735","sidebar-text":"#b4bfcc","track":"#d4dae2","on-ink":"#fff","ink-hover":"#2c3644","switch-off-bg":"#bcc6d2","side-ink":"#eaf0f7","side-strong":"#fff","side-dim":"#929fae","side-line":"#2c3a4d","detail":"#2456c8"},"dark":{"ground":"#0c1016","card":"#161d27","panel":"#1f2937","ink":"#eaf0f7","ink-2":"#aab8c9","ink-3":"#748294","line":"#2a3646","line-2":"#3d5069","sidebar":"#04060a","sidebar-2":"#10161f","sidebar-text":"#9dadc0","track":"#232f3f","on-ink":"#0c1016","ink-hover":"#d4e0ee","switch-off-bg":"#3d5069","side-ink":"#eaf0f7","side-strong":"#fff","side-dim":"#8494a9","side-line":"#1e2c3e","detail":"#4a74e0"},"pop":[{"label":"Logo blue","hex":"#0090ff"},{"label":"Logo orange","hex":"#e76f00"},{"label":"Logo green","hex":"#009944"},{"label":"Shell black","hex":"#111111"}]},{"id":"jaggy","label":"Atari Jaguar","inspiration":"Atari Jaguar","light":{"ground":"#eae7e7","card":"#f8f6f6","panel":"#dbd5d5","ink":"#1c1517","ink-2":"#52484b","ink-3":"#857a7e","line":"#d2cbcb","line-2":"#b7abad","sidebar":"#100d0e","sidebar-2":"#241e20","sidebar-text":"#c4bcbe","track":"#d9d4d4","on-ink":"#fff","ink-hover":"#372e31","switch-off-bg":"#c8bfc0","side-ink":"#f1eaea","side-strong":"#fff","side-dim":"#a2989c","side-line":"#372e31","detail":"#8a7f83"},"dark":{"ground":"#130f11","card":"#201a1c","panel":"#292123","ink":"#f1eaea","ink-2":"#b5a9ad","ink-3":"#857a7e","line":"#372d30","line-2":"#4f4145","sidebar":"#070506","sidebar-2":"#161213","sidebar-text":"#a89ea2","track":"#2e2629","on-ink":"#130f11","ink-hover":"#e2d8da","switch-off-bg":"#4f4145","side-ink":"#f1eaea","side-strong":"#fff","side-dim":"#8f8387","side-line":"#2b2225","detail":"#6e6266"},"pop":[{"label":"Logo red","hex":"#e60012"},{"label":"Console black","hex":"#111111"},{"label":"Trim silver","hex":"#c0c4c8"},{"label":"Jaguar eye green","hex":"#007a33"}]},{"id":"neoy","label":"Neo Geo","inspiration":"Neo Geo","source":"Neo Geo: gold on black — the gold of the AES logo and lettering, in three shades, over the black console.","light":{"ground":"#e9e7e3","card":"#f8f7f4","panel":"#d9d6cf","ink":"#181613","ink-2":"#4f4c46","ink-3":"#807c74","line":"#cfccc4","line-2":"#b3afa4","sidebar":"#0f0e0c","sidebar-2":"#232220","sidebar-text":"#c2bfb8","track":"#d8d5cd","on-ink":"#fff","ink-hover":"#33312c","switch-off-bg":"#c6c3ba","side-ink":"#efede8","side-strong":"#fff","side-dim":"#a09c94","side-line":"#34322c","detail":"#c9a227"},"dark":{"ground":"#121110","card":"#1f1e1c","panel":"#272624","ink":"#f0eee9","ink-2":"#b1aea6","ink-3":"#7f7c74","line":"#353331","line-2":"#4c4a46","sidebar":"#060605","sidebar-2":"#141413","sidebar-text":"#a5a29a","track":"#2d2c2a","on-ink":"#121110","ink-hover":"#ddd9d0","switch-off-bg":"#4c4a46","side-ink":"#efede8","side-strong":"#fff","side-dim":"#8a877f","side-line":"#2a2925","detail":"#a8871f"},"pop":[{"label":"Logo gold","hex":"#c9a227"},{"label":"Gold highlight","hex":"#e6c860"},{"label":"Gold shadow","hex":"#8a6d1a"},{"label":"Console black","hex":"#111111"}]},{"id":"turby","label":"TurboGrafx-16","inspiration":"TurboGrafx-16","source":"TurboGrafx-16: its orange logo, with the red, blue, and green of the PC Engine controller buttons it shares its library with.","light":{"ground":"#eee9e3","card":"#f9f6f1","panel":"#e0d6ca","ink":"#211812","ink-2":"#5f4c3a","ink-3":"#8f7a63","line":"#d8cbb9","line-2":"#bfa888","sidebar":"#16100c","sidebar-2":"#2a2019","sidebar-text":"#cdb49c","track":"#e2d8ca","on-ink":"#fff","ink-hover":"#3a2c1e","switch-off-bg":"#cfbda6","side-ink":"#f4ece2","side-strong":"#fff","side-dim":"#ab9273","side-line":"#3d2e1e","detail":"#8a6a4a"},"dark":{"ground":"#150e07","card":"#221709","panel":"#2b1e10","ink":"#f4ece2","ink-2":"#cdb49c","ink-3":"#9c8468","line":"#3a2a16","line-2":"#57431f","sidebar":"#0a0603","sidebar-2":"#191009","sidebar-text":"#bfa582","track":"#2e2113","on-ink":"#150e07","ink-hover":"#e9dcc8","switch-off-bg":"#57431f","side-ink":"#f4ece2","side-strong":"#fff","side-dim":"#9c8468","side-line":"#2e2113","detail":"#77603c"},"pop":[{"label":"Logo orange","hex":"#ff6a13"},{"label":"Button red","hex":"#e60012"},{"label":"Button blue","hex":"#0068b7"},{"label":"Button green","hex":"#009944"}]},{"id":"boxy","label":"Xbox","inspiration":"Xbox","source":"The original Xbox: the green of its jewel logo and power light, in two shades, on the black console.","light":{"ground":"#e9f2e2","card":"#f8fbf4","panel":"#d7e8c9","ink":"#14230f","ink-2":"#4a5f3d","ink-3":"#7d9370","line":"#c9dfb6","line-2":"#a5c48b","sidebar":"#0d1206","sidebar-2":"#1d2a10","sidebar-text":"#bcd3a4","track":"#d8e8c8","on-ink":"#fff","ink-hover":"#2c421c","switch-off-bg":"#bfd8a8","side-ink":"#ecf5e0","side-strong":"#fff","side-dim":"#97b37c","side-line":"#2c421c","detail":"#3f6216"},"dark":{"ground":"#0c1208","card":"#16200f","panel":"#1e2c14","ink":"#ecf5e2","ink-2":"#b3c69e","ink-3":"#82996e","line":"#2c421c","line-2":"#40602a","sidebar":"#040603","sidebar-2":"#0f1708","sidebar-text":"#a5bd8a","track":"#243417","on-ink":"#0c1208","ink-hover":"#d9ecc6","switch-off-bg":"#40602a","side-ink":"#ecf5e0","side-strong":"#fff","side-dim":"#87a06c","side-line":"#243417","detail":"#5c8a24"},"pop":[{"label":"Jewel green","hex":"#52b043"},{"label":"Power green","hex":"#107c10"},{"label":"Console black","hex":"#111111"},{"label":"Trim silver","hex":"#c0c4c8"}]},{"id":"threesixty","label":"Xbox 360","inspiration":"Xbox 360","source":"Xbox 360: the green of its ring of light and logo, the pale green of the ring's glow, and the console's silver tray. (The ring's red means a hardware fault, so it is not used here.)","light":{"ground":"#edf3e4","card":"#fdfffa","panel":"#dfe9cf","ink":"#1c2614","ink-2":"#55643f","ink-3":"#85936e","line":"#d2dfbc","line-2":"#b3c794","sidebar":"#f4f7ee","sidebar-2":"#e1ebd1","sidebar-text":"#5a6e48","track":"#e0eacc","on-ink":"#fff","ink-hover":"#37451f","switch-off-bg":"#ccd9b4","side-ink":"#22300f","side-strong":"#141f08","side-dim":"#71855c","side-line":"#d3dfc2","detail":"#a4bc7d"},"dark":{"ground":"#0f120b","card":"#1a2013","panel":"#232b1a","ink":"#eff5e4","ink-2":"#bccba6","ink-3":"#8a9c74","line":"#32401f","line-2":"#485c2c","sidebar":"#060805","sidebar-2":"#131a0c","sidebar-text":"#a9bd90","track":"#28331a","on-ink":"#0f120b","ink-hover":"#ddecc4","switch-off-bg":"#485c2c","side-ink":"#eff5e4","side-strong":"#fff","side-dim":"#8a9c74","side-line":"#28331a","detail":"#6a8c35"},"pop":[{"label":"Ring green","hex":"#52b043"},{"label":"Ring glow green","hex":"#9bf00b"},{"label":"Tray silver","hex":"#c0c4c8"},{"label":"Accent black","hex":"#111111"}]},{"id":"colecy","label":"ColecoVision","inspiration":"ColecoVision","source":"The ColecoVision logo's rainbow: red, orange, green, and blue lettering on the black console.","light":{"ground":"#e7e8ea","card":"#f7f7f8","panel":"#d7d8dc","ink":"#16171a","ink-2":"#4d5057","ink-3":"#7d8087","line":"#cecfd4","line-2":"#b1b4ba","sidebar":"#0d0e11","sidebar-2":"#212328","sidebar-text":"#bcc0c8","track":"#d6d7da","on-ink":"#fff","ink-hover":"#30323a","switch-off-bg":"#c4c6cc","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#9a9ea8","side-line":"#30323a","detail":"#7d8087"},"dark":{"ground":"#101113","card":"#1c1d20","panel":"#242529","ink":"#eceef1","ink-2":"#aaadb4","ink-3":"#7a7d84","line":"#313338","line-2":"#474a51","sidebar":"#050607","sidebar-2":"#121316","sidebar-text":"#a2a6ae","track":"#2b2c30","on-ink":"#101113","ink-hover":"#d8dbe1","switch-off-bg":"#474a51","side-ink":"#edeef1","side-strong":"#fff","side-dim":"#868a93","side-line":"#232428","detail":"#7a7d84"},"pop":[{"label":"Logo red","hex":"#e60012"},{"label":"Logo orange","hex":"#e76f00"},{"label":"Logo green","hex":"#009944"},{"label":"Logo blue","hex":"#0068b7"}]},{"id":"intelly","label":"Intellivision","inspiration":"Intellivision","source":"Intellivision: the gold of its controller disc, the blue of its logo, and the woodgrain front panel.","light":{"ground":"#f0e9db","card":"#faf6ec","panel":"#e4d7ba","ink":"#2a2010","ink-2":"#6d5c38","ink-3":"#9a875f","line":"#dbcba9","line-2":"#c2ab7d","sidebar":"#2b1e0c","sidebar-2":"#433012","sidebar-text":"#d8c69c","track":"#e6dbc2","on-ink":"#fff","ink-hover":"#45351a","switch-off-bg":"#d3c096","side-ink":"#f5ecd7","side-strong":"#fff","side-dim":"#baa678","side-line":"#57431c","detail":"#8a6f35"},"dark":{"ground":"#191307","card":"#261d0e","panel":"#312612","ink":"#f4ecd9","ink-2":"#cdbb92","ink-3":"#9a875f","line":"#42351a","line-2":"#5d4c26","sidebar":"#0e0a03","sidebar-2":"#1f1809","sidebar-text":"#c2ac7d","track":"#332912","on-ink":"#191307","ink-hover":"#e9dcba","switch-off-bg":"#5d4c26","side-ink":"#f5ecd7","side-strong":"#fff","side-dim":"#a68f5a","side-line":"#33270f","detail":"#77653a"},"pop":[{"label":"Disc gold","hex":"#c9a227"},{"label":"Logo blue","hex":"#0068b7"},{"label":"Woodgrain brown","hex":"#7b3f00"},{"label":"Console black","hex":"#111111"}]},{"id":"swanny","label":"WonderSwan","inspiration":"WonderSwan","source":"WonderSwan Color shell colours: Pearl Blue and Pearl Pink, with the yellow of the SwanCrystal accents.","light":{"ground":"#edf1f5","card":"#fcfdfe","panel":"#dde5ec","ink":"#1a2430","ink-2":"#52657a","ink-3":"#8496a9","line":"#cfdae4","line-2":"#aec2d4","sidebar":"#232c36","sidebar-2":"#36434f","sidebar-text":"#bccad8","track":"#dbe4ec","on-ink":"#fff","ink-hover":"#37434f","switch-off-bg":"#c2d2e0","side-ink":"#eaf1f8","side-strong":"#fff","side-dim":"#98a9ba","side-line":"#414f5e","detail":"#7fa8c9"},"dark":{"ground":"#10151c","card":"#1b222c","panel":"#242e3a","ink":"#eaf1f8","ink-2":"#a9bccf","ink-3":"#74879c","line":"#2f3d4d","line-2":"#46586c","sidebar":"#06090d","sidebar-2":"#131a21","sidebar-text":"#a2b4c6","track":"#26313d","on-ink":"#10151c","ink-hover":"#d6e4f2","switch-off-bg":"#46586c","side-ink":"#eaf1f8","side-strong":"#fff","side-dim":"#8496a9","side-line":"#26313d","detail":"#3d6a94"},"pop":[{"label":"Pearl Blue","hex":"#4a90d9"},{"label":"Pearl Pink","hex":"#ff9eb5"},{"label":"Accent yellow","hex":"#f7c500"},{"label":"Accent black","hex":"#111111"}]}]}}],"path":"retro"}]}</script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.7 8.7 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><rect x="7" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="icon-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2Zm0 6v5m0 3v1"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></symbol>
+    <symbol id="icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m-6 0 6-6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main-content">Skip to preview</a>
+  <div class="app-layout">
+    <div id="sidebar-host">
+      <aside id="sidebar" class="sidebar" aria-label="Theme navigator">
+        <div class="brand-row">
+          <a class="brand" href="https://github.com/zevarix/themes" aria-label="Zevarix Themes on GitHub">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>zevarix<span class="brand-sub">themes</span></span>
+          </a>
+          <button type="button" class="icon-button sidebar-close" id="close-navigator" aria-label="Close theme navigator"><svg class="icon"><use href="#icon-close"/></svg></button>
+        </div>
+        <div class="sidebar-heading"><h2>Collections</h2><span id="palette-count" class="sidebar-count"></span></div>
+        <div class="navigator-search">
+          <label class="sr-only" for="palette-search">Search collections and palettes</label>
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="palette-search" type="search" placeholder="Find a palette…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="tree-scroll" id="tree-scroll">
+          <ul id="collection-tree" class="collection-tree" role="tree" aria-label="Theme collections"></ul>
+          <p id="no-palettes" class="no-palettes" hidden>No palettes match your search.<button type="button" id="clear-search">Clear search</button></p>
+        </div>
+        <div class="sidebar-bottom">
+          <p id="selection-summary" class="selection-summary"></p>
+          <div class="mode-control" role="group" aria-label="Color mode">
+            <button type="button" data-mode="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>Dark</button>
+          </div>
+          <div class="sidebar-footnote"><span>Made to make your own.</span><a href="https://github.com/zevarix/themes/blob/main/LICENSE">MIT</a></div>
+        </div>
+      </aside>
+    </div>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-location">
+          <button type="button" class="icon-button mobile-menu" id="open-navigator" aria-label="Browse theme collections"><svg class="icon"><use href="#icon-menu"/></svg></button>
+          <span class="topbar-label">Theme explorer</span><span class="topbar-separator" aria-hidden="true">/</span>
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Selected collection"></nav>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="button button-quiet" id="copy-link"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy link</span></button>
+          <details class="export-menu" id="export-menu">
+            <summary class="button button-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export<svg class="icon export-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+            <div class="export-options">
+              <button type="button" data-export="html">Standalone preview<span>Everything in one HTML file</span></button>
+              <button type="button" data-export="css">Selected palette · CSS<span>Light and dark variables</span></button>
+              <button type="button" data-export="json">Selected palette · JSON<span>Colors and semantic tokens</span></button>
+              <button type="button" data-export="collection">Current collection · JSON<span>The complete source pack</span></button>
+            </div>
+          </details>
+          <a class="icon-button repo-link" href="https://github.com/zevarix/themes" aria-label="View repository on GitHub"><svg class="icon"><use href="#icon-external"/></svg></a>
+        </div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <section class="palette-intro" aria-labelledby="palette-title">
+          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p></div>
+          <div class="pop-overview"><span class="small-label">Signature colors</span><div id="hero-swatches" class="hero-swatches"></div><p>Decorative accents · same in both modes</p></div>
+        </section>
+        <div class="view-tabs" role="tablist" aria-label="Preview views">
+          <button type="button" role="tab" id="tab-workspace" aria-selected="true" aria-controls="view-workspace" tabindex="0" data-view="workspace"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>Live preview</button>
+          <button type="button" role="tab" id="tab-components" aria-selected="false" aria-controls="view-components" tabindex="-1" data-view="components"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg>Components</button>
+          <button type="button" role="tab" id="tab-tokens" aria-selected="false" aria-controls="view-tokens" tabindex="-1" data-view="tokens"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Colors &amp; code</button>
+          <button type="button" role="tab" id="tab-contrast" aria-selected="false" aria-controls="view-contrast" tabindex="-1" data-view="contrast"><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg>Contrast</button>
+        </div>
+
+        <section id="view-workspace" class="view-panel" role="tabpanel" aria-labelledby="tab-workspace" tabindex="0">
+          <div class="section-caption"><p>One familiar workspace. A different character with every palette.</p><span class="sample-tag">Interactive sample</span></div>
+          <section class="sample-workspace" aria-labelledby="sample-workspace-title">
+            <div class="sample-brandbar"><div class="sample-brand"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="sample-workspace-title">Fieldnotes</span></div><span class="sample-team">Personal workspace</span><span class="avatar" aria-label="Sample user Alex Morgan">AM</span></div>
+            <div class="workspace-heading"><div><h2>Your projects</h2><p>A little structure for your next good idea.</p></div><button type="button" class="button button-primary" data-open-project><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>New project</button></div>
+            <div class="workspace-stats"><div><span>Projects</span><strong id="project-count">4</strong></div><div><span>Tasks complete</span><strong id="task-count">24<span> / 36</span></strong></div><div><span>Current focus</span><strong class="stat-word" id="current-focus">Design systems</strong></div><div class="stat-mini-chart" aria-label="Decorative activity sample"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="workspace-toolbar"><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><label class="sr-only" for="project-search">Search sample projects</label><input type="search" id="project-search" placeholder="Search projects…"></div><label class="sr-only" for="project-filter">Filter sample project status</label><select id="project-filter"><option value="all">All statuses</option><option value="progress">In progress</option><option value="ready">Ready</option><option value="review">Needs review</option><option value="draft">Draft</option><option value="archived">Archived</option></select><button type="button" class="button button-secondary" id="archive-selected" disabled>Archive selected<span id="selected-count"></span></button></div>
+            <div class="project-table-wrap"><table class="project-table"><caption class="sr-only">Sample projects; select a name to inspect it, or check rows to archive them.</caption><thead><tr><th scope="col" class="checkbox-cell"><input type="checkbox" id="select-all-projects" aria-label="Select all visible sample projects"></th><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">Owner</th></tr></thead><tbody id="project-rows"></tbody></table><div id="projects-empty" class="table-empty" hidden><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><h3>No matching projects</h3><p>Try another search or status.</p><button type="button" class="button button-secondary" id="reset-project-filters">Reset filters</button></div></div>
+            <div class="workspace-footer"><span id="project-result-count"></span><span>Sample data · changes stay in this page</span></div>
+          </section>
+          <div class="workspace-lower">
+            <section class="specimen-card type-specimen"><div class="card-heading"><h2>Typography &amp; surfaces</h2><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></div><p class="type-headline">A familiar palette.<br>A fresh perspective.</p><p class="type-body">The same words, spacing and components. Only the color changes—so you can see what each theme brings to an interface.</p><div class="surface-stack"><span>Ground</span><span>Panel</span><span>Card</span></div></section>
+            <section class="specimen-card project-detail"><div class="card-heading"><h2>Project detail</h2><span class="badge badge-neutral">Sample</span></div><h3 id="detail-title">Design system refresh</h3><p id="detail-description"></p><div id="detail-progress" class="detail-progress"></div><div class="detail-tasks"><label><input type="checkbox" checked>Explore the palette</label><label><input type="checkbox">Try light and dark</label><label><input type="checkbox">Make it your own</label></div><button type="button" class="button button-secondary" id="sample-notification">Preview notification<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></section>
+          </div>
+        </section>
+
+        <section id="view-components" class="view-panel" role="tabpanel" aria-labelledby="tab-components" tabindex="0" hidden>
+          <div class="section-caption"><p>Try the controls. Inspect hover, focus, selection and feedback.</p><span class="sample-tag">Interactive samples</span></div>
+          <div class="component-grid">
+            <section class="specimen-card"><div class="card-heading"><h2>Buttons &amp; actions</h2><span class="section-number">01</span></div><p class="component-description">A consistent foreground accent keeps the palette’s personality in its surfaces.</p><div class="button-samples"><button class="button button-primary" type="button" data-demo-toast="Primary action completed in this sample.">Primary action</button><button class="button button-secondary" type="button" data-demo-toast="Secondary action completed in this sample.">Secondary</button><button class="button button-quiet" type="button" data-demo-toast="Quiet action completed in this sample.">Quiet action<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><button class="button button-primary" type="button" disabled>Disabled</button></div><div class="button-samples"><button class="button button-danger" type="button" id="open-confirm">Destructive action</button><button class="icon-button outlined" type="button" aria-label="Copy sample text" id="copy-sample"><svg class="icon"><use href="#icon-copy"/></svg></button></div><p class="subtle-note">Use Tab to inspect the focus ring. Disabled controls remain inactive.</p></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Inputs &amp; preferences</h2><span class="section-number">02</span></div><div class="form-grid"><div class="field"><label for="sample-name">Display name</label><input id="sample-name" value="Alex Morgan" autocomplete="off"></div><div class="field"><label for="sample-role">Workspace role</label><select id="sample-role"><option>Designer</option><option>Developer</option><option>Reviewer</option></select></div></div><div class="preference-row"><span><strong>Weekly summary</strong><small>A switch in its active and inactive states.</small></span><button class="switch" id="sample-switch" type="button" role="switch" aria-checked="true" aria-label="Weekly summary"><span></span></button></div><div class="inline-options"><label><input type="checkbox" checked>Show labels</label><label><input type="checkbox">Compact spacing</label></div><div class="field invalid-example"><label for="invalid-input">Validation example</label><input id="invalid-input" value="" placeholder="A required name" aria-invalid="true" aria-describedby="invalid-help"><small id="invalid-help"><svg class="icon" aria-hidden="true"><use href="#icon-error"/></svg>This example needs a name.</small></div></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Messages &amp; status</h2><span class="section-number">03</span></div><div class="message message-success"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg><div><strong>Changes saved</strong><p>Your example settings are up to date.</p></div></div><div class="message message-warning"><svg class="icon" aria-hidden="true"><use href="#icon-warning"/></svg><div><strong>Review needed</strong><p>One sample item needs your attention.</p></div></div><div class="message message-error"><svg class="icon" aria-hidden="true"><use href="#icon-error"/></svg><div><strong>Something needs fixing</strong><p>A descriptive error explains the next step.</p></div></div><div class="message message-info"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><div><strong>A little more context</strong><p>Color is supported by an icon and words.</p></div></div></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Layers &amp; empty states</h2><span class="section-number">04</span></div><div class="empty-specimen"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg><h3>Room for your next idea</h3><p>An empty state with a clear next step.</p><button class="button button-primary" type="button" data-open-project>Create a sample project</button></div><details class="sample-disclosure"><summary>Advanced preferences</summary><p>Native disclosures inherit the same surfaces, text and borders.</p><label><input type="checkbox">Include archived projects in the summary</label></details><div class="button-samples"><button class="button button-secondary" type="button" id="open-example-dialog">Open dialog</button><button class="button button-secondary" type="button" data-demo-toast="This is a sample notification. Your palette is unchanged.">Show toast</button></div></section>
+          </div>
+        </section>
+
+        <section id="view-tokens" class="view-panel" role="tabpanel" aria-labelledby="tab-tokens" tabindex="0" hidden>
+          <div class="section-caption"><p>Exact colors from the source collection. Select any swatch to copy its hex value.</p><button type="button" class="button button-secondary" id="copy-css">Copy CSS<svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button></div>
+          <div class="token-toolbar"><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><label class="sr-only" for="token-search">Filter colors by token, label, or hex</label><input type="search" id="token-search" placeholder="Filter by token or hex…"></div><span id="token-count" class="muted"></span></div>
+          <div id="token-groups"></div><p id="tokens-empty" class="empty-copy" hidden>No colors match this search.</p>
+          <section class="code-example"><div class="card-heading"><h2>Use this palette</h2><span class="small-label">Current selection</span></div><pre><code id="usage-code"></code></pre><p>The CSS export includes both modes. The JSON export includes the palette and its shared status colors.</p></section>
+        </section>
+
+        <section id="view-contrast" class="view-panel" role="tabpanel" aria-labelledby="tab-contrast" tabindex="0" hidden>
+          <div class="section-caption"><p>Check specific text and background pairs without changing the palette.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <section class="contrast-intro specimen-card"><div><h2>Color pair checks</h2><p>Normal text needs at least <strong>4.5:1</strong> for WCAG AA contrast; large text needs <strong>3:1</strong>. These results cover the displayed colors, not a complete accessibility audit.</p></div><div class="contrast-summary"><strong id="contrast-passed"></strong><span>sample pairs meet 4.5:1</span></div></section>
+          <div id="contrast-pairs" class="contrast-grid"></div>
+          <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
+        </section>
+        <footer class="main-footer"><p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p><a href="https://github.com/zevarix/themes/blob/main/preview/README.md">Add a collection<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="palette-drawer" class="palette-drawer" aria-label="Browse theme collections"></dialog>
+  <dialog id="project-dialog" class="app-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form"><div class="dialog-heading"><div><span class="small-label">Sample workspace</span><h2 id="project-dialog-title">Make room for an idea.</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Create a sample project to see form controls and feedback in this palette.</p><div class="field"><label for="new-project-name">Project name</label><input id="new-project-name" name="name" placeholder="Something worth exploring" maxlength="80" required autofocus autocomplete="off"></div><div class="field"><label for="new-project-type">Focus</label><select id="new-project-type" name="type"><option>Design systems</option><option>Interface design</option><option>Documentation</option><option>Research</option></select></div><p class="subtle-note">Sample only. Nothing is sent or stored in an account.</p><div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Create project</button></div></form>
+  </dialog>
+  <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title">A destructive action, in context.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>This demonstrates confirmation styling. No project or real data will be deleted.</p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog autofocus>Cancel</button><button type="button" class="button button-danger" id="confirm-demo">Confirm sample action</button></div></dialog>
+  <dialog id="copy-dialog" class="app-dialog" aria-labelledby="copy-title"><div class="dialog-heading"><h2 id="copy-title">Copy this text</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Automatic clipboard access is unavailable here. The text is selected for you to copy.</p><label class="sr-only" for="copy-fallback">Text to copy</label><textarea id="copy-fallback" rows="8" readonly autofocus></textarea><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Done</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">JavaScript is needed to switch and explore palettes. You can still get the <a href="https://github.com/zevarix/themes">JSON and CSS from the repository</a>.</p></noscript>
+  <script>(() => {
+  "use strict";
+
+  const catalog = JSON.parse(document.getElementById("theme-catalog").textContent);
+  const root = document.documentElement;
+  const storageKey = "zevarix-themes-preview:v1";
+  const views = ["workspace", "components", "tokens", "contrast"];
+  const treeIndex = new Map();
+  const palettes = new Map();
+  const allBranches = [];
+  const $ = (id) => document.getElementById(id);
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function icon(name, className = "") {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    node.setAttribute("class", `icon ${className}`.trim());
+    node.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", `#icon-${name}`);
+    node.append(use);
+    return node;
+  }
+
+  function indexCollections(nodes, ancestry = [], parentKey = null) {
+    return nodes.map((source) => {
+      const branch = {
+        type: "collection", key: `collection:${source.path}`, name: source.name,
+        source, parentKey, trail: [...ancestry, source.name], children: [], count: 0,
+      };
+      treeIndex.set(branch.key, branch);
+      allBranches.push(branch.key);
+      branch.children = indexCollections(source.children || [], branch.trail, branch.key);
+      if (source.pack) {
+        for (const palette of source.pack.colorations) {
+          const entry = {
+            type: "palette", key: `palette:${source.path}:${palette.id}`, name: palette.label,
+            palette, pack: source.pack, collection: source, trail: branch.trail, parentKey: branch.key,
+          };
+          palettes.set(entry.key, entry);
+          treeIndex.set(entry.key, entry);
+          branch.children.push(entry);
+        }
+      }
+      branch.count = branch.children.reduce((count, node) => count + (node.type === "palette" ? 1 : node.count), 0);
+      return branch;
+    });
+  }
+
+  const treeRoots = indexCollections(catalog.collections);
+  const firstPalette = [...palettes.values()][0];
+  if (!firstPalette) throw new Error("The theme catalog contains no palettes.");
+  let saved = {};
+  let preset = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch { /* Storage is optional. */ }
+  try { preset = JSON.parse(root.dataset.previewPreset || "{}"); } catch { /* Invalid snapshots use defaults. */ }
+  if (!saved || typeof saved !== "object") saved = {};
+  if (!preset || typeof preset !== "object") preset = {};
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const hashKey = `palette:${hash.get("collection")}:${hash.get("palette")}`;
+  const defaultKey = `palette:${firstPalette.collection.path}:${firstPalette.pack.defaultColoration}`;
+  const initialKey = [hashKey, preset.key, saved.key, defaultKey, firstPalette.key].find((key) => palettes.has(key));
+  const requestedMode = hash.get("mode") || preset.mode || saved.mode || palettes.get(initialKey).pack.defaultTheme;
+  const requestedView = hash.get("view") || preset.view || saved.view;
+  const state = {
+    key: initialKey, mode: requestedMode === "dark" ? "dark" : "light",
+    view: views.includes(requestedView) ? requestedView : "workspace",
+    expanded: new Set(Array.isArray(saved.expanded) ? saved.expanded.filter((key) => allBranches.includes(key)) : []),
+    treeQuery: "", tokenQuery: "", focusKey: initialKey,
+  };
+  let appliedTokens = new Set();
+  let currentTokens = {};
+  let toastTimeout;
+  let typeAhead = "";
+  let lastTypeTime = 0;
+
+  function selectedEntry() { return palettes.get(state.key); }
+
+  function expandAncestors(key) {
+    let node = treeIndex.get(key);
+    while (node?.parentKey) {
+      state.expanded.add(node.parentKey);
+      node = treeIndex.get(node.parentKey);
+    }
+  }
+
+  function selectionParameters() {
+    const entry = selectedEntry();
+    return new URLSearchParams({ collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, view: state.view });
+  }
+
+  function rememberSelection(updateUrl = true) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, expanded: [...state.expanded] }));
+    } catch { /* The explorer also works with storage disabled. */ }
+    if (updateUrl) {
+      try { history.replaceState(null, "", `#${selectionParameters()}`); } catch { /* Some file viewers restrict history. */ }
+    }
+  }
+
+  function notify(message) {
+    const toast = $("toast");
+    clearTimeout(toastTimeout);
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    toastTimeout = setTimeout(() => toast.classList.remove("is-visible"), 3400);
+  }
+
+  async function copyText(text, message = "Copied to clipboard.") {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(text);
+      notify(message);
+    } catch {
+      $("copy-fallback").value = text;
+      if (!$("copy-dialog").open) $("copy-dialog").showModal();
+      $("copy-fallback").focus();
+      $("copy-fallback").select();
+    }
+  }
+
+  function visibleTreeItems() {
+    return [...$("collection-tree").querySelectorAll('[role="treeitem"]')].filter((item) => !item.closest("[hidden]"));
+  }
+
+  function focusTreeItem(item, moveFocus = true) {
+    if (!item) return;
+    for (const other of $("collection-tree").querySelectorAll('[role="treeitem"]')) other.tabIndex = other === item ? 0 : -1;
+    state.focusKey = item.dataset.key;
+    if (moveFocus) item.focus({ preventScroll: true });
+    if (moveFocus) item.querySelector(":scope > .tree-row").scrollIntoView({ block: "nearest" });
+  }
+
+  function filterTree(nodes, inheritedMatch = false) {
+    return nodes.flatMap((node) => {
+      const haystack = node.type === "palette"
+        ? `${node.name} ${node.palette.id} ${node.palette.inspiration || ""} ${node.trail.join(" ")}`
+        : `${node.name} ${node.source.path}`;
+      const matched = inheritedMatch || haystack.toLowerCase().includes(state.treeQuery);
+      if (node.type === "palette") return matched ? [node] : [];
+      const children = filterTree(node.children, matched);
+      return children.length ? [{ ...node, children }] : [];
+    });
+  }
+
+  function renderTree(focusKey = state.focusKey, moveFocus = false) {
+    const scrollTop = $("tree-scroll").scrollTop;
+    const filtered = filterTree(treeRoots);
+    let labelNumber = 0;
+    let matchCount = 0;
+    function appendNodes(nodes, parent, depth) {
+      nodes.forEach((node, position) => {
+        const item = element("li", node.type === "palette" ? "tree-leaf" : "tree-branch");
+        item.setAttribute("role", "treeitem");
+        item.setAttribute("aria-level", String(depth));
+        item.setAttribute("aria-posinset", String(position + 1));
+        item.setAttribute("aria-setsize", String(nodes.length));
+        item.style.setProperty("--tree-depth", String(depth));
+        item.dataset.key = node.key;
+        item.tabIndex = -1;
+        const row = element("span", "tree-row");
+        const label = element("span", "tree-label", node.name);
+        label.id = `tree-label-${++labelNumber}`;
+        item.setAttribute("aria-labelledby", label.id);
+        if (node.type === "collection") {
+          const expanded = Boolean(state.treeQuery) || state.expanded.has(node.key);
+          item.setAttribute("aria-expanded", String(expanded));
+          row.append(icon("chevron", "tree-chevron"), icon("folder", "tree-folder"), label, element("span", "tree-count", String(node.count)));
+          const group = element("ul");
+          group.setAttribute("role", "group");
+          group.hidden = !expanded;
+          item.append(row, group);
+          appendNodes(node.children, group, depth + 1);
+        } else {
+          matchCount += 1;
+          item.setAttribute("aria-selected", String(node.key === state.key));
+          row.append(label);
+          const swatches = element("span", "tree-pops");
+          swatches.setAttribute("aria-hidden", "true");
+          for (const color of node.palette.pop.slice(0, 4)) {
+            const swatch = element("i");
+            swatch.style.background = color.hex;
+            swatches.append(swatch);
+          }
+          row.append(swatches);
+          item.append(row);
+        }
+        parent.append(item);
+      });
+    }
+    $("collection-tree").replaceChildren();
+    appendNodes(filtered, $("collection-tree"), 1);
+    const visible = visibleTreeItems();
+    const target = visible.find((item) => item.dataset.key === focusKey) || visible.find((item) => item.dataset.key === state.key) || visible[0];
+    focusTreeItem(target, moveFocus);
+    $("tree-scroll").scrollTop = scrollTop;
+    $("no-palettes").hidden = matchCount !== 0;
+    $("palette-count").textContent = state.treeQuery ? `${matchCount} / ${palettes.size}` : `${palettes.size} palettes`;
+  }
+
+  function activateTreeItem(item) {
+    const node = treeIndex.get(item.dataset.key);
+    if (node.type === "collection") {
+      if (state.treeQuery) {
+        state.treeQuery = "";
+        $("palette-search").value = "";
+        state.expanded.add(node.key);
+      }
+      if (item.getAttribute("aria-expanded") === "true") state.expanded.delete(node.key);
+      else state.expanded.add(node.key);
+      renderTree(node.key, true);
+      rememberSelection(false);
+    } else {
+      focusTreeItem(item);
+      state.key = node.key;
+      applyPalette();
+      if ($("palette-drawer").open) $("palette-drawer").close();
+    }
+  }
+
+  $("collection-tree").addEventListener("click", (event) => {
+    const row = event.target.closest(".tree-row");
+    if (row) activateTreeItem(row.parentElement);
+  });
+
+  $("collection-tree").addEventListener("keydown", (event) => {
+    const item = event.target.closest('[role="treeitem"]');
+    if (!item) return;
+    const visible = visibleTreeItems();
+    const position = visible.indexOf(item);
+    const node = treeIndex.get(item.dataset.key);
+    if (["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End", "Enter", " "].includes(event.key)) event.preventDefault();
+    if (event.key === "ArrowDown") focusTreeItem(visible[Math.min(position + 1, visible.length - 1)]);
+    else if (event.key === "ArrowUp") focusTreeItem(visible[Math.max(position - 1, 0)]);
+    else if (event.key === "Home") focusTreeItem(visible[0]);
+    else if (event.key === "End") focusTreeItem(visible.at(-1));
+    else if (event.key === "ArrowRight" && node.type === "collection") {
+      if (item.getAttribute("aria-expanded") === "false") activateTreeItem(item);
+      else focusTreeItem(item.querySelector(':scope > [role="group"] > [role="treeitem"]'));
+    } else if (event.key === "ArrowLeft") {
+      if (node.type === "collection" && item.getAttribute("aria-expanded") === "true") activateTreeItem(item);
+      else focusTreeItem(visible.find((candidate) => candidate.dataset.key === node.parentKey));
+    } else if (event.key === "Enter") activateTreeItem(item);
+    else if (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const now = Date.now();
+      typeAhead = now - lastTypeTime > 650 ? event.key.toLowerCase() : typeAhead + event.key.toLowerCase();
+      lastTypeTime = now;
+      const query = new Set(typeAhead).size === 1 ? typeAhead[0] : typeAhead;
+      const ordered = [...visible.slice(position + 1), ...visible.slice(0, position + 1)];
+      focusTreeItem(ordered.find((candidate) => treeIndex.get(candidate.dataset.key).name.toLowerCase().startsWith(query)));
+    }
+  });
+
+  $("collection-tree").addEventListener("keyup", (event) => {
+    if (event.key !== " ") return;
+    const item = event.target.closest('[role="treeitem"]');
+    if (item) { event.preventDefault(); activateTreeItem(item); }
+  });
+
+  $("palette-search").addEventListener("input", () => {
+    state.treeQuery = $("palette-search").value.trim().toLowerCase();
+    renderTree();
+  });
+  $("clear-search").addEventListener("click", () => {
+    $("palette-search").value = ""; state.treeQuery = ""; renderTree(); $("palette-search").focus();
+  });
+
+  function paletteTokens(entry, mode) {
+    const tokens = { ...entry.palette[mode], ...entry.pack.semantic[mode] };
+    entry.palette.pop.forEach((color, index) => { tokens[`pop-${index + 1}`] = color.hex; });
+    return tokens;
+  }
+
+  function applyPalette(updateUrl = true) {
+    const entry = selectedEntry();
+    currentTokens = paletteTokens(entry, state.mode);
+    for (const key of appliedTokens) root.style.removeProperty(`--${key}`);
+    for (const [key, color] of Object.entries(currentTokens)) root.style.setProperty(`--${key}`, color);
+    appliedTokens = new Set(Object.keys(currentTokens));
+    root.dataset.theme = state.mode;
+    root.dataset.coloration = entry.palette.id;
+    root.dataset.collection = entry.collection.path;
+    root.style.colorScheme = state.mode;
+    $("browser-theme-color").content = currentTokens.ground;
+    document.title = `${entry.palette.label} · Zevarix Themes`;
+    $("palette-title").textContent = entry.palette.label;
+    $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
+    $("palette-id").textContent = entry.palette.id;
+    $("collection-label").textContent = entry.trail.join(" / ");
+    $("selection-summary").textContent = `${entry.palette.label} · ${state.mode === "light" ? "Light" : "Dark"}`;
+    $("breadcrumbs").replaceChildren();
+    entry.trail.forEach((name, index) => {
+      if (index) $("breadcrumbs").append(icon("chevron"));
+      $("breadcrumbs").append(element("span", "", name));
+    });
+    for (const item of $("collection-tree").querySelectorAll('[aria-selected]')) item.setAttribute("aria-selected", String(item.dataset.key === state.key));
+    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    $("hero-swatches").replaceChildren();
+    entry.palette.pop.forEach((color) => {
+      const swatch = element("button", "hero-swatch");
+      swatch.type = "button";
+      swatch.style.background = color.hex;
+      swatch.setAttribute("aria-label", `Copy ${color.label}: ${color.hex}`);
+      swatch.title = `${color.label} · ${color.hex}`;
+      swatch.addEventListener("click", () => copyText(color.hex, `${color.hex} copied.`));
+      $("hero-swatches").append(swatch);
+    });
+    renderTokens();
+    renderContrast();
+    rememberSelection(updateUrl);
+  }
+
+  for (const button of document.querySelectorAll("[data-mode]")) button.addEventListener("click", () => {
+    state.mode = button.dataset.mode;
+    applyPalette();
+  });
+
+  function selectView(view, updateUrl = true) {
+    if (!views.includes(view)) return;
+    state.view = view;
+    for (const button of document.querySelectorAll('[role="tab"]')) {
+      const selected = button.dataset.view === view;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    }
+    for (const name of views) $(`view-${name}`).hidden = name !== view;
+    rememberSelection(updateUrl);
+  }
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((button, index) => {
+    button.addEventListener("click", () => selectView(button.dataset.view));
+    button.addEventListener("keydown", (event) => {
+      let target;
+      if (event.key === "ArrowRight") target = tabs[(index + 1) % tabs.length];
+      else if (event.key === "ArrowLeft") target = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (event.key === "Home") target = tabs[0];
+      else if (event.key === "End") target = tabs.at(-1);
+      if (target) {
+        event.preventDefault();
+        tabs.forEach((tab) => { tab.tabIndex = tab === target ? 0 : -1; });
+        target.focus();
+      }
+    });
+  });
+  document.querySelector('[role="tablist"]').addEventListener("focusout", (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) tabs.forEach((tab) => { tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1; });
+  });
+
+  function renderTokens() {
+    const entry = selectedEntry();
+    const groups = [
+      { name: "Interface", description: "Surfaces, foregrounds, borders and controls for this mode.", colors: Object.entries(entry.palette[state.mode]).map(([name, hex]) => ({ name: `--${name}`, hex })) },
+      { name: "Semantic", description: "Consistent status meanings across this collection, with values tuned for each mode.", colors: Object.entries(entry.pack.semantic[state.mode]).map(([name, hex]) => ({ name: `--${name}`, hex })) },
+      { name: "Signature colors", description: "Use these for decoration. Their meaning is independent of status.", colors: entry.palette.pop.map((color, index) => ({ name: `--pop-${index + 1}`, hex: color.hex, label: color.label })) },
+    ];
+    let count = 0;
+    $("token-groups").replaceChildren();
+    for (const group of groups) {
+      const colors = group.colors.filter((color) => `${color.name} ${color.label || ""} ${color.hex}`.toLowerCase().includes(state.tokenQuery));
+      if (!colors.length) continue;
+      count += colors.length;
+      const section = element("section", "token-section");
+      section.append(element("h2", "", group.name), element("p", "", group.description));
+      const grid = element("div", "token-grid");
+      for (const color of colors) {
+        const button = element("button", "token-card");
+        button.type = "button";
+        button.setAttribute("aria-label", `Copy ${color.name}${color.label ? `, ${color.label}` : ""}: ${color.hex}`);
+        const sample = element("span", "token-color");
+        sample.style.background = color.hex;
+        const info = element("span", "token-info");
+        const value = element("span", "token-value", color.hex.toUpperCase());
+        value.append(icon("copy"));
+        info.append(element("span", "token-name", color.name), value);
+        button.append(sample, info);
+        button.title = color.label || color.name;
+        button.addEventListener("click", () => copyText(color.hex, `${color.name}: ${color.hex} copied.`));
+        grid.append(button);
+      }
+      section.append(grid);
+      $("token-groups").append(section);
+    }
+    $("token-count").textContent = `${count} colors`;
+    $("tokens-empty").hidden = count > 0;
+    $("usage-code").textContent = `<html data-theme="${state.mode}">\n  <link rel="stylesheet" href="${exportName()}.css">\n</html>\n\nbody { background: var(--ground); color: var(--ink); }\nbutton { background: var(--ink); color: var(--on-ink); }`;
+  }
+  $("token-search").addEventListener("input", () => {
+    state.tokenQuery = $("token-search").value.trim().toLowerCase();
+    renderTokens();
+  });
+
+  // W3C WCAG 2.2 relative luminance, using unrounded ratios for thresholds.
+  function luminance(hex) {
+    let value = hex.slice(1);
+    if (value.length === 3) value = [...value].map((digit) => digit + digit).join("");
+    const [r, g, b] = value.match(/../g).map((part) => {
+      const channel = parseInt(part, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(foreground, background) {
+    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (values[0] + 0.05) / (values[1] + 0.05);
+  }
+  function ratioLabel(ratio) { return `${(Math.floor(ratio * 100) / 100).toFixed(2)}:1`; }
+  function contrastBadge(ratio) {
+    const badge = element("span", `badge ${ratio >= 4.5 ? "badge-success" : "badge-warning"}`);
+    badge.append(icon(ratio >= 4.5 ? "check" : "warning"), document.createTextNode(ratio >= 4.5 ? "Meets 4.5:1" : "Below 4.5:1"));
+    return badge;
+  }
+
+  function renderContrast() {
+    const pairs = [
+      ["Primary text", "ink", "card"], ["Secondary text", "ink-2", "card"], ["Muted text", "ink-3", "card"],
+      ["Primary button", "on-ink", "ink"], ["Sidebar text", "sidebar-text", "sidebar"], ["Sidebar emphasis", "side-strong", "sidebar"],
+      ["Success message", "green", "green-bg"], ["Warning message", "amber", "amber-bg"], ["Error message", "red", "red-soft"], ["Information message", "info", "info-bg"],
+    ];
+    let passed = 0;
+    $("contrast-pairs").replaceChildren();
+    for (const [name, foreground, background] of pairs) {
+      const ratio = contrastRatio(currentTokens[foreground], currentTokens[background]);
+      if (ratio >= 4.5) passed += 1;
+      const card = element("article", "contrast-card");
+      const sample = element("div", "contrast-sample");
+      sample.style.color = currentTokens[foreground];
+      sample.style.background = currentTokens[background];
+      sample.append(element("strong", "", "Aa"), element("p", "", "Color gives words a voice."));
+      const result = element("div", "contrast-result");
+      const score = element("div", "contrast-score");
+      score.append(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio));
+      result.append(element("h3", "", name), element("p", "", `--${foreground} / --${background}`), score, element("small", "", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+      card.append(sample, result);
+      $("contrast-pairs").append(card);
+    }
+    $("contrast-passed").textContent = `${passed} / ${pairs.length}`;
+    for (const [id, defaultToken] of [["contrast-foreground", "ink"], ["contrast-background", "card"]]) {
+      const select = $(id);
+      const previous = select.value;
+      select.replaceChildren();
+      for (const [name, hex] of Object.entries(currentTokens)) {
+        const option = element("option", "", `--${name} · ${hex}`);
+        option.value = name;
+        select.append(option);
+      }
+      select.value = Object.hasOwn(currentTokens, previous) ? previous : defaultToken;
+    }
+    renderCustomContrast();
+  }
+
+  function renderCustomContrast() {
+    const foreground = currentTokens[$("contrast-foreground").value];
+    const background = currentTokens[$("contrast-background").value];
+    const ratio = contrastRatio(foreground, background);
+    $("custom-contrast-sample").style.color = foreground;
+    $("custom-contrast-sample").style.background = background;
+    $("custom-contrast-result").replaceChildren(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio), element("span", "muted", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+  }
+  $("contrast-foreground").addEventListener("change", renderCustomContrast);
+  $("contrast-background").addEventListener("change", renderCustomContrast);
+
+  const projects = [
+    { id: "design", name: "Design system refresh", type: "Design systems", status: "progress", done: 8, total: 12, owner: "AM", description: "Bring the foundations together: color, type and components that feel like one system." },
+    { id: "navigation", name: "Navigation patterns", type: "Interface design", status: "ready", done: 8, total: 8, owner: "JR", description: "A clear route through the everyday parts of an interface." },
+    { id: "settings", name: "Account settings", type: "Interface design", status: "review", done: 6, total: 10, owner: "KL", description: "Useful preferences, clear validation and reassuring feedback." },
+    { id: "ideas", name: "Ideas for later", type: "Research", status: "draft", done: 2, total: 6, owner: "AM", description: "A place to collect possibilities before choosing what comes next." },
+  ];
+  const statusLabels = { progress: ["In progress", "info", "info"], ready: ["Ready", "success", "check"], review: ["Needs review", "warning", "warning"], draft: ["Draft", "neutral", "folder"], archived: ["Archived", "neutral", "folder"] };
+  const checkedProjects = new Set();
+  let focusedProject = "design";
+  let nextProjectId = 1;
+
+  function filteredProjects() {
+    const query = $("project-search").value.trim().toLowerCase();
+    const status = $("project-filter").value;
+    return projects.filter((project) => `${project.name} ${project.type}`.toLowerCase().includes(query) && (status === "all" || project.status === status));
+  }
+
+  function progressElement(project) {
+    const group = element("div", "progress-cell");
+    const progress = element("progress");
+    progress.value = project.done;
+    progress.max = project.total;
+    progress.setAttribute("aria-label", `${project.name}: ${project.done} of ${project.total} tasks complete`);
+    group.append(progress, element("span", "", `${Math.round(project.done / project.total * 100)}%`));
+    return group;
+  }
+
+  function renderProjectDetail() {
+    const project = projects.find((item) => item.id === focusedProject) || projects[0];
+    $("detail-title").textContent = project.name;
+    $("detail-description").textContent = project.description;
+    $("detail-progress").replaceChildren(progressElement(project));
+    $("current-focus").textContent = project.type;
+    for (const row of $("project-rows").children) row.classList.toggle("is-focused", row.dataset.project === project.id);
+  }
+
+  function updateProjectSelection() {
+    const visible = filteredProjects();
+    const checkedVisible = visible.filter((project) => checkedProjects.has(project.id)).length;
+    $("select-all-projects").checked = visible.length > 0 && checkedVisible === visible.length;
+    $("select-all-projects").indeterminate = checkedVisible > 0 && checkedVisible < visible.length;
+    $("select-all-projects").disabled = visible.length === 0;
+    $("archive-selected").disabled = checkedProjects.size === 0;
+    $("selected-count").textContent = checkedProjects.size ? String(checkedProjects.size) : "";
+    for (const input of $("project-rows").querySelectorAll('input[type="checkbox"]')) input.checked = checkedProjects.has(input.dataset.project);
+  }
+
+  function renderWorkspace() {
+    const visible = filteredProjects();
+    $("project-rows").replaceChildren();
+    for (const project of visible) {
+      const row = element("tr");
+      row.dataset.project = project.id;
+      const checkboxCell = element("td", "checkbox-cell");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.dataset.project = project.id;
+      checkbox.setAttribute("aria-label", `Select ${project.name}`);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) checkedProjects.add(project.id); else checkedProjects.delete(project.id);
+        updateProjectSelection();
+      });
+      checkboxCell.append(checkbox);
+      const nameCell = element("td");
+      const name = element("button", "project-name", project.name);
+      name.type = "button";
+      name.addEventListener("click", () => { focusedProject = project.id; renderProjectDetail(); });
+      nameCell.append(name, element("span", "project-type", project.type));
+      const statusCell = element("td");
+      const [label, variant, iconName] = statusLabels[project.status];
+      const badge = element("span", `badge badge-${variant}`);
+      badge.append(icon(iconName), document.createTextNode(label));
+      statusCell.append(badge);
+      const progressCell = element("td");
+      progressCell.append(progressElement(project));
+      const ownerCell = element("td");
+      ownerCell.append(element("span", "project-owner", project.owner));
+      row.append(checkboxCell, nameCell, statusCell, progressCell, ownerCell);
+      $("project-rows").append(row);
+    }
+    $("projects-empty").hidden = visible.length > 0;
+    $("project-result-count").textContent = `${visible.length} of ${projects.length} projects`;
+    $("project-count").textContent = String(projects.length);
+    const done = projects.reduce((total, project) => total + project.done, 0);
+    const total = projects.reduce((sum, project) => sum + project.total, 0);
+    $("task-count").replaceChildren(document.createTextNode(String(done)), element("span", "", ` / ${total}`));
+    updateProjectSelection();
+    renderProjectDetail();
+  }
+  $("project-search").addEventListener("input", renderWorkspace);
+  $("project-filter").addEventListener("change", renderWorkspace);
+  $("reset-project-filters").addEventListener("click", () => { $("project-search").value = ""; $("project-filter").value = "all"; renderWorkspace(); });
+  $("select-all-projects").addEventListener("change", () => {
+    for (const project of filteredProjects()) {
+      if ($("select-all-projects").checked) checkedProjects.add(project.id); else checkedProjects.delete(project.id);
+    }
+    updateProjectSelection();
+  });
+  $("archive-selected").addEventListener("click", () => {
+    const count = checkedProjects.size;
+    for (const project of projects) if (checkedProjects.has(project.id)) project.status = "archived";
+    checkedProjects.clear();
+    renderWorkspace();
+    notify(`${count} sample ${count === 1 ? "project" : "projects"} archived.`);
+  });
+
+  function openProjectDialog() {
+    $("project-form").reset();
+    $("new-project-name").setCustomValidity("");
+    $("project-dialog").showModal();
+  }
+  document.querySelectorAll("[data-open-project]").forEach((button) => button.addEventListener("click", openProjectDialog));
+  $("open-example-dialog").addEventListener("click", openProjectDialog);
+  $("new-project-name").addEventListener("input", () => $("new-project-name").setCustomValidity(""));
+  $("project-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("new-project-name").value.trim();
+    if (!name) { $("new-project-name").setCustomValidity("Enter a project name."); $("new-project-name").reportValidity(); return; }
+    const project = { id: `new-${nextProjectId++}`, name, type: $("new-project-type").value, status: "draft", done: 0, total: 6, owner: "AM", description: "Your new sample project. Switch palettes to see the same content in a different light." };
+    projects.push(project);
+    focusedProject = project.id;
+    $("project-search").value = "";
+    $("project-filter").value = "all";
+    renderWorkspace();
+    $("project-dialog").close();
+    notify(`“${name}” added to the sample workspace.`);
+  });
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+  $("open-confirm").addEventListener("click", () => $("confirm-dialog").showModal());
+  $("confirm-demo").addEventListener("click", () => { $("confirm-dialog").close(); notify("Sample action confirmed. No data was deleted."); });
+  $("sample-switch").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-checked", String(button.getAttribute("aria-checked") !== "true"));
+  });
+  $("invalid-input").addEventListener("input", () => {
+    const valid = $("invalid-input").value.trim().length > 0;
+    $("invalid-input").setAttribute("aria-invalid", String(!valid));
+    $("invalid-help").hidden = valid;
+    $("invalid-input").parentElement.classList.toggle("invalid-example", !valid);
+  });
+  document.querySelectorAll("[data-demo-toast]").forEach((button) => button.addEventListener("click", () => notify(button.dataset.demoToast)));
+  $("sample-notification").addEventListener("click", () => notify("Your sample changes are saved. This is a preview notification."));
+  $("copy-sample").addEventListener("click", () => copyText("A familiar palette. A fresh perspective.", "Sample text copied."));
+
+  $("open-navigator").addEventListener("click", () => {
+    $("palette-drawer").append($("sidebar"));
+    $("palette-drawer").showModal();
+    $("palette-search").focus();
+  });
+  $("close-navigator").addEventListener("click", () => $("palette-drawer").close());
+  $("palette-drawer").addEventListener("close", () => $("sidebar-host").append($("sidebar")));
+  window.matchMedia("(min-width: 951px)").addEventListener("change", (event) => {
+    if (event.matches && $("palette-drawer").open) $("palette-drawer").close();
+  });
+
+  function exportName() { const entry = selectedEntry(); return `${entry.collection.path.replaceAll("/", "-")}-${entry.palette.id}`; }
+
+  function selectedCss() {
+    const entry = selectedEntry();
+    const heading = `${entry.trail.join(" / ")} · ${entry.palette.label}`.replaceAll("*/", "* /");
+    function block(selector, mode) {
+      const lines = Object.entries(paletteTokens(entry, mode)).map(([name, value]) => `  --${name}: ${value};`);
+      return `${selector} {\n  color-scheme: ${mode};\n${lines.join("\n")}\n  --accent: var(--ink);\n  --accent-hover: var(--ink-hover);\n  --accent-soft: var(--panel);\n}\n`;
+    }
+    return `/* Zevarix Themes · ${heading}\n   MIT License: https://github.com/zevarix/themes/blob/main/LICENSE */\n\n${block(":root", "light")}\n${block(':root[data-theme="dark"]', "dark")}\n@supports (color: color-mix(in srgb, black, white)) {\n  :root { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }\n}\n`;
+  }
+
+  function download(content, filename, type) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const anchor = element("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $("export-menu").open = false;
+  }
+
+  function standaloneDocument() {
+    const snapshot = root.cloneNode(true);
+    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view });
+    snapshot.querySelector("#sidebar-host").append(snapshot.querySelector("#sidebar"));
+    snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
+    snapshot.querySelector("#toast").classList.remove("is-visible");
+    snapshot.querySelector("#toast").textContent = "";
+    return `<!doctype html>\n${snapshot.outerHTML}`;
+  }
+
+  document.querySelectorAll("[data-export]").forEach((button) => button.addEventListener("click", () => {
+    const entry = selectedEntry();
+    if (button.dataset.export === "html") download(standaloneDocument(), "zevarix-theme-preview.html", "text/html;charset=utf-8");
+    else if (button.dataset.export === "css") download(selectedCss(), `${exportName()}.css`, "text/css;charset=utf-8");
+    else if (button.dataset.export === "json") download(JSON.stringify({ version: entry.pack.version, collection: entry.collection.path, semantic: entry.pack.semantic, coloration: entry.palette }, null, 2) + "\n", `${exportName()}.json`, "application/json");
+    else if (button.dataset.export === "collection") download(JSON.stringify(entry.pack, null, 2) + "\n", `${entry.collection.path.replaceAll("/", "-")}.json`, "application/json");
+  }));
+  $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
+  $("copy-link").addEventListener("click", () => copyText(`https://zevarix.github.io/themes/#${selectionParameters()}`, "Link copied with this palette, mode and view."));
+  document.addEventListener("click", (event) => {
+    if (!$("export-menu").contains(event.target)) $("export-menu").open = false;
+  });
+  $("export-menu").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { $("export-menu").open = false; $("export-menu").querySelector("summary").focus(); }
+  });
+  window.addEventListener("hashchange", () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const key = `palette:${params.get("collection")}:${params.get("palette")}`;
+    if (palettes.has(key)) { state.key = key; expandAncestors(key); renderTree(key); }
+    if (["light", "dark"].includes(params.get("mode"))) state.mode = params.get("mode");
+    if (views.includes(params.get("view"))) selectView(params.get("view"), false);
+    applyPalette(false);
+  });
+
+  // Runtime content is rebuilt so downloaded snapshots remain reusable offline.
+  $("palette-search").value = "";
+  $("token-search").value = "";
+  $("project-search").value = "";
+  $("project-filter").value = "all";
+  expandAncestors(state.key);
+  renderTree(state.key);
+  renderWorkspace();
+  applyPalette();
+  selectView(state.view);
+})();
+</script>
+</body>
+</html>

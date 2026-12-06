@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore Zevarix theme collections in a live interface. Compare light and dark palettes, try components, inspect colors, and export a theme.">
+  <meta name="theme-color" content="#e8e8e6" id="browser-theme-color">
+  <title>Zevarix Themes — Theme explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://zevarix.github.io/themes/">
+  <style>/*__SHOWCASE_CSS__*/</style>
+  <script id="theme-catalog" type="application/json">__THEME_CATALOG_JSON__</script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.7 8.7 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-10H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><rect x="7" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="icon-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2Zm0 6v5m0 3v1"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></symbol>
+    <symbol id="icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m-6 0 6-6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main-content">Skip to preview</a>
+  <div class="app-layout">
+    <div id="sidebar-host">
+      <aside id="sidebar" class="sidebar" aria-label="Theme navigator">
+        <div class="brand-row">
+          <a class="brand" href="https://github.com/zevarix/themes" aria-label="Zevarix Themes on GitHub">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>zevarix<span class="brand-sub">themes</span></span>
+          </a>
+          <button type="button" class="icon-button sidebar-close" id="close-navigator" aria-label="Close theme navigator"><svg class="icon"><use href="#icon-close"/></svg></button>
+        </div>
+        <div class="sidebar-heading"><h2>Collections</h2><span id="palette-count" class="sidebar-count"></span></div>
+        <div class="navigator-search">
+          <label class="sr-only" for="palette-search">Search collections and palettes</label>
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="palette-search" type="search" placeholder="Find a palette…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="tree-scroll" id="tree-scroll">
+          <ul id="collection-tree" class="collection-tree" role="tree" aria-label="Theme collections"></ul>
+          <p id="no-palettes" class="no-palettes" hidden>No palettes match your search.<button type="button" id="clear-search">Clear search</button></p>
+        </div>
+        <div class="sidebar-bottom">
+          <p id="selection-summary" class="selection-summary"></p>
+          <div class="mode-control" role="group" aria-label="Color mode">
+            <button type="button" data-mode="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>Dark</button>
+          </div>
+          <div class="sidebar-footnote"><span>Made to make your own.</span><a href="https://github.com/zevarix/themes/blob/main/LICENSE">MIT</a></div>
+        </div>
+      </aside>
+    </div>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-location">
+          <button type="button" class="icon-button mobile-menu" id="open-navigator" aria-label="Browse theme collections"><svg class="icon"><use href="#icon-menu"/></svg></button>
+          <span class="topbar-label">Theme explorer</span><span class="topbar-separator" aria-hidden="true">/</span>
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Selected collection"></nav>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="button button-quiet" id="copy-link"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy link</span></button>
+          <details class="export-menu" id="export-menu">
+            <summary class="button button-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export<svg class="icon export-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+            <div class="export-options">
+              <button type="button" data-export="html">Standalone preview<span>Everything in one HTML file</span></button>
+              <button type="button" data-export="css">Selected palette · CSS<span>Light and dark variables</span></button>
+              <button type="button" data-export="json">Selected palette · JSON<span>Colors and semantic tokens</span></button>
+              <button type="button" data-export="collection">Current collection · JSON<span>The complete source pack</span></button>
+            </div>
+          </details>
+          <a class="icon-button repo-link" href="https://github.com/zevarix/themes" aria-label="View repository on GitHub"><svg class="icon"><use href="#icon-external"/></svg></a>
+        </div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <section class="palette-intro" aria-labelledby="palette-title">
+          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p></div>
+          <div class="pop-overview"><span class="small-label">Signature colors</span><div id="hero-swatches" class="hero-swatches"></div><p>Decorative accents · same in both modes</p></div>
+        </section>
+        <div class="view-tabs" role="tablist" aria-label="Preview views">
+          <button type="button" role="tab" id="tab-workspace" aria-selected="true" aria-controls="view-workspace" tabindex="0" data-view="workspace"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>Live preview</button>
+          <button type="button" role="tab" id="tab-components" aria-selected="false" aria-controls="view-components" tabindex="-1" data-view="components"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg>Components</button>
+          <button type="button" role="tab" id="tab-tokens" aria-selected="false" aria-controls="view-tokens" tabindex="-1" data-view="tokens"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Colors &amp; code</button>
+          <button type="button" role="tab" id="tab-contrast" aria-selected="false" aria-controls="view-contrast" tabindex="-1" data-view="contrast"><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg>Contrast</button>
+        </div>
+
+        <section id="view-workspace" class="view-panel" role="tabpanel" aria-labelledby="tab-workspace" tabindex="0">
+          <div class="section-caption"><p>One familiar workspace. A different character with every palette.</p><span class="sample-tag">Interactive sample</span></div>
+          <section class="sample-workspace" aria-labelledby="sample-workspace-title">
+            <div class="sample-brandbar"><div class="sample-brand"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="sample-workspace-title">Fieldnotes</span></div><span class="sample-team">Personal workspace</span><span class="avatar" aria-label="Sample user Alex Morgan">AM</span></div>
+            <div class="workspace-heading"><div><h2>Your projects</h2><p>A little structure for your next good idea.</p></div><button type="button" class="button button-primary" data-open-project><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>New project</button></div>
+            <div class="workspace-stats"><div><span>Projects</span><strong id="project-count">4</strong></div><div><span>Tasks complete</span><strong id="task-count">24<span> / 36</span></strong></div><div><span>Current focus</span><strong class="stat-word" id="current-focus">Design systems</strong></div><div class="stat-mini-chart" aria-label="Decorative activity sample"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="workspace-toolbar"><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><label class="sr-only" for="project-search">Search sample projects</label><input type="search" id="project-search" placeholder="Search projects…"></div><label class="sr-only" for="project-filter">Filter sample project status</label><select id="project-filter"><option value="all">All statuses</option><option value="progress">In progress</option><option value="ready">Ready</option><option value="review">Needs review</option><option value="draft">Draft</option><option value="archived">Archived</option></select><button type="button" class="button button-secondary" id="archive-selected" disabled>Archive selected<span id="selected-count"></span></button></div>
+            <div class="project-table-wrap"><table class="project-table"><caption class="sr-only">Sample projects; select a name to inspect it, or check rows to archive them.</caption><thead><tr><th scope="col" class="checkbox-cell"><input type="checkbox" id="select-all-projects" aria-label="Select all visible sample projects"></th><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">Owner</th></tr></thead><tbody id="project-rows"></tbody></table><div id="projects-empty" class="table-empty" hidden><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><h3>No matching projects</h3><p>Try another search or status.</p><button type="button" class="button button-secondary" id="reset-project-filters">Reset filters</button></div></div>
+            <div class="workspace-footer"><span id="project-result-count"></span><span>Sample data · changes stay in this page</span></div>
+          </section>
+          <div class="workspace-lower">
+            <section class="specimen-card type-specimen"><div class="card-heading"><h2>Typography &amp; surfaces</h2><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></div><p class="type-headline">A familiar palette.<br>A fresh perspective.</p><p class="type-body">The same words, spacing and components. Only the color changes—so you can see what each theme brings to an interface.</p><div class="surface-stack"><span>Ground</span><span>Panel</span><span>Card</span></div></section>
+            <section class="specimen-card project-detail"><div class="card-heading"><h2>Project detail</h2><span class="badge badge-neutral">Sample</span></div><h3 id="detail-title">Design system refresh</h3><p id="detail-description"></p><div id="detail-progress" class="detail-progress"></div><div class="detail-tasks"><label><input type="checkbox" checked>Explore the palette</label><label><input type="checkbox">Try light and dark</label><label><input type="checkbox">Make it your own</label></div><button type="button" class="button button-secondary" id="sample-notification">Preview notification<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></section>
+          </div>
+        </section>
+
+        <section id="view-components" class="view-panel" role="tabpanel" aria-labelledby="tab-components" tabindex="0" hidden>
+          <div class="section-caption"><p>Try the controls. Inspect hover, focus, selection and feedback.</p><span class="sample-tag">Interactive samples</span></div>
+          <div class="component-grid">
+            <section class="specimen-card"><div class="card-heading"><h2>Buttons &amp; actions</h2><span class="section-number">01</span></div><p class="component-description">A consistent foreground accent keeps the palette’s personality in its surfaces.</p><div class="button-samples"><button class="button button-primary" type="button" data-demo-toast="Primary action completed in this sample.">Primary action</button><button class="button button-secondary" type="button" data-demo-toast="Secondary action completed in this sample.">Secondary</button><button class="button button-quiet" type="button" data-demo-toast="Quiet action completed in this sample.">Quiet action<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><button class="button button-primary" type="button" disabled>Disabled</button></div><div class="button-samples"><button class="button button-danger" type="button" id="open-confirm">Destructive action</button><button class="icon-button outlined" type="button" aria-label="Copy sample text" id="copy-sample"><svg class="icon"><use href="#icon-copy"/></svg></button></div><p class="subtle-note">Use Tab to inspect the focus ring. Disabled controls remain inactive.</p></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Inputs &amp; preferences</h2><span class="section-number">02</span></div><div class="form-grid"><div class="field"><label for="sample-name">Display name</label><input id="sample-name" value="Alex Morgan" autocomplete="off"></div><div class="field"><label for="sample-role">Workspace role</label><select id="sample-role"><option>Designer</option><option>Developer</option><option>Reviewer</option></select></div></div><div class="preference-row"><span><strong>Weekly summary</strong><small>A switch in its active and inactive states.</small></span><button class="switch" id="sample-switch" type="button" role="switch" aria-checked="true" aria-label="Weekly summary"><span></span></button></div><div class="inline-options"><label><input type="checkbox" checked>Show labels</label><label><input type="checkbox">Compact spacing</label></div><div class="field invalid-example"><label for="invalid-input">Validation example</label><input id="invalid-input" value="" placeholder="A required name" aria-invalid="true" aria-describedby="invalid-help"><small id="invalid-help"><svg class="icon" aria-hidden="true"><use href="#icon-error"/></svg>This example needs a name.</small></div></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Messages &amp; status</h2><span class="section-number">03</span></div><div class="message message-success"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg><div><strong>Changes saved</strong><p>Your example settings are up to date.</p></div></div><div class="message message-warning"><svg class="icon" aria-hidden="true"><use href="#icon-warning"/></svg><div><strong>Review needed</strong><p>One sample item needs your attention.</p></div></div><div class="message message-error"><svg class="icon" aria-hidden="true"><use href="#icon-error"/></svg><div><strong>Something needs fixing</strong><p>A descriptive error explains the next step.</p></div></div><div class="message message-info"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><div><strong>A little more context</strong><p>Color is supported by an icon and words.</p></div></div></section>
+            <section class="specimen-card"><div class="card-heading"><h2>Layers &amp; empty states</h2><span class="section-number">04</span></div><div class="empty-specimen"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg><h3>Room for your next idea</h3><p>An empty state with a clear next step.</p><button class="button button-primary" type="button" data-open-project>Create a sample project</button></div><details class="sample-disclosure"><summary>Advanced preferences</summary><p>Native disclosures inherit the same surfaces, text and borders.</p><label><input type="checkbox">Include archived projects in the summary</label></details><div class="button-samples"><button class="button button-secondary" type="button" id="open-example-dialog">Open dialog</button><button class="button button-secondary" type="button" data-demo-toast="This is a sample notification. Your palette is unchanged.">Show toast</button></div></section>
+          </div>
+        </section>
+
+        <section id="view-tokens" class="view-panel" role="tabpanel" aria-labelledby="tab-tokens" tabindex="0" hidden>
+          <div class="section-caption"><p>Exact colors from the source collection. Select any swatch to copy its hex value.</p><button type="button" class="button button-secondary" id="copy-css">Copy CSS<svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button></div>
+          <div class="token-toolbar"><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><label class="sr-only" for="token-search">Filter colors by token, label, or hex</label><input type="search" id="token-search" placeholder="Filter by token or hex…"></div><span id="token-count" class="muted"></span></div>
+          <div id="token-groups"></div><p id="tokens-empty" class="empty-copy" hidden>No colors match this search.</p>
+          <section class="code-example"><div class="card-heading"><h2>Use this palette</h2><span class="small-label">Current selection</span></div><pre><code id="usage-code"></code></pre><p>The CSS export includes both modes. The JSON export includes the palette and its shared status colors.</p></section>
+        </section>
+
+        <section id="view-contrast" class="view-panel" role="tabpanel" aria-labelledby="tab-contrast" tabindex="0" hidden>
+          <div class="section-caption"><p>Check specific text and background pairs without changing the palette.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <section class="contrast-intro specimen-card"><div><h2>Color pair checks</h2><p>Normal text needs at least <strong>4.5:1</strong> for WCAG AA contrast; large text needs <strong>3:1</strong>. These results cover the displayed colors, not a complete accessibility audit.</p></div><div class="contrast-summary"><strong id="contrast-passed"></strong><span>sample pairs meet 4.5:1</span></div></section>
+          <div id="contrast-pairs" class="contrast-grid"></div>
+          <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
+        </section>
+        <footer class="main-footer"><p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p><a href="https://github.com/zevarix/themes/blob/main/preview/README.md">Add a collection<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="palette-drawer" class="palette-drawer" aria-label="Browse theme collections"></dialog>
+  <dialog id="project-dialog" class="app-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form"><div class="dialog-heading"><div><span class="small-label">Sample workspace</span><h2 id="project-dialog-title">Make room for an idea.</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Create a sample project to see form controls and feedback in this palette.</p><div class="field"><label for="new-project-name">Project name</label><input id="new-project-name" name="name" placeholder="Something worth exploring" maxlength="80" required autofocus autocomplete="off"></div><div class="field"><label for="new-project-type">Focus</label><select id="new-project-type" name="type"><option>Design systems</option><option>Interface design</option><option>Documentation</option><option>Research</option></select></div><p class="subtle-note">Sample only. Nothing is sent or stored in an account.</p><div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Create project</button></div></form>
+  </dialog>
+  <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title">A destructive action, in context.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>This demonstrates confirmation styling. No project or real data will be deleted.</p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog autofocus>Cancel</button><button type="button" class="button button-danger" id="confirm-demo">Confirm sample action</button></div></dialog>
+  <dialog id="copy-dialog" class="app-dialog" aria-labelledby="copy-title"><div class="dialog-heading"><h2 id="copy-title">Copy this text</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Automatic clipboard access is unavailable here. The text is selected for you to copy.</p><label class="sr-only" for="copy-fallback">Text to copy</label><textarea id="copy-fallback" rows="8" readonly autofocus></textarea><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Done</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">JavaScript is needed to switch and explore palettes. You can still get the <a href="https://github.com/zevarix/themes">JSON and CSS from the repository</a>.</p></noscript>
+  <script>/*__SHOWCASE_JS__*/</script>
+</body>
+</html>

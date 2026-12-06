@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "retro",
+      "name": "Retro",
+      "description": "Colorations inspired by the hardware and visual culture of earlier eras.",
+      "children": [
+        {
+          "id": "consoles",
+          "name": "Consoles",
+          "description": "Game console and handheld colorations, with light and dark variants.",
+          "source": "retro/consoles/themes.json"
+        }
+      ]
+    }
+  ]
+}

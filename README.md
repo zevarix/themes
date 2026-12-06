@@ -4,7 +4,17 @@ Reusable theme colorations for independent applications, websites, and other
 interfaces. Collections provide color data and ready-to-use CSS without requiring
 a particular framework or application layout.
 
+**[Open the interactive theme explorer](https://zevarix.github.io/themes/)**
+
+Browse the collection tree, select a palette, and switch between light and dark
+to see its colors in a sample workspace, components, tokens, and contrast pairs.
+Choose **Export → Standalone preview** to save the complete explorer as one HTML
+file that opens offline. The [generated page](index.html) is also in this repo.
+
 ## Collections
+
+**Retro** is the first collection; **Consoles** is a subcollection within it.
+The tree can grow with more Retro subcollections and separate collections.
 
 | Collection | Colorations | Variants | Formats |
 | --- | --- | --- | --- |
@@ -45,6 +55,19 @@ Keep collection paths and existing palette IDs stable. Update JSON, CSS, and the
 preview together. Preserve existing color values unless a change is intentional
 and explained. New collections should include a short usage guide and clear
 inspiration or source attribution.
+
+Add a theme pack in its own folder and register its position in
+[collections.json](collections.json). Rebuild the explorer with:
+
+```sh
+node scripts/build-preview.mjs
+node scripts/build-preview.mjs --check
+```
+
+The builder uses Node's built-in modules; no package install is needed. Commit
+the generated `index.html` with its source changes. The
+[preview development guide](preview/README.md) explains the hierarchy, theme
+schema, offline document, and how to extend the showcase.
 
 ## Credits and license
 
