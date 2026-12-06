@@ -1,0 +1,691 @@
+(() => {
+  "use strict";
+
+  const catalog = JSON.parse(document.getElementById("theme-catalog").textContent);
+  const root = document.documentElement;
+  const storageKey = "zevarix-themes-preview:v1";
+  const views = ["workspace", "components", "tokens", "contrast"];
+  const treeIndex = new Map();
+  const palettes = new Map();
+  const allBranches = [];
+  const $ = (id) => document.getElementById(id);
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function icon(name, className = "") {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    node.setAttribute("class", `icon ${className}`.trim());
+    node.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", `#icon-${name}`);
+    node.append(use);
+    return node;
+  }
+
+  function indexCollections(nodes, ancestry = [], parentKey = null) {
+    return nodes.map((source) => {
+      const branch = {
+        type: "collection", key: `collection:${source.path}`, name: source.name,
+        source, parentKey, trail: [...ancestry, source.name], children: [], count: 0,
+      };
+      treeIndex.set(branch.key, branch);
+      allBranches.push(branch.key);
+      branch.children = indexCollections(source.children || [], branch.trail, branch.key);
+      if (source.pack) {
+        for (const palette of source.pack.colorations) {
+          const entry = {
+            type: "palette", key: `palette:${source.path}:${palette.id}`, name: palette.label,
+            palette, pack: source.pack, collection: source, trail: branch.trail, parentKey: branch.key,
+          };
+          palettes.set(entry.key, entry);
+          treeIndex.set(entry.key, entry);
+          branch.children.push(entry);
+        }
+      }
+      branch.count = branch.children.reduce((count, node) => count + (node.type === "palette" ? 1 : node.count), 0);
+      return branch;
+    });
+  }
+
+  const treeRoots = indexCollections(catalog.collections);
+  const firstPalette = [...palettes.values()][0];
+  if (!firstPalette) throw new Error("The theme catalog contains no palettes.");
+  let saved = {};
+  let preset = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch { /* Storage is optional. */ }
+  try { preset = JSON.parse(root.dataset.previewPreset || "{}"); } catch { /* Invalid snapshots use defaults. */ }
+  if (!saved || typeof saved !== "object") saved = {};
+  if (!preset || typeof preset !== "object") preset = {};
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const hashKey = `palette:${hash.get("collection")}:${hash.get("palette")}`;
+  const defaultKey = `palette:${firstPalette.collection.path}:${firstPalette.pack.defaultColoration}`;
+  const initialKey = [hashKey, preset.key, saved.key, defaultKey, firstPalette.key].find((key) => palettes.has(key));
+  const requestedMode = hash.get("mode") || preset.mode || saved.mode || palettes.get(initialKey).pack.defaultTheme;
+  const requestedView = hash.get("view") || preset.view || saved.view;
+  const state = {
+    key: initialKey, mode: requestedMode === "dark" ? "dark" : "light",
+    view: views.includes(requestedView) ? requestedView : "workspace",
+    expanded: new Set(Array.isArray(saved.expanded) ? saved.expanded.filter((key) => allBranches.includes(key)) : []),
+    treeQuery: "", tokenQuery: "", focusKey: initialKey,
+  };
+  let appliedTokens = new Set();
+  let currentTokens = {};
+  let toastTimeout;
+  let typeAhead = "";
+  let lastTypeTime = 0;
+
+  function selectedEntry() { return palettes.get(state.key); }
+
+  function expandAncestors(key) {
+    let node = treeIndex.get(key);
+    while (node?.parentKey) {
+      state.expanded.add(node.parentKey);
+      node = treeIndex.get(node.parentKey);
+    }
+  }
+
+  function selectionParameters() {
+    const entry = selectedEntry();
+    return new URLSearchParams({ collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, view: state.view });
+  }
+
+  function rememberSelection(updateUrl = true) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, expanded: [...state.expanded] }));
+    } catch { /* The explorer also works with storage disabled. */ }
+    if (updateUrl) {
+      try { history.replaceState(null, "", `#${selectionParameters()}`); } catch { /* Some file viewers restrict history. */ }
+    }
+  }
+
+  function notify(message) {
+    const toast = $("toast");
+    clearTimeout(toastTimeout);
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    toastTimeout = setTimeout(() => toast.classList.remove("is-visible"), 3400);
+  }
+
+  async function copyText(text, message = "Copied to clipboard.") {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(text);
+      notify(message);
+    } catch {
+      $("copy-fallback").value = text;
+      if (!$("copy-dialog").open) $("copy-dialog").showModal();
+      $("copy-fallback").focus();
+      $("copy-fallback").select();
+    }
+  }
+
+  function visibleTreeItems() {
+    return [...$("collection-tree").querySelectorAll('[role="treeitem"]')].filter((item) => !item.closest("[hidden]"));
+  }
+
+  function focusTreeItem(item, moveFocus = true) {
+    if (!item) return;
+    for (const other of $("collection-tree").querySelectorAll('[role="treeitem"]')) other.tabIndex = other === item ? 0 : -1;
+    state.focusKey = item.dataset.key;
+    if (moveFocus) item.focus({ preventScroll: true });
+    if (moveFocus) item.querySelector(":scope > .tree-row").scrollIntoView({ block: "nearest" });
+  }
+
+  function filterTree(nodes, inheritedMatch = false) {
+    return nodes.flatMap((node) => {
+      const haystack = node.type === "palette"
+        ? `${node.name} ${node.palette.id} ${node.palette.inspiration || ""} ${node.trail.join(" ")}`
+        : `${node.name} ${node.source.path}`;
+      const matched = inheritedMatch || haystack.toLowerCase().includes(state.treeQuery);
+      if (node.type === "palette") return matched ? [node] : [];
+      const children = filterTree(node.children, matched);
+      return children.length ? [{ ...node, children }] : [];
+    });
+  }
+
+  function renderTree(focusKey = state.focusKey, moveFocus = false) {
+    const scrollTop = $("tree-scroll").scrollTop;
+    const filtered = filterTree(treeRoots);
+    let labelNumber = 0;
+    let matchCount = 0;
+    function appendNodes(nodes, parent, depth) {
+      nodes.forEach((node, position) => {
+        const item = element("li", node.type === "palette" ? "tree-leaf" : "tree-branch");
+        item.setAttribute("role", "treeitem");
+        item.setAttribute("aria-level", String(depth));
+        item.setAttribute("aria-posinset", String(position + 1));
+        item.setAttribute("aria-setsize", String(nodes.length));
+        item.style.setProperty("--tree-depth", String(depth));
+        item.dataset.key = node.key;
+        item.tabIndex = -1;
+        const row = element("span", "tree-row");
+        const label = element("span", "tree-label", node.name);
+        label.id = `tree-label-${++labelNumber}`;
+        item.setAttribute("aria-labelledby", label.id);
+        if (node.type === "collection") {
+          const expanded = Boolean(state.treeQuery) || state.expanded.has(node.key);
+          item.setAttribute("aria-expanded", String(expanded));
+          row.append(icon("chevron", "tree-chevron"), icon("folder", "tree-folder"), label, element("span", "tree-count", String(node.count)));
+          const group = element("ul");
+          group.setAttribute("role", "group");
+          group.hidden = !expanded;
+          item.append(row, group);
+          appendNodes(node.children, group, depth + 1);
+        } else {
+          matchCount += 1;
+          item.setAttribute("aria-selected", String(node.key === state.key));
+          row.append(label);
+          const swatches = element("span", "tree-pops");
+          swatches.setAttribute("aria-hidden", "true");
+          for (const color of node.palette.pop.slice(0, 4)) {
+            const swatch = element("i");
+            swatch.style.background = color.hex;
+            swatches.append(swatch);
+          }
+          row.append(swatches);
+          item.append(row);
+        }
+        parent.append(item);
+      });
+    }
+    $("collection-tree").replaceChildren();
+    appendNodes(filtered, $("collection-tree"), 1);
+    const visible = visibleTreeItems();
+    const target = visible.find((item) => item.dataset.key === focusKey) || visible.find((item) => item.dataset.key === state.key) || visible[0];
+    focusTreeItem(target, moveFocus);
+    $("tree-scroll").scrollTop = scrollTop;
+    $("no-palettes").hidden = matchCount !== 0;
+    $("palette-count").textContent = state.treeQuery ? `${matchCount} / ${palettes.size}` : `${palettes.size} palettes`;
+  }
+
+  function activateTreeItem(item) {
+    const node = treeIndex.get(item.dataset.key);
+    if (node.type === "collection") {
+      if (state.treeQuery) {
+        state.treeQuery = "";
+        $("palette-search").value = "";
+        state.expanded.add(node.key);
+      }
+      if (item.getAttribute("aria-expanded") === "true") state.expanded.delete(node.key);
+      else state.expanded.add(node.key);
+      renderTree(node.key, true);
+      rememberSelection(false);
+    } else {
+      focusTreeItem(item);
+      state.key = node.key;
+      applyPalette();
+      if ($("palette-drawer").open) $("palette-drawer").close();
+    }
+  }
+
+  $("collection-tree").addEventListener("click", (event) => {
+    const row = event.target.closest(".tree-row");
+    if (row) activateTreeItem(row.parentElement);
+  });
+
+  $("collection-tree").addEventListener("keydown", (event) => {
+    const item = event.target.closest('[role="treeitem"]');
+    if (!item) return;
+    const visible = visibleTreeItems();
+    const position = visible.indexOf(item);
+    const node = treeIndex.get(item.dataset.key);
+    if (["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End", "Enter", " "].includes(event.key)) event.preventDefault();
+    if (event.key === "ArrowDown") focusTreeItem(visible[Math.min(position + 1, visible.length - 1)]);
+    else if (event.key === "ArrowUp") focusTreeItem(visible[Math.max(position - 1, 0)]);
+    else if (event.key === "Home") focusTreeItem(visible[0]);
+    else if (event.key === "End") focusTreeItem(visible.at(-1));
+    else if (event.key === "ArrowRight" && node.type === "collection") {
+      if (item.getAttribute("aria-expanded") === "false") activateTreeItem(item);
+      else focusTreeItem(item.querySelector(':scope > [role="group"] > [role="treeitem"]'));
+    } else if (event.key === "ArrowLeft") {
+      if (node.type === "collection" && item.getAttribute("aria-expanded") === "true") activateTreeItem(item);
+      else focusTreeItem(visible.find((candidate) => candidate.dataset.key === node.parentKey));
+    } else if (event.key === "Enter") activateTreeItem(item);
+    else if (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const now = Date.now();
+      typeAhead = now - lastTypeTime > 650 ? event.key.toLowerCase() : typeAhead + event.key.toLowerCase();
+      lastTypeTime = now;
+      const query = new Set(typeAhead).size === 1 ? typeAhead[0] : typeAhead;
+      const ordered = [...visible.slice(position + 1), ...visible.slice(0, position + 1)];
+      focusTreeItem(ordered.find((candidate) => treeIndex.get(candidate.dataset.key).name.toLowerCase().startsWith(query)));
+    }
+  });
+
+  $("collection-tree").addEventListener("keyup", (event) => {
+    if (event.key !== " ") return;
+    const item = event.target.closest('[role="treeitem"]');
+    if (item) { event.preventDefault(); activateTreeItem(item); }
+  });
+
+  $("palette-search").addEventListener("input", () => {
+    state.treeQuery = $("palette-search").value.trim().toLowerCase();
+    renderTree();
+  });
+  $("clear-search").addEventListener("click", () => {
+    $("palette-search").value = ""; state.treeQuery = ""; renderTree(); $("palette-search").focus();
+  });
+
+  function paletteTokens(entry, mode) {
+    const tokens = { ...entry.palette[mode], ...entry.pack.semantic[mode] };
+    entry.palette.pop.forEach((color, index) => { tokens[`pop-${index + 1}`] = color.hex; });
+    return tokens;
+  }
+
+  function applyPalette(updateUrl = true) {
+    const entry = selectedEntry();
+    currentTokens = paletteTokens(entry, state.mode);
+    for (const key of appliedTokens) root.style.removeProperty(`--${key}`);
+    for (const [key, color] of Object.entries(currentTokens)) root.style.setProperty(`--${key}`, color);
+    appliedTokens = new Set(Object.keys(currentTokens));
+    root.dataset.theme = state.mode;
+    root.dataset.coloration = entry.palette.id;
+    root.dataset.collection = entry.collection.path;
+    root.style.colorScheme = state.mode;
+    $("browser-theme-color").content = currentTokens.ground;
+    document.title = `${entry.palette.label} · Zevarix Themes`;
+    $("palette-title").textContent = entry.palette.label;
+    $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
+    $("palette-id").textContent = entry.palette.id;
+    $("collection-label").textContent = entry.trail.join(" / ");
+    $("selection-summary").textContent = `${entry.palette.label} · ${state.mode === "light" ? "Light" : "Dark"}`;
+    $("breadcrumbs").replaceChildren();
+    entry.trail.forEach((name, index) => {
+      if (index) $("breadcrumbs").append(icon("chevron"));
+      $("breadcrumbs").append(element("span", "", name));
+    });
+    for (const item of $("collection-tree").querySelectorAll('[aria-selected]')) item.setAttribute("aria-selected", String(item.dataset.key === state.key));
+    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    $("hero-swatches").replaceChildren();
+    entry.palette.pop.forEach((color) => {
+      const swatch = element("button", "hero-swatch");
+      swatch.type = "button";
+      swatch.style.background = color.hex;
+      swatch.setAttribute("aria-label", `Copy ${color.label}: ${color.hex}`);
+      swatch.title = `${color.label} · ${color.hex}`;
+      swatch.addEventListener("click", () => copyText(color.hex, `${color.hex} copied.`));
+      $("hero-swatches").append(swatch);
+    });
+    renderTokens();
+    renderContrast();
+    rememberSelection(updateUrl);
+  }
+
+  for (const button of document.querySelectorAll("[data-mode]")) button.addEventListener("click", () => {
+    state.mode = button.dataset.mode;
+    applyPalette();
+  });
+
+  function selectView(view, updateUrl = true) {
+    if (!views.includes(view)) return;
+    state.view = view;
+    for (const button of document.querySelectorAll('[role="tab"]')) {
+      const selected = button.dataset.view === view;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    }
+    for (const name of views) $(`view-${name}`).hidden = name !== view;
+    rememberSelection(updateUrl);
+  }
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((button, index) => {
+    button.addEventListener("click", () => selectView(button.dataset.view));
+    button.addEventListener("keydown", (event) => {
+      let target;
+      if (event.key === "ArrowRight") target = tabs[(index + 1) % tabs.length];
+      else if (event.key === "ArrowLeft") target = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (event.key === "Home") target = tabs[0];
+      else if (event.key === "End") target = tabs.at(-1);
+      if (target) {
+        event.preventDefault();
+        tabs.forEach((tab) => { tab.tabIndex = tab === target ? 0 : -1; });
+        target.focus();
+      }
+    });
+  });
+  document.querySelector('[role="tablist"]').addEventListener("focusout", (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) tabs.forEach((tab) => { tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1; });
+  });
+
+  function renderTokens() {
+    const entry = selectedEntry();
+    const groups = [
+      { name: "Interface", description: "Surfaces, foregrounds, borders and controls for this mode.", colors: Object.entries(entry.palette[state.mode]).map(([name, hex]) => ({ name: `--${name}`, hex })) },
+      { name: "Semantic", description: "Consistent status meanings across this collection, with values tuned for each mode.", colors: Object.entries(entry.pack.semantic[state.mode]).map(([name, hex]) => ({ name: `--${name}`, hex })) },
+      { name: "Signature colors", description: "Use these for decoration. Their meaning is independent of status.", colors: entry.palette.pop.map((color, index) => ({ name: `--pop-${index + 1}`, hex: color.hex, label: color.label })) },
+    ];
+    let count = 0;
+    $("token-groups").replaceChildren();
+    for (const group of groups) {
+      const colors = group.colors.filter((color) => `${color.name} ${color.label || ""} ${color.hex}`.toLowerCase().includes(state.tokenQuery));
+      if (!colors.length) continue;
+      count += colors.length;
+      const section = element("section", "token-section");
+      section.append(element("h2", "", group.name), element("p", "", group.description));
+      const grid = element("div", "token-grid");
+      for (const color of colors) {
+        const button = element("button", "token-card");
+        button.type = "button";
+        button.setAttribute("aria-label", `Copy ${color.name}${color.label ? `, ${color.label}` : ""}: ${color.hex}`);
+        const sample = element("span", "token-color");
+        sample.style.background = color.hex;
+        const info = element("span", "token-info");
+        const value = element("span", "token-value", color.hex.toUpperCase());
+        value.append(icon("copy"));
+        info.append(element("span", "token-name", color.name), value);
+        button.append(sample, info);
+        button.title = color.label || color.name;
+        button.addEventListener("click", () => copyText(color.hex, `${color.name}: ${color.hex} copied.`));
+        grid.append(button);
+      }
+      section.append(grid);
+      $("token-groups").append(section);
+    }
+    $("token-count").textContent = `${count} colors`;
+    $("tokens-empty").hidden = count > 0;
+    $("usage-code").textContent = `<html data-theme="${state.mode}">\n  <link rel="stylesheet" href="${exportName()}.css">\n</html>\n\nbody { background: var(--ground); color: var(--ink); }\nbutton { background: var(--ink); color: var(--on-ink); }`;
+  }
+  $("token-search").addEventListener("input", () => {
+    state.tokenQuery = $("token-search").value.trim().toLowerCase();
+    renderTokens();
+  });
+
+  // W3C WCAG 2.2 relative luminance, using unrounded ratios for thresholds.
+  function luminance(hex) {
+    let value = hex.slice(1);
+    if (value.length === 3) value = [...value].map((digit) => digit + digit).join("");
+    const [r, g, b] = value.match(/../g).map((part) => {
+      const channel = parseInt(part, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(foreground, background) {
+    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (values[0] + 0.05) / (values[1] + 0.05);
+  }
+  function ratioLabel(ratio) { return `${(Math.floor(ratio * 100) / 100).toFixed(2)}:1`; }
+  function contrastBadge(ratio) {
+    const badge = element("span", `badge ${ratio >= 4.5 ? "badge-success" : "badge-warning"}`);
+    badge.append(icon(ratio >= 4.5 ? "check" : "warning"), document.createTextNode(ratio >= 4.5 ? "Meets 4.5:1" : "Below 4.5:1"));
+    return badge;
+  }
+
+  function renderContrast() {
+    const pairs = [
+      ["Primary text", "ink", "card"], ["Secondary text", "ink-2", "card"], ["Muted text", "ink-3", "card"],
+      ["Primary button", "on-ink", "ink"], ["Sidebar text", "sidebar-text", "sidebar"], ["Sidebar emphasis", "side-strong", "sidebar"],
+      ["Success message", "green", "green-bg"], ["Warning message", "amber", "amber-bg"], ["Error message", "red", "red-soft"], ["Information message", "info", "info-bg"],
+    ];
+    let passed = 0;
+    $("contrast-pairs").replaceChildren();
+    for (const [name, foreground, background] of pairs) {
+      const ratio = contrastRatio(currentTokens[foreground], currentTokens[background]);
+      if (ratio >= 4.5) passed += 1;
+      const card = element("article", "contrast-card");
+      const sample = element("div", "contrast-sample");
+      sample.style.color = currentTokens[foreground];
+      sample.style.background = currentTokens[background];
+      sample.append(element("strong", "", "Aa"), element("p", "", "Color gives words a voice."));
+      const result = element("div", "contrast-result");
+      const score = element("div", "contrast-score");
+      score.append(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio));
+      result.append(element("h3", "", name), element("p", "", `--${foreground} / --${background}`), score, element("small", "", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+      card.append(sample, result);
+      $("contrast-pairs").append(card);
+    }
+    $("contrast-passed").textContent = `${passed} / ${pairs.length}`;
+    for (const [id, defaultToken] of [["contrast-foreground", "ink"], ["contrast-background", "card"]]) {
+      const select = $(id);
+      const previous = select.value;
+      select.replaceChildren();
+      for (const [name, hex] of Object.entries(currentTokens)) {
+        const option = element("option", "", `--${name} · ${hex}`);
+        option.value = name;
+        select.append(option);
+      }
+      select.value = Object.hasOwn(currentTokens, previous) ? previous : defaultToken;
+    }
+    renderCustomContrast();
+  }
+
+  function renderCustomContrast() {
+    const foreground = currentTokens[$("contrast-foreground").value];
+    const background = currentTokens[$("contrast-background").value];
+    const ratio = contrastRatio(foreground, background);
+    $("custom-contrast-sample").style.color = foreground;
+    $("custom-contrast-sample").style.background = background;
+    $("custom-contrast-result").replaceChildren(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio), element("span", "muted", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+  }
+  $("contrast-foreground").addEventListener("change", renderCustomContrast);
+  $("contrast-background").addEventListener("change", renderCustomContrast);
+
+  const projects = [
+    { id: "design", name: "Design system refresh", type: "Design systems", status: "progress", done: 8, total: 12, owner: "AM", description: "Bring the foundations together: color, type and components that feel like one system." },
+    { id: "navigation", name: "Navigation patterns", type: "Interface design", status: "ready", done: 8, total: 8, owner: "JR", description: "A clear route through the everyday parts of an interface." },
+    { id: "settings", name: "Account settings", type: "Interface design", status: "review", done: 6, total: 10, owner: "KL", description: "Useful preferences, clear validation and reassuring feedback." },
+    { id: "ideas", name: "Ideas for later", type: "Research", status: "draft", done: 2, total: 6, owner: "AM", description: "A place to collect possibilities before choosing what comes next." },
+  ];
+  const statusLabels = { progress: ["In progress", "info", "info"], ready: ["Ready", "success", "check"], review: ["Needs review", "warning", "warning"], draft: ["Draft", "neutral", "folder"], archived: ["Archived", "neutral", "folder"] };
+  const checkedProjects = new Set();
+  let focusedProject = "design";
+  let nextProjectId = 1;
+
+  function filteredProjects() {
+    const query = $("project-search").value.trim().toLowerCase();
+    const status = $("project-filter").value;
+    return projects.filter((project) => `${project.name} ${project.type}`.toLowerCase().includes(query) && (status === "all" || project.status === status));
+  }
+
+  function progressElement(project) {
+    const group = element("div", "progress-cell");
+    const progress = element("progress");
+    progress.value = project.done;
+    progress.max = project.total;
+    progress.setAttribute("aria-label", `${project.name}: ${project.done} of ${project.total} tasks complete`);
+    group.append(progress, element("span", "", `${Math.round(project.done / project.total * 100)}%`));
+    return group;
+  }
+
+  function renderProjectDetail() {
+    const project = projects.find((item) => item.id === focusedProject) || projects[0];
+    $("detail-title").textContent = project.name;
+    $("detail-description").textContent = project.description;
+    $("detail-progress").replaceChildren(progressElement(project));
+    $("current-focus").textContent = project.type;
+    for (const row of $("project-rows").children) row.classList.toggle("is-focused", row.dataset.project === project.id);
+  }
+
+  function updateProjectSelection() {
+    const visible = filteredProjects();
+    const checkedVisible = visible.filter((project) => checkedProjects.has(project.id)).length;
+    $("select-all-projects").checked = visible.length > 0 && checkedVisible === visible.length;
+    $("select-all-projects").indeterminate = checkedVisible > 0 && checkedVisible < visible.length;
+    $("select-all-projects").disabled = visible.length === 0;
+    $("archive-selected").disabled = checkedProjects.size === 0;
+    $("selected-count").textContent = checkedProjects.size ? String(checkedProjects.size) : "";
+    for (const input of $("project-rows").querySelectorAll('input[type="checkbox"]')) input.checked = checkedProjects.has(input.dataset.project);
+  }
+
+  function renderWorkspace() {
+    const visible = filteredProjects();
+    $("project-rows").replaceChildren();
+    for (const project of visible) {
+      const row = element("tr");
+      row.dataset.project = project.id;
+      const checkboxCell = element("td", "checkbox-cell");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.dataset.project = project.id;
+      checkbox.setAttribute("aria-label", `Select ${project.name}`);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) checkedProjects.add(project.id); else checkedProjects.delete(project.id);
+        updateProjectSelection();
+      });
+      checkboxCell.append(checkbox);
+      const nameCell = element("td");
+      const name = element("button", "project-name", project.name);
+      name.type = "button";
+      name.addEventListener("click", () => { focusedProject = project.id; renderProjectDetail(); });
+      nameCell.append(name, element("span", "project-type", project.type));
+      const statusCell = element("td");
+      const [label, variant, iconName] = statusLabels[project.status];
+      const badge = element("span", `badge badge-${variant}`);
+      badge.append(icon(iconName), document.createTextNode(label));
+      statusCell.append(badge);
+      const progressCell = element("td");
+      progressCell.append(progressElement(project));
+      const ownerCell = element("td");
+      ownerCell.append(element("span", "project-owner", project.owner));
+      row.append(checkboxCell, nameCell, statusCell, progressCell, ownerCell);
+      $("project-rows").append(row);
+    }
+    $("projects-empty").hidden = visible.length > 0;
+    $("project-result-count").textContent = `${visible.length} of ${projects.length} projects`;
+    $("project-count").textContent = String(projects.length);
+    const done = projects.reduce((total, project) => total + project.done, 0);
+    const total = projects.reduce((sum, project) => sum + project.total, 0);
+    $("task-count").replaceChildren(document.createTextNode(String(done)), element("span", "", ` / ${total}`));
+    updateProjectSelection();
+    renderProjectDetail();
+  }
+  $("project-search").addEventListener("input", renderWorkspace);
+  $("project-filter").addEventListener("change", renderWorkspace);
+  $("reset-project-filters").addEventListener("click", () => { $("project-search").value = ""; $("project-filter").value = "all"; renderWorkspace(); });
+  $("select-all-projects").addEventListener("change", () => {
+    for (const project of filteredProjects()) {
+      if ($("select-all-projects").checked) checkedProjects.add(project.id); else checkedProjects.delete(project.id);
+    }
+    updateProjectSelection();
+  });
+  $("archive-selected").addEventListener("click", () => {
+    const count = checkedProjects.size;
+    for (const project of projects) if (checkedProjects.has(project.id)) project.status = "archived";
+    checkedProjects.clear();
+    renderWorkspace();
+    notify(`${count} sample ${count === 1 ? "project" : "projects"} archived.`);
+  });
+
+  function openProjectDialog() {
+    $("project-form").reset();
+    $("new-project-name").setCustomValidity("");
+    $("project-dialog").showModal();
+  }
+  document.querySelectorAll("[data-open-project]").forEach((button) => button.addEventListener("click", openProjectDialog));
+  $("open-example-dialog").addEventListener("click", openProjectDialog);
+  $("new-project-name").addEventListener("input", () => $("new-project-name").setCustomValidity(""));
+  $("project-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("new-project-name").value.trim();
+    if (!name) { $("new-project-name").setCustomValidity("Enter a project name."); $("new-project-name").reportValidity(); return; }
+    const project = { id: `new-${nextProjectId++}`, name, type: $("new-project-type").value, status: "draft", done: 0, total: 6, owner: "AM", description: "Your new sample project. Switch palettes to see the same content in a different light." };
+    projects.push(project);
+    focusedProject = project.id;
+    $("project-search").value = "";
+    $("project-filter").value = "all";
+    renderWorkspace();
+    $("project-dialog").close();
+    notify(`“${name}” added to the sample workspace.`);
+  });
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+  $("open-confirm").addEventListener("click", () => $("confirm-dialog").showModal());
+  $("confirm-demo").addEventListener("click", () => { $("confirm-dialog").close(); notify("Sample action confirmed. No data was deleted."); });
+  $("sample-switch").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-checked", String(button.getAttribute("aria-checked") !== "true"));
+  });
+  $("invalid-input").addEventListener("input", () => {
+    const valid = $("invalid-input").value.trim().length > 0;
+    $("invalid-input").setAttribute("aria-invalid", String(!valid));
+    $("invalid-help").hidden = valid;
+    $("invalid-input").parentElement.classList.toggle("invalid-example", !valid);
+  });
+  document.querySelectorAll("[data-demo-toast]").forEach((button) => button.addEventListener("click", () => notify(button.dataset.demoToast)));
+  $("sample-notification").addEventListener("click", () => notify("Your sample changes are saved. This is a preview notification."));
+  $("copy-sample").addEventListener("click", () => copyText("A familiar palette. A fresh perspective.", "Sample text copied."));
+
+  $("open-navigator").addEventListener("click", () => {
+    $("palette-drawer").append($("sidebar"));
+    $("palette-drawer").showModal();
+    $("palette-search").focus();
+  });
+  $("close-navigator").addEventListener("click", () => $("palette-drawer").close());
+  $("palette-drawer").addEventListener("close", () => $("sidebar-host").append($("sidebar")));
+  window.matchMedia("(min-width: 951px)").addEventListener("change", (event) => {
+    if (event.matches && $("palette-drawer").open) $("palette-drawer").close();
+  });
+
+  function exportName() { const entry = selectedEntry(); return `${entry.collection.path.replaceAll("/", "-")}-${entry.palette.id}`; }
+
+  function selectedCss() {
+    const entry = selectedEntry();
+    function block(selector, mode) {
+      const lines = Object.entries(paletteTokens(entry, mode)).map(([name, value]) => `  --${name}: ${value};`);
+      return `${selector} {\n  color-scheme: ${mode};\n${lines.join("\n")}\n  --accent: var(--ink);\n  --accent-hover: var(--ink-hover);\n  --accent-soft: var(--panel);\n}\n`;
+    }
+    return `/* Zevarix Themes · ${entry.trail.join(" / ")} · ${entry.palette.label.replaceAll("*/", "* /")}\n   MIT License: https://github.com/zevarix/themes/blob/main/LICENSE */\n\n${block(":root", "light")}\n${block(':root[data-theme="dark"]', "dark")}\n@supports (color: color-mix(in srgb, black, white)) {\n  :root { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }\n}\n`;
+  }
+
+  function download(content, filename, type) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const anchor = element("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $("export-menu").open = false;
+  }
+
+  function standaloneDocument() {
+    const snapshot = root.cloneNode(true);
+    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view });
+    snapshot.querySelector("#sidebar-host").append(snapshot.querySelector("#sidebar"));
+    snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
+    snapshot.querySelector("#toast").classList.remove("is-visible");
+    snapshot.querySelector("#toast").textContent = "";
+    return `<!doctype html>\n${snapshot.outerHTML}`;
+  }
+
+  document.querySelectorAll("[data-export]").forEach((button) => button.addEventListener("click", () => {
+    const entry = selectedEntry();
+    if (button.dataset.export === "html") download(standaloneDocument(), "zevarix-theme-preview.html", "text/html;charset=utf-8");
+    else if (button.dataset.export === "css") download(selectedCss(), `${exportName()}.css`, "text/css;charset=utf-8");
+    else if (button.dataset.export === "json") download(JSON.stringify({ version: entry.pack.version, collection: entry.collection.path, semantic: entry.pack.semantic, coloration: entry.palette }, null, 2) + "\n", `${exportName()}.json`, "application/json");
+    else if (button.dataset.export === "collection") download(JSON.stringify(entry.pack, null, 2) + "\n", `${entry.collection.path.replaceAll("/", "-")}.json`, "application/json");
+  }));
+  $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
+  $("copy-link").addEventListener("click", () => copyText(`https://zevarix.github.io/themes/#${selectionParameters()}`, "Link copied with this palette, mode and view."));
+  document.addEventListener("click", (event) => {
+    if (!$("export-menu").contains(event.target)) $("export-menu").open = false;
+  });
+  $("export-menu").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { $("export-menu").open = false; $("export-menu").querySelector("summary").focus(); }
+  });
+  window.addEventListener("hashchange", () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const key = `palette:${params.get("collection")}:${params.get("palette")}`;
+    if (palettes.has(key)) { state.key = key; expandAncestors(key); renderTree(key); }
+    if (["light", "dark"].includes(params.get("mode"))) state.mode = params.get("mode");
+    if (views.includes(params.get("view"))) selectView(params.get("view"), false);
+    applyPalette(false);
+  });
+
+  // Runtime content is rebuilt so downloaded snapshots remain reusable offline.
+  $("palette-search").value = "";
+  $("token-search").value = "";
+  $("project-search").value = "";
+  $("project-filter").value = "all";
+  expandAncestors(state.key);
+  renderTree(state.key);
+  renderWorkspace();
+  applyPalette();
+  selectView(state.view);
+})();
