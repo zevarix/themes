@@ -49,39 +49,41 @@ same self-contained document.
 
 ## Meet the first collection
 
-**Retro → Consoles** brings familiar hardware colors into everyday interfaces.
-It starts with **36 palettes**, each with light and dark modes: **72 light/dark
-combinations**.
+**Gaming → Consoles** brings familiar console and handheld colors into everyday
+interfaces. It starts with **36 palettes**, each with light and dark modes:
+**72 light/dark combinations**.
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
-| **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=nessy&mode=dark&view=workspace) |
-| **Game Boy** | Four shades of screen green | [Light](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=dotty&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=dotty&mode=dark&view=workspace) |
-| **GameCube** | Console indigo and colorful controls | [Light](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=cubed&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=cubed&mode=dark&view=workspace) |
-| **Wii / Wii U** | Glacier blues and remote gray | [Light](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=wiid&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Fconsoles&palette=wiid&mode=dark&view=workspace) |
+| **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=nessy&mode=dark&view=workspace) |
+| **Game Boy** | Four shades of screen green | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=dotty&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=dotty&mode=dark&view=workspace) |
+| **GameCube** | Console indigo and colorful controls | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=cubed&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=cubed&mode=dark&view=workspace) |
+| **Wii / Wii U** | Glacier blues and remote gray | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=wiid&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles&palette=wiid&mode=dark&view=workspace) |
 
 Each console palette supplies 20 interface colors per mode and four decorative
 pop colors. Shared status colors keep error, warning, success, and information
 meanings consistent across palettes within each mode.
 
-**[Browse all 36 palettes](retro/consoles/README.md#palette-ids)** ·
-[Collection guide](retro/consoles/README.md) ·
-[CSS](retro/consoles/themes.css) · [JSON](retro/consoles/themes.json)
+**[Browse all 36 palettes](gaming/consoles/README.md#palette-ids)** ·
+[Collection guide](gaming/consoles/README.md) ·
+[CSS](gaming/consoles/themes.css) · [JSON](gaming/consoles/themes.json)
 
 <details>
 <summary><strong>View the complete console swatch sheet</strong></summary>
 
-![All 36 console-inspired palettes, showing light and dark interface colors and decorative pop colors](retro/consoles/preview.svg)
+![All 36 console-inspired palettes, showing light and dark interface colors and decorative pop colors](gaming/consoles/preview.svg)
 
 </details>
 
-Retro is a collection; Consoles is a subcollection. The
-[catalog](collections.json) supports more Retro branches and entirely new
-collections. Bring a different source of inspiration.
+Gaming is a collection; Consoles is a subcollection that currently includes
+home consoles and handhelds. The [catalog](collections.json) supports more Gaming
+branches, such as Computers, and entirely new collections. Retro is available
+for period-inspired collections such as vintage audio. Bring a different source
+of inspiration.
 
 ## Use a palette
 
-Copy [the console stylesheet](retro/consoles/themes.css) into your project and
+Copy [the console stylesheet](gaming/consoles/themes.css) into your project and
 select a mode and coloration on the document root:
 
 ```html
@@ -115,8 +117,8 @@ between `light` and `dark`. Every palette exposes the same interface tokens,
 so your components can keep their styles.
 
 For native applications or a custom integration, use
-[the JSON data](retro/consoles/themes.json): its colors are plain hex values.
-The [collection guide](retro/consoles/README.md) covers all IDs, token meanings,
+[the JSON data](gaming/consoles/themes.json): its colors are plain hex values.
+The [collection guide](gaming/consoles/README.md) covers all IDs, token meanings,
 shared semantic colors, and mode switching. The explorer's contrast view helps
 you check the combinations you plan to use.
 

@@ -2,7 +2,7 @@
 
 A theme is a named palette with light and dark interface colors, plus decorative
 colors that give it character. A **collection** groups related themes and can
-contain subcollections. For example, **Retro → Consoles → GameCube** is one path
+contain subcollections. For example, **Gaming → Consoles → GameCube** is one path
 in the current catalog. Other subjects and styles are welcome.
 
 You can start with a [theme proposal](https://github.com/zevarix/themes/issues/new/choose)
@@ -12,7 +12,7 @@ pull request steps, see [Contributing](../CONTRIBUTING.md).
 ## Add a palette to an existing pack
 
 1. Open the collection's `themes.json`. The
-   [console pack](../retro/consoles/themes.json) is a complete example.
+   [console pack](../gaming/consoles/themes.json) is a complete example.
 2. Copy one object from its `colorations` array as a starting point. Add the copy
    to that array, give it a new `id` and `label`, and replace the colors and notes
    with your design. Copying an existing entry keeps the required tokens present.
@@ -90,7 +90,7 @@ or `dark`. Every pack supplies both semantic modes and a nonempty `colorations`
 array.
 
 Register the source in [collections.json](../collections.json). For example,
-add this object alongside the existing Retro entry to create another top-level
+add this object alongside the existing Gaming entry to create another top-level
 collection:
 
 ```json
@@ -117,6 +117,16 @@ the catalog yourself.
 
 The [preview development guide](../preview/README.md) has another hierarchy
 example and explains how the catalog drives the tree.
+
+## Import a theme archive
+
+Use the pack location registered in the current catalog. For an older console
+archive, map `retro/consoles/themes.json` to `gaming/consoles/themes.json`.
+Compare and merge entries by stable palette ID, preserving existing palettes
+and reviewing changes to colors, defaults, shared semantic colors, and credits.
+Update the collection README and counts, then run the build and check commands
+below and review both modes. Regenerate CSS, SVG, and HTML from the merged JSON
+instead of copying older generated files or replacing the current pack wholesale.
 
 ## Build the deliverables
 

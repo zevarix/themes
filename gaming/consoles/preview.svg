@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="948" height="1862" viewBox="0 0 948 1862" role="img" aria-labelledby="title description">
-<title id="title">Retro / Consoles — 36 colorations</title>
+<title id="title">Gaming / Consoles — 36 colorations</title>
 <desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
 <defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="1716"/></clipPath></defs>
 <rect width="948" height="1862" fill="#fbfcfd"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Retro / Consoles</text>
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Gaming / Consoles</text>
 <text x="28" y="73" font-size="14" fill="#546274">36 colorations · Light and dark · Exact palette values</text>
 <text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
 <text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>

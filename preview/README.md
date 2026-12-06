@@ -1,8 +1,9 @@
 # Theme preview
 
-The preview is a general theme showcase. **Retro** is its first collection and
-**Consoles** is a subcollection. Collection depth and palette counts come from
-the catalog; the interface does not assume a console-only or two-level library.
+The preview is a general theme showcase. **Gaming** is its first collection and
+**Consoles** is a subcollection that currently includes home consoles and
+handhelds. Collection depth and palette counts come from the catalog; the
+interface does not assume a console-only or two-level library.
 
 For your first contribution, start with [Contributing](../CONTRIBUTING.md).
 For palette design and a complete submission walkthrough, see the
@@ -47,12 +48,12 @@ so subsequent Pages deployments include the update.
 ## Add a collection or subcollection
 
 1. Add a theme pack in an appropriate folder. Use the existing
-   [console data](../retro/consoles/themes.json) as a schema example.
+   [console data](../gaming/consoles/themes.json) as a schema example.
 2. Register its path in [collections.json](../collections.json).
 3. Rebuild and open the page. Verify its tree branch, both modes, and sample
    component colors before committing.
 
-For example, this catalog retains Consoles, adds Computers under Retro, and
+For example, this catalog retains Consoles, adds Computers under Gaming, and
 adds Nature as a separate top-level collection. The example source files must
 exist before building:
 
@@ -61,18 +62,18 @@ exist before building:
   "version": 1,
   "collections": [
     {
-      "id": "retro",
-      "name": "Retro",
+      "id": "gaming",
+      "name": "Gaming",
       "children": [
         {
           "id": "consoles",
           "name": "Consoles",
-          "source": "retro/consoles/themes.json"
+          "source": "gaming/consoles/themes.json"
         },
         {
           "id": "computers",
           "name": "Computers",
-          "source": "retro/computers/themes.json"
+          "source": "gaming/computers/themes.json"
         }
       ]
     },
@@ -92,9 +93,12 @@ single separating hyphens. Source paths are relative to the repository and must
 resolve to JSON files inside it.
 
 The build derives a collection path from its ancestor IDs, such as
-`retro/consoles`. Palette IDs are unique within their pack and may repeat in
+`gaming/consoles`. Palette IDs are unique within their pack and may repeat in
 other collections. A selection is identified by its collection path and palette
 ID together. Keep these IDs stable when changing display names.
+
+Use `gaming/consoles` in explorer links and file references. For theme archives,
+see the [import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
 
 ## Theme pack contract
 
@@ -105,7 +109,7 @@ entries. `inspiration` and `source` notes are optional. Pop palettes need not
 contain exactly four colors.
 
 Both modes provide the shared interface vocabulary documented in the
-[console token guide](../retro/consoles/README.md#interface-tokens): 20 required
+[console token guide](../gaming/consoles/README.md#interface-tokens): 20 required
 tokens including `detail`. `semantic.light` and `semantic.dark` each provide
 the 12 shared status tokens. Extra color tokens are allowed, but an interface
 token must not also be defined as a semantic token in either mode.
