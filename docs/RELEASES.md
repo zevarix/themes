@@ -1,30 +1,36 @@
 # Releases and compatibility
 
-A release is a named snapshot of the palette data, generated assets, explorer,
-and starter. Download it from
+A release is a named snapshot of the palette data, generated assets, and
+browser tools. Download it from
 [GitHub Releases](https://github.com/zevarix/themes/releases) to keep an exact
 version in your project. The live GitHub Pages site follows `main`.
 
 ## Choose a download
 
-The first release uses version `1.0.0` and tag `v1.0.0`:
+Version `1.1.0` uses tag `v1.1.0` and has two ZIP downloads.
 
 | File | Contents |
 | --- | --- |
-| `zevarix-themes-v1.0.0.zip` | All registered packs and their CSS/SVG assets, a release catalog, the offline explorer, starter, documentation, license, and credits. |
-| `zevarix-themes-starter-v1.0.0.zip` | The small web starter, its generated theme colors, README, license, and credits. |
+| `zevarix-themes-v1.1.0.zip` | All registered palette packs with JSON, CSS, SVG previews, and DTCG 2025.10 color tokens. It also includes the release catalog, explorer, workbench, plain starter, compiled Tailwind example, guides, licenses, and credits. |
+| `zevarix-themes-starter-v1.1.0.zip` | The small web starter, its generated theme colors, README, license, and credits. |
 | `SHA256SUMS.txt` | SHA-256 checksums for both ZIP files. |
 
 Each ZIP has one containing directory with the same name as the archive minus
-`.zip`. Extract the full archive and open `index.html` for the explorer or
-`starter/index.html` for the starter. In the standalone starter archive, open
-`index.html` directly. Opening either example requires no server or build step.
+`.zip`. Extract it and open the page you want in a browser. In the complete
+archive, the entry points are listed in its root README.
 
-On current `main`, the release builder also bundles generated DTCG 2025.10
-color-token files (`*.tokens.json`) and their [format guide](DESIGN_TOKENS.md).
-These are additive exports for future archives; already published release
-assets are unchanged. The live site exposes the current files through each
-collection's `assets.dtcg` catalog entry.
+| Page in the complete archive | What to try |
+| --- | --- |
+| `index.html` | Browse, compare, and export palettes in the explorer. |
+| `workbench/index.html` | Edit a palette and download JSON or CSS. See the [workbench guide](WORKBENCH.md). |
+| `starter/index.html` | Use the plain web starter. |
+| `examples/tailwind/index.html` | Try the compiled Tailwind example. See its [guide](../examples/tailwind/README.md). |
+
+In the standalone starter archive, open `index.html` directly. All four pages
+run from disk without a server or package installation. Keep the extracted
+directories together so the Tailwind example can load the shared files in
+`starter/`. Follow the [design-token guide](DESIGN_TOKENS.md) to use the
+`*.tokens.json` exports in a token pipeline.
 
 ### Verify a download
 
@@ -39,13 +45,13 @@ If you downloaded only one ZIP, compare its digest to the matching line in
 `SHA256SUMS.txt`:
 
 ```sh
-shasum -a 256 zevarix-themes-starter-v1.0.0.zip
+shasum -a 256 zevarix-themes-starter-v1.1.0.zip
 ```
 
 In PowerShell, compute the same digest with:
 
 ```powershell
-Get-FileHash .\zevarix-themes-starter-v1.0.0.zip -Algorithm SHA256
+Get-FileHash .\zevarix-themes-starter-v1.1.0.zip -Algorithm SHA256
 ```
 
 The digest should match exactly, ignoring letter case. Checksums detect
@@ -117,7 +123,8 @@ and Git commit identify the complete snapshot.
 
 ## Build release archives
 
-Maintainers need Git and Node.js 24 or newer. No package installation is needed.
+Maintainers need Git and Node.js 24 or newer to build the release archives.
+The packager uses the checked-in compiled Tailwind stylesheet.
 The builder compares bundled source bytes with Git, so a checkout must preserve
 the committed line endings. On Windows, create a release checkout with line
 ending conversion disabled for that repository:
@@ -138,24 +145,45 @@ node scripts/build-themes.mjs --check
 node --test scripts/*.test.mjs
 ```
 
-Then choose a **new output directory outside the checkout**:
+Run the pinned Tailwind example checks separately to confirm that its
+compiled stylesheet matches the source. These packages are isolated to the
+example.
 
 ```sh
-node scripts/build-release.mjs --version 1.0.0 --output ../themes-release-1.0.0
+npm --prefix examples/tailwind ci
+npm --prefix examples/tailwind run build
+npm --prefix examples/tailwind test
+git diff --exit-code -- examples/tailwind/styles.css
+```
+
+Build the same clean, reviewed commit twice, using new output directories
+outside the checkout.
+
+```sh
+node scripts/build-release.mjs --version 1.1.0 --output ../themes-release-1.1.0
+node scripts/build-release.mjs --version 1.1.0 --output ../themes-release-1.1.0-repeat
+cmp ../themes-release-1.1.0/SHA256SUMS.txt ../themes-release-1.1.0-repeat/SHA256SUMS.txt
+(cd ../themes-release-1.1.0 && shasum -a 256 -c SHA256SUMS.txt)
+(cd ../themes-release-1.1.0-repeat && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 The builder refuses dirty or untracked checkout content, stale generated files,
 and an existing output directory. It packages an explicit set of project files
-and catalog-derived assets. The output includes both ZIPs and their checksum
-file; it does not create a tag or publish anything.
+and catalog-derived assets. File order, timestamps, and archive attributes are
+fixed. The output includes both ZIPs and their checksum file.
 
-Build the same clean commit and version into a second new output directory to
-compare archive checksums. File order, timestamps, and archive attributes are
-fixed. Extract the resulting archives with an ordinary ZIP tool and verify the
-starter, explorer, catalog paths, credits, and manifests before publication.
+Extract both archives with a ZIP tool. Check `release-manifest.json` in each
+archive against the extracted files and confirm that `sourceCommit` equals the
+reviewed commit. Check the catalog asset paths, guides, credits, and license
+files. Open the packaged pages and exercise the explorer comparison, workbench
+undo and redo, workbench JSON reopen and CSS download, starter palette switch,
+and Tailwind palette switch and note form.
 
 Publish a release whose tag points to the manifest's exact `sourceCommit`,
 attach the two ZIPs and `SHA256SUMS.txt`, and use the matching
-[changelog entry](../CHANGELOG.md) for release notes. After publication, read
-back the tag target and download the published assets to verify their hashes.
-Keep published versions unchanged; deliver corrections in a new release.
+[changelog entry](../CHANGELOG.md#110) for release notes. After publication,
+verify that the tag resolves to the reviewed commit. Download the three
+published assets into a new directory. Compare the downloaded
+`SHA256SUMS.txt` byte for byte with the locally reviewed copy, then verify both
+downloaded ZIPs against that checksum list. Keep published versions unchanged
+and deliver corrections in a new release.

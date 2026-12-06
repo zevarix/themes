@@ -1,10 +1,10 @@
 # Make a palette in the workbench
 
-The **[theme workbench](https://zevarix.github.io/themes/workbench/)** lets you
-adapt any palette in the collection, try its colors in a live interface, and
-download JSON or CSS. Reopen the JSON whenever you want to continue editing;
-use the CSS directly in a website. You can design in your browser without
-installing anything or learning Git first.
+Use the [live theme workbench](https://zevarix.github.io/themes/workbench/) or
+open `workbench/index.html` in an extracted release to design offline. Both let
+you adapt any palette in the collection, try its colors in a live interface,
+and download JSON or CSS. Reopen the JSON to continue editing, or use the CSS
+directly in a website.
 
 An export is a starting point for your own project or a contribution for review.
 Downloading it does not submit a pull request or publish a theme. If you would
@@ -14,7 +14,8 @@ A description is enough; exact colors are optional.
 
 ## Start with a palette
 
-1. Open the [workbench](https://zevarix.github.io/themes/workbench/).
+1. Open the [live workbench](https://zevarix.github.io/themes/workbench/) or
+   open `workbench/index.html` in your browser from the extracted release.
 2. Choose a collection and starting palette, then select **Start from this
    palette**. The workbench copies that palette into your draft.
 3. Give your version a **Palette name** and **Palette ID**. Use a new ID such as
@@ -46,6 +47,24 @@ The pack's error, warning, success, and information colors are shown as shared
 status colors and stay locked to the starting pack. They are preserved in the
 download. Changing these colors belongs in a separate pack-level contribution
 because it affects every palette that uses that pack.
+
+### Undo and redo edits
+
+Choose **Undo** or **Redo** above **Name & story** to step through your last 50
+edits in this tab. Typing in one field is grouped until you leave or commit
+the field. Choosing a color with the picker counts as one edit. History also
+covers adding or removing a swatch, unfinished values, and **Reset edits**.
+Making a new edit after Undo starts a new history from that point.
+
+Outside input fields, the sample workspace, and confirmation dialogs, use
+**Ctrl+Z** (macOS **Cmd+Z**) to undo and **Ctrl+Shift+Z** (macOS
+**Cmd+Shift+Z**) to redo. **Ctrl+Y** also redoes an edit. Inside a text field
+you can use the browser’s own text-editing shortcuts or click the workbench
+buttons for a whole edit.
+
+Undo and Redo update the preview and autosave through the usual saved-draft
+checks. Reloading, opening a JSON export, or starting from a different palette
+begins a fresh history. Download JSON to keep a version you can open again.
 
 ### Resolve feedback before downloading
 

@@ -13,6 +13,7 @@ import { buildRelease, createZip, releaseCatalog } from './build-release.mjs';
 
 const run = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const version = '1.1.0';
 const starter = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'LICENSE', 'CREDITS.md', 'README.md'];
 
 async function git(directory, ...args) {
@@ -75,12 +76,13 @@ function unzip(bytes) {
 function verifyManifest(files, prefix, expected) {
   const manifest = JSON.parse(files.get(`${prefix}/release-manifest.json`));
   assert.equal(manifest.schemaVersion, 1);
-  assert.equal(manifest.version, '1.0.0');
-  assert.equal(manifest.tag, 'v1.0.0');
+  assert.equal(manifest.version, version);
+  assert.equal(manifest.tag, `v${version}`);
   assert.equal(manifest.sourceCommit, expected.sourceCommit);
+  assert.equal(manifest.repository, 'https://github.com/zevarix/themes');
   assert.equal(manifest.artifact, expected.artifact);
-  assert.equal(manifest.files.length, files.size - 1);
-  assert.deepEqual(manifest.files.map(file => file.path), manifest.files.map(file => file.path).sort());
+  assert.deepEqual(manifest.files.map(file => `${prefix}/${file.path}`),
+    [...files.keys()].filter(path => path !== `${prefix}/release-manifest.json`).sort());
   for (const file of manifest.files) {
     const content = files.get(`${prefix}/${file.path}`);
     assert.ok(content, `Manifest file exists: ${file.path}`);
@@ -88,6 +90,20 @@ function verifyManifest(files, prefix, expected) {
     assert.equal(file.sha256, digest(content));
   }
   return manifest;
+}
+
+function verifyPageLinks(path, entries) {
+  const origin = 'https://release-bundle.example/';
+  const base = new URL(path, origin);
+  const html = entries.get(path).toString('utf8');
+  const markup = html.replace(/(<(?:script|style)\b[^>]*>)[\s\S]*?(<\/(?:script|style)>)/g, '$1$2');
+  for (const [, link] of markup.matchAll(/<(?:a|link|script)\b[^>]*?\b(?:href|src)="([^"]+)"/g)) {
+    const target = new URL(link, base);
+    if (target.origin === base.origin) {
+      assert.ok(entries.has(decodeURIComponent(target.pathname.slice(1))), `${path} has a bundled target for ${link}`);
+    }
+  }
+  return html;
 }
 
 test('ZIP bytes have deterministic ordering, fixed metadata, and valid checksums', () => {
@@ -113,7 +129,7 @@ test('release catalog asset URLs preserve filename characters that have URL mean
     ['json', 'css', 'preview'][index], `https://zevarix.github.io/themes/${path.split('/').map(encodeURIComponent).join('/')}`,
   ]));
   const catalog = releaseCatalog({ collections: [{ path: 'sample', defaultPalette: 'one', defaultMode: 'light', assets,
-    palettes: [{ id: 'one', preview: {} }] }] }, '1.0.0', 'a'.repeat(40), paths);
+    palettes: [{ id: 'one', preview: {} }] }] }, version, 'a'.repeat(40), paths);
   for (const url of Object.values(catalog.collections[0].assets)) {
     const resolved = new URL(url, 'https://download.example/bundle/');
     assert.equal(resolved.hash, '');
@@ -129,12 +145,12 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
   // Ignored local material must never enter an archive, even in a clean checkout.
   await writeFile(join(source, '.env'), 'UNRELATED_PRIVATE_FIXTURE\n');
   await writeFile(join(source, 'local.log'), 'UNRELATED_PRIVATE_FIXTURE\n');
-  const first = await buildRelease(source, { version: '1.0.0', outputDirectory: output });
-  const second = await buildRelease(source, { version: '1.0.0', outputDirectory: join(directory, 'second') });
+  const first = await buildRelease(source, { version, outputDirectory: output });
+  const second = await buildRelease(source, { version, outputDirectory: join(directory, 'second') });
   assert.equal(first.sourceCommit, sourceCommit);
   assert.deepEqual(first.files, second.files);
-  const fullName = 'zevarix-themes-v1.0.0.zip';
-  const starterName = 'zevarix-themes-starter-v1.0.0.zip';
+  const prefix = `zevarix-themes-v${version}`;
+  const smallPrefix = `zevarix-themes-starter-v${version}`;
   for (const { name, sha256, bytes } of first.files) {
     const content = await readFile(join(output, name));
     assert.deepEqual(content, await readFile(join(second.outputDirectory, name)));
@@ -143,10 +159,8 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
     assert.equal(content.includes(Buffer.from('UNRELATED_PRIVATE_FIXTURE')), false);
   }
   assert.equal(await readFile(join(output, 'SHA256SUMS.txt'), 'utf8'), first.files.map(file => `${file.sha256}  ${file.name}\n`).join(''));
-  const full = unzip(await readFile(join(output, fullName)));
-  const small = unzip(await readFile(join(output, starterName)));
-  const prefix = 'zevarix-themes-v1.0.0';
-  const smallPrefix = 'zevarix-themes-starter-v1.0.0';
+  const full = unzip(await readFile(join(output, `${prefix}.zip`)));
+  const small = unzip(await readFile(join(output, `${smallPrefix}.zip`)));
   verifyManifest(full, prefix, { sourceCommit, artifact: 'themes' });
   verifyManifest(small, smallPrefix, { sourceCommit, artifact: 'starter' });
   for (const file of starter) assert.deepEqual(small.get(`${smallPrefix}/${file}`), full.get(`${prefix}/starter/${file}`));
@@ -154,7 +168,7 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
   assert.deepEqual(full.get(`${prefix}/nature/landscapes/themes.json`), await readFile(join(source, 'nature/landscapes/themes.json')));
   assert.deepEqual(full.get(`${prefix}/gaming/consoles/nintendo/themes.css`), await readFile(join(source, 'gaming/consoles/nintendo/themes.css')));
   const catalog = JSON.parse(full.get(`${prefix}/catalog.json`));
-  assert.deepEqual(catalog.release, { version: '1.0.0', sourceCommit });
+  assert.deepEqual(catalog.release, { version, sourceCommit });
   assert.equal(catalog.urlBase, '.');
   assert.equal(catalog.licenseUrl, 'LICENSE');
   let packs = 0;
@@ -184,6 +198,42 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
   visit(catalog.collections);
   assert.equal(packs, catalog.packCount);
   assert.equal(palettes, catalog.paletteCount);
+  assert.deepEqual(full.get(`${prefix}/index.html`), await readFile(join(source, 'index.html')));
+  const readme = full.get(`${prefix}/README.md`).toString('utf8');
+  for (const entry of ['index.html', 'workbench/index.html', 'starter/index.html', 'examples/tailwind/index.html',
+    'docs/WORKBENCH.md', 'docs/DESIGN_TOKENS.md', 'examples/tailwind/README.md']) {
+    assert.ok(readme.includes(`](${entry})`), `The release README links to ${entry}`);
+  }
+  const workbenchPath = `${prefix}/workbench/index.html`;
+  const workbench = verifyPageLinks(workbenchPath, full);
+  const committedWorkbench = await readFile(join(source, 'workbench/index.html'), 'utf8');
+  for (const type of ['script', 'style']) {
+    const block = new RegExp(`<${type}\\b[^>]*>[\\s\\S]*?<\\/${type}>`, 'g');
+    assert.deepEqual(workbench.match(block), committedWorkbench.match(block));
+  }
+  assert.ok(workbench.includes('href="../docs/WORKBENCH.md"'));
+  assert.ok(workbench.includes('href="../index.html"'));
+  assert.ok(workbench.includes('href="../LICENSE"'));
+  assert.deepEqual([...full.keys()].filter(path => path.startsWith(`${prefix}/workbench/`)), [workbenchPath]);
+
+  const tailwind = `${prefix}/examples/tailwind`;
+  const example = verifyPageLinks(`${tailwind}/index.html`, full);
+  for (const [kind, url] of [['href', '../../starter/themes.css'], ['href', 'styles.css'],
+    ['src', '../../starter/themes.js'], ['src', 'app.js'], ['href', '../../index.html']]) {
+    assert.ok(example.includes(`${kind}="${url}"`), `Tailwind example uses ${url}`);
+  }
+  assert.ok(example.includes(`href="https://github.com/zevarix/themes/tree/${sourceCommit}/examples/tailwind"`));
+  assert.ok(full.get(`${tailwind}/app.js`).toString('utf8').includes(`https://github.com/zevarix/themes/blob/${sourceCommit}/`));
+  for (const file of ['styles.css', 'LICENSE-TAILWIND.txt', 'LICENSE-LUCIDE.txt']) {
+    assert.deepEqual(full.get(`${tailwind}/${file}`), await readFile(join(source, 'examples/tailwind', file)));
+  }
+  assert.deepEqual([...full.keys()].filter(path => path.startsWith(`${tailwind}/`)).map(path => path.slice(tailwind.length + 1)),
+    ['LICENSE-LUCIDE.txt', 'LICENSE-TAILWIND.txt', 'README.md', 'app.js', 'index.html', 'styles.css']);
+  const tailwindGuide = full.get(`${tailwind}/README.md`).toString('utf8');
+  assert.ok(tailwindGuide.includes('](../../starter/themes.css)'));
+  for (const file of ['input.css', 'package.json', 'package-lock.json', 'example.test.mjs']) {
+    assert.ok(tailwindGuide.includes(`](https://github.com/zevarix/themes/blob/${sourceCommit}/examples/tailwind/${file})`));
+  }
   assert.match(full.get(`${prefix}/docs/THEME_GUIDE.md`).toString(), new RegExp(`https://github.com/zevarix/themes/blob/${sourceCommit}/preview/README.md`));
   assert.equal(await git(source, 'status', '--porcelain=v1', '--untracked-files=all'), '');
 });
@@ -191,22 +241,30 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
 test('dirty and untracked sources are rejected before any output directory is created', async t => {
   const { source, output } = await fixture(t);
   await writeFile(join(source, 'untracked.txt'), 'not reviewed');
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /source must be clean/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /source must be clean/);
   await assert.rejects(readFile(join(output, 'SHA256SUMS.txt')), { code: 'ENOENT' });
   await rm(join(source, 'untracked.txt'));
   await writeFile(join(source, 'docs/INTEGRATION.md'), 'uncommitted change');
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /source must be clean/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /source must be clean/);
 });
 
 test('committed but stale generated outputs and incomplete consumer files cannot ship', async t => {
   const { source, output } = await fixture(t);
   await writeFile(join(source, 'index.html'), 'stale generated explorer');
   await commit(source);
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /missing or stale/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /missing or stale/);
   await buildThemes(source);
   await rm(join(source, 'starter/README.md'));
   await commit(source);
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /missing from Git HEAD.*starter\/README.md/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /missing from Git HEAD.*starter\/README.md/);
+});
+
+test('the complete bundle requires the compiled Tailwind stylesheet', async t => {
+  const { source, output } = await fixture(t);
+  await rm(join(source, 'examples/tailwind/styles.css'));
+  await commit(source);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /missing from Git HEAD.*examples\/tailwind\/styles.css/);
+  await assert.rejects(readFile(join(output, 'SHA256SUMS.txt')), { code: 'ENOENT' });
 });
 
 test('source byte checks detect modifications hidden from ordinary Git status', async t => {
@@ -214,16 +272,16 @@ test('source byte checks detect modifications hidden from ordinary Git status', 
   await git(source, 'update-index', '--assume-unchanged', 'docs/INTEGRATION.md');
   await writeFile(join(source, 'docs/INTEGRATION.md'), 'different content despite a clean status');
   assert.equal(await git(source, 'status', '--porcelain=v1'), '');
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /differs from the committed bytes: docs\/INTEGRATION.md/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /differs from the committed bytes: docs\/INTEGRATION.md/);
 });
 
 test('release packaging refuses overwrite, checkout output, unknown versions, and unsafe versions', async t => {
   const { source, output } = await fixture(t);
   await mkdir(output);
   await writeFile(join(output, 'keep.txt'), 'preserve this');
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: output }), /already exists/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: output }), /already exists/);
   assert.equal(await readFile(join(output, 'keep.txt'), 'utf8'), 'preserve this');
-  await assert.rejects(buildRelease(source, { version: '1.0.0', outputDirectory: join(source, 'release') }), /outside the source checkout/);
+  await assert.rejects(buildRelease(source, { version, outputDirectory: join(source, 'release') }), /outside the source checkout/);
   await assert.rejects(buildRelease(source, { version: '../bad', outputDirectory: `${output}-other` }), /stable version/);
   await assert.rejects(buildRelease(source, { version: '2.0.0', outputDirectory: `${output}-other` }), /CHANGELOG.md is missing a heading for 2.0.0/);
 });

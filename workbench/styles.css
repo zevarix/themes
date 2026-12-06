@@ -106,7 +106,9 @@ main:focus { outline: none; }
 .editor { min-width: 0; padding: 23px 23px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .editor-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .editor-heading h2 { margin-top: 7px; font-size: 27px; font-weight: 600; }
-.editor-heading .text-button { font-size: 11px; }
+.draft-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.draft-actions .button { min-height: 44px; padding: 8px 14px; }
+.draft-actions .text-button { margin-inline-start: auto; font-size: 11px; }
 .draft-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; }
 #draft-name { overflow-wrap: anywhere; font-size: 13px; font-weight: 650; }
 .draft-badge { flex: 0 0 auto; padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font: 9px/1.5 var(--mono); }

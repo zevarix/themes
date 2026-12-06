@@ -11,10 +11,64 @@
   const storageKey = "zevarix-themes-workbench:v1";
   const repository = "https://github.com/zevarix/themes";
   // These limits apply to workbench drafts and imports, not the theme pack format.
-  const limits = Object.freeze({ storedCharacters: 262144, importBytes: 1048576, id: 200, label: 500, note: 16000, color: 128, swatches: 256 });
+  const limits = Object.freeze({ storedCharacters: 262144, importBytes: 1048576, id: 200, label: 500, note: 16000, color: 128, swatches: 256, historySteps: 50 });
   const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const clone = value => JSON.parse(JSON.stringify(value));
   const paletteKey = (collection, palette) => `palette:${collection}:${palette}`;
+
+  // Only the active page owns these snapshots. In-progress gestures keep their
+  // starting point until commit, so returning to it also preserves the redo path.
+  function createHistory(initial) {
+    const past = [];
+    const future = [];
+    let current = JSON.stringify(initial);
+    let pending = null;
+
+    function remember(previous) {
+      past.push(previous);
+      if (past.length > limits.historySteps) past.shift();
+      future.length = 0;
+    }
+
+    const groupChanged = () => pending !== null && pending.start !== current;
+
+    function finishGroup() {
+      if (groupChanged()) remember(pending.start);
+      pending = null;
+    }
+
+    return {
+      get undoCount() {
+        return Math.min(limits.historySteps, past.length + (groupChanged() ? 1 : 0));
+      },
+      get redoCount() { return groupChanged() ? 0 : future.length; },
+      isGrouping(control) { return pending?.group === control; },
+      finishGroup,
+      record(value, group = null) {
+        if (pending && pending.group !== group) finishGroup();
+        const next = JSON.stringify(value);
+        if (next === current) return false;
+        if (group === null) remember(current);
+        else if (!pending) pending = { group, start: current };
+        current = next;
+        return true;
+      },
+      undo() {
+        finishGroup();
+        if (!past.length) return null;
+        future.push(current);
+        current = past.pop();
+        return JSON.parse(current);
+      },
+      redo() {
+        finishGroup();
+        if (!future.length) return null;
+        past.push(current);
+        current = future.pop();
+        return JSON.parse(current);
+      },
+    };
+  }
 
   function indexCatalog(catalog) {
     const entries = new Map();
@@ -399,5 +453,5 @@
     } catch { return { status: "unavailable", message: "The browser blocked clearing the saved local draft." }; }
   }
 
-  return Object.freeze({ version, storageKey, limits, indexCatalog, createDraft, validateDraft, buildPack, importPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
+  return Object.freeze({ version, storageKey, limits, createHistory, indexCatalog, createDraft, validateDraft, buildPack, importPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
 });

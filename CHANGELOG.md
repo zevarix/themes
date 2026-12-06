@@ -7,6 +7,20 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+## 1.1.0
+
+This release adds palette editing and reusable exports, with the workbench and
+compiled Tailwind example included in the full download.
+
+- Undo and redo workbench edits across palette details, both interface modes,
+  and signature swatches. Group continuous color-picker changes and field
+  edits, preserve unfinished values and their last valid previews, and keep
+  native text editing and cross-tab draft protection intact. Resetting the
+  current palette is reversible; a new or imported palette begins a fresh
+  editing history.
+- Include the self-contained workbench, its guide, and the compiled Tailwind
+  example with required license notices in the complete release archive.
+  Keep the standalone starter download focused on the plain web example.
 - Reopen a workbench JSON export with a preview and replacement confirmation,
   preserving editable colors, notes, swatches, credits, and license. Check
   source compatibility and keep existing drafts when a file cannot be opened

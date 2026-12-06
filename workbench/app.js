@@ -89,6 +89,8 @@
     let draft = recovered ? restored.draft : State.createDraft(entry);
     let mode = selection.mode;
     let lastValid;
+    let editHistory;
+    let pickerStartHex;
     let pristineSnapshot = JSON.stringify(State.createDraft(entry));
     let exportedSnapshot = null;
     let unsaved = false;
@@ -171,8 +173,12 @@
       } else showNotice("Your editor is ready; auto-save is paused.", "The saved draft could not be read during review. Download your edits, or choose Replace saved draft when you are ready to save this version.", true);
     }
 
+    function canKeepFocus(node) {
+      return node?.isConnected && !node.disabled && node.getClientRects().length > 0;
+    }
+
     function returnFocus(trigger) {
-      if (trigger?.isConnected && !trigger.disabled && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+      if (canKeepFocus(trigger)) trigger.focus({ preventScroll: true });
       else $(`mode-${mode}`).focus({ preventScroll: true });
     }
 
@@ -272,6 +278,7 @@
       resetCssOutput();
       allowReplacement(approvedSave);
       seedLastValid();
+      editHistory = State.createHistory({ draft, lastValid });
       renderDraft();
       selectStartingPoint(entry.key);
       updateHash();
@@ -301,7 +308,7 @@
           ? "Opening this file replaces your current editor and the protected saved draft. Choose Keep editing and download anything you want to keep first."
           : "Opening this file replaces your current editor and its saved draft on this device. Choose Keep editing and download anything you want to keep first.";
         importStatus("Your file is ready. Review its details before opening it.");
-        const opened = requestConfirmation("Open this palette?", message, "Open palette", approvedSave => openImportedPalette(candidate, approvedSave), {
+        const opened = requestConfirmation("Open this palette?", `${message} Opening the file starts a fresh undo history.`, "Open palette", approvedSave => openImportedPalette(candidate, approvedSave), {
           details: [["Palette", candidate.draft.label], ["ID", candidate.draft.id], ["Based on", `${candidate.entry.palette.label} · ${candidate.entry.collection.path}`], ["Includes", `Light and dark · ${candidate.draft.pop.length} signature ${candidate.draft.pop.length === 1 ? "color" : "colors"}`]],
           warnings: candidate.warnings,
           trigger: $("open-palette"),
@@ -624,6 +631,8 @@
       text($("draft-name"), draft.label.trim() || "Untitled palette");
       text($("draft-badge"), isDirty() ? "Your adaptation" : "Fresh start");
       $("reset-draft").disabled = !isDirty() && !protectedStorage;
+      $("undo-edit").disabled = editHistory.undoCount === 0;
+      $("redo-edit").disabled = editHistory.redoCount === 0;
     }
 
     function renderDraft() {
@@ -645,6 +654,7 @@
 
     function setMode(nextMode, updateUrl = true) {
       if (!Validation.modes.includes(nextMode)) return;
+      if (mode !== nextMode) editHistory.finishGroup();
       mode = nextMode;
       for (const button of document.querySelectorAll("[data-mode]")) if (button.tagName === "BUTTON") button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
       for (const panel of document.querySelectorAll("[data-editor-mode]")) panel.hidden = panel.dataset.editorMode !== mode;
@@ -655,10 +665,11 @@
 
     function startDraft(nextEntry, reset = false, approvedSave = null) {
       cancelImportRead();
+      const samePalette = nextEntry.key === entry.key;
       entry = nextEntry;
       draft = State.createDraft(entry);
       pristineSnapshot = JSON.stringify(draft);
-      exportedSnapshot = null;
+      if (!samePalette) exportedSnapshot = null;
       recovered = false;
       showErrorSummary = false;
       downloadPrepared = false;
@@ -669,6 +680,8 @@
       if (approvedSave) allowReplacement(approvedSave);
       else if (!protectedStorage) $("recovery-notice").hidden = true;
       seedLastValid();
+      if (samePalette) editHistory.record({ draft, lastValid });
+      else editHistory = State.createHistory({ draft, lastValid });
       renderDraft();
       selectStartingPoint(entry.key);
       updateHash();
@@ -680,12 +693,16 @@
     $("start-palette").addEventListener("click", () => {
       const nextEntry = entries.get(chosenKey);
       if (isDirty() || protectedStorage) {
-        requestConfirmation("Start a new version?", `Starting from ${nextEntry.palette.label} replaces your current draft and its local save. Download anything you want to keep first.`, "Start new palette", approvedSave => startDraft(nextEntry, false, approvedSave));
+        const historyNote = nextEntry.key === entry.key ? "You can undo this reset in this tab." : "Starting a different palette clears this tab’s undo history.";
+        requestConfirmation("Start a new version?", `Starting from ${nextEntry.palette.label} replaces your current draft and its local save. ${historyNote} Download anything you want to keep first.`, "Start new palette", approvedSave => startDraft(nextEntry, false, approvedSave));
       } else startDraft(nextEntry);
     });
     $("reset-draft").addEventListener("click", () => {
       if (!isDirty() && !protectedStorage) return;
-      requestConfirmation("Reset your edits?", `This returns all colors and notes to a fresh adaptation of ${entry.palette.label}, and replaces the saved draft. Download your current version first if you want to keep it.`, "Reset edits", approvedSave => startDraft(entry, true, approvedSave));
+      const backupNote = protectedStorage
+        ? "Download the protected saved data first if you want to keep it."
+        : "You can undo your editor changes in this tab.";
+      requestConfirmation("Reset your edits?", `This returns all colors and notes to a fresh adaptation of ${entry.palette.label}, and replaces the saved draft. ${backupNote}`, "Reset edits", approvedSave => startDraft(entry, true, approvedSave));
     });
     $("replace-saved").addEventListener("click", () => {
       requestConfirmation("Replace the saved draft?", "Your current editor will become the saved draft on this device. The older saved data will be replaced. Download that data first if you want to keep it.", "Replace saved draft", approvedSave => {
@@ -703,7 +720,67 @@
       } catch { announce("The saved data download could not be prepared. Its browser storage has been kept unchanged."); }
     });
 
-    function updateValue(path, value) {
+    function refreshEdit() {
+      downloadPrepared = false;
+      resetCssOutput();
+      updateValidation();
+      renderPreview();
+      selectionNote();
+      persistDraft();
+      renderDraftHeading();
+    }
+
+    function syncHistoryFields(previousSwatchCount) {
+      function sync(path, value, preview) {
+        const field = fields.get(path);
+        if (field.input.value !== value) field.input.value = value;
+        if (field.picker) field.picker.value = fullHex(preview);
+      }
+      for (const path of ["id", "label", "inspiration", "adaptation"]) sync(path, draft[path]);
+      for (const currentMode of Validation.modes) {
+        for (const [token, value] of Object.entries(draft[currentMode])) {
+          sync(`${currentMode}.${token}`, value, lastValid[currentMode][token]);
+        }
+      }
+      if (draft.pop.length !== previousSwatchCount) renderPopFields();
+      else for (const [index, swatch] of draft.pop.entries()) {
+        sync(`pop[${index}].label`, swatch.label);
+        sync(`pop[${index}].hex`, swatch.hex, lastValid.pop[index].hex);
+      }
+    }
+
+    function applyHistory(direction) {
+      if (pendingConfirmation || $("confirm-dialog").open) return false;
+      const snapshot = editHistory[direction]();
+      if (!snapshot) return false;
+      cancelImportRead();
+      const previousSwatchCount = draft.pop.length;
+      const focused = document.activeElement;
+      ({ draft, lastValid } = snapshot);
+      syncHistoryFields(previousSwatchCount);
+      refreshEdit();
+      if (!canKeepFocus(focused)) {
+        returnFocus(direction === "undo" ? $("redo-edit") : $("undo-edit"));
+      }
+      const remaining = direction === "undo" ? editHistory.undoCount : editHistory.redoCount;
+      announce(`${direction === "undo" ? "Edit undone." : "Edit redone."} ${remaining} ${remaining === 1 ? "edit" : "edits"} left to ${direction}.`);
+      return true;
+    }
+
+    for (const direction of ["undo", "redo"]) {
+      $(`${direction}-edit`).addEventListener("click", () => applyHistory(direction));
+    }
+    window.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.isComposing || event.altKey || Boolean(event.ctrlKey) === Boolean(event.metaKey)) return;
+      if (event.target?.isContentEditable || event.target?.closest?.("input, textarea, select, dialog, #specimen")) return;
+      const key = event.key.toLowerCase();
+      let direction;
+      if (key === "z") direction = event.shiftKey ? "redo" : "undo";
+      else if (key === "y" && event.ctrlKey && !event.metaKey && !event.shiftKey) direction = "redo";
+      if (direction && applyHistory(direction)) event.preventDefault();
+    });
+
+    function updateValue(path, value, control) {
       const color = /^(light|dark)\.(.+)$/.exec(path);
       const pop = /^pop\[(\d+)\]\.(label|hex)$/.exec(path);
       if (color) {
@@ -718,35 +795,40 @@
       else return;
       const field = fields.get(path);
       if (field?.picker && Validation.hexPattern.test(value)) field.picker.value = fullHex(value);
-      downloadPrepared = false;
-      resetCssOutput();
-      renderDraftHeading();
-      updateValidation();
-      renderPreview();
-      selectionNote();
-      persistDraft();
+      if (editHistory.record({ draft, lastValid }, control)) refreshEdit();
     }
 
-    $("draft-form").addEventListener("input", event => {
+    function editInput(event) {
       const input = event.target;
       const path = input.dataset.field || input.dataset.picker;
       if (!path || !fields.has(path)) return;
-      if (input.dataset.picker) fields.get(path).input.value = input.value;
-      updateValue(path, input.value);
+      let value = input.value;
+      if (input.dataset.picker) {
+        const hexField = fields.get(path).input;
+        if (!editHistory.isGrouping(input)) pickerStartHex = hexField.value;
+        // Native pickers expand hex and use lowercase. Returning to the same RGB
+        // keeps the author's spelling, so a round trip also keeps any redo path.
+        if (Validation.hexPattern.test(pickerStartHex) && fullHex(pickerStartHex).toLowerCase() === value.toLowerCase()) value = pickerStartHex;
+        hexField.value = value;
+      }
+      updateValue(path, value, input);
+    }
+    $("draft-form").addEventListener("input", editInput);
+    $("draft-form").addEventListener("change", event => {
+      // Some native pickers only deliver the chosen color when committed.
+      if (event.target.dataset.picker) editInput(event);
+      editHistory.finishGroup();
     });
+    $("draft-form").addEventListener("focusout", () => editHistory.finishGroup());
     $("draft-form").addEventListener("click", event => {
       const button = event.target.closest("[data-remove-swatch]");
       if (!button || draft.pop.length <= 1) return;
       const index = Number(button.dataset.removeSwatch);
       draft.pop.splice(index, 1);
       lastValid.pop.splice(index, 1);
-      downloadPrepared = false;
-      resetCssOutput();
+      editHistory.record({ draft, lastValid });
       renderPopFields();
-      renderDraftHeading();
-      updateValidation();
-      renderPreview();
-      persistDraft();
+      refreshEdit();
       const next = Math.min(index, draft.pop.length - 1);
       $(`pop-${next}-label`).focus();
       announce(`Swatch removed. ${draft.pop.length} signature ${draft.pop.length === 1 ? "color remains" : "colors remain"}.`);
@@ -756,13 +838,9 @@
       const swatch = { label: "New swatch", hex: lastValid.pop[0]?.hex || entry.palette.pop[0].hex };
       draft.pop.push(clone(swatch));
       lastValid.pop.push(clone(swatch));
-      downloadPrepared = false;
-      resetCssOutput();
+      editHistory.record({ draft, lastValid });
       renderPopFields();
-      renderDraftHeading();
-      updateValidation();
-      renderPreview();
-      persistDraft();
+      refreshEdit();
       const input = $(`pop-${draft.pop.length - 1}-label`);
       input.focus();
       input.select();
@@ -917,6 +995,7 @@
     });
 
     seedLastValid();
+    editHistory = State.createHistory({ draft, lastValid });
     renderDraft();
     if (protectedStorage) {
       showNotice("Your saved data has been kept.", `${restored.message} You can edit and download a new theme here; auto-save waits until you explicitly replace the old draft.`, true);

@@ -8,8 +8,8 @@ dependencies and need no package installation.
 
 1. Open the [releases page](https://github.com/zevarix/themes/releases) and choose
    the version you want to use.
-2. Download `zevarix-themes-starter-v1.0.0.zip` for the first release, or the
-   corresponding starter ZIP for a newer version.
+2. Download the matching starter ZIP, such as
+   `zevarix-themes-starter-v1.1.0.zip`.
 3. Extract the entire ZIP, then open `index.html` in its extracted folder.
 4. Switch between **Sonoran Dusk** and **NES**, try both modes, and use the sample
    form to see the same components respond in each palette.
@@ -25,16 +25,19 @@ to use the same color roles.
 
 ## Add a pack to an existing page
 
-For Tailwind **4.3.5**, start with the [runnable Tailwind example](../examples/tailwind/README.md)
-and its [live preview](https://zevarix.github.io/themes/examples/tailwind/).
-It maps theme variables to utility classes without duplicating palette values.
+For Tailwind **4.3.5**, open [`examples/tailwind/index.html`](../examples/tailwind/index.html)
+from the complete theme archive or try the
+[live example](https://zevarix.github.io/themes/examples/tailwind/).
+The compiled example uses the archive's shared starter colors and runs directly
+from disk. See the [Tailwind guide](../examples/tailwind/README.md) for the utility
+mappings and the source build instructions.
 For a design-token pipeline, use the [DTCG 2025.10 export](DESIGN_TOKENS.md)
 and the [verified Style Dictionary import](../examples/dtcg-import/README.md).
 The canonical source JSON remains the editable palette format.
 
 Download the complete theme archive from the same release. Find a pack through
 its `catalog.json`, or browse the collection folders. Each pack contains its
-authoritative JSON, generated CSS, and SVG swatch preview.
+authoritative JSON, generated CSS, SVG swatch preview, and DTCG color tokens.
 
 For example, copy `nature/landscapes/themes.css` into your project as
 `themes.css`, together with the license and relevant credits. Load it in your

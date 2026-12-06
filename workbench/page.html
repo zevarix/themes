@@ -110,9 +110,15 @@
 
     <div class="workbench" id="workbench" hidden>
       <section class="editor" aria-labelledby="editor-title">
-        <header class="editor-heading"><div><p class="eyebrow">02 / Make it yours</p><h2 id="editor-title">Your palette</h2></div><button type="button" class="text-button" id="reset-draft">Reset edits</button></header>
+        <header class="editor-heading"><div><p class="eyebrow">02 / Make it yours</p><h2 id="editor-title">Your palette</h2></div></header>
         <div class="draft-heading"><p id="draft-name"></p><span class="draft-badge" id="draft-badge">Fresh start</span></div>
         <p class="save-status" id="save-status" role="status" aria-live="polite" aria-atomic="true">Your draft stays in this browser.</p>
+
+        <div class="draft-actions" role="group" aria-label="Draft actions">
+          <button class="button secondary-button" id="undo-edit" type="button" title="Undo a palette edit (Ctrl+Z or Cmd+Z). Text fields use their own undo." aria-keyshortcuts="Control+Z Meta+Z" disabled>Undo</button>
+          <button class="button secondary-button" id="redo-edit" type="button" title="Redo a palette edit (Ctrl+Shift+Z, Cmd+Shift+Z, or Ctrl+Y). Text fields use their own redo." aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" disabled>Redo</button>
+          <button class="text-button" id="reset-draft" type="button">Reset edits</button>
+        </div>
 
         <form id="draft-form" novalidate>
           <details class="editor-section metadata-section" id="details-metadata">

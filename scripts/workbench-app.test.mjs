@@ -52,7 +52,12 @@ class SimulatedElement extends SimulatedTarget {
     this.children = [];
     this.parentElement = null;
     this.attributes = new Map();
-    this.style = { setProperty() {}, removeProperty() {} };
+    const properties = new Map();
+    this.style = {
+      setProperty: (name, value) => properties.set(name, value),
+      getPropertyValue: name => properties.get(name),
+      removeProperty: name => properties.delete(name),
+    };
     this.dataset = {};
     this.value = '';
     this.textContent = '';
@@ -85,6 +90,15 @@ class SimulatedElement extends SimulatedTarget {
   replaceChildren(...items) {
     for (const child of [...this.children]) child.remove();
     this.append(...items);
+  }
+
+  closest(selector) {
+    const selectors = selector.split(', ');
+    for (let node = this; node; node = node.parentElement) {
+      if (selectors.includes(node.tagName.toLowerCase()) || selectors.includes(`#${node.id}`)) return node;
+      if (selectors.includes('[data-remove-swatch]') && node.dataset.removeSwatch !== undefined) return node;
+    }
+    return null;
   }
 
   get options() { return this.children; }
@@ -143,7 +157,7 @@ function createDocument(captureDownload) {
   return document;
 }
 
-function workbench() {
+function workbench(initialSave = null) {
   const downloads = [];
   const blobs = new Map();
   const document = createDocument(link => downloads.push({ filename: link.download, blob: blobs.get(link.href) }));
@@ -157,7 +171,7 @@ function workbench() {
   dialog.showModal = () => { dialog.open = true; };
 
   const storage = {
-    raw: null, readable: true, writable: true, writes: [],
+    raw: initialSave, readable: true, writable: true, writes: [],
     getItem(key) {
       assert.equal(key, state.storageKey);
       if (!this.readable) throw new Error('Storage read blocked');
@@ -207,6 +221,9 @@ function workbench() {
       const input = element(id);
       input.value = value;
       return element('draft-form').dispatch('input', { target: input });
+    },
+    key(key, modifiers, target = document.activeElement) {
+      return window.dispatch('keydown', { key, target, ...modifiers });
     },
     openFile(contents = paletteFile) {
       const input = element('palette-file');
@@ -405,3 +422,253 @@ for (const outcome of ['resolves', 'rejects']) {
     assert.equal(ui.element('copy-css').disabled, false);
   });
 }
+
+test('picker gestures and focused typing restore both raw colors and the corresponding preview', async () => {
+  const ui = workbench();
+  const form = ui.element('draft-form');
+  const original = ui.element('color-light-ground').value;
+  const picker = ui.document.querySelectorAll('[data-picker]').find(node => node.dataset.picker === 'light.ground');
+  const preview = () => ui.element('specimen').style.getPropertyValue('--sample-ground');
+  assert.equal(ui.element('undo-edit').disabled, true);
+  for (const value of ['#123456', '#abcdef']) {
+    picker.value = value;
+    await form.dispatch('input', { target: picker });
+    assert.equal(preview(), value);
+  }
+  await form.dispatch('change', { target: picker });
+  await ui.press('undo-edit');
+  assert.equal(preview(), original);
+  assert.equal(ui.element('undo-edit').disabled, true);
+  assert.equal(ui.document.activeElement.id, 'redo-edit');
+  await ui.press('redo-edit');
+  assert.equal(preview(), '#abcdef');
+
+  await ui.edit('color-light-ground', '#234');
+  await ui.edit('color-light-ground', '#2');
+  await form.dispatch('focusout', { target: ui.element('color-light-ground') });
+  await ui.edit('color-light-ground', '#fedcba');
+  await ui.press('mode-dark');
+  await ui.edit('color-dark-ground', '#474747');
+  await ui.press('undo-edit');
+  await ui.press('undo-edit');
+  await ui.press('mode-light');
+  assert.equal(ui.element('color-light-ground').value, '#2');
+  assert.equal(JSON.parse(ui.storage.raw).light.ground, '#2');
+  assert.equal(preview(), '#234');
+  assert.equal(picker.value, '#223344');
+  assert.equal(ui.element('download-css').disabled, true);
+  assert.equal(ui.element('download-theme').disabled, true);
+  await ui.press('redo-edit');
+  assert.equal(ui.element('download-css').disabled, false);
+  await ui.press('download-css');
+  assert.match(await ui.downloads[0].blob.text(), /--ground: #fedcba;/);
+  await ui.press('redo-edit');
+  await ui.submit();
+  const [palette] = JSON.parse(await ui.downloads[1].blob.text()).colorations;
+  assert.equal(palette.light.ground, '#fedcba');
+  assert.equal(palette.dark.ground, '#474747');
+});
+
+test('undo restores structural swatch edits, unfinished names, source identity and picker fallback', async () => {
+  const ui = workbench();
+  const form = ui.element('draft-form');
+  await ui.press('add-swatch');
+  const added = JSON.parse(ui.storage.raw);
+  await ui.edit('pop-0-label', '');
+  await ui.edit('pop-0-hex', '#395');
+  await ui.edit('pop-0-hex', '#3');
+  const incomplete = ui.storage.raw;
+  const remove = ui.document.querySelectorAll('[data-remove-swatch]')[0];
+  await form.dispatch('click', { target: remove });
+  const removed = ui.storage.raw;
+  assert.equal(ui.element('download-theme').disabled, false);
+  await ui.press('undo-edit');
+  assert.equal(ui.storage.raw, incomplete);
+  assert.equal(ui.element('pop-0-label').value, '');
+  assert.equal(ui.element('pop-0-hex').value, '#3');
+  assert.equal(ui.element('sample-pops').children[0].style.backgroundColor, '#395');
+  assert.equal(ui.element('download-theme').disabled, true);
+  await ui.press('redo-edit');
+  assert.equal(ui.storage.raw, removed);
+  for (let step = 0; step < 4; step++) await ui.press('undo-edit');
+  assert.deepEqual(JSON.parse(ui.storage.raw).pop, added.pop.slice(0, -1));
+  assert.equal(ui.element('undo-edit').disabled, true);
+});
+
+test('keyboard history only handles actionable shortcuts outside native editing, preview, and confirmation', async () => {
+  const ui = workbench();
+  const ctrl = { ctrlKey: true };
+  const body = ui.document.body;
+  const press = async (key, modifiers = ctrl, target = body) => (await ui.key(key, modifiers, target)).defaultPrevented;
+  assert.equal(await press('z'), false);
+  await ui.edit('draft-adaptation', 'Field notes');
+  ui.element('specimen').append(ui.element('sample-clear'));
+  for (const id of ['draft-label', 'draft-adaptation', 'css-text', 'palette-select', 'sample-idea', 'sample-clear']) {
+    assert.equal(await press('z', ctrl, ui.element(id)), false, id);
+  }
+  const editable = ui.document.createElement('div');
+  editable.isContentEditable = true;
+  assert.equal(await press('z', ctrl, editable), false);
+  assert.equal(await press('z', { ctrlKey: true, isComposing: true }), false);
+  await ui.press('reset-draft');
+  assert.equal(await press('z'), false);
+  ui.beginDialogClose('cancel');
+  assert.equal(await press('z'), false);
+  await ui.closeEvent();
+  assert.equal(await press('z', { metaKey: true }), true);
+  assert.equal(ui.element('draft-adaptation').value, '');
+  assert.equal(await press('z'), false);
+  assert.equal(await press('y', { metaKey: true }), false);
+  assert.equal(await press('Y'), true);
+  assert.equal(ui.element('draft-adaptation').value, 'Field notes');
+  for (const modifier of ['ctrlKey', 'metaKey']) {
+    assert.equal(await press('z', { [modifier]: true }), true);
+    assert.equal(await press('Z', { [modifier]: true, shiftKey: true }), true);
+  }
+  assert.equal(await press('y'), false);
+  await ui.press('undo-edit');
+  await ui.edit('draft-inspiration', 'A new branch');
+  assert.equal(ui.element('redo-edit').disabled, true);
+});
+
+test('reset is reversible while applied imports, a different starting palette and reload start fresh histories', async () => {
+  const ui = workbench();
+  await ui.edit('draft-id', 'history-palette');
+  await ui.edit('draft-inspiration', 'Mountain light');
+  await ui.edit('draft-adaptation', 'Lower the contrast at the edges.');
+  const edited = ui.storage.raw;
+  await ui.press('reset-draft');
+  await ui.answer('confirm');
+  const reset = ui.storage.raw;
+  assert.notEqual(reset, edited);
+  await ui.press('undo-edit');
+  assert.equal(ui.storage.raw, edited);
+  await ui.press('redo-edit');
+  assert.equal(ui.storage.raw, reset);
+  await ui.openFile();
+  await ui.answer('cancel');
+  assert.equal(ui.element('undo-edit').disabled, false);
+  await ui.openFile();
+  await ui.answer('confirm');
+  assert.equal(ui.element('undo-edit').disabled, true);
+  assert.equal(ui.element('redo-edit').disabled, true);
+  await ui.edit('draft-label', 'After import');
+  const restored = workbench(ui.storage.raw);
+  assert.equal(restored.element('draft-label').value, 'After import');
+  assert.equal(restored.element('undo-edit').disabled, true);
+  const select = ui.element('palette-select');
+  select.value = select.options.find(option => option.value !== entry.key).value;
+  await select.dispatch('change');
+  assert.equal(ui.element('undo-edit').disabled, false);
+  await ui.press('start-palette');
+  await ui.answer('confirm');
+  assert.equal(ui.element('undo-edit').disabled, true);
+  assert.equal(ui.element('redo-edit').disabled, true);
+  assert.notEqual(JSON.parse(ui.storage.raw).base.palette, entry.palette.id);
+});
+
+test('undo and redo preserve newer storage bytes and keep local changes behind the replacement guard', async () => {
+  const ui = workbench();
+  await ui.edit('draft-label', 'Local change');
+  ui.savedElsewhere('Changed before undo');
+  const remote = ui.storage.raw;
+  const writes = ui.storage.writes.length;
+  await ui.press('undo-edit');
+  assert.equal(ui.storage.raw, remote);
+  assert.equal(ui.element('save-status').dataset.state, 'protected');
+  assert.equal(ui.element('reset-draft').disabled, false);
+  await ui.press('redo-edit');
+  assert.equal(ui.element('draft-label').value, 'Local change');
+  assert.equal(ui.storage.raw, remote);
+  assert.equal(ui.storage.writes.length, writes);
+  assert.equal(await ui.warnsOnLeave(), true);
+  await ui.press('replace-saved');
+  ui.savedElsewhere('Changed during approval');
+  const newer = ui.storage.raw;
+  await ui.answer('confirm');
+  assert.equal(ui.storage.raw, newer);
+  await ui.press('undo-edit');
+  assert.equal(ui.storage.raw, newer);
+});
+
+test('a change-only picker commits once and starting the same source preserves a reversible reset', async () => {
+  const ui = workbench();
+  const original = ui.element('color-light-ground').value;
+  const form = ui.element('draft-form');
+  const picker = ui.document.querySelectorAll('[data-picker]').find(node => node.dataset.picker === 'light.ground');
+  picker.value = '#121314';
+  await form.dispatch('change', { target: picker });
+  assert.equal(ui.element('color-light-ground').value, '#121314');
+  await form.dispatch('change', { target: picker });
+  await ui.press('start-palette');
+  await ui.answer('confirm');
+  assert.equal(ui.element('color-light-ground').value, original);
+  await ui.press('undo-edit');
+  assert.equal(ui.element('color-light-ground').value, '#121314');
+  await ui.press('undo-edit');
+  assert.equal(ui.element('color-light-ground').value, original);
+  assert.equal(ui.element('undo-edit').disabled, true);
+});
+
+test('returning a picker to its starting RGB preserves the raw spelling and existing redo branch', async () => {
+  const ui = workbench();
+  const form = ui.element('draft-form');
+  for (const [field, path, raw, rgb] of [
+    ['color-light-ground', 'light.ground', '#abc', '#aabbcc'],
+    ['pop-0-hex', 'pop[0].hex', '#dEeFaB', '#deefab'],
+  ]) {
+    await ui.edit(field, raw);
+    const before = ui.storage.raw;
+    await ui.edit('draft-label', 'Metadata edit');
+    await ui.press('undo-edit');
+    const picker = ui.document.querySelectorAll('[data-picker]').find(node => node.dataset.picker === path);
+    for (const value of ['#090807', rgb]) {
+      picker.value = value;
+      await form.dispatch('input', { target: picker });
+    }
+    picker.value = rgb;
+    await form.dispatch('change', { target: picker });
+    assert.equal(ui.element(field).value, raw);
+    assert.equal(ui.storage.raw, before);
+    assert.equal(ui.element('redo-edit').disabled, false);
+    if (path === 'light.ground') assert.equal(ui.element('specimen').style.getPropertyValue('--sample-ground'), raw);
+    else assert.equal(ui.element('sample-pops').children[0].style.backgroundColor, raw);
+    await ui.press('redo-edit');
+    assert.equal(ui.element('draft-label').value, 'Metadata edit');
+    await ui.press('undo-edit');
+    await ui.press('undo-edit');
+    assert.equal(ui.element('undo-edit').disabled, true);
+  }
+});
+
+test('choosing the fallback color finishes an invalid field, and undo restores its unfinished input', async () => {
+  const ui = workbench();
+  const form = ui.element('draft-form');
+  const field = 'color-light-ground';
+  const picker = ui.document.querySelectorAll('[data-picker]').find(node => node.dataset.picker === 'light.ground');
+  await ui.edit(field, '#AbC');
+  await ui.edit(field, '#');
+  await form.dispatch('focusout', { target: ui.element(field) });
+  picker.value = '#aabbcc';
+  await form.dispatch('change', { target: picker });
+  assert.equal(ui.element(field).value, '#aabbcc');
+  assert.equal(ui.element('download-theme').disabled, false);
+  await ui.press('undo-edit');
+  assert.equal(ui.element(field).value, '#');
+  assert.equal(ui.element('download-theme').disabled, true);
+  assert.equal(ui.element('specimen').style.getPropertyValue('--sample-ground'), '#AbC');
+});
+
+test('undo moves keyboard focus from validation controls it hides', async () => {
+  const ui = workbench();
+  for (const id of ['review-errors', 'error-summary']) {
+    await ui.edit('draft-id', '');
+    await ui.press('review-errors');
+    const target = ui.element(id);
+    assert.equal(target.hidden, false);
+    target.focus();
+    assert.equal((await ui.key('z', { ctrlKey: true }, target)).defaultPrevented, true);
+    assert.equal(target.hidden, true);
+    assert.equal(ui.document.activeElement.id, 'redo-edit');
+  }
+});
