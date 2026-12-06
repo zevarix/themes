@@ -89,8 +89,9 @@ file editor.
    ```
 
 3. Make a focused change. For colors, edit the collection's `themes.json`.
-   For the explorer, edit the files in `preview/`. The root `index.html` and
-   collection `themes.css` and `preview.svg` files are generated outputs.
+   For the explorer, edit the files in `preview/`. The root `index.html`,
+   collection CSS/SVG files, `browse/` pages, `catalog.json`, `sitemap.xml`, and
+   `llms.txt` are generated outputs; rebuild them from the sources.
 4. From the repository root, build and check:
 
    ```sh

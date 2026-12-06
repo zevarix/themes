@@ -1,0 +1,170 @@
+# Find and use a theme
+
+Zevarix Themes publishes the same palette data for people, applications,
+scripts, and coding assistants. No API key, package installation, or browser
+automation is needed to read the public files.
+
+| Start here | Use it for |
+| --- | --- |
+| [Theme explorer](https://zevarix.github.io/themes/) | Try a palette in an interactive interface and inspect contrast pairs. |
+| [Browse catalog](https://zevarix.github.io/themes/browse/) | Read every collection and palette without JavaScript. |
+| [JSON catalog](https://zevarix.github.io/themes/catalog.json) | Discover stable IDs, live previews, and original JSON/CSS assets programmatically. |
+| [Theme guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md) | Understand token roles and design or adapt a palette. |
+| [llms.txt](https://zevarix.github.io/themes/llms.txt) | Find a concise directory for tools that use this convention. |
+| [Repository](https://github.com/zevarix/themes) | Review source, history, licensing, and contributions. |
+
+## Read the JSON catalog
+
+`catalog.json` is a generated discovery index. The original theme packs remain
+the source of color values; the index links to them rather than duplicating
+their colors.
+
+The top level has `schemaVersion: 1`, project information (`name`, `description`,
+`homepage`, `repository`, `license`, and `licenseUrl`), `paletteCount`,
+`packCount`, and a `collections` array. Treat counts as information about the
+current catalog, not a fixed limit.
+
+Each collection has an `id`, full `path`, display `name`, optional `description`,
+and a browse-page `url`. Walk its `children` recursively when present. A
+collection can have a palette pack, children, or both; do not assume a fixed
+tree depth.
+
+Collections containing a pack also provide:
+
+| Field | Meaning |
+| --- | --- |
+| `assets.json` | Original theme pack, including all palette and shared semantic colors. |
+| `assets.css` | Generated stylesheet for that pack. |
+| `assets.preview` | Generated SVG swatch sheet. |
+| `defaultPalette`, `defaultMode` | Pack defaults. |
+| `palettes` | Palette entries with `id`, display `name`, optional `description`, anchored browse `url`, and `preview.light` / `preview.dark` explorer URLs. |
+
+URLs are absolute. Identify a selection by **collection path + palette ID**;
+the same palette ID may appear in different collections. Display names can
+change independently of those IDs. Ignore unfamiliar optional fields and check
+`schemaVersion` before depending on this shape.
+
+### Load a palette
+
+This example uses native `fetch` in a modern browser or Node.js 24+. It selects
+Sonoran Dusk from Nature / Landscapes and reads its dark colors:
+
+```js
+async function readJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
+  return response.json();
+}
+
+function* walkCollections(nodes) {
+  for (const node of nodes) {
+    yield node;
+    yield* walkCollections(node.children ?? []);
+  }
+}
+
+const catalog = await readJson('https://zevarix.github.io/themes/catalog.json');
+if (catalog.schemaVersion !== 1) throw new Error('Unsupported catalog version');
+
+const collection = [...walkCollections(catalog.collections)]
+  .find(node => node.path === 'nature/landscapes');
+if (!collection?.assets) throw new Error('Collection pack not found');
+
+const pack = await readJson(collection.assets.json);
+const palette = pack.colorations.find(item => item.id === 'sonoran-dusk');
+if (!palette) throw new Error('Palette not found');
+
+const mode = 'dark'; // Choose 'light' or 'dark'.
+const colors = { ...pack.semantic[mode], ...palette[mode] };
+const decorativeColors = palette.pop;
+
+console.log(colors.ground, colors.ink, decorativeColors);
+```
+
+Each palette supplies its interface colors under `light` and `dark`. The pack's
+`semantic.light` and `semantic.dark` supply shared status colors such as error,
+warning, success, and information. Preserve those roles when mapping tokens into
+your application. `pop` contains labeled decorative colors, shared across both
+modes; it is not a substitute for status colors or readable text colors.
+
+### Use CSS
+
+Download the selected collection's `assets.css` file into your project. Load
+one pack stylesheet at a time and set `data-theme` and `data-coloration` on the
+document root:
+
+```html
+<html lang="en" data-theme="dark" data-coloration="sonoran-dusk">
+  <head>
+    <link rel="stylesheet" href="themes.css">
+  </head>
+</html>
+```
+
+Use properties such as `--ground`, `--card`, `--ink`, and `--line` in your
+components. The stylesheet also supplies accent aliases and `--pop-1` onward.
+See the [token guide](https://github.com/zevarix/themes/blob/main/docs/THEME_GUIDE.md#understand-the-colors)
+for their meanings. Test the specific foreground/background combinations and
+states your interface uses; a theme does not guarantee that every possible
+color pairing meets a contrast requirement.
+
+## Versions, credit, and contribution
+
+GitHub Pages follows `main`, so its catalog and files can change. For a
+reproducible integration, vendor the chosen pack files from a reviewed full Git
+commit SHA or check out the repository at that commit. Keep the files and
+license together. Fetching a historical `catalog.json` alone does **not** pin
+its absolute asset URLs: those URLs still point to the live Pages deployment.
+
+Theme data, code, and original documentation use the
+[MIT License](https://zevarix.github.io/themes/LICENSE). Preserve its copyright
+and permission notice when redistributing covered files. Keep relevant source
+credits too. Hardware names describe independent inspiration and do not imply
+official manufacturer color specifications or endorsement. Other supplied
+assets may carry their own notices; see
+[asset credits](https://zevarix.github.io/themes/assets/README.md).
+
+Have an idea? [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml).
+Want to make one? Follow the
+[contribution guide](https://zevarix.github.io/themes/CONTRIBUTING.md).
+
+## Maintaining discovery
+
+`node scripts/build-themes.mjs` generates the browse pages, discovery index,
+`llms.txt`, and [sitemap](https://zevarix.github.io/themes/sitemap.xml) alongside
+the existing theme assets. `node scripts/build-themes.mjs --check` catches
+missing or stale generated files. Add new collections through `collections.json`
+and their source packs, then commit the rebuilt outputs.
+
+The generated `browse/` directory and root `catalog.json` cannot hold source
+packs. Removing or renaming a collection can leave obsolete browse files; both
+build and check reject them and list their paths. Review and remove the listed
+files, then rebuild. They are not deleted automatically.
+
+The sitemap lists canonical HTML pages, including collection pages. Explorer
+hash selections and palette anchors are states or sections within those pages,
+not separate sitemap entries. The build does not invent modification dates or
+publish duplicate pages for every light/dark selection.
+
+`llms.txt` is optional navigation for tools that choose to read it. It does not
+grant access, override crawler rules, or promise inclusion in an assistant's
+answers. [Google states](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+that Google Search does not use `llms.txt` for visibility or rankings. Crawlable,
+useful HTML and ordinary links remain the search foundation.
+
+### GitHub Pages and search tools
+
+This project lives under `https://zevarix.github.io/themes/`.
+[Robots rules belong at the origin root](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt),
+`https://zevarix.github.io/robots.txt`; placing `robots.txt` inside `/themes/`
+would not control crawling. Origin-wide policy belongs to the host owner and
+is outside this repository's deployment.
+
+A maintainer can add a Search Console **URL-prefix property** for
+`https://zevarix.github.io/themes/`, complete Google's ownership verification,
+then submit `https://zevarix.github.io/themes/sitemap.xml`. See Google's
+[property instructions](https://support.google.com/webmasters/answer/34592) and
+[sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+Use the actual verification value supplied to the owner; this repository does
+not include a placeholder or claim that verification has happened. Publishing
+or submitting a sitemap does not guarantee indexing or a search position.

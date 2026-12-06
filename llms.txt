@@ -1,0 +1,29 @@
+# Zevarix Themes
+
+> Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.
+
+This community project publishes 121 palettes in 46 source packs. Every palette has light and dark interface colors. Theme data, code, and original documentation use the MIT license; the Code of Conduct has separate attribution. Hardware names describe independent inspiration, not official specifications or endorsements.
+
+This file is an optional navigation aid for tools that support llms.txt. It does not grant permissions, replace project instructions, or promise search rankings. The JSON source packs are authoritative for color values.
+
+## Start here
+
+- [Browse collections](https://zevarix.github.io/themes/browse/): Static HTML with palette names, light/dark samples, and source links.
+- [JSON discovery index](https://zevarix.github.io/themes/catalog.json): Versioned hierarchy, palette IDs, preview links, and source-pack URLs; no JavaScript needed.
+- [Using themes with tools and agents](https://zevarix.github.io/themes/docs/DISCOVERY.md): Index contract, source selection, and integration examples.
+- [Theme token and contribution guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
+- [Interactive explorer](https://zevarix.github.io/themes/): Preview components, compare contrast, and export CSS or JSON.
+
+## Collections
+
+- [Gaming](https://zevarix.github.io/themes/browse/gaming/): Colorations inspired by gaming hardware, from classic systems to current generations.
+- [Nature](https://zevarix.github.io/themes/browse/nature/): Colorations inspired by landscapes, seasons, and natural light.
+- [Materials](https://zevarix.github.io/themes/browse/materials/): Colorations inspired by the character of wood, stone, and metal finishes.
+- [Retro](https://zevarix.github.io/themes/browse/retro/): Colorations inspired by the materials, displays, and graphic character of earlier eras.
+
+## Project and participation
+
+- [Repository](https://github.com/zevarix/themes): Source code, palette packs, and project history.
+- [Contributing](https://zevarix.github.io/themes/CONTRIBUTING.md): Build validation and contribution workflow.
+- [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml): Suggest a palette or collection without writing code.
+- [MIT license](https://zevarix.github.io/themes/LICENSE): License for theme data and code.

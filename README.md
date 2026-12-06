@@ -15,6 +15,8 @@
 <p align="center">
   <a href="https://zevarix.github.io/themes/"><strong>Explore the themes →</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://zevarix.github.io/themes/browse/">Browse the catalog</a>
+  &nbsp; · &nbsp;
   <a href="#use-a-palette">Use a palette</a>
   &nbsp; · &nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -70,7 +72,8 @@ Each palette supplies 20 interface colors per mode and decorative pop colors.
 Each pack also provides shared error, warning, success, and information colors
 for consistent status meanings within each mode.
 
-**[Browse the collection directory](COLLECTIONS.md)** ·
+**[Browse every collection and palette](https://zevarix.github.io/themes/browse/)** ·
+[Repository directory](COLLECTIONS.md) ·
 [Gaming system index](gaming/SYSTEMS.md) ·
 [Make a theme](docs/THEME_GUIDE.md)
 
@@ -134,6 +137,16 @@ you plan to use.
 
 **Using the palette files requires no build step or runtime dependency.**
 
+### For tools and integrations
+
+The [JSON catalog](https://zevarix.github.io/themes/catalog.json) lists the
+collection tree, palette IDs, previews, and original CSS/JSON files. Use it to
+find a theme from an app, script, or coding assistant without running the
+explorer. The [integration guide](docs/DISCOVERY.md) shows how to select colors,
+preserve credits, and pin a version. A concise
+[llms.txt directory](https://zevarix.github.io/themes/llms.txt) links the same
+public resources for tools that use that convention.
+
 ## Make the collection your own
 
 Designers, developers, writers, and first-time contributors are welcome. A new
@@ -159,9 +172,10 @@ node scripts/build-themes.mjs --check
 ```
 
 No package installation is needed. Edit the palette JSON or preview sources,
-rebuild, and open `index.html` in your browser. Commit the generated CSS, SVG
-overviews, and HTML alongside your source changes. Pull request checks validate
-the data and catch stale generated files.
+rebuild, and open `index.html` in your browser. Commit all generated outputs
+alongside your source changes: CSS, SVG overviews, the explorer, browse pages,
+and discovery files. Pull request checks validate the data and catch stale
+generated files.
 
 For changes to build or validation code, also run:
 

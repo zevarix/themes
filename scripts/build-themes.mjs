@@ -2,10 +2,11 @@
 
 // JSON is the only color source. Publish CSS, an SVG overview, and the explorer
 // together so a contribution cannot silently leave one of them behind.
-import { realpath } from 'node:fs/promises';
+import { lstat, readdir, realpath } from 'node:fs/promises';
 import { basename, dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkArgument, readCatalog, renderPreview, root, writeGeneratedFiles } from './build-preview.mjs';
+import { createDiscoveryOutputs } from './build-discovery.mjs';
 
 const comment = value => value.replace(/\*\//g, '* /').replace(/[\r\n]/g, ' ');
 const portablePath = value => value.split(sep).join('/');
@@ -106,8 +107,8 @@ export async function createThemeOutputs(rootDirectory, catalog) {
         const actualFilename = await realpath(filename);
         if (actualFilename !== filename) throw new Error(`${node.source}: generated packs must use direct file paths, not symlinks.`);
         const source = portablePath(relative(repositoryRoot, filename));
-        if (/^(?:preview|scripts)(?:\/|$)/i.test(source) || source.split('/').some(part => part.startsWith('.'))) {
-          throw new Error(`${node.source}: keep palette packs outside preview, scripts and hidden directories.`);
+        if (/^(?:preview|scripts|browse)(?:\/|$)/i.test(source) || source.toLowerCase() === 'catalog.json' || source.split('/').some(part => part.startsWith('.'))) {
+          throw new Error(`${node.source}: keep palette packs outside preview, scripts, browse, hidden directories, and the generated catalog.json.`);
         }
         if (!sources.has(actualFilename)) {
           sources.add(actualFilename);
@@ -125,12 +126,40 @@ export async function createThemeOutputs(rootDirectory, catalog) {
   }
   await visit(catalog.collections);
   outputs.push({ path: 'index.html', content: await renderPreview(repositoryRoot, catalog) });
+  outputs.push(...createDiscoveryOutputs(catalog));
   return outputs;
+}
+
+// The browse directory is generated. Report removed collections explicitly so
+// an obsolete public page cannot quietly survive after it leaves the catalog.
+async function checkBrowseFiles(rootDirectory, outputs) {
+  const expected = new Set(outputs.map(output => output.path));
+  const stale = [];
+  async function visit(directory) {
+    let entries;
+    try {
+      const filename = resolve(rootDirectory, directory);
+      const info = await lstat(filename);
+      if (!info.isDirectory() || info.isSymbolicLink()) throw new Error(`${directory} must use direct directories, not symlinks or files.`);
+      entries = await readdir(filename, { withFileTypes: true });
+    } catch (error) {
+      if (error.code === 'ENOENT') return;
+      throw error;
+    }
+    for (const entry of entries) {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) await visit(path);
+      else if (!expected.has(path)) stale.push(path);
+    }
+  }
+  await visit('browse');
+  if (stale.length) throw new Error(`Unregistered generated browse files: ${stale.sort().join(', ')}. Review and remove these files before rebuilding.`);
 }
 
 export async function buildThemes(rootDirectory = root, { check = false } = {}) {
   const catalog = await readCatalog(rootDirectory);
   const outputs = await createThemeOutputs(rootDirectory, catalog);
+  await checkBrowseFiles(rootDirectory, outputs);
   await writeGeneratedFiles(rootDirectory, outputs, { check });
   return outputs.map(output => output.path);
 }

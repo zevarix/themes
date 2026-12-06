@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Explore Zevarix theme collections in a live interface. Compare light and dark palettes, try components, inspect colors, and export a theme.">
+  <meta name="description" content="Open color palettes for apps and websites. Explore Gaming, Nature, Materials, and Retro themes in light and dark, with live previews and CSS or JSON exports.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e8e8e6" id="browser-theme-color">
-  <title>Zevarix Themes — Theme explorer</title>
+  <title>Zevarix Themes — Open color palettes for apps and websites</title>
   <link rel="icon" href="data:,">
   <link rel="canonical" href="https://zevarix.github.io/themes/">
+  <link rel="alternate" type="application/json" title="Theme catalog" href="https://zevarix.github.io/themes/catalog.json">
+  <link rel="describedby" type="text/plain" href="https://zevarix.github.io/themes/llms.txt">
+  <link rel="sitemap" type="application/xml" href="https://zevarix.github.io/themes/sitemap.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zevarix Themes">
   <meta property="og:title" content="Zevarix Themes — Open palettes for your next project">
@@ -24,6 +28,7 @@
   <meta name="twitter:description" content="Community palettes. Light and dark modes. Live previews. CSS and JSON ready for your next project.">
   <meta name="twitter:image" content="https://zevarix.github.io/themes/assets/social-preview.jpg">
   <meta name="twitter:image:alt" content="Zevarix Themes — open palettes for your next project, illustrated with colorful interface previews.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://zevarix.github.io/themes/#website","name":"Zevarix Themes","url":"https://zevarix.github.io/themes/","description":"Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.","inLanguage":"en","license":"https://github.com/zevarix/themes/blob/main/LICENSE","sameAs":"https://github.com/zevarix/themes","hasPart":{"@type":"CollectionPage","name":"Browse color palettes","url":"https://zevarix.github.io/themes/browse/"}}</script>
   <style>/*__SHOWCASE_CSS__*/</style>
   <script id="theme-catalog" type="application/json">__THEME_CATALOG_JSON__</script>
 </head>
@@ -181,6 +186,7 @@
         <footer class="main-footer">
           <p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p>
           <nav class="footer-links" aria-label="Theme community">
+            <a href="https://zevarix.github.io/themes/browse/">Browse all palettes<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
             <a href="https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml">Request a theme<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
             <a href="https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md">Contribute a theme<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
           </nav>
@@ -195,7 +201,7 @@
   <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title">A destructive action, in context.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>This demonstrates confirmation styling. No project or real data will be deleted.</p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog autofocus>Cancel</button><button type="button" class="button button-danger" id="confirm-demo">Confirm sample action</button></div></dialog>
   <dialog id="copy-dialog" class="app-dialog" aria-labelledby="copy-title"><div class="dialog-heading"><h2 id="copy-title">Copy this text</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Automatic clipboard access is unavailable here. The text is selected for you to copy.</p><label class="sr-only" for="copy-fallback">Text to copy</label><textarea id="copy-fallback" rows="8" readonly autofocus></textarea><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Done</button></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><p class="noscript">JavaScript is needed to switch and explore palettes. You can still get the <a href="https://github.com/zevarix/themes">JSON and CSS from the repository</a>.</p></noscript>
+  <noscript><p class="noscript">The interactive explorer uses JavaScript. <a href="https://zevarix.github.io/themes/browse/">Browse every palette, light/dark samples, and CSS or JSON files without JavaScript</a>.</p></noscript>
   <script>/*__SHOWCASE_JS__*/</script>
 </body>
 </html>
