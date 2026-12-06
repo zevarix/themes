@@ -198,6 +198,8 @@ test('browser classic scripts and Node expose equivalent draft, storage, and exp
   const draft = browserState.createDraft(browserEntry);
   assert.deepEqual(plain(draft), state.createDraft(entry));
   assert.deepEqual(plain(browserState.buildPack(draft, browserEntry, license)), state.buildPack(state.createDraft(entry), entry, license));
+  const reopened = browserState.importPack(JSON.stringify(state.buildPack(plain(draft), entry, license)), browserEntries, license);
+  assert.deepEqual(plain(reopened.draft), state.createDraft(entry));
   draft.dark.ink = '#xx';
   assert.deepEqual(plain(browserState.validateDraft(draft, browserEntry)), state.validateDraft(plain(draft), entry));
   const saved = storage();
@@ -321,4 +323,170 @@ test('preview uses only valid edited hexes and preserves source role isolation',
   assert.deepEqual(current, before);
   assert.ok(state.validateDraft(draft, current).some(error => error.path === 'semantic'));
   assert.throws(() => state.buildPack(state.createDraft(entry), entry, ''), /license notice/);
+});
+
+test('reopening restores editable values, source swatch metadata, and a resumable draft', () => {
+  const current = customEntry();
+  const index = new Map([[current.key, current]]);
+  const before = structuredClone(current);
+  const original = state.createDraft(current);
+  original.id = 'my-sonoran-evening';
+  original.label = 'Evening';
+  original.inspiration = ' Sunset ';
+  original.adaptation = '  Adaptation notes: two lines\nwith a reference.  ';
+  original.light.ink = '#aBc';
+  original.dark.ink = '#ff0123';
+  original.light.texture = '#223';
+  original.dark['optional-edge'] = '#778';
+  original.pop.splice(1, 1);
+  original.pop.reverse();
+  original.pop.at(-1).hex = '#003';
+  original.pop.at(-1).label = 'Renamed credited swatch';
+  original.pop.push({ label: 'Added', hex: '#999' });
+  const pack = state.buildPack(original, current, license);
+  assert.equal(pack.workbench.source.signature, original.base.signature);
+  for (const legacy of [false, true]) {
+    const input = structuredClone(pack);
+    if (legacy) delete input.workbench.source.signature;
+    const { draft, entry: reopened, warnings } = state.importPack(JSON.stringify(input), index, license);
+    assert.equal(reopened, current);
+    assert.deepEqual(draft, original);
+    if (legacy) assert.match(warnings.join(' '), /source revision cannot be fully verified/);
+    else assert.deepEqual(warnings, []);
+    const saved = storage();
+    assert.equal(state.saveDraft(saved, draft, current).status, 'saved');
+    assert.deepEqual(state.loadDraft(saved, index).draft, original);
+    for (let n = 0; n < 3; n++) {
+      const next = state.buildPack(draft, current, license);
+      assert.deepEqual(next, pack, 'Every round trip preserves credits, exact notice, metadata and colors');
+      Object.assign(draft, state.importPack(JSON.stringify(next), index, license).draft);
+    }
+    draft.dark.ink = '#001';
+    draft.pop.at(-1).label = 'Changed';
+  }
+  assert.deepEqual(current, before);
+});
+
+test('changed source, metadata, credits, and incompatible edits produce actionable errors', () => {
+  const current = customEntry();
+  const original = state.createDraft(current);
+  const pack = state.buildPack(original, current, license);
+  for (const change of [
+    value => { value.palette.light.ink = '#eee'; },
+    value => { value.pack.semantic.dark.info = '#eee'; },
+    value => { value.palette.source += ' Revised.'; },
+    value => { value.pack.extraMetadata.authors.push('Additional credit'); },
+  ]) {
+    const changed = structuredClone(current);
+    change(changed);
+    assert.throws(() => state.importPack(JSON.stringify(pack), new Map([[current.key, changed]]), license), /changed since/);
+  }
+
+  const legacy = structuredClone(pack);
+  delete legacy.workbench.source.signature;
+  for (const change of [
+    value => { value.pack.semantic.dark.info = '#eee'; },
+    value => { value.palette.source += ' Updated'; },
+    value => { delete value.pack.extraMetadata; },
+    value => { value.palette.pop[0].credit.author = 'Updated'; },
+  ]) {
+    const changed = structuredClone(current);
+    change(changed);
+    assert.throws(() => state.importPack(JSON.stringify(legacy), new Map([[current.key, changed]]), license), validation.ValidationError);
+  }
+  const changed = structuredClone(current);
+  changed.palette.dark.ink = '#0ef';
+  const reopened = state.importPack(JSON.stringify(legacy), new Map([[current.key, changed]]), license);
+  assert.equal(reopened.draft.dark.ink, original.dark.ink, 'Legacy exports keep the saved edit even when the starting color has changed');
+  assert.equal(reopened.warnings.length, 1);
+  assert.equal(state.buildPack(reopened.draft, changed, license).workbench.source.signature, reopened.draft.base.signature);
+});
+
+test('invalid, unsupported and hostile imports leave the catalog and current draft untouched', () => {
+  const current = customEntry();
+  const index = new Map([[current.key, current]]);
+  const before = structuredClone(current);
+  const draft = state.createDraft(current);
+  const draftBefore = structuredClone(draft);
+  const pack = state.buildPack(draft, current, license);
+  const invalid = [
+    ['null', /workbench/], ['{broken json', /valid JSON/],
+    [JSON.stringify(current.pack), /version/],
+    ['x'.repeat(state.limits.importBytes + 1), /1 MiB/],
+    ['"💡' + '💡'.repeat(state.limits.importBytes / 4) + '"', /1 MiB/],
+    ['['.repeat(10000) + '0' + ']'.repeat(10000), /deeply nested/],
+    [JSON.stringify(Array(16001).fill(null)), /too large/],
+    ['{"__proto__":{"polluted":true}}', /metadata key/],
+    ['{"x":{"constructor":{"prototype":{"polluted":true}}}}', /metadata key/],
+    ['{"x":1e500}', /number/],
+  ];
+  for (const [change, message] of [
+    [value => { value.workbench.version = 2; }, /unsupported workbench version/],
+    [value => { delete value.workbench; }, /exported by this workbench/],
+    [value => { value.colorations.push(value.colorations[0]); }, /single-palette/],
+    [value => { delete value.workbench.license; }, /full original MIT/],
+    [value => { value.workbench.license.text = 'MIT'; }, /full original MIT/],
+    [value => { value.workbench.source.repository = 'https://example.org'; }, /identity/],
+    [value => { value.workbench.source.palette = 'missing'; }, /found in this catalog/],
+    [value => { value.workbench.source.signature = null; }, /changed since/],
+    [value => { value.workbench.previous = null; }, /workbench.*data/],
+    [value => { value.semantic.light.red = '#abc'; }, /semantic/],
+    [value => { delete value.colorations[0].source; }, /colorations/],
+    [value => { value.colorations[0].light.texture = 'red'; }, /color/],
+    [value => { value.colorations[0].pop[0].credit.author = 'Unknown'; }, /swatch/],
+    [value => { value.colorations[0].pop = null; }, /pop list/],
+    [value => { value.newField = 123; }, /newField/],
+    [value => { value.colorations[0].extraPaletteMetadata.unknown = 'additional detail'; }, /colorations/],
+  ]) {
+    const altered = structuredClone(pack);
+    change(altered);
+    invalid.push([JSON.stringify(altered), message]);
+  }
+  for (const [raw, message] of invalid) {
+    assert.throws(() => state.importPack(raw, index, license), error => {
+      assert.ok(error instanceof validation.ValidationError);
+      assert.match(error.message, message);
+      return true;
+    });
+  }
+  assert.equal({}.polluted, undefined);
+  assert.deepEqual(current, before);
+  assert.deepEqual(draft, draftBefore);
+});
+
+test('reopening rejects duplicate credit keys including escaped spellings', () => {
+  const current = customEntry();
+  const index = new Map([[current.key, current]]);
+  current.palette.pop[0].credit.links = [
+    { author: 'A "quote", colon: and closing } brace' },
+    { author: 'Second { author } with a backslash\\' },
+  ];
+  const pack = state.buildPack(state.createDraft(current), current, license);
+  const raw = JSON.stringify(pack);
+  const member = '"author":"Swatch author"';
+  assert.ok(raw.includes(member));
+  for (const duplicate of ['"author"', '"\\u0061uthor"', '"auth\\u006fr"']) {
+    const text = raw.replace(member, duplicate + ' : "Lost credit", ' + member);
+    assert.throws(() => state.importPack(text, index, license), /duplicate object member/);
+  }
+  const escaped = raw.replace(member, '"\\u0061uthor" \n : "Swatch author"');
+  const { draft } = state.importPack(escaped, index, license);
+  assert.deepEqual(state.buildPack(draft, current, license), pack);
+});
+
+test('catalog-defined constructor and prototype hex tokens reopen in interface and semantic colors', () => {
+  const current = customEntry();
+  current.palette.light.constructor = '#a0B';
+  current.pack.semantic.dark.prototype = '#12A0bC';
+  const index = new Map([[current.key, current]]);
+  const pack = state.buildPack(state.createDraft(current), current, license);
+  assert.deepEqual(validation.validatePack(pack), []);
+  const { draft } = state.importPack(JSON.stringify(pack), index, license);
+  assert.deepEqual(state.buildPack(draft, current, license), pack);
+  for (const map of [pack.colorations[0].light, pack.semantic.dark]) {
+    map.constructor = { prototype: { injected: true } };
+    assert.throws(() => state.importPack(JSON.stringify(pack), index, license), /unsupported metadata key/);
+    delete map.constructor;
+  }
+  assert.equal({}.injected, undefined);
 });

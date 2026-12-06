@@ -62,7 +62,8 @@
     const State = globalThis.ThemeWorkbenchState;
     const Validation = globalThis.ThemeValidation;
     const Explorer = globalThis.ThemeExplorerState;
-    if (!State || !Validation || !Explorer) throw new Error("The workbench helpers could not be loaded.");
+    const Css = globalThis.ThemeCss;
+    if (!State || !Validation || !Explorer || !Css) throw new Error("The workbench helpers could not be loaded.");
     const catalog = JSON.parse($("theme-catalog").textContent);
     const license = JSON.parse($("theme-license").textContent);
     if (typeof license !== "string" || !license.trim()) throw new Error("The original license notice is missing.");
@@ -95,6 +96,10 @@
     let errors = [];
     let pendingConfirmation = null;
     let downloadPrepared = false;
+    let importRequest = 0;
+    let readingImport = false;
+    let cssGeneration = 0;
+    let copyingCss = false;
     let appliedTokens = new Set();
 
     function announce(message) { text($("action-status"), message); }
@@ -155,11 +160,15 @@
       } else setSaveStatus(result.status === "invalid" ? result.message : "Local saving unavailable. Download your theme before leaving.", "unavailable");
     }
 
-    function allowReplacement() {
-      protectedStorage = false;
-      protectedRaw = null;
-      try { knownStoredRaw = storage?.getItem(State.storageKey) ?? null; } catch { /* Saving can still fail gracefully. */ }
-      $("recovery-notice").hidden = true;
+    function allowReplacement(approvedSave) {
+      // Only bytes reviewed by this confirmation become replaceable. A later
+      // storage change is still caught by persistDraft's check before writing.
+      protectedStorage = !approvedSave.readable;
+      protectedRaw = approvedSave.readable ? null : approvedSave.raw ?? null;
+      if (approvedSave.readable) {
+        knownStoredRaw = approvedSave.raw;
+        $("recovery-notice").hidden = true;
+      } else showNotice("Your editor is ready; auto-save is paused.", "The saved draft could not be read during review. Download your edits, or choose Replace saved draft when you are ready to save this version.", true);
     }
 
     function returnFocus(trigger) {
@@ -167,28 +176,148 @@
       else $(`mode-${mode}`).focus({ preventScroll: true });
     }
 
-    function requestConfirmation(title, message, buttonLabel, callback) {
+    function requestConfirmation(title, message, buttonLabel, callback, { details = [], warnings = [], onCancel, trigger = document.activeElement } = {}) {
       const dialog = $("confirm-dialog");
-      const trigger = document.activeElement;
+      // A native close event may still be queued after dialog.open becomes
+      // false. Neither an async file read nor a second action may replace it.
+      if (pendingConfirmation || dialog.open) return false;
+      cancelImportRead();
+      const expectedSave = savedSnapshot();
+      if (expectedSave.readable && expectedSave.raw !== knownStoredRaw) {
+        protectSavedDraft(expectedSave.raw, "Another tab changed the saved draft. Confirming will replace that save. Cancel and download the saved data first if you want to keep it.");
+        message += " Another tab changed the saved data since this editor last read it. Confirming also replaces that newer saved version. Choose Keep editing and download the saved data first if you want to keep it.";
+      }
+      if (!expectedSave.readable) message += " The saved draft cannot currently be read, so auto-save will stay paused.";
       text($("confirm-title"), title);
       text($("confirm-message"), message);
       text($("confirm-action"), buttonLabel);
+      $("confirm-details").replaceChildren();
+      for (const [label, value] of details) $("confirm-details").append(element("dt", "", label), element("dd", "", value));
+      $("confirm-details").hidden = details.length === 0;
+      $("confirm-warnings").replaceChildren(...warnings.map(warning => element("li", "", warning)));
+      $("confirm-warnings").hidden = warnings.length === 0;
       if (typeof dialog.showModal !== "function") {
-        if (window.confirm(`${title}\n\n${message}`)) callback();
+        const summary = details.map(([label, value]) => `${label}: ${value}`).concat(warnings).join("\n");
+        if (window.confirm(`${title}\n\n${message}${summary ? `\n\n${summary}` : ""}`)) confirmReplacement(callback, expectedSave);
+        else onCancel?.();
         returnFocus(trigger);
-        return;
+        return true;
       }
-      pendingConfirmation = { callback, trigger };
+      pendingConfirmation = { callback, trigger, onCancel, expectedSave };
       dialog.returnValue = "";
       dialog.showModal();
+      return true;
     }
 
     $("confirm-dialog").addEventListener("close", () => {
       const pending = pendingConfirmation;
       pendingConfirmation = null;
       if (!pending) return;
-      if ($("confirm-dialog").returnValue === "confirm") pending.callback();
+      if ($("confirm-dialog").returnValue === "confirm") confirmReplacement(pending.callback, pending.expectedSave);
+      else pending.onCancel?.();
       returnFocus(pending.trigger);
+    });
+
+    function importStatus(message, state = "ready") {
+      text($("import-status"), message);
+      $("import-status").dataset.state = state;
+    }
+
+    function savedSnapshot() {
+      try { return { readable: true, raw: storage?.getItem(State.storageKey) ?? null }; }
+      catch { return { readable: false }; }
+    }
+
+    function cancelImportRead() {
+      if (!readingImport) return;
+      importRequest++;
+      readingImport = false;
+      $("open-palette").disabled = false;
+      importStatus("File opening cancelled because another draft action started. Open the file again when you are ready.");
+    }
+
+    function confirmReplacement(callback, expectedSave) {
+      const currentSave = savedSnapshot();
+      if (expectedSave.readable && (!currentSave.readable || currentSave.raw !== expectedSave.raw)) {
+        if (currentSave.readable) protectSavedDraft(currentSave.raw, "Another tab changed the saved draft during review. Your current editor and that newer save have both been kept. Review the saved data before trying again.");
+        else {
+          protectedStorage = true;
+          protectedRaw = null;
+          showNotice("The saved draft became unavailable.", "Your editor has been kept and auto-save is paused. Try the action again when the saved draft can be read.", true);
+          setSaveStatus("Auto-save paused. The saved draft could not be checked.", "protected");
+        }
+        importStatus("The saved draft changed or became unavailable during review. Nothing was replaced. Review the saved draft, then try again.", "error");
+        announce("The saved draft changed or became unavailable during review. Nothing was replaced.");
+        renderDraftHeading();
+        return;
+      }
+      callback(expectedSave.readable ? currentSave : { readable: false, raw: currentSave.raw });
+    }
+
+    function resetCssOutput() {
+      cssGeneration++;
+      text($("css-status"), "");
+      $("css-fallback").hidden = true;
+      $("css-text").value = "";
+    }
+
+    function openImportedPalette(candidate, approvedSave) {
+      entry = candidate.entry;
+      draft = candidate.draft;
+      pristineSnapshot = JSON.stringify(State.createDraft(entry));
+      exportedSnapshot = JSON.stringify(draft); // The opened JSON already backs up this exact palette.
+      recovered = false;
+      showErrorSummary = false;
+      downloadPrepared = false;
+      resetCssOutput();
+      allowReplacement(approvedSave);
+      seedLastValid();
+      renderDraft();
+      selectStartingPoint(entry.key);
+      updateHash();
+      persistDraft();
+      renderDraftHeading();
+      importStatus(`Opened ${draft.label}. Both modes, signature colors, and adaptation notes are ready to edit.`);
+      announce(`Opened ${draft.label}. Your imported palette is ready to edit.`);
+    }
+
+    $("open-palette").addEventListener("click", () => $("palette-file").click());
+    $("palette-file").addEventListener("change", async () => {
+      const file = $("palette-file").files?.[0];
+      $("palette-file").value = "";
+      if (!file) return;
+      const request = ++importRequest;
+      readingImport = true;
+      $("open-palette").disabled = true;
+      importStatus("Reading your palette file…");
+      try {
+        if (file.size > State.limits.importBytes) throw new Error("This file is too large. Open a workbench JSON export no larger than 1 MiB.");
+        const contents = await file.text();
+        if (request !== importRequest) return;
+        const candidate = State.importPack(contents, entries, license);
+        readingImport = false;
+        $("open-palette").disabled = false;
+        const message = protectedStorage
+          ? "Opening this file replaces your current editor and the protected saved draft. Choose Keep editing and download anything you want to keep first."
+          : "Opening this file replaces your current editor and its saved draft on this device. Choose Keep editing and download anything you want to keep first.";
+        importStatus("Your file is ready. Review its details before opening it.");
+        const opened = requestConfirmation("Open this palette?", message, "Open palette", approvedSave => openImportedPalette(candidate, approvedSave), {
+          details: [["Palette", candidate.draft.label], ["ID", candidate.draft.id], ["Based on", `${candidate.entry.palette.label} · ${candidate.entry.collection.path}`], ["Includes", `Light and dark · ${candidate.draft.pop.length} signature ${candidate.draft.pop.length === 1 ? "color" : "colors"}`]],
+          warnings: candidate.warnings,
+          trigger: $("open-palette"),
+          onCancel: () => importStatus("Opening cancelled. Your current editor and saved draft have been kept."),
+        });
+        if (!opened) importStatus("Finish the current confirmation, then open your file again. Your editor has been kept.");
+      } catch (error) {
+        if (request !== importRequest) return;
+        const detail = error.errors?.[0]?.message || error.message || "The file could not be read.";
+        importStatus(`Could not open this palette. ${detail} Your current editor and saved draft have been kept.`, "error");
+      } finally {
+        if (request === importRequest) {
+          readingImport = false;
+          $("open-palette").disabled = false;
+        }
+      }
     });
 
     function readHash() {
@@ -479,11 +608,14 @@
         $("error-list").append(item);
       }
       $("download-theme").disabled = errors.length > 0;
+      $("copy-css").disabled = errors.length > 0 || copyingCss;
+      $("download-css").disabled = errors.length > 0;
       $("review-errors").hidden = errors.length === 0;
       $("error-summary").hidden = errors.length === 0 || !showErrorSummary;
       text($("error-summary-title"), `${errors.length} ${errors.length === 1 ? "thing" : "things"} to finish`);
       const filename = `${draft.id}.themes.json`;
       text($("export-status"), errors.length ? `Finish ${errors.length} ${errors.length === 1 ? "field" : "fields"} to download. Your unfinished edits can still be saved locally.` : `${downloadPrepared ? "Download prepared" : "Ready to download"}: ${filename}`);
+      text($("css-usage"), `<html data-coloration="${draft.id}" data-theme="light">\n<head>\n  <link rel="stylesheet" href="${draft.id}.css">\n</head>`);
       const incompleteColors = errors.some(error => /^(light|dark)\./.test(error.path) || /^pop\[\d+\]\.hex$/.test(error.path));
       text($("preview-footnote"), incompleteColors ? "Some color values are unfinished. The specimen and contrast checks keep their last valid colors until you finish them." : "Your colors are scoped to this specimen. The editing controls keep their own readable colors.");
     }
@@ -521,7 +653,8 @@
       if (updateUrl) updateHash();
     }
 
-    function startDraft(nextEntry, reset = false, replaceSaved = false) {
+    function startDraft(nextEntry, reset = false, approvedSave = null) {
+      cancelImportRead();
       entry = nextEntry;
       draft = State.createDraft(entry);
       pristineSnapshot = JSON.stringify(draft);
@@ -529,10 +662,11 @@
       recovered = false;
       showErrorSummary = false;
       downloadPrepared = false;
+      resetCssOutput();
       // Only an explicit confirmation can adopt the current stored bytes as
       // replaceable. A pristine Start keeps the prior snapshot so persistDraft
       // still detects a newer save whose storage event has not arrived yet.
-      if (replaceSaved) allowReplacement();
+      if (approvedSave) allowReplacement(approvedSave);
       else if (!protectedStorage) $("recovery-notice").hidden = true;
       seedLastValid();
       renderDraft();
@@ -546,16 +680,16 @@
     $("start-palette").addEventListener("click", () => {
       const nextEntry = entries.get(chosenKey);
       if (isDirty() || protectedStorage) {
-        requestConfirmation("Start a new version?", `Starting from ${nextEntry.palette.label} replaces your current draft and its local save. Download anything you want to keep first.`, "Start new palette", () => startDraft(nextEntry, false, true));
+        requestConfirmation("Start a new version?", `Starting from ${nextEntry.palette.label} replaces your current draft and its local save. Download anything you want to keep first.`, "Start new palette", approvedSave => startDraft(nextEntry, false, approvedSave));
       } else startDraft(nextEntry);
     });
     $("reset-draft").addEventListener("click", () => {
       if (!isDirty() && !protectedStorage) return;
-      requestConfirmation("Reset your edits?", `This returns all colors and notes to a fresh adaptation of ${entry.palette.label}, and replaces the saved draft. Download your current version first if you want to keep it.`, "Reset edits", () => startDraft(entry, true, true));
+      requestConfirmation("Reset your edits?", `This returns all colors and notes to a fresh adaptation of ${entry.palette.label}, and replaces the saved draft. Download your current version first if you want to keep it.`, "Reset edits", approvedSave => startDraft(entry, true, approvedSave));
     });
     $("replace-saved").addEventListener("click", () => {
-      requestConfirmation("Replace the saved draft?", "Your current editor will become the saved draft on this device. The older saved data will be replaced. Download that data first if you want to keep it.", "Replace saved draft", () => {
-        allowReplacement();
+      requestConfirmation("Replace the saved draft?", "Your current editor will become the saved draft on this device. The older saved data will be replaced. Download that data first if you want to keep it.", "Replace saved draft", approvedSave => {
+        allowReplacement(approvedSave);
         persistDraft();
         renderDraftHeading();
         announce("The current draft is now selected for local saving.");
@@ -585,6 +719,7 @@
       const field = fields.get(path);
       if (field?.picker && Validation.hexPattern.test(value)) field.picker.value = fullHex(value);
       downloadPrepared = false;
+      resetCssOutput();
       renderDraftHeading();
       updateValidation();
       renderPreview();
@@ -606,6 +741,7 @@
       draft.pop.splice(index, 1);
       lastValid.pop.splice(index, 1);
       downloadPrepared = false;
+      resetCssOutput();
       renderPopFields();
       renderDraftHeading();
       updateValidation();
@@ -621,6 +757,7 @@
       draft.pop.push(clone(swatch));
       lastValid.pop.push(clone(swatch));
       downloadPrepared = false;
+      resetCssOutput();
       renderPopFields();
       renderDraftHeading();
       updateValidation();
@@ -666,6 +803,68 @@
           announce(message);
         }
       }
+    });
+
+    function prepareCss() {
+      updateValidation();
+      if (errors.length) {
+        showErrorSummary = true;
+        updateValidation();
+        $("error-summary").focus();
+        return null;
+      }
+      try {
+        return { content: Css.renderWorkbenchCss(State.buildPack(draft, entry, license), license), filename: `${draft.id}.css` };
+      } catch (error) {
+        if (error.errors) {
+          showErrorSummary = true;
+          updateValidation(error.errors);
+          $("error-summary").focus();
+        }
+        text($("css-status"), "The CSS could not be prepared. Your draft is still here; check its fields and try again.");
+        return null;
+      }
+    }
+
+    $("download-css").addEventListener("click", () => {
+      const output = prepareCss();
+      if (!output) return;
+      try {
+        downloadFile(output.content, output.filename, "text/css;charset=utf-8");
+        text($("css-status"), `Download prepared: ${output.filename}. Keep the JSON file too so you can edit this palette later.`);
+      } catch {
+        text($("css-status"), "The CSS download could not be prepared. Try Copy CSS to get selectable text.");
+      }
+    });
+
+    $("copy-css").addEventListener("click", async () => {
+      const output = prepareCss();
+      if (!output || copyingCss) return;
+      const generation = cssGeneration;
+      copyingCss = true;
+      $("copy-css").disabled = true;
+      text($("css-status"), "Copying CSS…");
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(output.content);
+        if (generation !== cssGeneration) return;
+        $("css-fallback").hidden = true;
+        text($("css-status"), `CSS copied for ${output.filename}. Both modes, credits, and the MIT license are included.`);
+      } catch {
+        if (generation !== cssGeneration) return;
+        $("css-text").value = output.content;
+        $("css-fallback").hidden = false;
+        text($("css-status"), "Clipboard access was unavailable. Copy the selected CSS below, or choose Download CSS.");
+        $("css-text").focus();
+        $("css-text").select();
+      } finally {
+        copyingCss = false;
+        updateValidation();
+      }
+    });
+    $("select-css").addEventListener("click", () => {
+      $("css-text").focus();
+      $("css-text").select();
     });
 
     window.addEventListener("hashchange", () => {
@@ -732,6 +931,7 @@
     $("collection-select").disabled = false;
     $("palette-select").disabled = false;
     $("start-palette").disabled = false;
+    $("open-palette").disabled = false;
     $("workbench").hidden = false;
     $("loading-status").hidden = true;
   }

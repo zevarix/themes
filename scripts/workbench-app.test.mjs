@@ -1,0 +1,407 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createContext, Script } from 'node:vm';
+import state from '../workbench/state.js';
+import { readCatalog, root } from './build-preview.mjs';
+import { createWorkbenchOutputs } from './build-workbench.mjs';
+
+const catalog = await readCatalog();
+const entry = state.indexCatalog(catalog).get('palette:nature/landscapes:sonoran-dusk');
+const [{ content: page }] = await createWorkbenchOutputs(root, catalog);
+const runtime = page.match(/<script>([\s\S]*?)<\/script>/);
+assert.ok(runtime, 'The built workbench should contain an inline script');
+const app = new Script(runtime[1], { filename: 'workbench/index.html' });
+const markup = page.slice(0, runtime.index);
+const embedded = id => markup.match(new RegExp(`<script id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`))[1];
+const license = JSON.parse(embedded('theme-license'));
+
+function savedDraft(label) {
+  return { ...state.createDraft(entry), label };
+}
+
+const importedLabel = 'Imported palette';
+const paletteFile = JSON.stringify(state.buildPack(savedDraft(importedLabel), entry, license));
+
+// These tests run the built app and its handlers with a small simulated DOM.
+// Dialog event timing, file reads, storage, clipboard, and downloads are driven
+// explicitly. Browser layout, accessibility, and computed styles need real-browser tests.
+class SimulatedTarget {
+  #listeners = new Map();
+
+  addEventListener(type, handler) {
+    if (!this.#listeners.has(type)) this.#listeners.set(type, []);
+    this.#listeners.get(type).push(handler);
+  }
+
+  async dispatch(type, details = {}) {
+    const event = {
+      type, target: this, defaultPrevented: false,
+      preventDefault() { this.defaultPrevented = true; },
+      ...details,
+    };
+    await Promise.all((this.#listeners.get(type) ?? []).map(handler => handler(event)));
+    return event;
+  }
+}
+
+class SimulatedElement extends SimulatedTarget {
+  constructor(document, tag) {
+    super();
+    this.document = document;
+    this.tagName = tag.toUpperCase();
+    this.children = [];
+    this.parentElement = null;
+    this.attributes = new Map();
+    this.style = { setProperty() {}, removeProperty() {} };
+    this.dataset = {};
+    this.value = '';
+    this.textContent = '';
+    this.disabled = false;
+    this.hidden = false;
+  }
+
+  *descendants() {
+    for (const child of this.children) {
+      yield child;
+      yield* child.descendants();
+    }
+  }
+
+  append(...items) {
+    for (const item of items) {
+      item.remove();
+      this.children.push(item);
+      item.parentElement = this;
+    }
+  }
+
+  remove() {
+    if (!this.parentElement) return;
+    const siblings = this.parentElement.children;
+    siblings.splice(siblings.indexOf(this), 1);
+    this.parentElement = null;
+  }
+
+  replaceChildren(...items) {
+    for (const child of [...this.children]) child.remove();
+    this.append(...items);
+  }
+
+  get options() { return this.children; }
+  get isConnected() { return this === this.document.body || this.parentElement?.isConnected === true; }
+  getClientRects() { return this.isConnected && !this.hidden ? [this] : []; }
+  setAttribute(name, value) { this.attributes.set(name, String(value)); }
+  removeAttribute(name) { this.attributes.delete(name); }
+  focus() { this.document.activeElement = this; }
+  select() { this.selectionStart = 0; this.selectionEnd = this.value.length; }
+
+  click() {
+    if (this.disabled) return;
+    if (this.tagName === 'A' && this.download) this.document.captureDownload(this);
+    return this.dispatch('click');
+  }
+}
+
+function dataKey(attribute) {
+  return attribute.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+}
+
+function createDocument(captureDownload) {
+  const document = {
+    captureDownload,
+    createElement(tag) { return new SimulatedElement(this, tag); },
+    createElementNS(_namespace, tag) { return this.createElement(tag); },
+    getElementById(id) { return [...this.body.descendants()].find(node => node.id === id) ?? null; },
+    querySelectorAll(selector) {
+      const match = /^\[data-([a-z-]+)\](:checked)?$/.exec(selector);
+      assert.ok(match, `Unsupported selector in simulated DOM: ${selector}`);
+      const [, attribute, checked] = match;
+      return [...this.body.descendants()].filter(node => Object.hasOwn(node.dataset, dataKey(attribute)) && (!checked || node.checked));
+    },
+  };
+  document.body = document.createElement('body');
+  document.activeElement = document.body;
+
+  // Static controls are indexed from the page. Only dynamically appended trees
+  // and the collection's initial option need parent relationships in these tests.
+  for (const [, tag, source] of markup.matchAll(/<([a-z][\w-]*)\b([^<>]*)>/gi)) {
+    const attributes = new Map([...source.matchAll(/(?:^|\s)([\w:-]+)(?:="([^"]*)")?/g)]
+      .map(([, name, value = '']) => [name, value]));
+    if (!attributes.has('id') && !attributes.has('data-sample-task')) continue;
+    const element = document.createElement(tag);
+    element.id = attributes.get('id');
+    element.disabled = attributes.has('disabled');
+    element.hidden = attributes.has('hidden');
+    element.checked = attributes.has('checked');
+    for (const [name, value] of attributes) {
+      if (name.startsWith('data-')) element.dataset[dataKey(name.slice(5))] = value;
+    }
+    document.body.append(element);
+  }
+  document.getElementById('collection-select').append(document.createElement('option'));
+  for (const id of ['theme-catalog', 'theme-license']) document.getElementById(id).textContent = embedded(id);
+  return document;
+}
+
+function workbench() {
+  const downloads = [];
+  const blobs = new Map();
+  const document = createDocument(link => downloads.push({ filename: link.download, blob: blobs.get(link.href) }));
+  function element(id) {
+    const node = document.getElementById(id);
+    assert.ok(node, `Workbench element ${id} should exist`);
+    return node;
+  }
+  const dialog = element('confirm-dialog');
+  dialog.open = false;
+  dialog.showModal = () => { dialog.open = true; };
+
+  const storage = {
+    raw: null, readable: true, writable: true, writes: [],
+    getItem(key) {
+      assert.equal(key, state.storageKey);
+      if (!this.readable) throw new Error('Storage read blocked');
+      return this.raw;
+    },
+    setItem(key, value) {
+      assert.equal(key, state.storageKey);
+      this.writes.push(value);
+      if (!this.writable) throw new Error('Storage write blocked');
+      this.raw = value;
+    },
+  };
+  const navigator = {};
+  const window = Object.assign(new SimulatedTarget(), { localStorage: storage });
+  const errors = [];
+  app.runInContext(createContext({
+    window, document, navigator, Blob, TextEncoder, URLSearchParams,
+    URL: {
+      createObjectURL(blob) {
+        const href = `blob:workbench-test/${blobs.size}`;
+        blobs.set(href, blob);
+        return href;
+      },
+      revokeObjectURL(href) { blobs.delete(href); },
+    },
+    setTimeout() {},
+    location: { hash: '' }, history: { replaceState() {} },
+    console: { error(...args) { errors.push(args); } },
+  }));
+  assert.deepEqual(errors, []);
+  assert.equal(element('workbench').hidden, false);
+
+  function beginDialogClose(answer) {
+    assert.equal(dialog.open, true);
+    dialog.open = false;
+    dialog.returnValue = answer;
+  }
+
+  return {
+    document, element, dialog, storage, navigator, downloads, beginDialogClose,
+    closeEvent: () => dialog.dispatch('close'),
+    answer(answer) {
+      beginDialogClose(answer);
+      return dialog.dispatch('close');
+    },
+    edit(id, value) {
+      const input = element(id);
+      input.value = value;
+      return element('draft-form').dispatch('input', { target: input });
+    },
+    openFile(contents = paletteFile) {
+      const input = element('palette-file');
+      input.files = [{ size: typeof contents === 'string' ? Buffer.byteLength(contents) : 0, text: () => Promise.resolve(contents) }];
+      return input.dispatch('change');
+    },
+    press(id) {
+      const button = element(id);
+      assert.equal(button.disabled, false, `${id} should be enabled`);
+      button.focus();
+      return button.click();
+    },
+    submit: () => element('draft-form').dispatch('submit'),
+    savedElsewhere(label, { notify = false } = {}) {
+      storage.raw = JSON.stringify(savedDraft(label));
+      if (notify) return window.dispatch('storage', { storageArea: storage, key: state.storageKey, newValue: storage.raw });
+    },
+    async warnsOnLeave() { return (await window.dispatch('beforeunload')).defaultPrevented; },
+  };
+}
+
+test('file import stages a review, keeps the editor on cancel or invalid JSON, and opens on confirmation', async () => {
+  const ui = workbench();
+  await ui.edit('draft-label', 'My working draft');
+  const saved = ui.storage.raw;
+
+  await ui.openFile();
+  assert.equal(ui.dialog.open, true);
+  assert.match(ui.element('confirm-details').children.map(node => node.textContent).join(' '), /Imported palette.*Light and dark/);
+  assert.equal(ui.element('draft-label').value, 'My working draft');
+  assert.equal(ui.storage.raw, saved);
+
+  await ui.answer('cancel');
+  assert.equal(ui.document.activeElement, ui.element('open-palette'));
+  assert.equal(ui.element('draft-label').value, 'My working draft');
+  assert.equal(ui.storage.raw, saved);
+
+  await ui.openFile('{invalid');
+  assert.equal(ui.dialog.open, false);
+  assert.equal(ui.element('import-status').dataset.state, 'error');
+  assert.equal(ui.element('draft-label').value, 'My working draft');
+  assert.equal(ui.storage.raw, saved);
+
+  await ui.openFile();
+  await ui.answer('confirm');
+  assert.equal(ui.element('draft-label').value, importedLabel);
+  assert.equal(JSON.parse(ui.storage.raw).label, importedLabel);
+});
+
+test('a file already being read cannot replace an open Reset confirmation', async () => {
+  const ui = workbench();
+  const original = ui.element('draft-label').value;
+  await ui.edit('draft-label', 'Reset this local draft');
+  const file = Promise.withResolvers();
+  const reading = ui.openFile(file.promise);
+  assert.equal(ui.element('open-palette').disabled, true);
+  await ui.press('reset-draft');
+  file.resolve(paletteFile);
+  await reading;
+  assert.equal(ui.dialog.open, true);
+  assert.equal(ui.element('confirm-action').textContent, 'Reset edits');
+  await ui.answer('confirm');
+  assert.equal(ui.element('draft-label').value, original);
+  assert.equal(ui.element('open-palette').disabled, false);
+});
+
+test('a file completing before the queued close event cannot replace that confirmation', async () => {
+  const ui = workbench();
+  const original = ui.element('draft-label').value;
+  await ui.edit('draft-label', 'Reset this local draft');
+  await ui.press('reset-draft');
+  const file = Promise.withResolvers();
+  const reading = ui.openFile(file.promise);
+  ui.beginDialogClose('confirm');
+  file.resolve(paletteFile);
+  await reading;
+  assert.equal(ui.dialog.open, false);
+  assert.equal(ui.element('confirm-action').textContent, 'Reset edits');
+  assert.equal(ui.element('draft-label').value, 'Reset this local draft');
+  await ui.closeEvent();
+  assert.equal(ui.element('draft-label').value, original);
+  assert.equal(ui.element('open-palette').disabled, false);
+});
+
+test('confirmation discloses a newer saved draft even before its storage event arrives', async () => {
+  const ui = workbench();
+  await ui.edit('draft-label', 'Local draft');
+  ui.savedElsewhere('Newer draft');
+  const newer = ui.storage.raw;
+
+  await ui.openFile();
+  assert.match(ui.element('confirm-message').textContent, /another tab changed.*replaces that newer saved version/i);
+  await ui.answer('cancel');
+  assert.equal(ui.element('draft-label').value, 'Local draft');
+  assert.equal(ui.storage.raw, newer);
+});
+
+for (const [action, start] of [
+  ['Import', ui => ui.openFile()],
+  ['Start', ui => ui.press('start-palette')],
+  ['Reset', ui => ui.press('reset-draft')],
+  ['Replace', async ui => { await ui.savedElsewhere('Earlier external draft', { notify: true }); await ui.press('replace-saved'); }],
+]) {
+  test(`${action} keeps the editor and a save changed during confirmation`, async () => {
+    const ui = workbench();
+    await ui.edit('draft-label', 'Only in this editor');
+    await start(ui);
+    assert.equal(ui.dialog.open, true);
+    const previousWriteCount = ui.storage.writes.length;
+    ui.savedElsewhere('Changed while dialog was open');
+    const newer = ui.storage.raw;
+
+    await ui.answer('confirm');
+    assert.equal(ui.element('draft-label').value, 'Only in this editor');
+    assert.equal(ui.storage.raw, newer);
+    assert.equal(ui.storage.writes.length, previousWriteCount);
+    assert.equal(ui.element('save-status').dataset.state, 'protected');
+    assert.match(ui.element('action-status').textContent, /Nothing was replaced/);
+  });
+}
+
+test('approving an import with unreadable storage keeps auto-save paused after reads recover', async () => {
+  const ui = workbench();
+  await ui.edit('draft-label', 'Saved before storage was blocked');
+  const saved = ui.storage.raw;
+  const previousWriteCount = ui.storage.writes.length;
+  ui.storage.readable = false;
+
+  await ui.openFile();
+  assert.match(ui.element('confirm-message').textContent, /cannot currently be read.*auto-save will stay paused/);
+  await ui.answer('confirm');
+  assert.equal(ui.element('draft-label').value, importedLabel);
+  assert.equal(ui.element('save-status').dataset.state, 'protected');
+  ui.storage.readable = true;
+  await ui.edit('draft-label', 'Edited after reads recovered');
+  assert.equal(ui.storage.raw, saved);
+  assert.equal(ui.storage.writes.length, previousWriteCount);
+  assert.equal(await ui.warnsOnLeave(), true);
+
+  await ui.press('replace-saved');
+  await ui.answer('confirm');
+  assert.equal(JSON.parse(ui.storage.raw).label, 'Edited after reads recovered');
+  assert.equal(await ui.warnsOnLeave(), false);
+});
+
+test('CSS fallback and download include both edited modes and leave the JSON backup guard active', async () => {
+  const ui = workbench();
+  ui.storage.writable = false;
+  await ui.edit('color-light-ground', '#123456');
+  await ui.press('mode-dark');
+  await ui.edit('color-dark-ground', '#abcdef');
+  assert.equal(await ui.warnsOnLeave(), true);
+
+  await ui.press('copy-css');
+  const textarea = ui.element('css-text');
+  assert.equal(ui.element('css-fallback').hidden, false);
+  assert.equal(ui.document.activeElement, textarea);
+  assert.equal(textarea.selectionStart, 0);
+  assert.equal(textarea.selectionEnd, textarea.value.length);
+  assert.match(textarea.value, /:root \{\n  color-scheme: light;\n  --ground: #123456;/);
+  assert.match(textarea.value, /:root\[data-theme="dark"\] \{\n  color-scheme: dark;\n  --ground: #abcdef;/);
+  assert.equal(await ui.warnsOnLeave(), true);
+
+  await ui.press('download-css');
+  const [css] = ui.downloads;
+  assert.equal(css.filename, 'sonoran-dusk-custom.css');
+  assert.equal(css.blob.type, 'text/css;charset=utf-8');
+  assert.equal(await css.blob.text(), textarea.value);
+  assert.equal(await ui.warnsOnLeave(), true);
+
+  await ui.submit();
+  const [, json] = ui.downloads;
+  assert.equal(json.filename, 'sonoran-dusk-custom.themes.json');
+  const [palette] = JSON.parse(await json.blob.text()).colorations;
+  assert.equal(palette.light.ground, '#123456');
+  assert.equal(palette.dark.ground, '#abcdef');
+  assert.equal(await ui.warnsOnLeave(), false);
+});
+
+for (const outcome of ['resolves', 'rejects']) {
+  test(`a clipboard response that ${outcome} after the editor changes leaves the new export state alone`, async () => {
+    const ui = workbench();
+    const clipboard = Promise.withResolvers();
+    ui.navigator.clipboard = { writeText: () => clipboard.promise };
+
+    const copying = ui.press('copy-css');
+    assert.equal(ui.element('copy-css').disabled, true);
+    await ui.edit('draft-label', 'Changed while copying');
+    if (outcome === 'resolves') clipboard.resolve();
+    else clipboard.reject(new Error('Clipboard blocked'));
+    await copying;
+
+    assert.equal(ui.element('css-fallback').hidden, true);
+    assert.equal(ui.element('css-text').value, '');
+    assert.equal(ui.element('css-status').textContent, '');
+    assert.equal(ui.element('copy-css').disabled, false);
+  });
+}

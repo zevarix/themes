@@ -54,7 +54,7 @@ export async function createWorkbenchOutputs(rootDirectory, catalog) {
   if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('workbench must be a direct directory.');
   const [template, styles, license, ...scripts] = await Promise.all([
     'workbench/page.html', 'workbench/styles.css', 'LICENSE',
-    'shared/theme-validation.js', 'preview/explorer-state.js', 'workbench/state.js', 'workbench/app.js',
+    'shared/theme-validation.js', 'shared/theme-css.js', 'preview/explorer-state.js', 'workbench/state.js', 'workbench/app.js',
   ].map(path => directText(repositoryRoot, path)));
   return [{ path: 'workbench/index.html', content: renderWorkbench({
     template, styles, license, script: scripts.join('\n\n'), catalog,

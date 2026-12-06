@@ -93,13 +93,14 @@
     </header>
 
     <section class="starting-point" aria-labelledby="starting-title">
-      <div class="starting-heading"><p class="eyebrow">01 / Find your starting point</p><h2 id="starting-title">Every palette has possibilities.</h2><p>Choose a palette, then start your own version.</p></div>
+      <div class="starting-heading"><p class="eyebrow">01 / Find your starting point</p><h2 id="starting-title">Every palette has possibilities.</h2><p>Start from a collection, or reopen a palette you saved.</p></div>
       <div class="starting-controls">
         <div class="field"><label for="collection-select">Collection</label><select id="collection-select" disabled><option>Loading collections…</option></select></div>
         <div class="field"><label for="palette-select">Starting palette</label><select id="palette-select" disabled><option>Loading palettes…</option></select></div>
         <button type="button" class="button" id="start-palette" disabled>Start from this palette <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
       </div>
       <p class="selection-note" id="selection-note">Choosing a starting point keeps your current draft until you press Start.</p>
+      <div class="open-palette-row"><button type="button" class="button secondary-button" id="open-palette" aria-describedby="open-help" disabled><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg>Open palette JSON</button><input type="file" id="palette-file" accept=".json,application/json" hidden><p id="open-help">Reopen a JSON file downloaded from this workbench. Files stay on your device.</p><p id="import-status" class="import-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
     </section>
 
     <p id="loading-status" class="loading-note" role="status">Preparing your workbench…</p>
@@ -140,11 +141,19 @@
 
           <div class="export-panel">
             <div class="export-heading"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><h3>Take your colors with you.</h3></div>
-            <p>A complete theme with both modes, status colors, source notes, and the MIT license.</p>
+            <p>Both modes, status colors, credits, and the MIT license travel with every export.</p>
             <div id="error-summary" class="error-summary" tabindex="-1" hidden aria-labelledby="error-summary-title"><h4 id="error-summary-title">A few things to finish</h4><ul id="error-list"></ul></div>
             <button type="submit" class="button download-button" id="download-theme" aria-describedby="export-status"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download JSON</button>
+            <p>Keep the JSON file to reopen and edit your palette later.</p>
             <p class="export-status" id="export-status">Your theme is ready to download.</p>
             <button type="button" class="text-button review-errors" id="review-errors" hidden>Review errors</button>
+            <div class="css-actions"><button type="button" class="button secondary-button" id="copy-css" aria-describedby="css-status">Copy CSS</button><button type="button" class="button secondary-button" id="download-css" aria-describedby="css-status"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download CSS</button></div>
+            <p id="css-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <section id="css-fallback" class="css-fallback" hidden aria-labelledby="css-text-label"><label for="css-text" id="css-text-label">CSS ready to copy</label><textarea id="css-text" rows="8" readonly spellcheck="false" aria-describedby="css-status"></textarea><button type="button" class="text-button" id="select-css">Select all CSS</button></section>
+            <details class="export-help"><summary>Use the CSS in a website</summary><p>Save the stylesheet beside your page and load it in the head. Set the palette and mode on the html element; change light to dark to switch modes.</p><pre><code id="css-usage"></code></pre><p>Use the variables in your styles:</p><pre><code>body {
+  background: var(--ground);
+  color: var(--ink);
+}</code></pre><p>CSS is ready for your website. Keep the JSON file too if you want to edit this palette in the workbench.</p></details>
           </div>
         </form>
       </section>
@@ -205,7 +214,7 @@
 
   <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="https://zevarix.github.io/themes/">zevarix <span>themes</span></a><nav aria-label="Project links"><a href="https://github.com/zevarix/themes">GitHub</a><a href="https://github.com/zevarix/themes/discussions">Community</a><a href="https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://zevarix.github.io/themes/catalog.json">JSON catalog</a><a href="https://github.com/zevarix/themes/blob/main/LICENSE">MIT license</a></nav></div><p>Open palettes for your next project. Made to make your own.</p></footer>
 
-  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><form method="dialog"><p class="eyebrow">A moment before you begin</p><h2 id="confirm-title">Replace this draft?</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button secondary-button" value="cancel" autofocus>Keep editing</button><button class="button" id="confirm-action" value="confirm">Start new palette</button></div></form></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message confirm-warnings"><form method="dialog"><p class="eyebrow">Review before replacing</p><h2 id="confirm-title">Replace this draft?</h2><p id="confirm-message"></p><dl id="confirm-details" class="confirm-details" hidden></dl><ul id="confirm-warnings" class="confirm-warnings" hidden></ul><div class="dialog-actions"><button class="button secondary-button" value="cancel" autofocus>Keep editing</button><button class="button" id="confirm-action" value="confirm">Start new palette</button></div></form></dialog>
   <script id="theme-catalog" type="application/json">__THEME_CATALOG_JSON__</script>
   <script id="theme-license" type="application/json">__THEME_LICENSE_JSON__</script>
   <script>/*__WORKBENCH_JS__*/</script>

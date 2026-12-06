@@ -20,6 +20,7 @@ const sources = {
   'workbench/styles.css': 'body { color: #123; }',
   'LICENSE': 'MIT fixture notice.\n',
   'shared/theme-validation.js': 'const fixtureValidation = true;',
+  'shared/theme-css.js': 'const fixtureCss = true;',
   'preview/explorer-state.js': 'const fixtureContrast = true;',
   'workbench/state.js': 'const fixtureState = true;',
   'workbench/app.js': 'const fixtureApp = true;',
@@ -77,6 +78,8 @@ test('workbench remains optional for generic catalogs and present sources must b
   assert.equal(embedded(output.content, 'theme-license'), sources.LICENSE);
   assert.equal(await readFile(join(directory, 'workbench/page.html'), 'utf8'), before);
   assert.ok(output.content.indexOf('fixtureValidation') < output.content.indexOf('fixtureState'));
+  assert.ok(output.content.indexOf('fixtureValidation') < output.content.indexOf('fixtureCss'));
+  assert.ok(output.content.indexOf('fixtureCss') < output.content.indexOf('fixtureApp'));
   new Script(output.content.match(/<script>([^]*?)<\/script>/)[1]);
 
   await rm(join(directory, 'workbench/state.js'));
@@ -93,7 +96,9 @@ test('the real workbench is a self-contained page using the canonical catalog an
   assert.deepEqual(embedded(page, 'theme-catalog'), catalog);
   assert.equal(embedded(page, 'theme-license'), await readFile(join(root, 'LICENSE'), 'utf8'));
   assert.doesNotMatch(page, /<script\b[^>]*\bsrc=/);
-  assert.doesNotMatch(page, /<link\b[^>]*\brel="stylesheet"/);
+  // Usage examples inside JavaScript strings are text, not page dependencies.
+  const markup = page.replace(/(<script\b[^>]*>)[^]*?<\/script>/g, '$1</script>');
+  assert.doesNotMatch(markup, /<link\b[^>]*\brel="stylesheet"/);
   for (const match of page.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/g)) {
     if (!/type="application\/(?:ld\+)?json"/.test(match[1])) new Script(match[2]);
   }
