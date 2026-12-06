@@ -260,6 +260,57 @@
           "source": "gaming/arcade/themes.json"
         }
       ]
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "description": "Colorations inspired by landscapes, seasons, and natural light.",
+      "children": [
+        {
+          "id": "landscapes",
+          "name": "Landscapes",
+          "description": "Desert dusk, forest shade, tidal water, alpine air, aurora, and autumn color.",
+          "source": "nature/landscapes/themes.json"
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "name": "Materials",
+      "description": "Colorations inspired by the character of wood, stone, and metal finishes.",
+      "children": [
+        {
+          "id": "wood",
+          "name": "Wood",
+          "description": "Warm walnut and pale maple translated into interface colors.",
+          "source": "materials/wood/themes.json"
+        },
+        {
+          "id": "stone",
+          "name": "Stone",
+          "description": "Cool slate and warm travertine translated into interface colors.",
+          "source": "materials/stone/themes.json"
+        },
+        {
+          "id": "metals",
+          "name": "Metals",
+          "description": "Brushed aluminum and aged copper translated into interface colors.",
+          "source": "materials/metals/themes.json"
+        }
+      ]
+    },
+    {
+      "id": "retro",
+      "name": "Retro",
+      "description": "Colorations inspired by the materials, displays, and graphic character of earlier eras.",
+      "children": [
+        {
+          "id": "audio",
+          "name": "Audio",
+          "description": "Silver dials, valve warmth, cassette decks, portable players, tape reels, and studio consoles.",
+          "source": "retro/audio/themes.json"
+        }
+      ]
     }
   ]
 }

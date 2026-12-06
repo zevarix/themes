@@ -47,55 +47,55 @@ Take the explorer with you: **Export → Standalone preview** saves one HTML fil
 that opens offline. The repository's [generated `index.html`](index.html) is the
 same self-contained document.
 
-## Meet the Gaming collection
+## Find your color
 
-**103 palettes. 206 light/dark combinations.** Gaming brings the colors of home
-consoles, handhelds, computers, and arcade hardware into everyday interfaces.
+**121 palettes. 242 light/dark combinations.** Four collections bring hardware,
+landscapes, materials, and vintage audio into the same familiar interface.
 
-| Browse a branch | Palettes | Organization |
+| Explore a collection | Palettes | What you will find |
 | --- | ---: | --- |
-| **[Consoles](gaming/consoles/README.md)** | 87 | Home consoles and handhelds, grouped into 39 maker packs. |
-| **[Computers](gaming/computers/README.md)** | 14 | Home and gaming computers. |
-| **[Arcade](gaming/arcade/README.md)** | 2 | Arcade hardware palettes. |
+| **[Gaming](gaming/README.md)** | 103 | Consoles and handhelds in 39 manufacturer packs, plus Computers and Arcade. |
+| **[Nature](nature/README.md)** | 6 | Desert dusk, forest shade, tidal pools, alpine water, aurora, and autumn. |
+| **[Materials](materials/README.md)** | 6 | Walnut and maple, slate and travertine, brushed aluminum and aged copper. |
+| **[Retro](retro/README.md)** | 6 | Silver dials, glowing valves, cassette decks, portable players, tape reels, and studio consoles. |
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
 | **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
-| **GameCube** | Console indigo and colorful controls | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=cubed&mode=dark&view=workspace) |
-| **Commodore 64** | Breadbox beige, orange keys, and screen blue | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fcomputers&palette=c64&mode=dark&view=workspace) |
-| **Capcom CPS-2** | Blue, green, and orange arcade-board cases | [Light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=dark&view=workspace) |
+| **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
+| **Aged Copper** | Warm copper and cool patina | [Light](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
+| **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace) |
 
 Each palette supplies 20 interface colors per mode and decorative pop colors.
 Each pack also provides shared error, warning, success, and information colors
 for consistent status meanings within each mode.
 
-**[Browse all 103 palettes](gaming/SYSTEMS.md)** ·
-[Nintendo pack](gaming/consoles/nintendo/README.md) ·
-[Nintendo CSS](gaming/consoles/nintendo/themes.css) ·
-[Nintendo JSON](gaming/consoles/nintendo/themes.json)
+**[Browse the collection directory](COLLECTIONS.md)** ·
+[Gaming system index](gaming/SYSTEMS.md) ·
+[Make a theme](docs/THEME_GUIDE.md)
 
 <details>
-<summary><strong>Preview the 15 Nintendo palettes</strong></summary>
+<summary><strong>Preview the six Nature palettes</strong></summary>
 
-![Nintendo palettes, showing light and dark interface colors and decorative pop colors](gaming/consoles/nintendo/preview.svg)
+![Nature landscape palettes, showing light and dark interface colors and decorative pop colors](nature/landscapes/preview.svg)
 
 Every pack has its own swatch sheet. Find the others in the
-[complete system index](gaming/SYSTEMS.md).
+[collection directory](COLLECTIONS.md).
 
 </details>
 
-Follow the tree from **Gaming → Consoles → Nintendo → GameCube**, or explore
-Computers and Arcade. The [catalog](collections.json) supports more branches and
-entirely new collections. Retro is available for period-inspired collections
-such as vintage audio. Bring a different source of inspiration.
+Follow **Gaming → Consoles → Nintendo → GameCube**,
+**Nature → Landscapes → Sonoran Dusk**, or **Retro → Audio → Silver Dial**.
+The [catalog](collections.json) supports more branches and entirely new
+collections. Bring a different source of inspiration.
 
 ## Use a palette
 
-Copy [the Nintendo stylesheet](gaming/consoles/nintendo/themes.css) into your
-project and select a mode and coloration on the document root:
+Copy [the Landscapes stylesheet](nature/landscapes/themes.css) into your project
+and select a mode and coloration on the document root:
 
 ```html
-<html lang="en" data-theme="dark" data-coloration="snessy">
+<html lang="en" data-theme="dark" data-coloration="sonoran-dusk">
   <head>
     <link rel="stylesheet" href="themes.css">
   </head>
@@ -125,11 +125,11 @@ between `light` and `dark`. Every palette exposes the same interface tokens,
 so your components can keep their styles.
 
 For native applications or a custom integration, use
-[the Nintendo JSON](gaming/consoles/nintendo/themes.json): its colors are plain
-hex values. Choose another maker or system-family pack from the
-[system index](gaming/SYSTEMS.md), and load one pack's stylesheet at a time.
-The [token guide](gaming/consoles/README.md#interface-tokens) explains the shared
-interface colors. The explorer's contrast view helps you check the combinations
+[the Landscapes JSON](nature/landscapes/themes.json): its colors are plain hex
+values. Choose another pack from the [collection directory](COLLECTIONS.md),
+and load one pack's stylesheet at a time. The
+[token guide](docs/THEME_GUIDE.md#understand-the-colors) explains the shared
+interface roles. The explorer's contrast view helps you check the combinations
 you plan to use.
 
 **Using the palette files requires no build step or runtime dependency.**
@@ -170,8 +170,9 @@ node --test scripts/*.test.mjs
 ## A shared project
 
 Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
-for your ideas and contributions. Palette work by **Wren**, shared as theme
-exports.
+for your ideas and contributions. Gaming palette work by **Wren**, shared as
+theme exports. Nature, Materials, and Retro Audio are original Zevarix Themes
+palettes developed with **ChatGPT**.
 
 [Support](SUPPORT.md) · [Code of Conduct](CODE_OF_CONDUCT.md) ·
 [Private security reporting](SECURITY.md)
@@ -179,6 +180,6 @@ exports.
 Theme data, code, and original documentation are available under the
 [MIT License](LICENSE). The Code of Conduct retains its separate Contributor
 Covenant attribution and Creative Commons license. See [asset credits](assets/README.md)
-for artwork provenance and the GitHub icon license. System names describe the
+for artwork provenance and the GitHub icon license. Hardware names describe the
 palettes' inspiration; these are independent interpretations, not official
 manufacturer color specifications or endorsements.

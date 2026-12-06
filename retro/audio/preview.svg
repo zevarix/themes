@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="482" viewBox="0 0 948 482" role="img" aria-labelledby="title description">
+<title id="title">Retro / Audio — 6 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="336"/></clipPath></defs>
+<rect width="948" height="482" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Retro / Audio</text>
+<text x="28" y="73" font-size="14" fill="#546274">6 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-silver-dial">
+<title>Silver Dial</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Silver Dial</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">silver-dial</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e5e9e7" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, light ground: #e5e9e7</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f8faf8" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, light card: #f8faf8</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#173c3a" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, light ink: #173c3a</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#558574" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, light detail: #558574</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#17332f" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, light sidebar: #17332f</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#101d1b" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, dark ground: #101d1b</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#192b27" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, dark card: #192b27</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#e5f0e8" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, dark ink: #e5f0e8</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#8cb19a" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, dark detail: #8cb19a</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0b1914" stroke="#8995a3" stroke-opacity=".35"><title>Silver Dial, dark sidebar: #0b1914</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#aebcb8" stroke="#8995a3" stroke-opacity=".35"><title>Brushed silver: #aebcb8</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#2b7b71" stroke="#8995a3" stroke-opacity=".35"><title>Tuning teal: #2b7b71</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#d3aa59" stroke="#8995a3" stroke-opacity=".35"><title>Meter amber: #d3aa59</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#6b4f3a" stroke="#8995a3" stroke-opacity=".35"><title>Walnut edge: #6b4f3a</title></rect>
+</g>
+<g id="palette-valve-glow">
+<title>Valve Glow</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Valve Glow</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">valve-glow</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#f1e2c7" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, light ground: #f1e2c7</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#fff7e7" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, light card: #fff7e7</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#3b251d" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, light ink: #3b251d</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#b6813e" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, light detail: #b6813e</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#442c1f" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, light sidebar: #442c1f</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#1b120e" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, dark ground: #1b120e</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#281b13" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, dark card: #281b13</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f7e8cc" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, dark ink: #f7e8cc</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#c58c3a" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, dark detail: #c58c3a</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#120c09" stroke="#8995a3" stroke-opacity=".35"><title>Valve Glow, dark sidebar: #120c09</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#e4a246" stroke="#8995a3" stroke-opacity=".35"><title>Valve amber: #e4a246</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#8b4c29" stroke="#8995a3" stroke-opacity=".35"><title>Burnished copper: #8b4c29</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#ead4a2" stroke="#8995a3" stroke-opacity=".35"><title>Warm champagne: #ead4a2</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#ab5141" stroke="#8995a3" stroke-opacity=".35"><title>Pilot red: #ab5141</title></rect>
+</g>
+<g id="palette-cassette-noir">
+<title>Cassette Noir</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Cassette Noir</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">cassette-noir</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#e8e4e3" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, light ground: #e8e4e3</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#faf8f6" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, light card: #faf8f6</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#292326" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, light ink: #292326</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#9a4e61" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, light detail: #9a4e61</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#261e23" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, light sidebar: #261e23</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#141116" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, dark ground: #141116</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#211b24" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, dark card: #211b24</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#f6e9ed" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, dark ink: #f6e9ed</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#b86e87" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, dark detail: #b86e87</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#110d12" stroke="#8995a3" stroke-opacity=".35"><title>Cassette Noir, dark sidebar: #110d12</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#d64b54" stroke="#8995a3" stroke-opacity=".35"><title>Counter red: #d64b54</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#868185" stroke="#8995a3" stroke-opacity=".35"><title>Tape graphite: #868185</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#c4c6c5" stroke="#8995a3" stroke-opacity=".35"><title>Chrome edge: #c4c6c5</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#e58f74" stroke="#8995a3" stroke-opacity=".35"><title>Label coral: #e58f74</title></rect>
+</g>
+<g id="palette-portable-pop">
+<title>Portable Pop</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Portable Pop</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">portable-pop</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#edece2" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, light ground: #edece2</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#fffaf0" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, light card: #fffaf0</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#142d70" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, light ink: #142d70</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#c99624" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, light detail: #c99624</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#173784" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, light sidebar: #173784</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#101931" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, dark ground: #101931</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#182444" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, dark card: #182444</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#fff2bd" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, dark ink: #fff2bd</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#d0aa40" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, dark detail: #d0aa40</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#0b1635" stroke="#8995a3" stroke-opacity=".35"><title>Portable Pop, dark sidebar: #0b1635</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#2c50b8" stroke="#8995a3" stroke-opacity=".35"><title>Case cobalt: #2c50b8</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#f3cc4b" stroke="#8995a3" stroke-opacity=".35"><title>Play-button yellow: #f3cc4b</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#6ec3ae" stroke="#8995a3" stroke-opacity=".35"><title>Seafoam accent: #6ec3ae</title></rect>
+<rect x="858" y="294" width="56" height="28" rx="4" fill="#db6159" stroke="#8995a3" stroke-opacity=".35"><title>Record-button coral: #db6159</title></rect>
+</g>
+<g id="palette-reel-to-reel">
+<title>Reel to Reel</title>
+<line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Reel to Reel</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">reel-to-reel</text>
+<rect x="270" y="340" width="28" height="28" rx="4" fill="#e9e4d3" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, light ground: #e9e4d3</title></rect>
+<rect x="304" y="340" width="28" height="28" rx="4" fill="#f8f4e8" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, light card: #f8f4e8</title></rect>
+<rect x="338" y="340" width="28" height="28" rx="4" fill="#323b2d" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, light ink: #323b2d</title></rect>
+<rect x="372" y="340" width="28" height="28" rx="4" fill="#8c995d" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, light detail: #8c995d</title></rect>
+<rect x="406" y="340" width="28" height="28" rx="4" fill="#3b3025" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, light sidebar: #3b3025</title></rect>
+<rect x="462" y="340" width="28" height="28" rx="4" fill="#171c15" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, dark ground: #171c15</title></rect>
+<rect x="496" y="340" width="28" height="28" rx="4" fill="#222a1d" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, dark card: #222a1d</title></rect>
+<rect x="530" y="340" width="28" height="28" rx="4" fill="#f0efcf" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, dark ink: #f0efcf</title></rect>
+<rect x="564" y="340" width="28" height="28" rx="4" fill="#a6af6c" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, dark detail: #a6af6c</title></rect>
+<rect x="598" y="340" width="28" height="28" rx="4" fill="#19170f" stroke="#8995a3" stroke-opacity=".35"><title>Reel to Reel, dark sidebar: #19170f</title></rect>
+<rect x="672" y="340" width="56" height="28" rx="4" fill="#cbbf91" stroke="#8995a3" stroke-opacity=".35"><title>Reel champagne: #cbbf91</title></rect>
+<rect x="734" y="340" width="56" height="28" rx="4" fill="#765138" stroke="#8995a3" stroke-opacity=".35"><title>Tape brown: #765138</title></rect>
+<rect x="796" y="340" width="56" height="28" rx="4" fill="#a2a36b" stroke="#8995a3" stroke-opacity=".35"><title>VU olive: #a2a36b</title></rect>
+<rect x="858" y="340" width="56" height="28" rx="4" fill="#c68445" stroke="#8995a3" stroke-opacity=".35"><title>Meter orange: #c68445</title></rect>
+</g>
+<g id="palette-studio-slate">
+<title>Studio Slate</title>
+<line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Studio Slate</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">studio-slate</text>
+<rect x="270" y="386" width="28" height="28" rx="4" fill="#e5eaf0" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, light ground: #e5eaf0</title></rect>
+<rect x="304" y="386" width="28" height="28" rx="4" fill="#f9fbfc" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, light card: #f9fbfc</title></rect>
+<rect x="338" y="386" width="28" height="28" rx="4" fill="#20384b" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, light ink: #20384b</title></rect>
+<rect x="372" y="386" width="28" height="28" rx="4" fill="#c7804b" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, light detail: #c7804b</title></rect>
+<rect x="406" y="386" width="28" height="28" rx="4" fill="#1e3445" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, light sidebar: #1e3445</title></rect>
+<rect x="462" y="386" width="28" height="28" rx="4" fill="#131d25" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, dark ground: #131d25</title></rect>
+<rect x="496" y="386" width="28" height="28" rx="4" fill="#1c2b36" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, dark card: #1c2b36</title></rect>
+<rect x="530" y="386" width="28" height="28" rx="4" fill="#f0f4f5" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, dark ink: #f0f4f5</title></rect>
+<rect x="564" y="386" width="28" height="28" rx="4" fill="#d29561" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, dark detail: #d29561</title></rect>
+<rect x="598" y="386" width="28" height="28" rx="4" fill="#0d1d27" stroke="#8995a3" stroke-opacity=".35"><title>Studio Slate, dark sidebar: #0d1d27</title></rect>
+<rect x="672" y="386" width="56" height="28" rx="4" fill="#538baa" stroke="#8995a3" stroke-opacity=".35"><title>Monitor blue: #538baa</title></rect>
+<rect x="734" y="386" width="56" height="28" rx="4" fill="#db8a42" stroke="#8995a3" stroke-opacity=".35"><title>Fader orange: #db8a42</title></rect>
+<rect x="796" y="386" width="56" height="28" rx="4" fill="#e3dccb" stroke="#8995a3" stroke-opacity=".35"><title>Label ivory: #e3dccb</title></rect>
+<rect x="858" y="386" width="56" height="28" rx="4" fill="#b65f52" stroke="#8995a3" stroke-opacity=".35"><title>Patch red: #b65f52</title></rect>
+</g>
+<text x="28" y="459" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

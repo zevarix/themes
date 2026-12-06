@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "name": "materials-stone-colorations",
+  "description": "Original stone-inspired colorations: cool blue Slate and warm olive-veined Travertine, each with light and dark interface modes.",
+  "defaultColoration": "slate",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#a92a25",
+      "red-dark": "#87211d",
+      "red-soft": "#fcebe8",
+      "amber": "#7d5600",
+      "amber-bg": "#fff3d6",
+      "amber-line": "#b08028",
+      "green": "#24633c",
+      "green-dark": "#1a4f2c",
+      "green-bg": "#e7f3e9",
+      "info": "#225c9e",
+      "info-bg": "#e8f0fc",
+      "info-line": "#4e7faf"
+    },
+    "dark": {
+      "red": "#ffa59d",
+      "red-dark": "#e97870",
+      "red-soft": "#3b2025",
+      "amber": "#edc56d",
+      "amber-bg": "#352b15",
+      "amber-line": "#9e7d38",
+      "green": "#8dd4a4",
+      "green-dark": "#67b780",
+      "green-bg": "#182f24",
+      "info": "#a7c8ff",
+      "info-bg": "#1b2b45",
+      "info-line": "#587fb7"
+    }
+  },
+  "colorations": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "inspiration": "Layered blue-gray slate with silver mineral bloom and a trace of muted violet.",
+      "source": "Cool cleft stone, blue shadows, and a faint mineral violet. Crisp surfaces give the deeper navigation a calm, architectural weight.",
+      "light": {
+        "ground": "#e9eef1",
+        "card": "#f8fafb",
+        "panel": "#d9e1e7",
+        "ink": "#1e3040",
+        "ink-2": "#3b4f5f",
+        "ink-3": "#506170",
+        "line": "#b1c0cb",
+        "line-2": "#728898",
+        "sidebar": "#263b4c",
+        "sidebar-2": "#365267",
+        "sidebar-text": "#d7e7f0",
+        "side-ink": "#e4eef4",
+        "side-strong": "#f6fbff",
+        "side-dim": "#bdd0dd",
+        "side-line": "#688397",
+        "track": "#c0cfd9",
+        "on-ink": "#f5fbff",
+        "ink-hover": "#354d60",
+        "switch-off-bg": "#70899a",
+        "detail": "#657f94"
+      },
+      "dark": {
+        "ground": "#101a22",
+        "card": "#182630",
+        "panel": "#233440",
+        "ink": "#e7f0f6",
+        "ink-2": "#c5d6e2",
+        "ink-3": "#a6bdcf",
+        "line": "#3a5265",
+        "line-2": "#67869f",
+        "sidebar": "#0c141c",
+        "sidebar-2": "#1a2d3b",
+        "sidebar-text": "#c4dae9",
+        "side-ink": "#e0edf7",
+        "side-strong": "#f6fbff",
+        "side-dim": "#a8c3d8",
+        "side-line": "#395b74",
+        "track": "#2d4558",
+        "on-ink": "#112330",
+        "ink-hover": "#c1d7e8",
+        "switch-off-bg": "#708da5",
+        "detail": "#7e9fb7"
+      },
+      "pop": [
+        {
+          "label": "Cleft blue",
+          "hex": "#526d80"
+        },
+        {
+          "label": "Iron shadow",
+          "hex": "#2b3d4b"
+        },
+        {
+          "label": "Silver bloom",
+          "hex": "#b9c8d3"
+        },
+        {
+          "label": "Mineral violet",
+          "hex": "#756a82"
+        }
+      ]
+    },
+    {
+      "id": "travertine",
+      "label": "Travertine",
+      "inspiration": "Cream travertine, sandy pores, subdued ochre, and quiet olive veining.",
+      "source": "Cream limestone and sandy pores meet a quiet olive vein. The palette feels warm and spacious by day, earthy and sheltered after dusk.",
+      "light": {
+        "ground": "#f3efe4",
+        "card": "#fdfaf0",
+        "panel": "#e7dfcc",
+        "ink": "#393529",
+        "ink-2": "#514b3d",
+        "ink-3": "#665c49",
+        "line": "#c7baa2",
+        "line-2": "#938164",
+        "sidebar": "#d6d4b9",
+        "sidebar-2": "#c7c3a2",
+        "sidebar-text": "#2b3020",
+        "side-ink": "#2a2f20",
+        "side-strong": "#202418",
+        "side-dim": "#4c4c34",
+        "side-line": "#999574",
+        "track": "#dbd0b8",
+        "on-ink": "#fffaf0",
+        "ink-hover": "#57513b",
+        "switch-off-bg": "#93825e",
+        "detail": "#a18b62"
+      },
+      "dark": {
+        "ground": "#1d1c14",
+        "card": "#29271c",
+        "panel": "#333123",
+        "ink": "#f2edda",
+        "ink-2": "#d8d0b5",
+        "ink-3": "#bab18e",
+        "line": "#514d36",
+        "line-2": "#8b8260",
+        "sidebar": "#14160f",
+        "sidebar-2": "#272b1b",
+        "sidebar-text": "#d3d2ae",
+        "side-ink": "#e5e6c8",
+        "side-strong": "#f6f5df",
+        "side-dim": "#b5b68d",
+        "side-line": "#51563c",
+        "track": "#43402b",
+        "on-ink": "#242215",
+        "ink-hover": "#d9d0ad",
+        "switch-off-bg": "#a19570",
+        "detail": "#b8a172"
+      },
+      "pop": [
+        {
+          "label": "Pore cream",
+          "hex": "#e7d7b7"
+        },
+        {
+          "label": "Limestone white",
+          "hex": "#f5efdd"
+        },
+        {
+          "label": "Ochre grain",
+          "hex": "#ab9060"
+        },
+        {
+          "label": "Olive vein",
+          "hex": "#7f8465"
+        }
+      ]
+    }
+  ]
+}

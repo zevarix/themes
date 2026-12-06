@@ -1,0 +1,447 @@
+{
+  "version": "1.0.0",
+  "name": "retro-audio-colorations",
+  "description": "Six original audio-inspired colorations, from silver receivers to colorful portable players, with considered light and dark modes.",
+  "defaultColoration": "silver-dial",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#a92a25",
+      "red-dark": "#87211d",
+      "red-soft": "#fcebe8",
+      "amber": "#7d5600",
+      "amber-bg": "#fff3d6",
+      "amber-line": "#b08028",
+      "green": "#24633c",
+      "green-dark": "#1a4f2c",
+      "green-bg": "#e7f3e9",
+      "info": "#225c9e",
+      "info-bg": "#e8f0fc",
+      "info-line": "#4e7faf"
+    },
+    "dark": {
+      "red": "#ffa59d",
+      "red-dark": "#e97870",
+      "red-soft": "#3b2025",
+      "amber": "#edc56d",
+      "amber-bg": "#352b15",
+      "amber-line": "#9e7d38",
+      "green": "#8dd4a4",
+      "green-dark": "#67b780",
+      "green-bg": "#182f24",
+      "info": "#a7c8ff",
+      "info-bg": "#1b2b45",
+      "info-line": "#587fb7"
+    }
+  },
+  "colorations": [
+    {
+      "id": "silver-dial",
+      "label": "Silver Dial",
+      "inspiration": "Brushed receiver panels and softly illuminated tuning scales",
+      "source": "Brushed silver, a sea-green tuning dial, and a small amber meter light. Cool, open surfaces in daylight become a quiet green-black listening room after dark.",
+      "light": {
+        "ground": "#e5e9e7",
+        "card": "#f8faf8",
+        "panel": "#d2dcda",
+        "ink": "#173c3a",
+        "ink-2": "#35504d",
+        "ink-3": "#4b5c58",
+        "line": "#b6c5bd",
+        "line-2": "#7c9488",
+        "sidebar": "#17332f",
+        "sidebar-2": "#23443e",
+        "sidebar-text": "#c0d9cf",
+        "side-ink": "#e6f0e9",
+        "side-strong": "#f8fbf7",
+        "side-dim": "#a9c4b9",
+        "side-line": "#496259",
+        "track": "#a9bdb5",
+        "on-ink": "#f5fbf7",
+        "ink-hover": "#2c5650",
+        "switch-off-bg": "#759386",
+        "detail": "#558574"
+      },
+      "dark": {
+        "ground": "#101d1b",
+        "card": "#192b27",
+        "panel": "#223b33",
+        "ink": "#e5f0e8",
+        "ink-2": "#bdd4c7",
+        "ink-3": "#a8beb0",
+        "line": "#3c574b",
+        "line-2": "#719080",
+        "sidebar": "#0b1914",
+        "sidebar-2": "#19392b",
+        "sidebar-text": "#c1d9cb",
+        "side-ink": "#e1efdf",
+        "side-strong": "#f4fae9",
+        "side-dim": "#a6c3af",
+        "side-line": "#385b48",
+        "track": "#3b5b4d",
+        "on-ink": "#12251c",
+        "ink-hover": "#c8e1cf",
+        "switch-off-bg": "#72927c",
+        "detail": "#8cb19a"
+      },
+      "pop": [
+        {
+          "label": "Brushed silver",
+          "hex": "#aebcb8"
+        },
+        {
+          "label": "Tuning teal",
+          "hex": "#2b7b71"
+        },
+        {
+          "label": "Meter amber",
+          "hex": "#d3aa59"
+        },
+        {
+          "label": "Walnut edge",
+          "hex": "#6b4f3a"
+        }
+      ]
+    },
+    {
+      "id": "valve-glow",
+      "label": "Valve Glow",
+      "inspiration": "Valve amplifiers, amber pilot lamps, and warm cabinet finishes",
+      "source": "Honeyed glass and copper fittings over chocolate-brown cabinets. The light mode feels like a cream faceplate; the dark mode carries the warmth of a glowing valve.",
+      "light": {
+        "ground": "#f1e2c7",
+        "card": "#fff7e7",
+        "panel": "#e7d3af",
+        "ink": "#3b251d",
+        "ink-2": "#624130",
+        "ink-3": "#6f4e39",
+        "line": "#c9ad83",
+        "line-2": "#9d7b51",
+        "sidebar": "#442c1f",
+        "sidebar-2": "#573c28",
+        "sidebar-text": "#ead1a7",
+        "side-ink": "#f7dfb2",
+        "side-strong": "#fff3d8",
+        "side-dim": "#d1b587",
+        "side-line": "#775735",
+        "track": "#c9b28b",
+        "on-ink": "#fff6e2",
+        "ink-hover": "#5b3b28",
+        "switch-off-bg": "#a1855b",
+        "detail": "#b6813e"
+      },
+      "dark": {
+        "ground": "#1b120e",
+        "card": "#281b13",
+        "panel": "#39271a",
+        "ink": "#f7e8cc",
+        "ink-2": "#debf93",
+        "ink-3": "#c3a279",
+        "line": "#61452b",
+        "line-2": "#98703f",
+        "sidebar": "#120c09",
+        "sidebar-2": "#2c1c12",
+        "sidebar-text": "#e9c997",
+        "side-ink": "#ffe0a2",
+        "side-strong": "#fff1cb",
+        "side-dim": "#bd9c70",
+        "side-line": "#5b3c22",
+        "track": "#61492d",
+        "on-ink": "#26180e",
+        "ink-hover": "#efcd8c",
+        "switch-off-bg": "#917043",
+        "detail": "#c58c3a"
+      },
+      "pop": [
+        {
+          "label": "Valve amber",
+          "hex": "#e4a246"
+        },
+        {
+          "label": "Burnished copper",
+          "hex": "#8b4c29"
+        },
+        {
+          "label": "Warm champagne",
+          "hex": "#ead4a2"
+        },
+        {
+          "label": "Pilot red",
+          "hex": "#ab5141"
+        }
+      ]
+    },
+    {
+      "id": "cassette-noir",
+      "label": "Cassette Noir",
+      "inspiration": "Smoked tape windows, charcoal shells, and red transport details",
+      "source": "Smoked tape windows and ink-black transport keys, lifted by a red counter and a trace of chrome. Warm paper grays turn into muted plum-charcoal surfaces at night.",
+      "light": {
+        "ground": "#e8e4e3",
+        "card": "#faf8f6",
+        "panel": "#d9d2d0",
+        "ink": "#292326",
+        "ink-2": "#51474b",
+        "ink-3": "#62535a",
+        "line": "#bdb2b4",
+        "line-2": "#89777f",
+        "sidebar": "#261e23",
+        "sidebar-2": "#3d2d36",
+        "sidebar-text": "#d9c7ce",
+        "side-ink": "#f0dde3",
+        "side-strong": "#fff3f5",
+        "side-dim": "#c4aab6",
+        "side-line": "#654b5a",
+        "track": "#b8abb2",
+        "on-ink": "#fff5f7",
+        "ink-hover": "#4b363f",
+        "switch-off-bg": "#967e8a",
+        "detail": "#9a4e61"
+      },
+      "dark": {
+        "ground": "#141116",
+        "card": "#211b24",
+        "panel": "#302633",
+        "ink": "#f6e9ed",
+        "ink-2": "#d5bdca",
+        "ink-3": "#b49aa9",
+        "line": "#4f3e4e",
+        "line-2": "#84667b",
+        "sidebar": "#110d12",
+        "sidebar-2": "#2c1c2a",
+        "sidebar-text": "#dac0d1",
+        "side-ink": "#f0dcea",
+        "side-strong": "#fff1f6",
+        "side-dim": "#b89aaf",
+        "side-line": "#4a3145",
+        "track": "#554454",
+        "on-ink": "#261521",
+        "ink-hover": "#e7b6c5",
+        "switch-off-bg": "#80647b",
+        "detail": "#b86e87"
+      },
+      "pop": [
+        {
+          "label": "Counter red",
+          "hex": "#d64b54"
+        },
+        {
+          "label": "Tape graphite",
+          "hex": "#868185"
+        },
+        {
+          "label": "Chrome edge",
+          "hex": "#c4c6c5"
+        },
+        {
+          "label": "Label coral",
+          "hex": "#e58f74"
+        }
+      ]
+    },
+    {
+      "id": "portable-pop",
+      "label": "Portable Pop",
+      "inspiration": "Colorful portable cassette players and playful transport controls",
+      "source": "Cobalt casing, sunny yellow controls, and a seafoam detail. Cream surfaces keep the daytime layout easy to read; deep blue surfaces let the yellow glow in dark mode.",
+      "light": {
+        "ground": "#edece2",
+        "card": "#fffaf0",
+        "panel": "#e0e6f2",
+        "ink": "#142d70",
+        "ink-2": "#38466c",
+        "ink-3": "#4c5672",
+        "line": "#bdc4d9",
+        "line-2": "#818da9",
+        "sidebar": "#173784",
+        "sidebar-2": "#25489c",
+        "sidebar-text": "#deddeb",
+        "side-ink": "#f7efc9",
+        "side-strong": "#fff9d9",
+        "side-dim": "#cacce6",
+        "side-line": "#5670b2",
+        "track": "#b4bad1",
+        "on-ink": "#fff8e8",
+        "ink-hover": "#304986",
+        "switch-off-bg": "#7e8bad",
+        "detail": "#c99624"
+      },
+      "dark": {
+        "ground": "#101931",
+        "card": "#182444",
+        "panel": "#213157",
+        "ink": "#fff2bd",
+        "ink-2": "#d3dbea",
+        "ink-3": "#b4bfd8",
+        "line": "#3b4b71",
+        "line-2": "#788bb2",
+        "sidebar": "#0b1635",
+        "sidebar-2": "#173269",
+        "sidebar-text": "#d4dcfa",
+        "side-ink": "#f6e9ac",
+        "side-strong": "#fff5ce",
+        "side-dim": "#bcccf0",
+        "side-line": "#3d548b",
+        "track": "#354976",
+        "on-ink": "#17254b",
+        "ink-hover": "#f5d66f",
+        "switch-off-bg": "#7183ac",
+        "detail": "#d0aa40"
+      },
+      "pop": [
+        {
+          "label": "Case cobalt",
+          "hex": "#2c50b8"
+        },
+        {
+          "label": "Play-button yellow",
+          "hex": "#f3cc4b"
+        },
+        {
+          "label": "Seafoam accent",
+          "hex": "#6ec3ae"
+        },
+        {
+          "label": "Record-button coral",
+          "hex": "#db6159"
+        }
+      ]
+    },
+    {
+      "id": "reel-to-reel",
+      "label": "Reel to Reel",
+      "inspiration": "Champagne reel hubs, warm tape, and softly lit VU meters",
+      "source": "Champagne reel hubs and a warm tape path meet olive VU scales. Pale parchment gives the light mode a settled warmth; the dark mode leans into moss and walnut shadows.",
+      "light": {
+        "ground": "#e9e4d3",
+        "card": "#f8f4e8",
+        "panel": "#dcd7bf",
+        "ink": "#323b2d",
+        "ink-2": "#444e36",
+        "ink-3": "#555b43",
+        "line": "#b8b89c",
+        "line-2": "#818568",
+        "sidebar": "#3b3025",
+        "sidebar-2": "#514434",
+        "sidebar-text": "#d9d5b1",
+        "side-ink": "#eee7c5",
+        "side-strong": "#fff6d7",
+        "side-dim": "#c4c3a1",
+        "side-line": "#756b4c",
+        "track": "#b5b59b",
+        "on-ink": "#fff9e7",
+        "ink-hover": "#4e593c",
+        "switch-off-bg": "#838b67",
+        "detail": "#8c995d"
+      },
+      "dark": {
+        "ground": "#171c15",
+        "card": "#222a1d",
+        "panel": "#2e3927",
+        "ink": "#f0efcf",
+        "ink-2": "#d1d2ad",
+        "ink-3": "#afb68f",
+        "line": "#49523b",
+        "line-2": "#7b8765",
+        "sidebar": "#19170f",
+        "sidebar-2": "#2e2b19",
+        "sidebar-text": "#d6cfa3",
+        "side-ink": "#eee0ac",
+        "side-strong": "#fff0c5",
+        "side-dim": "#b7b184",
+        "side-line": "#4e4930",
+        "track": "#4b583b",
+        "on-ink": "#23291c",
+        "ink-hover": "#d8dfac",
+        "switch-off-bg": "#7c8762",
+        "detail": "#a6af6c"
+      },
+      "pop": [
+        {
+          "label": "Reel champagne",
+          "hex": "#cbbf91"
+        },
+        {
+          "label": "Tape brown",
+          "hex": "#765138"
+        },
+        {
+          "label": "VU olive",
+          "hex": "#a2a36b"
+        },
+        {
+          "label": "Meter orange",
+          "hex": "#c68445"
+        }
+      ]
+    },
+    {
+      "id": "studio-slate",
+      "label": "Studio Slate",
+      "inspiration": "Studio mixing desks, slate panels, and colored channel markers",
+      "source": "Blue-gray channel strips, a warm orange fader cap, and ivory labels. Clear daylight panels become a deep slate console, with cool highlights and measured amber accents.",
+      "light": {
+        "ground": "#e5eaf0",
+        "card": "#f9fbfc",
+        "panel": "#d7e1e9",
+        "ink": "#20384b",
+        "ink-2": "#364f61",
+        "ink-3": "#4c6070",
+        "line": "#b5c4d0",
+        "line-2": "#7b909f",
+        "sidebar": "#1e3445",
+        "sidebar-2": "#2d4a5e",
+        "sidebar-text": "#ccdde7",
+        "side-ink": "#e8f2f6",
+        "side-strong": "#fff7eb",
+        "side-dim": "#b5c8d3",
+        "side-line": "#4d6b7d",
+        "track": "#aabcc9",
+        "on-ink": "#f8fbff",
+        "ink-hover": "#3a5367",
+        "switch-off-bg": "#7891a3",
+        "detail": "#c7804b"
+      },
+      "dark": {
+        "ground": "#131d25",
+        "card": "#1c2b36",
+        "panel": "#293d49",
+        "ink": "#f0f4f5",
+        "ink-2": "#c2d6df",
+        "ink-3": "#a8becb",
+        "line": "#425b6a",
+        "line-2": "#748e9d",
+        "sidebar": "#0d1d27",
+        "sidebar-2": "#1d3544",
+        "sidebar-text": "#c0d5de",
+        "side-ink": "#e0eef2",
+        "side-strong": "#fff4dd",
+        "side-dim": "#a3bfce",
+        "side-line": "#3b586b",
+        "track": "#3c5668",
+        "on-ink": "#17242e",
+        "ink-hover": "#c8e0e9",
+        "switch-off-bg": "#748e9f",
+        "detail": "#d29561"
+      },
+      "pop": [
+        {
+          "label": "Monitor blue",
+          "hex": "#538baa"
+        },
+        {
+          "label": "Fader orange",
+          "hex": "#db8a42"
+        },
+        {
+          "label": "Label ivory",
+          "hex": "#e3dccb"
+        },
+        {
+          "label": "Patch red",
+          "hex": "#b65f52"
+        }
+      ]
+    }
+  ]
+}

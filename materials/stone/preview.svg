@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="298" viewBox="0 0 948 298" role="img" aria-labelledby="title description">
+<title id="title">Materials / Stone — 2 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="152"/></clipPath></defs>
+<rect width="948" height="298" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Materials / Stone</text>
+<text x="28" y="73" font-size="14" fill="#546274">2 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-slate">
+<title>Slate</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Slate</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">slate</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#e9eef1" stroke="#8995a3" stroke-opacity=".35"><title>Slate, light ground: #e9eef1</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#f8fafb" stroke="#8995a3" stroke-opacity=".35"><title>Slate, light card: #f8fafb</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#1e3040" stroke="#8995a3" stroke-opacity=".35"><title>Slate, light ink: #1e3040</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#657f94" stroke="#8995a3" stroke-opacity=".35"><title>Slate, light detail: #657f94</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#263b4c" stroke="#8995a3" stroke-opacity=".35"><title>Slate, light sidebar: #263b4c</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#101a22" stroke="#8995a3" stroke-opacity=".35"><title>Slate, dark ground: #101a22</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#182630" stroke="#8995a3" stroke-opacity=".35"><title>Slate, dark card: #182630</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#e7f0f6" stroke="#8995a3" stroke-opacity=".35"><title>Slate, dark ink: #e7f0f6</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#7e9fb7" stroke="#8995a3" stroke-opacity=".35"><title>Slate, dark detail: #7e9fb7</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0c141c" stroke="#8995a3" stroke-opacity=".35"><title>Slate, dark sidebar: #0c141c</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#526d80" stroke="#8995a3" stroke-opacity=".35"><title>Cleft blue: #526d80</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#2b3d4b" stroke="#8995a3" stroke-opacity=".35"><title>Iron shadow: #2b3d4b</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#b9c8d3" stroke="#8995a3" stroke-opacity=".35"><title>Silver bloom: #b9c8d3</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#756a82" stroke="#8995a3" stroke-opacity=".35"><title>Mineral violet: #756a82</title></rect>
+</g>
+<g id="palette-travertine">
+<title>Travertine</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Travertine</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">travertine</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#f3efe4" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, light ground: #f3efe4</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#fdfaf0" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, light card: #fdfaf0</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#393529" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, light ink: #393529</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#a18b62" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, light detail: #a18b62</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#d6d4b9" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, light sidebar: #d6d4b9</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#1d1c14" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, dark ground: #1d1c14</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#29271c" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, dark card: #29271c</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f2edda" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, dark ink: #f2edda</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#b8a172" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, dark detail: #b8a172</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#14160f" stroke="#8995a3" stroke-opacity=".35"><title>Travertine, dark sidebar: #14160f</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#e7d7b7" stroke="#8995a3" stroke-opacity=".35"><title>Pore cream: #e7d7b7</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#f5efdd" stroke="#8995a3" stroke-opacity=".35"><title>Limestone white: #f5efdd</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#ab9060" stroke="#8995a3" stroke-opacity=".35"><title>Ochre grain: #ab9060</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#7f8465" stroke="#8995a3" stroke-opacity=".35"><title>Olive vein: #7f8465</title></rect>
+</g>
+<text x="28" y="275" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>

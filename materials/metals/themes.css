@@ -1,0 +1,188 @@
+/* Zevarix Themes: Materials / Metals
+   Palette values mirror themes.json. MIT licensed; see ../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Brushed Aluminum light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #edf1f4;
+  --card: #fcfdfe;
+  --panel: #e0e6ec;
+  --ink: #22303b;
+  --ink-2: #3e505d;
+  --ink-3: #4f626f;
+  --line: #b8c3cc;
+  --line-2: #778a98;
+  --sidebar: #dce5ec;
+  --sidebar-2: #c7d4df;
+  --sidebar-text: #203a4d;
+  --side-ink: #1c3345;
+  --side-strong: #122b40;
+  --side-dim: #43586b;
+  --side-line: #8da1b2;
+  --track: #cbd5dd;
+  --on-ink: #f7fbff;
+  --ink-hover: #3b5366;
+  --switch-off-bg: #758c9d;
+  --detail: #7695ac;
+  --red: #a92a25;
+  --red-dark: #87211d;
+  --red-soft: #fcebe8;
+  --amber: #7d5600;
+  --amber-bg: #fff3d6;
+  --amber-line: #b08028;
+  --green: #24633c;
+  --green-dark: #1a4f2c;
+  --green-bg: #e7f3e9;
+  --info: #225c9e;
+  --info-bg: #e8f0fc;
+  --info-line: #4e7faf;
+  --pop-1: #b5c3cd;
+  --pop-2: #e6eef3;
+  --pop-3: #78a3bd;
+  --pop-4: #35495b;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121a21;
+  --card: #1b2731;
+  --panel: #26343f;
+  --ink: #edf3f8;
+  --ink-2: #cedce7;
+  --ink-3: #aebfce;
+  --line: #415464;
+  --line-2: #718b9f;
+  --sidebar: #0e1d2a;
+  --sidebar-2: #1d364a;
+  --sidebar-text: #c6dfee;
+  --side-ink: #e0f0fb;
+  --side-strong: #f5fbff;
+  --side-dim: #abc7db;
+  --side-line: #496a83;
+  --track: #314656;
+  --on-ink: #142532;
+  --ink-hover: #cbdfea;
+  --switch-off-bg: #7e9aad;
+  --detail: #87abc5;
+  --red: #ffa59d;
+  --red-dark: #e97870;
+  --red-soft: #3b2025;
+  --amber: #edc56d;
+  --amber-bg: #352b15;
+  --amber-line: #9e7d38;
+  --green: #8dd4a4;
+  --green-dark: #67b780;
+  --green-bg: #182f24;
+  --info: #a7c8ff;
+  --info-bg: #1b2b45;
+  --info-line: #587fb7;
+}
+
+/* Brushed Aluminum */
+
+:root[data-coloration="brushed-aluminum"] {
+  --ground: #edf1f4;
+  --card: #fcfdfe;
+  --panel: #e0e6ec;
+  --ink: #22303b;
+  --ink-2: #3e505d;
+  --ink-3: #4f626f;
+  --line: #b8c3cc;
+  --line-2: #778a98;
+  --sidebar: #dce5ec;
+  --sidebar-2: #c7d4df;
+  --sidebar-text: #203a4d;
+  --side-ink: #1c3345;
+  --side-strong: #122b40;
+  --side-dim: #43586b;
+  --side-line: #8da1b2;
+  --track: #cbd5dd;
+  --on-ink: #f7fbff;
+  --ink-hover: #3b5366;
+  --switch-off-bg: #758c9d;
+  --detail: #7695ac;
+  --pop-1: #b5c3cd;
+  --pop-2: #e6eef3;
+  --pop-3: #78a3bd;
+  --pop-4: #35495b;
+}
+
+:root[data-theme="dark"][data-coloration="brushed-aluminum"] {
+  --ground: #121a21;
+  --card: #1b2731;
+  --panel: #26343f;
+  --ink: #edf3f8;
+  --ink-2: #cedce7;
+  --ink-3: #aebfce;
+  --line: #415464;
+  --line-2: #718b9f;
+  --sidebar: #0e1d2a;
+  --sidebar-2: #1d364a;
+  --sidebar-text: #c6dfee;
+  --side-ink: #e0f0fb;
+  --side-strong: #f5fbff;
+  --side-dim: #abc7db;
+  --side-line: #496a83;
+  --track: #314656;
+  --on-ink: #142532;
+  --ink-hover: #cbdfea;
+  --switch-off-bg: #7e9aad;
+  --detail: #87abc5;
+}
+
+/* Aged Copper */
+
+:root[data-coloration="aged-copper"] {
+  --ground: #f5e9e1;
+  --card: #fff8f0;
+  --panel: #ebd8c9;
+  --ink: #2b473d;
+  --ink-2: #365446;
+  --ink-3: #4e5f50;
+  --line: #ceb8a8;
+  --line-2: #997d67;
+  --sidebar: #1e5148;
+  --sidebar-2: #265f53;
+  --sidebar-text: #e8f6eb;
+  --side-ink: #eefaf2;
+  --side-strong: #f6fff8;
+  --side-dim: #c4e8da;
+  --side-line: #58897b;
+  --track: #dfc8b8;
+  --on-ink: #f5fff7;
+  --ink-hover: #3d6252;
+  --switch-off-bg: #9f7c62;
+  --detail: #b2704a;
+  --pop-1: #bc744b;
+  --pop-2: #4e8c76;
+  --pop-3: #9cc7ad;
+  --pop-4: #254f43;
+}
+
+:root[data-theme="dark"][data-coloration="aged-copper"] {
+  --ground: #171f1b;
+  --card: #213029;
+  --panel: #2c3d33;
+  --ink: #edf2df;
+  --ink-2: #cedbc2;
+  --ink-3: #afc2a6;
+  --line: #415a4d;
+  --line-2: #769381;
+  --sidebar: #102e27;
+  --sidebar-2: #1c4338;
+  --sidebar-text: #c8e5d4;
+  --side-ink: #e0f2e5;
+  --side-strong: #f5fff5;
+  --side-dim: #a8cbb7;
+  --side-line: #497764;
+  --track: #334e3e;
+  --on-ink: #193326;
+  --ink-hover: #cadfbd;
+  --switch-off-bg: #7fa78c;
+  --detail: #cd9673;
+}

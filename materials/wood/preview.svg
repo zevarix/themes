@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="298" viewBox="0 0 948 298" role="img" aria-labelledby="title description">
+<title id="title">Materials / Wood — 2 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="152"/></clipPath></defs>
+<rect width="948" height="298" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Materials / Wood</text>
+<text x="28" y="73" font-size="14" fill="#546274">2 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-walnut">
+<title>Walnut</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Walnut</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">walnut</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#f2ece3" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, light ground: #f2ece3</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#fffcf6" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, light card: #fffcf6</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#302218" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, light ink: #302218</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#a16e43" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, light detail: #a16e43</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#33271e" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, light sidebar: #33271e</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#19130f" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, dark ground: #19130f</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#241b15" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, dark card: #241b15</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#f4e5ce" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, dark ink: #f4e5ce</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#c1965d" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, dark detail: #c1965d</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#110e0b" stroke="#8995a3" stroke-opacity=".35"><title>Walnut, dark sidebar: #110e0b</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#5b3827" stroke="#8995a3" stroke-opacity=".35"><title>Walnut heartwood: #5b3827</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#936342" stroke="#8995a3" stroke-opacity=".35"><title>End grain: #936342</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#d8b886" stroke="#8995a3" stroke-opacity=".35"><title>Sapwood: #d8b886</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#bd934e" stroke="#8995a3" stroke-opacity=".35"><title>Oil glow: #bd934e</title></rect>
+</g>
+<g id="palette-maple">
+<title>Maple</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Maple</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">maple</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#f7f0dc" stroke="#8995a3" stroke-opacity=".35"><title>Maple, light ground: #f7f0dc</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#fffdf2" stroke="#8995a3" stroke-opacity=".35"><title>Maple, light card: #fffdf2</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#342d16" stroke="#8995a3" stroke-opacity=".35"><title>Maple, light ink: #342d16</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#b78837" stroke="#8995a3" stroke-opacity=".35"><title>Maple, light detail: #b78837</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#e8d6a7" stroke="#8995a3" stroke-opacity=".35"><title>Maple, light sidebar: #e8d6a7</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#211b0f" stroke="#8995a3" stroke-opacity=".35"><title>Maple, dark ground: #211b0f</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#2c2414" stroke="#8995a3" stroke-opacity=".35"><title>Maple, dark card: #2c2414</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f9e9be" stroke="#8995a3" stroke-opacity=".35"><title>Maple, dark ink: #f9e9be</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#d2a953" stroke="#8995a3" stroke-opacity=".35"><title>Maple, dark detail: #d2a953</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#19150c" stroke="#8995a3" stroke-opacity=".35"><title>Maple, dark sidebar: #19150c</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#eedcb1" stroke="#8995a3" stroke-opacity=".35"><title>Pale grain: #eedcb1</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#c8a45f" stroke="#8995a3" stroke-opacity=".35"><title>Honey curl: #c8a45f</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#947039" stroke="#8995a3" stroke-opacity=".35"><title>Toasted edge: #947039</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#fff3d5" stroke="#8995a3" stroke-opacity=".35"><title>Light polish: #fff3d5</title></rect>
+</g>
+<text x="28" y="275" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>
