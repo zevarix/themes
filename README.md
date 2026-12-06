@@ -1,10 +1,14 @@
 # Zevarix Themes
 
-Reusable theme colorations for independent applications, websites, and other
-interfaces. Collections provide color data and ready-to-use CSS without requiring
-a particular framework or application layout.
+A community collection of reusable theme colorations for applications, websites,
+and other interfaces. Share a palette, explore it in a working interface, and
+take the color data or CSS into your own project.
 
 **[Open the interactive theme explorer](https://zevarix.github.io/themes/)**
+
+[Contribute a theme](CONTRIBUTING.md) ·
+[Ask or share in Discussions](https://github.com/zevarix/themes/discussions) ·
+[Report an issue](https://github.com/zevarix/themes/issues/new/choose)
 
 Browse the collection tree, select a palette, and switch between light and dark
 to see its colors in a sample workspace, components, tokens, and contrast pairs.
@@ -51,23 +55,37 @@ IDs, switching modes, and resolving the JSON data. The
 
 ## Contributing
 
-Keep collection paths and existing palette IDs stable. Update JSON, CSS, and the
-preview together. Preserve existing color values unless a change is intentional
-and explained. New collections should include a short usage guide and clear
-inspiration or source attribution.
+Designers, developers, writers, and first-time contributors are welcome. Bring
+a new palette, improve a color pairing, suggest a collection, fix a preview
+interaction, or clarify the documentation. An idea with reference colors is a
+useful contribution even if you do not write code.
 
-Add a theme pack in its own folder and register its position in
-[collections.json](collections.json). Rebuild the explorer with:
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) for the fork-to-PR walkthrough and
+the [theme guide](docs/THEME_GUIDE.md) for palette design, required tokens,
+collection structure, and attribution. The
+[preview development guide](preview/README.md) covers the explorer itself.
+
+With Node.js 24 or newer, build and validate all registered theme assets:
 
 ```sh
-node scripts/build-preview.mjs
-node scripts/build-preview.mjs --check
+node scripts/build-themes.mjs
+node scripts/build-themes.mjs --check
 ```
 
-The builder uses Node's built-in modules; no package install is needed. Commit
-the generated `index.html` with its source changes. The
-[preview development guide](preview/README.md) explains the hierarchy, theme
-schema, offline document, and how to extend the showcase.
+No package installation is needed. Edit the palette JSON or preview sources,
+then commit the generated CSS, SVG overviews, and `index.html` with the change.
+Pull request checks validate the data and catch stale generated files.
+
+## Community
+
+- **Questions and early ideas:** [Discussions](https://github.com/zevarix/themes/discussions).
+- **Show your work:** [Show and tell](https://github.com/zevarix/themes/discussions/categories/show-and-tell).
+- **Bugs, theme proposals, and feature requests:** [issue forms](https://github.com/zevarix/themes/issues/new/choose).
+- **Help and reporting routes:** [Support](SUPPORT.md), [Code of Conduct](CODE_OF_CONDUCT.md), and [Security policy](SECURITY.md).
+
+The project is maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix)
+with community contributions. Thoughtful feedback and small improvements are
+welcome alongside complete collections.
 
 ## Credits and license
 
@@ -75,4 +93,6 @@ Original palette work by **Wren**, supplied as a theme export. The console names
 describe inspiration; the palettes are independent interpretations, not official
 manufacturer color specifications or endorsements.
 
-Available under the [MIT License](LICENSE).
+Theme data, code, and original documentation are available under the
+[MIT License](LICENSE). The [Code of Conduct](CODE_OF_CONDUCT.md) retains its
+separate Contributor Covenant attribution and Creative Commons license.

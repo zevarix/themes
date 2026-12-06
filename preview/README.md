@@ -4,6 +4,11 @@ The preview is a general theme showcase. **Retro** is its first collection and
 **Consoles** is a subcollection. Collection depth and palette counts come from
 the catalog; the interface does not assume a console-only or two-level library.
 
+For your first contribution, start with [Contributing](../CONTRIBUTING.md).
+For palette design and a complete submission walkthrough, see the
+[theme guide](../docs/THEME_GUIDE.md). This document covers the preview's source
+files and catalog structure.
+
 ## Files and building
 
 | File | Responsibility |
@@ -12,20 +17,26 @@ the catalog; the interface does not assume a console-only or two-level library.
 | [index.html](index.html) | Editable document structure. |
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
+| [build-themes.mjs](../scripts/build-themes.mjs) | Builds or checks all registered theme assets and the explorer. |
 | [build-preview.mjs](../scripts/build-preview.mjs) | Validates the catalog and embeds the sources. |
 | [Published index.html](../index.html) | Generated, self-contained page and offline document. |
 
-From the repository root, using a current Node.js LTS release:
+From the repository root, using Node.js 24 or newer:
 
 ```sh
-node scripts/build-preview.mjs
-node scripts/build-preview.mjs --check
+node scripts/build-themes.mjs
+node scripts/build-themes.mjs --check
 ```
 
-No package install is needed. The first command writes the root `index.html`.
-The second validates all registered data and reports whether the generated file
-matches its sources, without changing it. Edit the source files, then rebuild;
-do not edit the generated root page directly.
+No package install is needed. The first command generates collection CSS, SVG
+overviews, and the root `index.html`. The second validates all registered data
+and reports whether generated files match their sources, without changing them.
+Edit the source files, then rebuild; do not edit generated files directly.
+
+The lower-level `node scripts/build-preview.mjs` command only rebuilds the HTML
+document. Use the all-assets command above for a contribution so collection CSS
+and SVG overviews stay current too. After changing build or validation code, run
+`node --test scripts/*.test.mjs` as well.
 
 All palette data, styles, scripts, and icons are embedded in that one HTML file.
 It opens directly in a browser without a server or network access. GitHub Pages
@@ -97,7 +108,7 @@ Both modes provide the shared interface vocabulary documented in the
 [console token guide](../retro/consoles/README.md#interface-tokens): 20 required
 tokens including `detail`. `semantic.light` and `semantic.dark` each provide
 the 12 shared status tokens. Extra color tokens are allowed, but an interface
-token must not also be defined as a semantic token in the same mode.
+token must not also be defined as a semantic token in either mode.
 
 Color values are plain `#RGB` or `#RRGGBB`. CSS expressions, transparent colors,
 and gradients are outside this schema. Palette data is kept unchanged when
@@ -114,3 +125,9 @@ in the preview source files and should use the shared tokens. When adding a
 component, include useful interaction states and keyboard behavior so it helps
 evaluate a theme in use. Collection and palette navigation should continue to
 come from the catalog, without hard-coded names or counts.
+
+Try affected interactions with a pointer and keyboard in both modes and at a
+narrow viewport. Preserve sample state when changing palettes, and check that an
+exported standalone document still opens from disk when changing export or
+startup behavior. Include screenshots for visual changes and describe the
+checks you ran in your pull request.

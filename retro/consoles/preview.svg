@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="948" height="1862" viewBox="0 0 948 1862" role="img" aria-labelledby="title description">
-<title id="title">Retro / Consoles — 36 console-inspired colorations</title>
-<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then four decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<title id="title">Retro / Consoles — 36 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="1716"/></clipPath></defs>
 <rect width="948" height="1862" fill="#fbfcfd"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d">Retro / Consoles</text>
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Retro / Consoles</text>
 <text x="28" y="73" font-size="14" fill="#546274">36 colorations · Light and dark · Exact palette values</text>
 <text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
 <text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
@@ -12,11 +13,11 @@
 <text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
 <text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
 <text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
-<g id="nessy">
+<g id="palette-nessy">
 <title>NES</title>
 <line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
-<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d">NES</text>
-<text x="28" y="184" font-size="11" fill="#637184">nessy</text>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">NES</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">nessy</text>
 <rect x="270" y="156" width="28" height="28" rx="4" fill="#e8e8e6" stroke="#8995a3" stroke-opacity=".35"><title>NES, light ground: #e8e8e6</title></rect>
 <rect x="304" y="156" width="28" height="28" rx="4" fill="#f7f7f4" stroke="#8995a3" stroke-opacity=".35"><title>NES, light card: #f7f7f4</title></rect>
 <rect x="338" y="156" width="28" height="28" rx="4" fill="#191919" stroke="#8995a3" stroke-opacity=".35"><title>NES, light ink: #191919</title></rect>
@@ -32,11 +33,11 @@
 <rect x="796" y="156" width="56" height="28" rx="4" fill="#767676" stroke="#8995a3" stroke-opacity=".35"><title>Shell grey: #767676</title></rect>
 <rect x="858" y="156" width="56" height="28" rx="4" fill="#c8c8c2" stroke="#8995a3" stroke-opacity=".35"><title>Light grey: #c8c8c2</title></rect>
 </g>
-<g id="snessy">
+<g id="palette-snessy">
 <title>SNES</title>
 <line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
-<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d">SNES</text>
-<text x="28" y="230" font-size="11" fill="#637184">snessy</text>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">SNES</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">snessy</text>
 <rect x="270" y="202" width="28" height="28" rx="4" fill="#e7e3f1" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light ground: #e7e3f1</title></rect>
 <rect x="304" y="202" width="28" height="28" rx="4" fill="#faf9fc" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light card: #faf9fc</title></rect>
 <rect x="338" y="202" width="28" height="28" rx="4" fill="#2b2442" stroke="#8995a3" stroke-opacity=".35"><title>SNES, light ink: #2b2442</title></rect>
@@ -52,11 +53,11 @@
 <rect x="796" y="202" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Face button green: #009944</title></rect>
 <rect x="858" y="202" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Face button blue: #0068b7</title></rect>
 </g>
-<g id="sixyfour">
+<g id="palette-sixyfour">
 <title>Nintendo 64</title>
 <line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
-<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d">Nintendo 64</text>
-<text x="28" y="276" font-size="11" fill="#637184">sixyfour</text>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo 64</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">sixyfour</text>
 <rect x="270" y="248" width="28" height="28" rx="4" fill="#e4e4e7" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light ground: #e4e4e7</title></rect>
 <rect x="304" y="248" width="28" height="28" rx="4" fill="#f6f6f7" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light card: #f6f6f7</title></rect>
 <rect x="338" y="248" width="28" height="28" rx="4" fill="#1d1d20" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo 64, light ink: #1d1d20</title></rect>
@@ -72,11 +73,11 @@
 <rect x="796" y="248" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>A button blue: #0068b7</title></rect>
 <rect x="858" y="248" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>C button yellow: #f7c500</title></rect>
 </g>
-<g id="cubed">
+<g id="palette-cubed">
 <title>GameCube</title>
 <line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
-<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d">GameCube</text>
-<text x="28" y="322" font-size="11" fill="#637184">cubed</text>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">GameCube</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">cubed</text>
 <rect x="270" y="294" width="28" height="28" rx="4" fill="#e5e2f6" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light ground: #e5e2f6</title></rect>
 <rect x="304" y="294" width="28" height="28" rx="4" fill="#faf9ff" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light card: #faf9ff</title></rect>
 <rect x="338" y="294" width="28" height="28" rx="4" fill="#251d4e" stroke="#8995a3" stroke-opacity=".35"><title>GameCube, light ink: #251d4e</title></rect>
@@ -92,11 +93,11 @@
 <rect x="796" y="294" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>C-stick yellow: #f7c500</title></rect>
 <rect x="858" y="294" width="56" height="28" rx="4" fill="#5f4bb6" stroke="#8995a3" stroke-opacity=".35"><title>Console indigo: #5f4bb6</title></rect>
 </g>
-<g id="wiid">
+<g id="palette-wiid">
 <title>Wii / Wii U</title>
 <line x1="28" y1="377" x2="920" y2="377" stroke="#e3e8ed"/>
-<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d">Wii / Wii U</text>
-<text x="28" y="368" font-size="11" fill="#637184">wiid</text>
+<text x="28" y="352" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Wii / Wii U</text>
+<text x="28" y="368" font-size="11" fill="#637184" clip-path="url(#label-clip)">wiid</text>
 <rect x="270" y="340" width="28" height="28" rx="4" fill="#edf7fa" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light ground: #edf7fa</title></rect>
 <rect x="304" y="340" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light card: #ffffff</title></rect>
 <rect x="338" y="340" width="28" height="28" rx="4" fill="#22313a" stroke="#8995a3" stroke-opacity=".35"><title>Wii / Wii U, light ink: #22313a</title></rect>
@@ -112,11 +113,11 @@
 <rect x="796" y="340" width="56" height="28" rx="4" fill="#a8d8ea" stroke="#8995a3" stroke-opacity=".35"><title>Glacier light blue: #a8d8ea</title></rect>
 <rect x="858" y="340" width="56" height="28" rx="4" fill="#3a444c" stroke="#8995a3" stroke-opacity=".35"><title>Remote grey: #3a444c</title></rect>
 </g>
-<g id="switchy">
+<g id="palette-switchy">
 <title>Nintendo Switch</title>
 <line x1="28" y1="423" x2="920" y2="423" stroke="#e3e8ed"/>
-<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d">Nintendo Switch</text>
-<text x="28" y="414" font-size="11" fill="#637184">switchy</text>
+<text x="28" y="398" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo Switch</text>
+<text x="28" y="414" font-size="11" fill="#637184" clip-path="url(#label-clip)">switchy</text>
 <rect x="270" y="386" width="28" height="28" rx="4" fill="#eceff1" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light ground: #eceff1</title></rect>
 <rect x="304" y="386" width="28" height="28" rx="4" fill="#fbfcfc" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light card: #fbfcfc</title></rect>
 <rect x="338" y="386" width="28" height="28" rx="4" fill="#14181a" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo Switch, light ink: #14181a</title></rect>
@@ -132,11 +133,11 @@
 <rect x="796" y="386" width="56" height="28" rx="4" fill="#e6ff00" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon yellow: #e6ff00</title></rect>
 <rect x="858" y="386" width="56" height="28" rx="4" fill="#2ee66b" stroke="#8995a3" stroke-opacity=".35"><title>Joy-Con neon green: #2ee66b</title></rect>
 </g>
-<g id="dotty">
+<g id="palette-dotty">
 <title>Game Boy</title>
 <line x1="28" y1="469" x2="920" y2="469" stroke="#e3e8ed"/>
-<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d">Game Boy</text>
-<text x="28" y="460" font-size="11" fill="#637184">dotty</text>
+<text x="28" y="444" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy</text>
+<text x="28" y="460" font-size="11" fill="#637184" clip-path="url(#label-clip)">dotty</text>
 <rect x="270" y="432" width="28" height="28" rx="4" fill="#e6e6df" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light ground: #e6e6df</title></rect>
 <rect x="304" y="432" width="28" height="28" rx="4" fill="#f4f4ed" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light card: #f4f4ed</title></rect>
 <rect x="338" y="432" width="28" height="28" rx="4" fill="#1e1e22" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy, light ink: #1e1e22</title></rect>
@@ -152,11 +153,11 @@
 <rect x="796" y="432" width="56" height="28" rx="4" fill="#8bac0f" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — light: #8bac0f</title></rect>
 <rect x="858" y="432" width="56" height="28" rx="4" fill="#9bbc0f" stroke="#8995a3" stroke-opacity=".35"><title>Screen green — lightest: #9bbc0f</title></rect>
 </g>
-<g id="colory">
+<g id="palette-colory">
 <title>Game Boy Color</title>
 <line x1="28" y1="515" x2="920" y2="515" stroke="#e3e8ed"/>
-<text x="28" y="490" font-size="16" font-weight="600" fill="#19222d">Game Boy Color</text>
-<text x="28" y="506" font-size="11" fill="#637184">colory</text>
+<text x="28" y="490" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy Color</text>
+<text x="28" y="506" font-size="11" fill="#637184" clip-path="url(#label-clip)">colory</text>
 <rect x="270" y="478" width="28" height="28" rx="4" fill="#ece5f8" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light ground: #ece5f8</title></rect>
 <rect x="304" y="478" width="28" height="28" rx="4" fill="#faf7ff" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light card: #faf7ff</title></rect>
 <rect x="338" y="478" width="28" height="28" rx="4" fill="#2a1b47" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Color, light ink: #2a1b47</title></rect>
@@ -172,11 +173,11 @@
 <rect x="796" y="478" width="56" height="28" rx="4" fill="#e91e63" stroke="#8995a3" stroke-opacity=".35"><title>Berry Red: #e91e63</title></rect>
 <rect x="858" y="478" width="56" height="28" rx="4" fill="#ffca28" stroke="#8995a3" stroke-opacity=".35"><title>Dandelion Yellow: #ffca28</title></rect>
 </g>
-<g id="advancey">
+<g id="palette-advancey">
 <title>Game Boy Advance</title>
 <line x1="28" y1="561" x2="920" y2="561" stroke="#e3e8ed"/>
-<text x="28" y="536" font-size="16" font-weight="600" fill="#19222d">Game Boy Advance</text>
-<text x="28" y="552" font-size="11" fill="#637184">advancey</text>
+<text x="28" y="536" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Boy Advance</text>
+<text x="28" y="552" font-size="11" fill="#637184" clip-path="url(#label-clip)">advancey</text>
 <rect x="270" y="524" width="28" height="28" rx="4" fill="#e3e4f2" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light ground: #e3e4f2</title></rect>
 <rect x="304" y="524" width="28" height="28" rx="4" fill="#f9f9fc" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light card: #f9f9fc</title></rect>
 <rect x="338" y="524" width="28" height="28" rx="4" fill="#20223e" stroke="#8995a3" stroke-opacity=".35"><title>Game Boy Advance, light ink: #20223e</title></rect>
@@ -192,11 +193,11 @@
 <rect x="796" y="524" width="56" height="28" rx="4" fill="#a8d8ea" stroke="#8995a3" stroke-opacity=".35"><title>Glacier shell: #a8d8ea</title></rect>
 <rect x="858" y="524" width="56" height="28" rx="4" fill="#232323" stroke="#8995a3" stroke-opacity=".35"><title>Bezel black: #232323</title></rect>
 </g>
-<g id="dissy">
+<g id="palette-dissy">
 <title>Nintendo DS</title>
 <line x1="28" y1="607" x2="920" y2="607" stroke="#e3e8ed"/>
-<text x="28" y="582" font-size="16" font-weight="600" fill="#19222d">Nintendo DS</text>
-<text x="28" y="598" font-size="11" fill="#637184">dissy</text>
+<text x="28" y="582" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Nintendo DS</text>
+<text x="28" y="598" font-size="11" fill="#637184" clip-path="url(#label-clip)">dissy</text>
 <rect x="270" y="570" width="28" height="28" rx="4" fill="#eceff1" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light ground: #eceff1</title></rect>
 <rect x="304" y="570" width="28" height="28" rx="4" fill="#fdfdfd" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light card: #fdfdfd</title></rect>
 <rect x="338" y="570" width="28" height="28" rx="4" fill="#191d20" stroke="#8995a3" stroke-opacity=".35"><title>Nintendo DS, light ink: #191d20</title></rect>
@@ -212,11 +213,11 @@
 <rect x="796" y="570" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Onyx Black: #111111</title></rect>
 <rect x="858" y="570" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Hinge silver: #c0c4c8</title></rect>
 </g>
-<g id="virby">
+<g id="palette-virby">
 <title>Virtual Boy</title>
 <line x1="28" y1="653" x2="920" y2="653" stroke="#e3e8ed"/>
-<text x="28" y="628" font-size="16" font-weight="600" fill="#19222d">Virtual Boy</text>
-<text x="28" y="644" font-size="11" fill="#637184">virby</text>
+<text x="28" y="628" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Virtual Boy</text>
+<text x="28" y="644" font-size="11" fill="#637184" clip-path="url(#label-clip)">virby</text>
 <rect x="270" y="616" width="28" height="28" rx="4" fill="#efe8e8" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light ground: #efe8e8</title></rect>
 <rect x="304" y="616" width="28" height="28" rx="4" fill="#faf5f5" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light card: #faf5f5</title></rect>
 <rect x="338" y="616" width="28" height="28" rx="4" fill="#2a0505" stroke="#8995a3" stroke-opacity=".35"><title>Virtual Boy, light ink: #2a0505</title></rect>
@@ -232,11 +233,11 @@
 <rect x="796" y="616" width="56" height="28" rx="4" fill="#660000" stroke="#8995a3" stroke-opacity=".35"><title>Display red - dark: #660000</title></rect>
 <rect x="858" y="616" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Headset black: #111111</title></rect>
 </g>
-<g id="psx">
+<g id="palette-psx">
 <title>PlayStation 1</title>
 <line x1="28" y1="699" x2="920" y2="699" stroke="#e3e8ed"/>
-<text x="28" y="674" font-size="16" font-weight="600" fill="#19222d">PlayStation 1</text>
-<text x="28" y="690" font-size="11" fill="#637184">psx</text>
+<text x="28" y="674" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 1</text>
+<text x="28" y="690" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx</text>
 <rect x="270" y="662" width="28" height="28" rx="4" fill="#e4e4e1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light ground: #e4e4e1</title></rect>
 <rect x="304" y="662" width="28" height="28" rx="4" fill="#f6f6f3" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light card: #f6f6f3</title></rect>
 <rect x="338" y="662" width="28" height="28" rx="4" fill="#1c1c1e" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 1, light ink: #1c1c1e</title></rect>
@@ -252,11 +253,11 @@
 <rect x="796" y="662" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>X blue: #0068b7</title></rect>
 <rect x="858" y="662" width="56" height="28" rx="4" fill="#ed1e79" stroke="#8995a3" stroke-opacity=".35"><title>Square pink: #ed1e79</title></rect>
 </g>
-<g id="psx2">
+<g id="palette-psx2">
 <title>PlayStation 2</title>
 <line x1="28" y1="745" x2="920" y2="745" stroke="#e3e8ed"/>
-<text x="28" y="720" font-size="16" font-weight="600" fill="#19222d">PlayStation 2</text>
-<text x="28" y="736" font-size="11" fill="#637184">psx2</text>
+<text x="28" y="720" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 2</text>
+<text x="28" y="736" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx2</text>
 <rect x="270" y="708" width="28" height="28" rx="4" fill="#e6ecf6" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light ground: #e6ecf6</title></rect>
 <rect x="304" y="708" width="28" height="28" rx="4" fill="#f8fafc" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light card: #f8fafc</title></rect>
 <rect x="338" y="708" width="28" height="28" rx="4" fill="#0d1524" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 2, light ink: #0d1524</title></rect>
@@ -272,11 +273,11 @@
 <rect x="796" y="708" width="56" height="28" rx="4" fill="#2a2a9e" stroke="#8995a3" stroke-opacity=".35"><title>Logo deep blue: #2a2a9e</title></rect>
 <rect x="858" y="708" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 </g>
-<g id="psx3">
+<g id="palette-psx3">
 <title>PlayStation 3</title>
 <line x1="28" y1="791" x2="920" y2="791" stroke="#e3e8ed"/>
-<text x="28" y="766" font-size="16" font-weight="600" fill="#19222d">PlayStation 3</text>
-<text x="28" y="782" font-size="11" fill="#637184">psx3</text>
+<text x="28" y="766" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 3</text>
+<text x="28" y="782" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx3</text>
 <rect x="270" y="754" width="28" height="28" rx="4" fill="#e8e9eb" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light ground: #e8e9eb</title></rect>
 <rect x="304" y="754" width="28" height="28" rx="4" fill="#f8f8f9" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light card: #f8f8f9</title></rect>
 <rect x="338" y="754" width="28" height="28" rx="4" fill="#17181a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 3, light ink: #17181a</title></rect>
@@ -292,11 +293,11 @@
 <rect x="796" y="754" width="56" height="28" rx="4" fill="#b8bcc2" stroke="#8995a3" stroke-opacity=".35"><title>Chrome silver: #b8bcc2</title></rect>
 <rect x="858" y="754" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Piano black: #111111</title></rect>
 </g>
-<g id="psx4">
+<g id="palette-psx4">
 <title>PlayStation 4</title>
 <line x1="28" y1="837" x2="920" y2="837" stroke="#e3e8ed"/>
-<text x="28" y="812" font-size="16" font-weight="600" fill="#19222d">PlayStation 4</text>
-<text x="28" y="828" font-size="11" fill="#637184">psx4</text>
+<text x="28" y="812" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 4</text>
+<text x="28" y="828" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx4</text>
 <rect x="270" y="800" width="28" height="28" rx="4" fill="#e4e9f5" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light ground: #e4e9f5</title></rect>
 <rect x="304" y="800" width="28" height="28" rx="4" fill="#f8fafd" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light card: #f8fafd</title></rect>
 <rect x="338" y="800" width="28" height="28" rx="4" fill="#0a1226" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 4, light ink: #0a1226</title></rect>
@@ -312,11 +313,11 @@
 <rect x="796" y="800" width="56" height="28" rx="4" fill="#ff3d7f" stroke="#8995a3" stroke-opacity=".35"><title>Light bar magenta: #ff3d7f</title></rect>
 <rect x="858" y="800" width="56" height="28" rx="4" fill="#0070d1" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0070d1</title></rect>
 </g>
-<g id="psx5">
+<g id="palette-psx5">
 <title>PlayStation 5</title>
 <line x1="28" y1="883" x2="920" y2="883" stroke="#e3e8ed"/>
-<text x="28" y="858" font-size="16" font-weight="600" fill="#19222d">PlayStation 5</text>
-<text x="28" y="874" font-size="11" fill="#637184">psx5</text>
+<text x="28" y="858" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation 5</text>
+<text x="28" y="874" font-size="11" fill="#637184" clip-path="url(#label-clip)">psx5</text>
 <rect x="270" y="846" width="28" height="28" rx="4" fill="#eef0f2" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light ground: #eef0f2</title></rect>
 <rect x="304" y="846" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light card: #ffffff</title></rect>
 <rect x="338" y="846" width="28" height="28" rx="4" fill="#101216" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation 5, light ink: #101216</title></rect>
@@ -332,11 +333,11 @@
 <rect x="796" y="846" width="56" height="28" rx="4" fill="#7d7d85" stroke="#8995a3" stroke-opacity=".35"><title>Trim grey: #7d7d85</title></rect>
 <rect x="858" y="846" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Core black: #111111</title></rect>
 </g>
-<g id="porty">
+<g id="palette-porty">
 <title>PlayStation Portable</title>
 <line x1="28" y1="929" x2="920" y2="929" stroke="#e3e8ed"/>
-<text x="28" y="904" font-size="16" font-weight="600" fill="#19222d">PlayStation Portable</text>
-<text x="28" y="920" font-size="11" fill="#637184">porty</text>
+<text x="28" y="904" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation Portable</text>
+<text x="28" y="920" font-size="11" fill="#637184" clip-path="url(#label-clip)">porty</text>
 <rect x="270" y="892" width="28" height="28" rx="4" fill="#e9eaec" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light ground: #e9eaec</title></rect>
 <rect x="304" y="892" width="28" height="28" rx="4" fill="#f8f8f9" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light card: #f8f8f9</title></rect>
 <rect x="338" y="892" width="28" height="28" rx="4" fill="#16171a" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Portable, light ink: #16171a</title></rect>
@@ -352,11 +353,11 @@
 <rect x="796" y="892" width="56" height="28" rx="4" fill="#0072ce" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation blue: #0072ce</title></rect>
 <rect x="858" y="892" width="56" height="28" rx="4" fill="#e75480" stroke="#8995a3" stroke-opacity=".35"><title>PSP pink: #e75480</title></rect>
 </g>
-<g id="vity">
+<g id="palette-vity">
 <title>PlayStation Vita</title>
 <line x1="28" y1="975" x2="920" y2="975" stroke="#e3e8ed"/>
-<text x="28" y="950" font-size="16" font-weight="600" fill="#19222d">PlayStation Vita</text>
-<text x="28" y="966" font-size="11" fill="#637184">vity</text>
+<text x="28" y="950" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">PlayStation Vita</text>
+<text x="28" y="966" font-size="11" fill="#637184" clip-path="url(#label-clip)">vity</text>
 <rect x="270" y="938" width="28" height="28" rx="4" fill="#e5eef8" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light ground: #e5eef8</title></rect>
 <rect x="304" y="938" width="28" height="28" rx="4" fill="#f8fbfe" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light card: #f8fbfe</title></rect>
 <rect x="338" y="938" width="28" height="28" rx="4" fill="#0c1622" stroke="#8995a3" stroke-opacity=".35"><title>PlayStation Vita, light ink: #0c1622</title></rect>
@@ -372,11 +373,11 @@
 <rect x="796" y="938" width="56" height="28" rx="4" fill="#e8e8e8" stroke="#8995a3" stroke-opacity=".35"><title>White model: #e8e8e8</title></rect>
 <rect x="858" y="938" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Black model: #111111</title></rect>
 </g>
-<g id="mastery">
+<g id="palette-mastery">
 <title>Master System</title>
 <line x1="28" y1="1021" x2="920" y2="1021" stroke="#e3e8ed"/>
-<text x="28" y="996" font-size="16" font-weight="600" fill="#19222d">Master System</text>
-<text x="28" y="1012" font-size="11" fill="#637184">mastery</text>
+<text x="28" y="996" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Master System</text>
+<text x="28" y="1012" font-size="11" fill="#637184" clip-path="url(#label-clip)">mastery</text>
 <rect x="270" y="984" width="28" height="28" rx="4" fill="#eceae7" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light ground: #eceae7</title></rect>
 <rect x="304" y="984" width="28" height="28" rx="4" fill="#f8f7f4" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light card: #f8f7f4</title></rect>
 <rect x="338" y="984" width="28" height="28" rx="4" fill="#1a1512" stroke="#8995a3" stroke-opacity=".35"><title>Master System, light ink: #1a1512</title></rect>
@@ -392,11 +393,11 @@
 <rect x="796" y="984" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 <rect x="858" y="984" width="56" height="28" rx="4" fill="#c0c0c0" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c0c0</title></rect>
 </g>
-<g id="genny">
+<g id="palette-genny">
 <title>Genesis / Mega Drive</title>
 <line x1="28" y1="1067" x2="920" y2="1067" stroke="#e3e8ed"/>
-<text x="28" y="1042" font-size="16" font-weight="600" fill="#19222d">Genesis / Mega Drive</text>
-<text x="28" y="1058" font-size="11" fill="#637184">genny</text>
+<text x="28" y="1042" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Genesis / Mega Drive</text>
+<text x="28" y="1058" font-size="11" fill="#637184" clip-path="url(#label-clip)">genny</text>
 <rect x="270" y="1030" width="28" height="28" rx="4" fill="#e7e7e9" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light ground: #e7e7e9</title></rect>
 <rect x="304" y="1030" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light card: #f7f7f8</title></rect>
 <rect x="338" y="1030" width="28" height="28" rx="4" fill="#141416" stroke="#8995a3" stroke-opacity=".35"><title>Genesis / Mega Drive, light ink: #141416</title></rect>
@@ -412,11 +413,11 @@
 <rect x="796" y="1030" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 <rect x="858" y="1030" width="56" height="28" rx="4" fill="#c9a227" stroke="#8995a3" stroke-opacity=".35"><title>16-BIT gold: #c9a227</title></rect>
 </g>
-<g id="geary">
+<g id="palette-geary">
 <title>Game Gear</title>
 <line x1="28" y1="1113" x2="920" y2="1113" stroke="#e3e8ed"/>
-<text x="28" y="1088" font-size="16" font-weight="600" fill="#19222d">Game Gear</text>
-<text x="28" y="1104" font-size="11" fill="#637184">geary</text>
+<text x="28" y="1088" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Game Gear</text>
+<text x="28" y="1104" font-size="11" fill="#637184" clip-path="url(#label-clip)">geary</text>
 <rect x="270" y="1076" width="28" height="28" rx="4" fill="#e4e9f1" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light ground: #e4e9f1</title></rect>
 <rect x="304" y="1076" width="28" height="28" rx="4" fill="#f7f9fc" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light card: #f7f9fc</title></rect>
 <rect x="338" y="1076" width="28" height="28" rx="4" fill="#131a24" stroke="#8995a3" stroke-opacity=".35"><title>Game Gear, light ink: #131a24</title></rect>
@@ -432,11 +433,11 @@
 <rect x="796" y="1076" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Box art green: #009944</title></rect>
 <rect x="858" y="1076" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Box art yellow: #f7c500</title></rect>
 </g>
-<g id="seedy">
+<g id="palette-seedy">
 <title>Sega CD</title>
 <line x1="28" y1="1159" x2="920" y2="1159" stroke="#e3e8ed"/>
-<text x="28" y="1134" font-size="16" font-weight="600" fill="#19222d">Sega CD</text>
-<text x="28" y="1150" font-size="11" fill="#637184">seedy</text>
+<text x="28" y="1134" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Sega CD</text>
+<text x="28" y="1150" font-size="11" fill="#637184" clip-path="url(#label-clip)">seedy</text>
 <rect x="270" y="1122" width="28" height="28" rx="4" fill="#e3e4e7" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light ground: #e3e4e7</title></rect>
 <rect x="304" y="1122" width="28" height="28" rx="4" fill="#f6f6f7" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light card: #f6f6f7</title></rect>
 <rect x="338" y="1122" width="28" height="28" rx="4" fill="#17181b" stroke="#8995a3" stroke-opacity=".35"><title>Sega CD, light ink: #17181b</title></rect>
@@ -452,11 +453,11 @@
 <rect x="796" y="1122" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Unit black: #111111</title></rect>
 <rect x="858" y="1122" width="56" height="28" rx="4" fill="#c0c0c0" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c0c0</title></rect>
 </g>
-<g id="satty">
+<g id="palette-satty">
 <title>Saturn</title>
 <line x1="28" y1="1205" x2="920" y2="1205" stroke="#e3e8ed"/>
-<text x="28" y="1180" font-size="16" font-weight="600" fill="#19222d">Saturn</text>
-<text x="28" y="1196" font-size="11" fill="#637184">satty</text>
+<text x="28" y="1180" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Saturn</text>
+<text x="28" y="1196" font-size="11" fill="#637184" clip-path="url(#label-clip)">satty</text>
 <rect x="270" y="1168" width="28" height="28" rx="4" fill="#e6e7ea" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light ground: #e6e7ea</title></rect>
 <rect x="304" y="1168" width="28" height="28" rx="4" fill="#f7f7f9" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light card: #f7f7f9</title></rect>
 <rect x="338" y="1168" width="28" height="28" rx="4" fill="#16171b" stroke="#8995a3" stroke-opacity=".35"><title>Saturn, light ink: #16171b</title></rect>
@@ -472,11 +473,11 @@
 <rect x="796" y="1168" width="56" height="28" rx="4" fill="#8a8f98" stroke="#8995a3" stroke-opacity=".35"><title>Shell grey: #8a8f98</title></rect>
 <rect x="858" y="1168" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Pad black: #111111</title></rect>
 </g>
-<g id="dreamy">
+<g id="palette-dreamy">
 <title>Dreamcast</title>
 <line x1="28" y1="1251" x2="920" y2="1251" stroke="#e3e8ed"/>
-<text x="28" y="1226" font-size="16" font-weight="600" fill="#19222d">Dreamcast</text>
-<text x="28" y="1242" font-size="11" fill="#637184">dreamy</text>
+<text x="28" y="1226" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Dreamcast</text>
+<text x="28" y="1242" font-size="11" fill="#637184" clip-path="url(#label-clip)">dreamy</text>
 <rect x="270" y="1214" width="28" height="28" rx="4" fill="#f2f0eb" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light ground: #f2f0eb</title></rect>
 <rect x="304" y="1214" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light card: #ffffff</title></rect>
 <rect x="338" y="1214" width="28" height="28" rx="4" fill="#262019" stroke="#8995a3" stroke-opacity=".35"><title>Dreamcast, light ink: #262019</title></rect>
@@ -492,11 +493,11 @@
 <rect x="796" y="1214" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Button green: #009944</title></rect>
 <rect x="858" y="1214" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Button yellow: #f7c500</title></rect>
 </g>
-<g id="woody">
+<g id="palette-woody">
 <title>Atari 2600</title>
 <line x1="28" y1="1297" x2="920" y2="1297" stroke="#e3e8ed"/>
-<text x="28" y="1272" font-size="16" font-weight="600" fill="#19222d">Atari 2600</text>
-<text x="28" y="1288" font-size="11" fill="#637184">woody</text>
+<text x="28" y="1272" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 2600</text>
+<text x="28" y="1288" font-size="11" fill="#637184" clip-path="url(#label-clip)">woody</text>
 <rect x="270" y="1260" width="28" height="28" rx="4" fill="#efe6da" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light ground: #efe6da</title></rect>
 <rect x="304" y="1260" width="28" height="28" rx="4" fill="#faf5ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light card: #faf5ec</title></rect>
 <rect x="338" y="1260" width="28" height="28" rx="4" fill="#2b1c10" stroke="#8995a3" stroke-opacity=".35"><title>Atari 2600, light ink: #2b1c10</title></rect>
@@ -512,11 +513,11 @@
 <rect x="796" y="1260" width="56" height="28" rx="4" fill="#7b3f00" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain brown: #7b3f00</title></rect>
 <rect x="858" y="1260" width="56" height="28" rx="4" fill="#c1272d" stroke="#8995a3" stroke-opacity=".35"><title>Atari red: #c1272d</title></rect>
 </g>
-<g id="fiftytwo">
+<g id="palette-fiftytwo">
 <title>Atari 5200</title>
 <line x1="28" y1="1343" x2="920" y2="1343" stroke="#e3e8ed"/>
-<text x="28" y="1318" font-size="16" font-weight="600" fill="#19222d">Atari 5200</text>
-<text x="28" y="1334" font-size="11" fill="#637184">fiftytwo</text>
+<text x="28" y="1318" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 5200</text>
+<text x="28" y="1334" font-size="11" fill="#637184" clip-path="url(#label-clip)">fiftytwo</text>
 <rect x="270" y="1306" width="28" height="28" rx="4" fill="#e8e8ea" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light ground: #e8e8ea</title></rect>
 <rect x="304" y="1306" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light card: #f7f7f8</title></rect>
 <rect x="338" y="1306" width="28" height="28" rx="4" fill="#17171a" stroke="#8995a3" stroke-opacity=".35"><title>Atari 5200, light ink: #17171a</title></rect>
@@ -532,11 +533,11 @@
 <rect x="796" y="1306" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 <rect x="858" y="1306" width="56" height="28" rx="4" fill="#e60012" stroke="#8995a3" stroke-opacity=".35"><title>Button red: #e60012</title></rect>
 </g>
-<g id="seventyeight">
+<g id="palette-seventyeight">
 <title>Atari 7800</title>
 <line x1="28" y1="1389" x2="920" y2="1389" stroke="#e3e8ed"/>
-<text x="28" y="1364" font-size="16" font-weight="600" fill="#19222d">Atari 7800</text>
-<text x="28" y="1380" font-size="11" fill="#637184">seventyeight</text>
+<text x="28" y="1364" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari 7800</text>
+<text x="28" y="1380" font-size="11" fill="#637184" clip-path="url(#label-clip)">seventyeight</text>
 <rect x="270" y="1352" width="28" height="28" rx="4" fill="#e5e5e2" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light ground: #e5e5e2</title></rect>
 <rect x="304" y="1352" width="28" height="28" rx="4" fill="#f6f6f3" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light card: #f6f6f3</title></rect>
 <rect x="338" y="1352" width="28" height="28" rx="4" fill="#1b1b1d" stroke="#8995a3" stroke-opacity=".35"><title>Atari 7800, light ink: #1b1b1d</title></rect>
@@ -552,11 +553,11 @@
 <rect x="796" y="1352" width="56" height="28" rx="4" fill="#ffb700" stroke="#8995a3" stroke-opacity=".35"><title>Stripe yellow: #ffb700</title></rect>
 <rect x="858" y="1352" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
 </g>
-<g id="lynxy">
+<g id="palette-lynxy">
 <title>Atari Lynx</title>
 <line x1="28" y1="1435" x2="920" y2="1435" stroke="#e3e8ed"/>
-<text x="28" y="1410" font-size="16" font-weight="600" fill="#19222d">Atari Lynx</text>
-<text x="28" y="1426" font-size="11" fill="#637184">lynxy</text>
+<text x="28" y="1410" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari Lynx</text>
+<text x="28" y="1426" font-size="11" fill="#637184" clip-path="url(#label-clip)">lynxy</text>
 <rect x="270" y="1398" width="28" height="28" rx="4" fill="#e4e7ec" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light ground: #e4e7ec</title></rect>
 <rect x="304" y="1398" width="28" height="28" rx="4" fill="#f7f8fa" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light card: #f7f8fa</title></rect>
 <rect x="338" y="1398" width="28" height="28" rx="4" fill="#141920" stroke="#8995a3" stroke-opacity=".35"><title>Atari Lynx, light ink: #141920</title></rect>
@@ -572,11 +573,11 @@
 <rect x="796" y="1398" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Logo green: #009944</title></rect>
 <rect x="858" y="1398" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Shell black: #111111</title></rect>
 </g>
-<g id="jaggy">
+<g id="palette-jaggy">
 <title>Atari Jaguar</title>
 <line x1="28" y1="1481" x2="920" y2="1481" stroke="#e3e8ed"/>
-<text x="28" y="1456" font-size="16" font-weight="600" fill="#19222d">Atari Jaguar</text>
-<text x="28" y="1472" font-size="11" fill="#637184">jaggy</text>
+<text x="28" y="1456" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Atari Jaguar</text>
+<text x="28" y="1472" font-size="11" fill="#637184" clip-path="url(#label-clip)">jaggy</text>
 <rect x="270" y="1444" width="28" height="28" rx="4" fill="#eae7e7" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light ground: #eae7e7</title></rect>
 <rect x="304" y="1444" width="28" height="28" rx="4" fill="#f8f6f6" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light card: #f8f6f6</title></rect>
 <rect x="338" y="1444" width="28" height="28" rx="4" fill="#1c1517" stroke="#8995a3" stroke-opacity=".35"><title>Atari Jaguar, light ink: #1c1517</title></rect>
@@ -592,11 +593,11 @@
 <rect x="796" y="1444" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
 <rect x="858" y="1444" width="56" height="28" rx="4" fill="#007a33" stroke="#8995a3" stroke-opacity=".35"><title>Jaguar eye green: #007a33</title></rect>
 </g>
-<g id="neoy">
+<g id="palette-neoy">
 <title>Neo Geo</title>
 <line x1="28" y1="1527" x2="920" y2="1527" stroke="#e3e8ed"/>
-<text x="28" y="1502" font-size="16" font-weight="600" fill="#19222d">Neo Geo</text>
-<text x="28" y="1518" font-size="11" fill="#637184">neoy</text>
+<text x="28" y="1502" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Neo Geo</text>
+<text x="28" y="1518" font-size="11" fill="#637184" clip-path="url(#label-clip)">neoy</text>
 <rect x="270" y="1490" width="28" height="28" rx="4" fill="#e9e7e3" stroke="#8995a3" stroke-opacity=".35"><title>Neo Geo, light ground: #e9e7e3</title></rect>
 <rect x="304" y="1490" width="28" height="28" rx="4" fill="#f8f7f4" stroke="#8995a3" stroke-opacity=".35"><title>Neo Geo, light card: #f8f7f4</title></rect>
 <rect x="338" y="1490" width="28" height="28" rx="4" fill="#181613" stroke="#8995a3" stroke-opacity=".35"><title>Neo Geo, light ink: #181613</title></rect>
@@ -612,11 +613,11 @@
 <rect x="796" y="1490" width="56" height="28" rx="4" fill="#8a6d1a" stroke="#8995a3" stroke-opacity=".35"><title>Gold shadow: #8a6d1a</title></rect>
 <rect x="858" y="1490" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 </g>
-<g id="turby">
+<g id="palette-turby">
 <title>TurboGrafx-16</title>
 <line x1="28" y1="1573" x2="920" y2="1573" stroke="#e3e8ed"/>
-<text x="28" y="1548" font-size="16" font-weight="600" fill="#19222d">TurboGrafx-16</text>
-<text x="28" y="1564" font-size="11" fill="#637184">turby</text>
+<text x="28" y="1548" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">TurboGrafx-16</text>
+<text x="28" y="1564" font-size="11" fill="#637184" clip-path="url(#label-clip)">turby</text>
 <rect x="270" y="1536" width="28" height="28" rx="4" fill="#eee9e3" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light ground: #eee9e3</title></rect>
 <rect x="304" y="1536" width="28" height="28" rx="4" fill="#f9f6f1" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light card: #f9f6f1</title></rect>
 <rect x="338" y="1536" width="28" height="28" rx="4" fill="#211812" stroke="#8995a3" stroke-opacity=".35"><title>TurboGrafx-16, light ink: #211812</title></rect>
@@ -632,11 +633,11 @@
 <rect x="796" y="1536" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Button blue: #0068b7</title></rect>
 <rect x="858" y="1536" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Button green: #009944</title></rect>
 </g>
-<g id="boxy">
+<g id="palette-boxy">
 <title>Xbox</title>
 <line x1="28" y1="1619" x2="920" y2="1619" stroke="#e3e8ed"/>
-<text x="28" y="1594" font-size="16" font-weight="600" fill="#19222d">Xbox</text>
-<text x="28" y="1610" font-size="11" fill="#637184">boxy</text>
+<text x="28" y="1594" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox</text>
+<text x="28" y="1610" font-size="11" fill="#637184" clip-path="url(#label-clip)">boxy</text>
 <rect x="270" y="1582" width="28" height="28" rx="4" fill="#e9f2e2" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light ground: #e9f2e2</title></rect>
 <rect x="304" y="1582" width="28" height="28" rx="4" fill="#f8fbf4" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light card: #f8fbf4</title></rect>
 <rect x="338" y="1582" width="28" height="28" rx="4" fill="#14230f" stroke="#8995a3" stroke-opacity=".35"><title>Xbox, light ink: #14230f</title></rect>
@@ -652,11 +653,11 @@
 <rect x="796" y="1582" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 <rect x="858" y="1582" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Trim silver: #c0c4c8</title></rect>
 </g>
-<g id="threesixty">
+<g id="palette-threesixty">
 <title>Xbox 360</title>
 <line x1="28" y1="1665" x2="920" y2="1665" stroke="#e3e8ed"/>
-<text x="28" y="1640" font-size="16" font-weight="600" fill="#19222d">Xbox 360</text>
-<text x="28" y="1656" font-size="11" fill="#637184">threesixty</text>
+<text x="28" y="1640" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Xbox 360</text>
+<text x="28" y="1656" font-size="11" fill="#637184" clip-path="url(#label-clip)">threesixty</text>
 <rect x="270" y="1628" width="28" height="28" rx="4" fill="#edf3e4" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light ground: #edf3e4</title></rect>
 <rect x="304" y="1628" width="28" height="28" rx="4" fill="#fdfffa" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light card: #fdfffa</title></rect>
 <rect x="338" y="1628" width="28" height="28" rx="4" fill="#1c2614" stroke="#8995a3" stroke-opacity=".35"><title>Xbox 360, light ink: #1c2614</title></rect>
@@ -672,11 +673,11 @@
 <rect x="796" y="1628" width="56" height="28" rx="4" fill="#c0c4c8" stroke="#8995a3" stroke-opacity=".35"><title>Tray silver: #c0c4c8</title></rect>
 <rect x="858" y="1628" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Accent black: #111111</title></rect>
 </g>
-<g id="colecy">
+<g id="palette-colecy">
 <title>ColecoVision</title>
 <line x1="28" y1="1711" x2="920" y2="1711" stroke="#e3e8ed"/>
-<text x="28" y="1686" font-size="16" font-weight="600" fill="#19222d">ColecoVision</text>
-<text x="28" y="1702" font-size="11" fill="#637184">colecy</text>
+<text x="28" y="1686" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">ColecoVision</text>
+<text x="28" y="1702" font-size="11" fill="#637184" clip-path="url(#label-clip)">colecy</text>
 <rect x="270" y="1674" width="28" height="28" rx="4" fill="#e7e8ea" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light ground: #e7e8ea</title></rect>
 <rect x="304" y="1674" width="28" height="28" rx="4" fill="#f7f7f8" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light card: #f7f7f8</title></rect>
 <rect x="338" y="1674" width="28" height="28" rx="4" fill="#16171a" stroke="#8995a3" stroke-opacity=".35"><title>ColecoVision, light ink: #16171a</title></rect>
@@ -692,11 +693,11 @@
 <rect x="796" y="1674" width="56" height="28" rx="4" fill="#009944" stroke="#8995a3" stroke-opacity=".35"><title>Logo green: #009944</title></rect>
 <rect x="858" y="1674" width="56" height="28" rx="4" fill="#0068b7" stroke="#8995a3" stroke-opacity=".35"><title>Logo blue: #0068b7</title></rect>
 </g>
-<g id="intelly">
+<g id="palette-intelly">
 <title>Intellivision</title>
 <line x1="28" y1="1757" x2="920" y2="1757" stroke="#e3e8ed"/>
-<text x="28" y="1732" font-size="16" font-weight="600" fill="#19222d">Intellivision</text>
-<text x="28" y="1748" font-size="11" fill="#637184">intelly</text>
+<text x="28" y="1732" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Intellivision</text>
+<text x="28" y="1748" font-size="11" fill="#637184" clip-path="url(#label-clip)">intelly</text>
 <rect x="270" y="1720" width="28" height="28" rx="4" fill="#f0e9db" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light ground: #f0e9db</title></rect>
 <rect x="304" y="1720" width="28" height="28" rx="4" fill="#faf6ec" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light card: #faf6ec</title></rect>
 <rect x="338" y="1720" width="28" height="28" rx="4" fill="#2a2010" stroke="#8995a3" stroke-opacity=".35"><title>Intellivision, light ink: #2a2010</title></rect>
@@ -712,11 +713,11 @@
 <rect x="796" y="1720" width="56" height="28" rx="4" fill="#7b3f00" stroke="#8995a3" stroke-opacity=".35"><title>Woodgrain brown: #7b3f00</title></rect>
 <rect x="858" y="1720" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Console black: #111111</title></rect>
 </g>
-<g id="swanny">
+<g id="palette-swanny">
 <title>WonderSwan</title>
 <line x1="28" y1="1803" x2="920" y2="1803" stroke="#e3e8ed"/>
-<text x="28" y="1778" font-size="16" font-weight="600" fill="#19222d">WonderSwan</text>
-<text x="28" y="1794" font-size="11" fill="#637184">swanny</text>
+<text x="28" y="1778" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">WonderSwan</text>
+<text x="28" y="1794" font-size="11" fill="#637184" clip-path="url(#label-clip)">swanny</text>
 <rect x="270" y="1766" width="28" height="28" rx="4" fill="#edf1f5" stroke="#8995a3" stroke-opacity=".35"><title>WonderSwan, light ground: #edf1f5</title></rect>
 <rect x="304" y="1766" width="28" height="28" rx="4" fill="#fcfdfe" stroke="#8995a3" stroke-opacity=".35"><title>WonderSwan, light card: #fcfdfe</title></rect>
 <rect x="338" y="1766" width="28" height="28" rx="4" fill="#1a2430" stroke="#8995a3" stroke-opacity=".35"><title>WonderSwan, light ink: #1a2430</title></rect>
@@ -732,6 +733,6 @@
 <rect x="796" y="1766" width="56" height="28" rx="4" fill="#f7c500" stroke="#8995a3" stroke-opacity=".35"><title>Accent yellow: #f7c500</title></rect>
 <rect x="858" y="1766" width="56" height="28" rx="4" fill="#111111" stroke="#8995a3" stroke-opacity=".35"><title>Accent black: #111111</title></rect>
 </g>
-<text x="28" y="1839" font-size="12" fill="#637184">ZEVARIX THEMES · Console-inspired palettes · MIT License</text>
+<text x="28" y="1839" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
 </g>
 </svg>

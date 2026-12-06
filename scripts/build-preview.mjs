@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
 // The published page and offline document are the same generated HTML file.
-import { readFile, realpath, stat, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { lstat, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const tokenPattern = /^[a-z][a-z0-9-]*$/;
 const hexPattern = /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i;
@@ -39,6 +39,7 @@ function validateColors(colors, required, location) {
   }
   for (const [token, value] of Object.entries(colors)) {
     requireValue(tokenPattern.test(token), `${location} has an invalid token name: ${token}.`);
+    requireValue(!['accent', 'accent-hover', 'accent-soft'].includes(token) && !/^pop-\d+$/.test(token), `${location}.${token} is reserved for generated CSS aliases or pop colors.`);
     requireValue(typeof value === 'string' && hexPattern.test(value), `${location}.${token} must be a #RGB or #RRGGBB color.`);
   }
 }
@@ -52,6 +53,7 @@ function validatePack(pack, source) {
     validateColors(pack.semantic[mode], semanticTokens, `${source}.semantic.${mode}`);
   }
   requireValue(Array.isArray(pack.colorations) && pack.colorations.length > 0, `${source}.colorations must be a nonempty array.`);
+  const statusTokens = new Set(modes.flatMap(mode => Object.keys(pack.semantic[mode])));
   const ids = new Set();
   for (const coloration of pack.colorations) {
     requireObject(coloration, `${source}.colorations entry`);
@@ -66,7 +68,7 @@ function validatePack(pack, source) {
     for (const mode of modes) {
       validateColors(coloration[mode], interfaceTokens, `${location}.${mode}`);
       for (const token of Object.keys(coloration[mode])) {
-        requireValue(!Object.hasOwn(pack.semantic[mode], token), `${location}.${mode}.${token} conflicts with a shared semantic color.`);
+        requireValue(!statusTokens.has(token), `${location}.${mode}.${token} conflicts with a shared semantic color.`);
       }
     }
     requireValue(Array.isArray(coloration.pop) && coloration.pop.length > 0, `${location}.pop must be a nonempty array.`);
@@ -135,46 +137,87 @@ function replaceMarker(template, marker, content) {
   return template.replace(marker, () => content);
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  requireValue(args.length === 0 || (args.length === 1 && args[0] === '--check'), 'Usage: node scripts/build-preview.mjs [--check]');
-  const repositoryRoot = await realpath(root);
-  const catalog = await readJson(resolve(root, 'collections.json'), 'collections.json');
+export async function readCatalog(rootDirectory = root) {
+  const repositoryRoot = await realpath(rootDirectory);
+  const catalog = await readJson(resolve(repositoryRoot, 'collections.json'), 'collections.json');
   requireObject(catalog, 'collections.json');
   requireValue(catalog.version === 1, 'collections.json.version must be 1.');
-  const normalized = {
+  return {
     version: catalog.version,
     collections: await normalizeCollections(catalog.collections, '', repositoryRoot),
   };
+}
+
+export async function renderPreview(rootDirectory, catalog) {
   const [template, styles, script] = await Promise.all([
-    readFile(resolve(root, 'preview/index.html'), 'utf8'),
-    readFile(resolve(root, 'preview/showcase.css'), 'utf8'),
-    readFile(resolve(root, 'preview/showcase.js'), 'utf8'),
+    readFile(resolve(rootDirectory, 'preview/index.html'), 'utf8'),
+    readFile(resolve(rootDirectory, 'preview/showcase.css'), 'utf8'),
+    readFile(resolve(rootDirectory, 'preview/showcase.js'), 'utf8'),
   ]);
-  const embeddedData = JSON.stringify(normalized)
+  const embeddedData = JSON.stringify(catalog)
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
   let html = replaceMarker(template, '/*__SHOWCASE_CSS__*/', styles);
   html = replaceMarker(html, '__THEME_CATALOG_JSON__', embeddedData);
   html = replaceMarker(html, '/*__SHOWCASE_JS__*/', script);
-  const output = resolve(root, 'index.html');
-  if (args[0] === '--check') {
-    let current;
+  return html;
+}
+
+// Check every destination before any write, including inside-repository symlinks
+// and hard links that could silently redirect a generated artifact onto source.
+export async function writeGeneratedFiles(rootDirectory, outputs, { check = false } = {}) {
+  const repositoryRoot = await realpath(rootDirectory);
+  const destinations = new Set();
+  for (const output of outputs) {
+    const filename = resolve(repositoryRoot, output.path);
+    requireValue(withinRoot(filename, repositoryRoot), `${output.path} must stay inside the repository.`);
+    const parent = await realpath(dirname(filename));
+    requireValue(withinRoot(parent, repositoryRoot), `${output.path} resolves outside the repository.`);
+    const actualPath = resolve(parent, basename(filename));
+    requireValue(!destinations.has(actualPath.toLowerCase()), `Multiple generated assets target ${output.path}.`);
+    destinations.add(actualPath.toLowerCase());
     try {
-      current = await readFile(output, 'utf8');
+      const info = await lstat(filename);
+      requireValue(info.isFile() && !info.isSymbolicLink() && info.nlink === 1, `${output.path} must be a regular file without symlinks or hard links.`);
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
-    requireValue(current === html, 'index.html is missing or stale. Run node scripts/build-preview.mjs and commit the generated file.');
-    console.log('Preview is current. Catalog and palette data are valid.');
+    output.filename = filename;
+  }
+  if (check) {
+    const stale = [];
+    for (const output of outputs) {
+      let current;
+      try {
+        current = await readFile(output.filename, 'utf8');
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+      if (current !== output.content) stale.push(output.path);
+    }
+    requireValue(stale.length === 0, `${stale.join(', ')} missing or stale. Run node scripts/build-themes.mjs and commit the generated files.`);
   } else {
-    await writeFile(output, html, 'utf8');
-    console.log('Built index.html with embedded styles, scripts, and all registered palettes.');
+    for (const output of outputs) await writeFile(output.filename, output.content, 'utf8');
   }
 }
 
-main().catch(error => {
-  console.error(`Preview build failed: ${error.message}`);
-  process.exitCode = 1;
-});
+export function checkArgument(args, script) {
+  requireValue(args.length === 0 || (args.length === 1 && args[0] === '--check'), `Usage: node scripts/${script} [--check]`);
+  return args[0] === '--check';
+}
+
+async function main() {
+  const check = checkArgument(process.argv.slice(2), 'build-preview.mjs');
+  const catalog = await readCatalog();
+  const html = await renderPreview(root, catalog);
+  await writeGeneratedFiles(root, [{ path: 'index.html', content: html }], { check });
+  console.log(check ? 'Preview is current. Catalog and palette data are valid.' : 'Built index.html with embedded styles, scripts, and all registered palettes.');
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => {
+    console.error(`Preview build failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

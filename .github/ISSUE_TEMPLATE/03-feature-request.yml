@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to exploring, using, or contributing themes.
+title: "[Feature]: "
+labels: [enhancement, needs triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a palette or collection idea, use the theme proposal form. For help using the project, ask in [Discussions](https://github.com/zevarix/themes/discussions).
+        Please follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: What would this help you do?
+      description: Describe the need or difficulty, and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you suggest?
+      description: Describe the behavior you would like. A sketch or small example is welcome; implementation details are optional.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or related examples
+      description: Optional. Share other ways to solve the problem, workarounds, or links that explain your idea.

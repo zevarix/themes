@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a problem with a theme, the explorer, an export, or the documentation.
+title: "[Bug]: "
+labels: [bug, needs triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Zevarix Themes. Search the existing issues first if you can.
+        For security vulnerabilities, use [private reporting](https://github.com/zevarix/themes/security/advisories/new) instead of this public form.
+        Please follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Theme colors or contrast
+        - Explorer layout, navigation, or controls
+        - CSS, JSON, or HTML exports
+        - Build or validation scripts
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Describe the difference. For a color or accessibility problem, name the text, control, or color pair involved.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include the steps, or the documentation page and passage that need correction.
+      placeholder: |
+        1. Open the explorer and select ...
+        2. Switch to ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: selection
+    attributes:
+      label: Theme, mode, and page link
+      description: If relevant, use the explorer's Copy link button. For an offline preview, name the collection, palette, and mode.
+      placeholder: "retro/consoles · nessy · dark · Components"
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or development environment
+      description: Include browser/OS and approximate screen size for display problems, or Node version and command for build problems.
+      placeholder: "Firefox on Windows, 1440 × 900; or Node 24 on macOS"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, logs, or other context
+      description: Optional. You can attach screenshots here. Remove credentials, private paths, and personal information from examples and logs.
