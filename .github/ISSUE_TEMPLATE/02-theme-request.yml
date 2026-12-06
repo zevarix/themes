@@ -1,0 +1,40 @@
+name: Request a theme
+description: Describe a theme or collection you would love to use. No code or design skills needed.
+title: "[Request] "
+labels: [theme-request, theme, needs triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **An idea is enough.** Tell us what you would like someone to make. You do not need to choose exact colors, know where it belongs in the collection tree, or write code.
+
+        Give your request a short title after `[Request]`, such as **[Request] Rainy café**. Check [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request) for a similar idea; you can add your thoughts there.
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like someone to make?
+      description: Describe the theme, mood, subject, or collection you have in mind. You can also request a change to an existing palette.
+      placeholder: "I'd love a rainy café theme: warm wood, cream, and deep green, with a cozy evening feel."
+    validations:
+      required: true
+  - type: textarea
+    id: inspiration
+    attributes:
+      label: Examples or inspiration (optional)
+      description: Links, reference colors, or a description can help. You can attach images you made or have permission to share; a plain idea is fine too.
+  - type: textarea
+    id: preferences
+    attributes:
+      label: Colors and light/dark preferences (optional)
+      description: Any colors you love or want to avoid? Prefer a soft, vivid, light, or dark feel? We make both modes; you do not need to design them.
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it? (optional)
+      description: For example, a personal website, a desktop app, or a dashboard. No technical details needed.
+  - type: markdown
+    attributes:
+      value: |
+        **What happens next?** A maintainer or community contributor can pick up your request, share a preview here, and submit the theme through a pull request. You can help by answering questions and giving feedback; you do not need to make the code changes yourself.
+
+        Want to build a request? See [Pick up a request](https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md#pick-up-a-request). Please follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).

@@ -17,8 +17,14 @@ Useful starting points:
 
 ## Bugs and concrete requests
 
+Want a theme someone else can build? [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml).
+Describe what you would like; no code, exact color values, or design experience
+is required. References and preferences are optional. You can also browse
+[open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request)
+and add your thoughts to an existing idea.
+
 Use the [issue chooser](https://github.com/zevarix/themes/issues/new/choose) to
-report a bug, propose a theme or collection, or request an explorer feature.
+report a bug or request an explorer feature.
 Search existing issues first when possible, and add useful details to an
 existing report rather than opening a duplicate.
 

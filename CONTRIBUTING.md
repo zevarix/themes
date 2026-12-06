@@ -15,7 +15,8 @@ styles are welcome.
 | I want to… | Start here |
 | --- | --- |
 | Add or improve a palette | Read the [theme guide](docs/THEME_GUIDE.md), then open a pull request. |
-| Suggest a theme or collection without writing code | Use the [issue chooser](https://github.com/zevarix/themes/issues/new/choose). Reference images, color values, and a description of the idea help. |
+| Request a theme or collection without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml). A description is enough; references and colors are optional. |
+| Build a theme someone requested | Browse [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request), then follow [Pick up a request](#pick-up-a-request). |
 | Ask a question or share a project using these themes | Join [Discussions](https://github.com/zevarix/themes/discussions). |
 | Fix a bug or improve the explorer | Read the [preview development guide](preview/README.md). Small, focused fixes can go straight to a pull request. |
 | Report a security problem | Follow the private reporting instructions in [SECURITY.md](SECURITY.md). |
@@ -30,6 +31,47 @@ For a substantial new collection, a schema change, or a large interface change,
 describe the idea in an issue or Discussion first so we can agree on its fit.
 You do not need advance permission for a small contribution. Draft pull requests
 are welcome if you want feedback while you work.
+
+## Request a theme
+
+You can contribute an idea without knowing Git, writing code, or choosing exact
+color values. Open [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml),
+give it a short title after the prefilled `[Request]`, and describe what you
+would like someone to make. Below the title, only the description is required.
+Examples, preferred colors, light/dark ideas, and where you would use it are
+optional. A new collection or a change to an existing palette is welcome too.
+
+Requests receive the `theme-request`, `theme`, and `needs triage` labels and
+appear in the [open request list](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request).
+The title stays editable; the `theme-request` label keeps the list organized.
+A maintainer or volunteer can develop the idea and share a preview. Follow the
+issue to answer questions and give feedback; you do not need to submit a commit
+or pull request yourself.
+
+## Pick up a request
+
+1. Browse [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request).
+   Read the description, comments, assignee, and linked pull requests to see
+   whether someone is already working on it. Coordinate with that person before
+   starting a second implementation.
+2. If nobody has picked it up, leave a comment saying you would like to work on
+   it. Ask any design questions in the issue. For a substantial new collection,
+   agree on its fit and scope before building the full set.
+3. Follow [Make your first change](#make-your-first-change) and the
+   [theme guide](docs/THEME_GUIDE.md). Share a light/dark preview in the issue or
+   a draft PR so the requester can give feedback.
+4. Commit your source changes and generated files, push your branch, and open a
+   PR against `main`. When it completes the request, put `Closes #123` in the PR
+   description, replacing `123` with the request's number. For partial work, use
+   `Refs #123` and explain what remains.
+5. Keep the request open while the work is in progress. Merging a completed,
+   linked PR into `main` closes it. If you need to step away, leave a comment so
+   another contributor can continue.
+
+Maintainers remove `needs triage` after reviewing a request and can add
+`help wanted` when it is ready for someone to build. Add `good first issue` only
+when the work is suitable for a newcomer. A request is an invitation for the
+community; it does not assign work to the person who suggested it.
 
 ## Make your first change
 

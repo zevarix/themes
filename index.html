@@ -265,7 +265,8 @@ progress::-moz-progress-bar { background: var(--ink); }
 .contrast-intro { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; margin-bottom: 20px; }.contrast-intro h2 { font-size: 20px; margin-bottom: 10px; }.contrast-intro p { font-size: 12px; color: var(--ink-2); max-width: 650px; }.contrast-summary { text-align: right; min-width: 140px; }.contrast-summary strong { display: block; font-size: 36px; font-weight: 550; letter-spacing: -.05em; }.contrast-summary span { display: block; font-size: 10px; color: var(--ink-2); margin-top: 6px; }
 .contrast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }.contrast-card { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--card); }.contrast-sample { padding: 22px 17px; border-bottom: 1px solid var(--line); }.contrast-sample strong { display: block; font-size: 29px; letter-spacing: -.06em; font-weight: 500; margin-bottom: 10px; }.contrast-sample p { font-size: 12px; }.contrast-result { padding: 14px; }.contrast-result h3 { font-size: 12px; margin-bottom: 6px; letter-spacing: 0; }.contrast-result > p { font: 9px var(--mono); color: var(--ink-2); margin-bottom: 12px; line-height: 1.6; overflow-wrap: anywhere; }.contrast-score { display: flex; align-items: center; justify-content: space-between; gap: 8px; }.contrast-score strong { font-size: 21px; font-weight: 550; letter-spacing: -.04em; }.contrast-score .badge { font-size: 9px; padding: 5px; }.contrast-result small { display: block; font-size: 10px; color: var(--ink-2); margin-top: 9px; }
 .custom-contrast { margin-top: 24px; }.custom-contrast .form-grid { max-width: 600px; }.custom-contrast-sample { padding: 23px; border: 1px solid var(--line); border-radius: 6px; }.custom-contrast-sample span { font-size: 44px; font-weight: 550; letter-spacing: -.04em; display: block; margin-bottom: 8px; }.custom-contrast-sample p { font-size: 16px; }.custom-contrast-result { margin-top: 15px; display: flex; gap: 12px; align-items: center; font-size: 12px; }.custom-contrast-result strong { font-size: 23px; letter-spacing: -.04em; }
-.main-footer { display: flex; justify-content: space-between; gap: 18px; padding-top: 29px; margin-top: 10px; color: var(--ink-2); font-size: 10px; }.main-footer a { display: flex; align-items: center; gap: 6px; white-space: nowrap; }.main-footer .icon { width: 12px; height: 12px; }
+.main-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding-top: 29px; margin-top: 10px; color: var(--ink-2); font-size: 10px; }.main-footer a { display: flex; align-items: center; gap: 6px; white-space: nowrap; }.main-footer .icon { width: 12px; height: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 18px; }
 dialog { color: var(--ink); background: var(--card); border: 1px solid var(--line-2); }
 dialog::backdrop { background: #0007; backdrop-filter: blur(3px); }
 dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:modal::backdrop { overflow: hidden; }
@@ -438,7 +439,13 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
           <div id="contrast-pairs" class="contrast-grid"></div>
           <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
         </section>
-        <footer class="main-footer"><p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p><a href="https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md">Contribute a theme<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></footer>
+        <footer class="main-footer">
+          <p>Zevarix Themes<span aria-hidden="true"> · </span>Open palettes for your next project.</p>
+          <nav class="footer-links" aria-label="Theme community">
+            <a href="https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml">Request a theme<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            <a href="https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md">Contribute a theme<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+          </nav>
+        </footer>
       </main>
     </div>
   </div>
