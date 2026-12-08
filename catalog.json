@@ -6,7 +6,7 @@
   "repository": "https://github.com/zevarix/themes",
   "license": "MIT",
   "licenseUrl": "https://zevarix.github.io/themes/LICENSE",
-  "paletteCount": 121,
+  "paletteCount": 122,
   "packCount": 46,
   "showcase": {
     "url": "https://zevarix.github.io/themes/showcase/",
@@ -2177,6 +2177,17 @@
                 "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=dark&view=workspace"
               },
               "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=studio-slate&mode=light"
+            },
+            {
+              "id": "mixing-room",
+              "name": "Mixing Room",
+              "description": "Audio review workspaces, pale console panels, and warm fader caps",
+              "url": "https://zevarix.github.io/themes/browse/retro/audio/#palette-mixing-room",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=mixing-room&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=mixing-room&mode=dark&view=workspace"
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=retro%2Faudio&palette=mixing-room&mode=light"
             }
           ]
         }

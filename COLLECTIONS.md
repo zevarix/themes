@@ -1,6 +1,6 @@
 # Find a palette
 
-**121 palettes · 242 light/dark combinations · 46 packs.**
+**122 palettes · 244 light/dark combinations · 46 packs.**
 
 Every pack supplies plain-hex JSON, ready-to-use CSS, a visual swatch sheet, and
 a usage guide. Browse the [live explorer](https://zevarix.github.io/themes/) to
@@ -11,7 +11,7 @@ compare the same interface in each palette and mode.
 | **Gaming** | 103 | 41 | [Hardware palettes](gaming/README.md) · [Complete system index](gaming/SYSTEMS.md) |
 | **Nature** | 6 | 1 | [Landscape palettes](nature/README.md) |
 | **Materials** | 6 | 3 | [Wood, stone, and metals](materials/README.md) |
-| **Retro** | 6 | 1 | [Vintage audio palettes](retro/README.md) |
+| **Retro** | 7 | 1 | [Vintage audio palettes](retro/README.md) |
 
 ## Gaming
 
@@ -57,6 +57,7 @@ manufacturer packs, including Nintendo, Sega, Sony, Atari, Microsoft, and NEC.
 | Portable Pop | `portable-pop` | Cobalt and yellow portable-player color. |
 | Reel to Reel | `reel-to-reel` | Champagne, walnut, and olive. |
 | Studio Slate | `studio-slate` | Slate with orange and blue indicators. |
+| Mixing Room | `mixing-room` | Cool gray work surfaces with warm copper controls. |
 
 ## Use or contribute
 
