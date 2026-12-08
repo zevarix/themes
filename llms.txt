@@ -2,7 +2,7 @@
 
 > Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.
 
-This community project publishes 121 palettes in 46 source packs. Every palette has light and dark interface colors. Theme data, code, and original documentation use the MIT license; the Code of Conduct has separate attribution. Hardware names describe independent inspiration, not official specifications or endorsements.
+This community project publishes 122 palettes in 46 source packs. Every palette has light and dark interface colors. Theme data, code, and original documentation use the MIT license; the Code of Conduct has separate attribution. Hardware names describe independent inspiration, not official specifications or endorsements.
 
 This file is an optional navigation aid for tools that support llms.txt. It does not grant permissions, replace project instructions, or promise search rankings. The JSON source packs are authoritative for color values.
 

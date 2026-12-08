@@ -1,6 +1,6 @@
 # Retro colorations
 
-**6 original palettes · 12 light/dark combinations.**
+**7 original palettes · 14 light/dark combinations.**
 
 The warmth of old materials, the precision of an illuminated dial, and the
 character of a well-used control panel. Retro collects visual ideas from
@@ -9,7 +9,7 @@ earlier eras and gives them a complete set of interface colors for today.
 **[Explore Retro](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace)** ·
 [All collections](../README.md) · [Contribute](../CONTRIBUTING.md)
 
-[![Six Retro Audio palettes, showing their light and dark surfaces and decorative colors](audio/preview.svg)](audio/README.md)
+[![Seven Retro Audio palettes, showing their light and dark surfaces and decorative colors](audio/preview.svg)](audio/README.md)
 
 ## Start with Audio
 
@@ -26,6 +26,7 @@ carry the character of the equipment.
 | [Portable Pop](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=light&view=workspace) | `portable-pop` | Cobalt, sunny yellow, and a small seafoam accent. |
 | [Reel to Reel](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=light&view=workspace) | `reel-to-reel` | Champagne reel hubs, walnut shadows, and olive meters. |
 | [Studio Slate](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=light&view=workspace) | `studio-slate` | Blue-gray panels, ivory labels, and orange fader caps. |
+| [Mixing Room](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=mixing-room&mode=light&view=workspace) | `mixing-room` | Pale console panels and copper controls; a warm slate listening desk after dark. |
 
 **Audio default:** Silver Dial (`silver-dial`), **light** mode.
 The collection path is `retro/audio`; find it under **Retro → Audio** in the

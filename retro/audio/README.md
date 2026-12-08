@@ -1,6 +1,6 @@
 # Audio colorations
 
-**6 original palettes · 12 light/dark combinations.**
+**7 original palettes · 14 light/dark combinations.**
 
 Silver receivers. Glowing valves. A cassette player with a yellow play button.
 Audio turns familiar materials and small equipment details into complete,
@@ -21,13 +21,14 @@ usable interface palettes. Browse **Retro → Audio** in the explorer.
 | **Portable Pop** · `portable-pop` | Cobalt casing, yellow controls, and seafoam detail; cream daylight surfaces give way to deep blue and warm yellow at night. | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=portable-pop&mode=dark&view=workspace) |
 | **Reel to Reel** · `reel-to-reel` | Champagne reels and olive meter scales; parchment becomes moss and walnut shadows in the dark treatment. | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=reel-to-reel&mode=dark&view=workspace) |
 | **Studio Slate** · `studio-slate` | Blue-gray channel strips, ivory labels, and orange fader caps; crisp daylight panels become a deep slate console. | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=studio-slate&mode=dark&view=workspace) |
+| **Mixing Room** · `mixing-room` | Pale console panels and copper accents; deep slate and warm fader caps after dark. | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=mixing-room&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=mixing-room&mode=dark&view=workspace) |
 
 ## Files and defaults
 
 | File | Use |
 | --- | --- |
 | [themes.json](themes.json) | Canonical palette values, IDs, labels, color stories, and shared semantic colors. |
-| [themes.css](themes.css) | Ready-to-use CSS custom properties for all six palettes and both modes. |
+| [themes.css](themes.css) | Ready-to-use CSS custom properties for all seven palettes and both modes. |
 | [preview.svg](preview.svg) | Downloadable overview of the light and dark palettes and their decorative colors. |
 
 **Default:** Silver Dial (`silver-dial`), **light** mode.
@@ -77,9 +78,7 @@ or icons that make the meaning clear.
 
 ## Contrast in context
 
-All six palettes in both modes meet **4.5:1** for the explorer's ten displayed
-text/background pairs. Every one of those 120 checks measures at least
-**5.91:1**. The checks cover primary, secondary, and muted text on cards;
+All seven palettes include both modes and use the pack's shared semantic colors. Review the explorer's contrast checks for the exact foreground/background combinations. The checks cover primary, secondary, and muted text on cards;
 primary button text; two sidebar text pairs; and the four semantic status
 pairs.
 
