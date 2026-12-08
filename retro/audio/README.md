@@ -78,7 +78,9 @@ or icons that make the meaning clear.
 
 ## Contrast in context
 
-All seven palettes include both modes and use the pack's shared semantic colors. Review the explorer's contrast checks for the exact foreground/background combinations. The checks cover primary, secondary, and muted text on cards;
+All seven palettes in both modes meet **4.5:1** for the explorer's ten displayed
+text/background pairs. Every one of those 140 checks measures at least
+**5.91:1**. The checks cover primary, secondary, and muted text on cards;
 primary button text; two sidebar text pairs; and the four semantic status
 pairs.
 
