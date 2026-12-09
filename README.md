@@ -259,6 +259,11 @@ The [Tailwind example](examples/tailwind/README.md) and
 own pinned dependencies and build/test commands. CI verifies both separately;
 the core generator and plain web starter remain dependency-free.
 
+## Sponsorship
+
+You can support ongoing development, maintenance, testing, and documentation
+through [GitHub Sponsors](https://github.com/sponsors/zevarix).
+
 ## A shared project
 
 The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement)
