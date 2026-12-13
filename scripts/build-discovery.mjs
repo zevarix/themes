@@ -146,7 +146,7 @@ function page({ title, heading, description: pageDescription, url, ancestors, co
     ${content}
     <p class="note">Palettes are independent interpretations of their inspiration, not official color specifications or endorsements. Decorative pop colors are separate from status colors. Check contrast for the combinations and text sizes you use.</p>
   </main>
-  <footer><nav class="footer-links" aria-label="Theme community"><a href="${requestUrl}">Request a theme</a><a href="${repository}/blob/main/CONTRIBUTING.md">Contribute</a><a href="${siteUrl}docs/DISCOVERY.md">Use with tools &amp; agents</a><a href="${siteUrl}catalog.json">JSON index</a><a href="${licenseUrl}">MIT license</a><a href="${repository}">GitHub</a></nav><p>Zevarix Themes · Open palettes for your next project.</p></footer>
+  <footer><nav class="footer-links" aria-label="Theme community"><a href="${requestUrl}">Request a theme</a><a href="${repository}/blob/main/CONTRIBUTING.md">Contribute</a><a href="${siteUrl}docs/DISCOVERY.md">Use with tools &amp; agents</a><a href="${siteUrl}catalog.json">JSON index</a><a href="${licenseUrl}">MIT license</a><a href="${repository}">GitHub</a><a href="https://www.pederklockmann.com/">Maintained by Peder Klockmann</a><a href="https://zevarix.com/">Zevarix Studios</a></nav><p>Zevarix Themes · Open palettes for your next project.</p></footer>
 </body>
 </html>
 `;

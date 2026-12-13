@@ -271,7 +271,7 @@ The [open feature issues](https://github.com/zevarix/themes/issues?q=is%3Aissue%
 track the next additions, including more integration formats. Pick a focused
 issue and discuss your approach before starting a larger contribution.
 
-Maintained by [Peder Klockmann (@zevarix)](https://github.com/zevarix), with room
+Maintained by [Peder Klockmann](https://www.pederklockmann.com/) ([@zevarix](https://github.com/zevarix)), part of the [Zevarix Studios](https://zevarix.com/) project ecosystem, with room
 for your ideas and contributions. Gaming palette work by **Wren**, shared as
 theme exports. Nature, Materials, and Retro Audio are original Zevarix Themes
 palettes developed with **ChatGPT**.
