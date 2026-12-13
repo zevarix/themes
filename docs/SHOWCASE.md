@@ -1,6 +1,6 @@
 # Share what you made
 
-**[Visit the showcase](https://zevarix.github.io/themes/showcase/)** ·
+**[Visit the showcase](https://themes.zevarix.com/showcase/)** ·
 [Start a Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell)
 
 Made an app, website, or experiment with a Zevarix Themes palette? Share it in

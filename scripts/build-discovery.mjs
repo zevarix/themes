@@ -2,7 +2,7 @@
 // This renderer performs no I/O; build-themes owns output validation and writes.
 import { posix } from 'node:path';
 
-export const siteUrl = 'https://zevarix.github.io/themes/';
+export const siteUrl = 'https://themes.zevarix.com/';
 const repository = 'https://github.com/zevarix/themes';
 const description = 'Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.';
 const requestUrl = `${repository}/issues/new?template=02-theme-request.yml`;
@@ -259,6 +259,7 @@ export function createDiscoveryOutputs(catalog, { showcase = false, workbench = 
   }
   const urls = [siteUrl, `${siteUrl}starter/`, ...(showcase ? [`${siteUrl}showcase/`] : []), ...(workbench ? [`${siteUrl}workbench/`] : []), ...(tailwind ? [`${siteUrl}examples/tailwind/`] : []), indexUrl, ...nodes.map(({ node }) => collectionUrl(node.path))];
   outputs.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}\n</urlset>\n` });
+  outputs.push({ path: 'robots.txt', content: `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n` });
   outputs.push({ path: 'catalog.json', content: `${JSON.stringify(manifest, null, 2)}\n` });
   outputs.push({ path: 'llms.txt', content: llms(manifest) });
   return outputs;

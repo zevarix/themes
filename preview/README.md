@@ -30,10 +30,10 @@ files and catalog structure.
 | [Web starter](../starter/README.md) | Small, editable app demonstrating palette and mode switching without a build step. |
 | [build-starter.mjs](../scripts/build-starter.mjs) | Generates the starter's selected colors and metadata from authoritative theme packs. |
 | [Published index.html](../index.html) | Generated, self-contained page and offline document. |
-| [Browse directory](https://zevarix.github.io/themes/browse/) | Generated HTML pages for every collection, usable without JavaScript. |
-| [catalog.json](https://zevarix.github.io/themes/catalog.json) | Generated discovery index with palette IDs and public asset URLs. |
-| [sitemap.xml](https://zevarix.github.io/themes/sitemap.xml) | Generated canonical HTML URL list. |
-| [llms.txt](https://zevarix.github.io/themes/llms.txt) | Generated navigation summary for tools that use this convention. |
+| [Browse directory](https://themes.zevarix.com/browse/) | Generated HTML pages for every collection, usable without JavaScript. |
+| [catalog.json](https://themes.zevarix.com/catalog.json) | Generated discovery index with palette IDs and public asset URLs. |
+| [sitemap.xml](https://themes.zevarix.com/sitemap.xml) | Generated canonical HTML URL list. |
+| [llms.txt](https://themes.zevarix.com/llms.txt) | Generated navigation summary for tools that use this convention. |
 
 From the repository root, using Node.js 24 or newer:
 

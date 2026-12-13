@@ -6,16 +6,16 @@ automation is needed to read the public files.
 
 | Start here | Use it for |
 | --- | --- |
-| [Theme explorer](https://zevarix.github.io/themes/) | Try a palette in an interactive interface and inspect contrast pairs. |
-| [Theme workbench](https://zevarix.github.io/themes/workbench/) | Edit a palette in the browser, save a local draft, and export contribution-ready JSON. |
-| [Web starter](https://zevarix.github.io/themes/starter/) | Adapt a small, working interface that also opens offline. |
-| [Tailwind example](https://zevarix.github.io/themes/examples/tailwind/) | Use generated theme variables through Tailwind utilities, with palette and mode switching. |
+| [Theme explorer](https://themes.zevarix.com/) | Try a palette in an interactive interface and inspect contrast pairs. |
+| [Theme workbench](https://themes.zevarix.com/workbench/) | Edit a palette in the browser, save a local draft, and export contribution-ready JSON. |
+| [Web starter](https://themes.zevarix.com/starter/) | Adapt a small, working interface that also opens offline. |
+| [Tailwind example](https://themes.zevarix.com/examples/tailwind/) | Use generated theme variables through Tailwind utilities, with palette and mode switching. |
 | [DTCG design tokens](DESIGN_TOKENS.md) | Import color tokens into a compatible design-token pipeline. |
 | [Integration walkthrough](INTEGRATION.md) | Download, adapt, and use themes in a project. |
-| [Browse catalog](https://zevarix.github.io/themes/browse/) | Read every collection and palette without JavaScript. |
-| [JSON catalog](https://zevarix.github.io/themes/catalog.json) | Discover stable IDs, live previews, and original JSON/CSS assets programmatically. |
-| [Theme guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md) | Understand token roles and design or adapt a palette. |
-| [llms.txt](https://zevarix.github.io/themes/llms.txt) | Find a concise directory for tools that use this convention. |
+| [Browse catalog](https://themes.zevarix.com/browse/) | Read every collection and palette without JavaScript. |
+| [JSON catalog](https://themes.zevarix.com/catalog.json) | Discover stable IDs, live previews, and original JSON/CSS assets programmatically. |
+| [Theme guide](https://themes.zevarix.com/docs/THEME_GUIDE.md) | Understand token roles and design or adapt a palette. |
+| [llms.txt](https://themes.zevarix.com/llms.txt) | Find a concise directory for tools that use this convention. |
 | [Repository](https://github.com/zevarix/themes) | Review source, history, licensing, and contributions. |
 
 ## Read the JSON catalog
@@ -69,7 +69,7 @@ function* walkCollections(nodes) {
   }
 }
 
-const catalog = await readJson('https://zevarix.github.io/themes/catalog.json');
+const catalog = await readJson('https://themes.zevarix.com/catalog.json');
 if (catalog.schemaVersion !== 1) throw new Error('Unsupported catalog version');
 
 const collection = [...walkCollections(catalog.collections)]
@@ -132,21 +132,21 @@ license together. Fetching a historical `catalog.json` alone does **not** pin
 its absolute asset URLs: those URLs still point to the live Pages deployment.
 
 Theme data, code, and original documentation use the
-[MIT License](https://zevarix.github.io/themes/LICENSE). Preserve its copyright
+[MIT License](https://themes.zevarix.com/LICENSE). Preserve its copyright
 and permission notice when redistributing covered files. Keep relevant source
 credits too. Hardware names describe independent inspiration and do not imply
 official manufacturer color specifications or endorsement. Other supplied
 assets may carry their own notices; see
-[asset credits](https://zevarix.github.io/themes/assets/README.md).
+[asset credits](https://themes.zevarix.com/assets/README.md).
 
 Have an idea? [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml).
 Want to make one? Follow the
-[contribution guide](https://zevarix.github.io/themes/CONTRIBUTING.md).
+[contribution guide](https://themes.zevarix.com/CONTRIBUTING.md).
 
 ## Maintaining discovery
 
 `node scripts/build-themes.mjs` generates the browse pages, discovery index,
-`llms.txt`, and [sitemap](https://zevarix.github.io/themes/sitemap.xml) alongside
+`llms.txt`, and [sitemap](https://themes.zevarix.com/sitemap.xml) alongside
 the existing theme assets. `node scripts/build-themes.mjs --check` catches
 missing or stale generated files. Add new collections through `collections.json`
 and their source packs, then commit the rebuilt outputs.
@@ -186,17 +186,23 @@ useful HTML and ordinary links remain the search foundation.
 
 ### GitHub Pages and search tools
 
-This project lives under `https://zevarix.github.io/themes/`.
-[Robots rules belong at the origin root](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt),
-`https://zevarix.github.io/robots.txt`; placing `robots.txt` inside `/themes/`
-would not control crawling. Origin-wide policy belongs to the host owner and
-is outside this repository's deployment.
+The canonical public site is `https://themes.zevarix.com/`. GitHub Pages
+serves the same repository paths at the new origin. The previous
+`https://zevarix.github.io/themes/` address remains a compatibility entry
+point through GitHub Pages redirects. Keep existing paths and hash selection
+parameters stable.
 
-A maintainer can add a Search Console **URL-prefix property** for
-`https://zevarix.github.io/themes/`, complete Google's ownership verification,
-then submit `https://zevarix.github.io/themes/sitemap.xml`. See Google's
-[property instructions](https://support.google.com/webmasters/answer/34592) and
-[sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
-Use the actual verification value supplied to the owner; this repository does
-not include a placeholder or claim that verification has happened. Publishing
-or submitting a sitemap does not guarantee indexing or a search position.
+The dedicated host has its own `robots.txt`, generated alongside the
+[sitemap](https://themes.zevarix.com/sitemap.xml). The verified
+`zevarix.com` Search Console Domain property covers this subdomain. A maintainer
+can optionally add a separate `themes.zevarix.com` Domain property or HTTPS
+URL-prefix property for project-level reporting and submit its sitemap. See
+Google's [property instructions](https://support.google.com/webmasters/answer/34592)
+and [sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+Sitemap submission is not evidence of indexing or ranking.
+
+Browser-local preferences, favorites and workbench drafts are scoped to their
+original web origin. Before a domain migration, export unfinished workbench
+palettes as JSON; open that JSON on the new site to resume. No automatic transfer
+of local storage is performed. Source palettes, collection IDs and previously
+downloaded files are unchanged.

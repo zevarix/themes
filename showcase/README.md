@@ -1,6 +1,6 @@
 # Zevarix Themes showcase
 
-**[Visit the showcase](https://zevarix.github.io/themes/showcase/)** ·
+**[Visit the showcase](https://themes.zevarix.com/showcase/)** ·
 [Share your project](https://github.com/zevarix/themes/discussions/new?category=show-and-tell) ·
 [Submission and curation guide](../docs/SHOWCASE.md)
 

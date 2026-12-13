@@ -4,7 +4,7 @@
 interface design, with light and dark modes: **6 light/dark combinations**. Find this pack under
 **Gaming → Arcade** in the explorer.
 
-**[Try the default palette](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace)** · [Gaming overview](../README.md) · [System index](../SYSTEMS.md)
+**[Try the default palette](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace)** · [Gaming overview](../README.md) · [System index](../SYSTEMS.md)
 
 [![Arcade palettes: light and dark interface colors with decorative pop swatches](preview.svg)](preview.svg)
 
@@ -71,7 +71,7 @@ the combinations and text sizes used in your interface.
 
 **Arcade Midnight** is an original Zevarix Themes palette developed with ChatGPT for [Arcade Builders](https://github.com/zevarix/arcade-builders). Cool white/slate reading surfaces and blue accents in light mode become midnight/slate surfaces with cyan accents in dark mode. The sidebar tokens deliberately remain midnight in both modes, matching the Arcade Builders navigation. Decorative pink stays a pop swatch rather than a reading accent. Review the actual foreground/background combinations in each consuming interface.
 
-[Preview Arcade Midnight — light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace).
+[Preview Arcade Midnight — light](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [dark](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace).
 
 Actual explorer captures of Arcade Midnight: [light](screenshots/midnight-light.jpg) and [dark](screenshots/midnight-dark.jpg). Both use the shared Light/Dark control; no mockups or retouching.
 

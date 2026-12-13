@@ -4,7 +4,7 @@ Designers, developers, writers, and curious first-time contributors are welcome.
 You can add a palette, improve an existing one, build a new collection, refine the
 preview, or make the documentation easier to follow.
 
-Start with the [theme explorer](https://zevarix.github.io/themes/) to see how the
+Start with the [theme explorer](https://themes.zevarix.com/) to see how the
 colors work together. **Gaming**, **Nature**, **Materials**, and **Retro** offer
 different sources of inspiration. The [collection directory](COLLECTIONS.md)
 links the current packs, palette lists, and usage guides. Other subjects and
@@ -14,7 +14,7 @@ styles are welcome.
 
 | I want to… | Start here |
 | --- | --- |
-| Design a palette in my browser | Open the [workbench](https://zevarix.github.io/themes/workbench/) and follow the [design and export guide](docs/WORKBENCH.md). |
+| Design a palette in my browser | Open the [workbench](https://themes.zevarix.com/workbench/) and follow the [design and export guide](docs/WORKBENCH.md). |
 | Add or improve a palette | Read the [theme guide](docs/THEME_GUIDE.md), then open a pull request. |
 | Request a theme or collection without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml). A description is enough; references and colors are optional. |
 | Build a theme someone requested | Browse [open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request), then follow [Pick up a request](#pick-up-a-request). |
@@ -36,7 +36,7 @@ are welcome if you want feedback while you work.
 
 ## Design in your browser
 
-The [workbench](https://zevarix.github.io/themes/workbench/) lets you start from
+The [workbench](https://themes.zevarix.com/workbench/) lets you start from
 any palette, edit both interface modes and decorative swatches, and download a
 complete one-palette JSON pack or ready-to-use CSS. Shared status colors,
 original source notes, and credit links stay with the design. A local draft
@@ -56,7 +56,7 @@ you prefer not to prepare a pull request yourself.
 An app, website, or experiment using the themes is welcome in
 [Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell).
 Describe what you made and the palettes you used. To be considered for the
-[showcase](https://zevarix.github.io/themes/showcase/), include a public project
+[showcase](https://themes.zevarix.com/showcase/), include a public project
 link, screenshot, preferred credit, and the optional screenshot permission.
 The [showcase guide](docs/SHOWCASE.md) covers selection, updates, and removal.
 You can share your work and ask for feedback without opting in to the gallery.

@@ -4,7 +4,7 @@
 Gaming-inspired colors for interfaces, spanning home consoles, handhelds,
 home computers, arcade hardware, and original arcade interface palettes.
 
-**[Explore the themes](https://zevarix.github.io/themes/)** ·
+**[Explore the themes](https://themes.zevarix.com/)** ·
 [Find a system](SYSTEMS.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Pick a collection

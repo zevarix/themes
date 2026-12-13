@@ -8,35 +8,35 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 
 ## Start here
 
-- [Browse collections](https://zevarix.github.io/themes/browse/): Static HTML with palette names, light/dark samples, and source links.
-- [JSON discovery index](https://zevarix.github.io/themes/catalog.json): Versioned hierarchy, palette IDs, preview links, and source-pack URLs; no JavaScript needed.
-- [Using themes with tools and agents](https://zevarix.github.io/themes/docs/DISCOVERY.md): Index contract, source selection, and integration examples.
-- [Theme token and contribution guide](https://zevarix.github.io/themes/docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
-- [Interactive explorer](https://zevarix.github.io/themes/): Preview components, compare contrast, and export CSS or JSON.
-- [Web starter](https://zevarix.github.io/themes/starter/): A small working app with palette and mode switching; also opens offline.
-- [Showcase](https://zevarix.github.io/themes/showcase/): Featured palettes, creator credits, and approved community projects.
-- [Showcase metadata](https://zevarix.github.io/themes/showcase/data.json): Palette references and approved project records, including screenshot permission references. Screenshots retain creator rights; do not assume the palette MIT license covers them.
+- [Browse collections](https://themes.zevarix.com/browse/): Static HTML with palette names, light/dark samples, and source links.
+- [JSON discovery index](https://themes.zevarix.com/catalog.json): Versioned hierarchy, palette IDs, preview links, and source-pack URLs; no JavaScript needed.
+- [Using themes with tools and agents](https://themes.zevarix.com/docs/DISCOVERY.md): Index contract, source selection, and integration examples.
+- [Theme token and contribution guide](https://themes.zevarix.com/docs/THEME_GUIDE.md): Interface roles, shared semantic colors, and palette format.
+- [Interactive explorer](https://themes.zevarix.com/): Preview components, compare contrast, and export CSS or JSON.
+- [Web starter](https://themes.zevarix.com/starter/): A small working app with palette and mode switching; also opens offline.
+- [Showcase](https://themes.zevarix.com/showcase/): Featured palettes, creator credits, and approved community projects.
+- [Showcase metadata](https://themes.zevarix.com/showcase/data.json): Palette references and approved project records, including screenshot permission references. Screenshots retain creator rights; do not assume the palette MIT license covers them.
 
-- [Theme workbench](https://zevarix.github.io/themes/workbench/): Adapt a palette in the browser, keep a local draft, and export validated JSON with source credits. The draft is private to that browser; publication still follows the contribution workflow.
+- [Theme workbench](https://themes.zevarix.com/workbench/): Adapt a palette in the browser, keep a local draft, and export validated JSON with source credits. The draft is private to that browser; publication still follows the contribution workflow.
 - [Workbench guide](https://github.com/zevarix/themes/blob/main/docs/WORKBENCH.md): Editing, local draft recovery, export format, and contribution steps.
 
-- [Integration walkthrough](https://zevarix.github.io/themes/docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
-- [DTCG design-token export](https://zevarix.github.io/themes/docs/DESIGN_TOKENS.md): DTCG 2025.10 color tokens, explicit light/dark groups, credits, and verified consumer compatibility.
-- [Tailwind example](https://zevarix.github.io/themes/examples/tailwind/): A runnable Tailwind interface using the generated palette variables, with light/dark switching.
+- [Integration walkthrough](https://themes.zevarix.com/docs/INTEGRATION.md): Download a starter and adapt theme tokens to a project.
+- [DTCG design-token export](https://themes.zevarix.com/docs/DESIGN_TOKENS.md): DTCG 2025.10 color tokens, explicit light/dark groups, credits, and verified consumer compatibility.
+- [Tailwind example](https://themes.zevarix.com/examples/tailwind/): A runnable Tailwind interface using the generated palette variables, with light/dark switching.
 - [Tailwind setup](https://github.com/zevarix/themes/blob/main/examples/tailwind/README.md): Exact dependency versions, token mapping, and production build commands.
 
 - [Versioned downloads](https://github.com/zevarix/themes/releases): Release archives, exact source revisions, and checksums.
 
 ## Collections
 
-- [Gaming](https://zevarix.github.io/themes/browse/gaming/): Colorations inspired by gaming hardware, from classic systems to current generations.
-- [Nature](https://zevarix.github.io/themes/browse/nature/): Colorations inspired by landscapes, seasons, and natural light.
-- [Materials](https://zevarix.github.io/themes/browse/materials/): Colorations inspired by the character of wood, stone, and metal finishes.
-- [Retro](https://zevarix.github.io/themes/browse/retro/): Colorations inspired by the materials, displays, and graphic character of earlier eras.
+- [Gaming](https://themes.zevarix.com/browse/gaming/): Colorations inspired by gaming hardware, from classic systems to current generations.
+- [Nature](https://themes.zevarix.com/browse/nature/): Colorations inspired by landscapes, seasons, and natural light.
+- [Materials](https://themes.zevarix.com/browse/materials/): Colorations inspired by the character of wood, stone, and metal finishes.
+- [Retro](https://themes.zevarix.com/browse/retro/): Colorations inspired by the materials, displays, and graphic character of earlier eras.
 
 ## Project and participation
 
 - [Repository](https://github.com/zevarix/themes): Source code, palette packs, and project history.
-- [Contributing](https://zevarix.github.io/themes/CONTRIBUTING.md): Build validation and contribution workflow.
+- [Contributing](https://themes.zevarix.com/CONTRIBUTING.md): Build validation and contribution workflow.
 - [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml): Suggest a palette or collection without writing code.
-- [MIT license](https://zevarix.github.io/themes/LICENSE): License for theme data and code.
+- [MIT license](https://themes.zevarix.com/LICENSE): License for theme data and code.

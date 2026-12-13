@@ -3,7 +3,7 @@ body:
     attributes:
       value: |
         Show us what you are making with themes. Finished projects and experiments are both welcome.
-        Want to appear in the [showcase](https://zevarix.github.io/themes/showcase/)? Add the optional details and permission below. You can also just share your work or ask for feedback.
+        Want to appear in the [showcase](https://themes.zevarix.com/showcase/)? Add the optional details and permission below. You can also just share your work or ask for feedback.
         Share only links or media you have permission to publish, and follow our [Code of Conduct](https://github.com/zevarix/themes/blob/main/CODE_OF_CONDUCT.md).
   - type: textarea
     id: project

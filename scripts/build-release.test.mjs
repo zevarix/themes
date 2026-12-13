@@ -126,7 +126,7 @@ test('ZIP packaging rejects traversal, aliases, reserved names, and file/directo
 test('release catalog asset URLs preserve filename characters that have URL meaning', () => {
   const paths = new Set(['sample/a#b%.json', 'sample/a#b%.css', 'sample/a#b%.preview.svg']);
   const assets = Object.fromEntries([...paths].map((path, index) => [
-    ['json', 'css', 'preview'][index], `https://zevarix.github.io/themes/${path.split('/').map(encodeURIComponent).join('/')}`,
+    ['json', 'css', 'preview'][index], `https://themes.zevarix.com/${path.split('/').map(encodeURIComponent).join('/')}`,
   ]));
   const catalog = releaseCatalog({ collections: [{ path: 'sample', defaultPalette: 'one', defaultMode: 'light', assets,
     palettes: [{ id: 'one', preview: {} }] }] }, version, 'a'.repeat(40), paths);

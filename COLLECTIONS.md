@@ -3,7 +3,7 @@
 **123 palettes · 246 light/dark combinations · 46 packs.**
 
 Every pack supplies plain-hex JSON, ready-to-use CSS, a visual swatch sheet, and
-a usage guide. Browse the [live explorer](https://zevarix.github.io/themes/) to
+a usage guide. Browse the [live explorer](https://themes.zevarix.com/) to
 compare the same interface in each palette and mode.
 
 | Collection | Palettes | Packs | Explore |

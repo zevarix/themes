@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zevarix.github.io/themes/">
+  <a href="https://themes.zevarix.com/">
     <img src="assets/social-preview.jpg" alt="Zevarix Themes — open palettes for your next project, with warm red, olive, violet, and cyan interface previews" width="1280">
   </a>
 </p>
@@ -13,15 +13,15 @@
 </p>
 
 <p align="center">
-  <a href="https://zevarix.github.io/themes/"><strong>Explore the themes →</strong></a>
+  <a href="https://themes.zevarix.com/"><strong>Explore the themes →</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://zevarix.github.io/themes/browse/">Browse the catalog</a>
+  <a href="https://themes.zevarix.com/browse/">Browse the catalog</a>
   &nbsp; · &nbsp;
-  <a href="https://zevarix.github.io/themes/workbench/">Make a palette</a>
+  <a href="https://themes.zevarix.com/workbench/">Make a palette</a>
   &nbsp; · &nbsp;
-  <a href="https://zevarix.github.io/themes/starter/">Try the starter</a>
+  <a href="https://themes.zevarix.com/starter/">Try the starter</a>
   &nbsp; · &nbsp;
-  <a href="https://zevarix.github.io/themes/showcase/">See the showcase</a>
+  <a href="https://themes.zevarix.com/showcase/">See the showcase</a>
   &nbsp; · &nbsp;
   <a href="#use-a-palette">Use a palette</a>
   &nbsp; · &nbsp;
@@ -40,7 +40,7 @@
 
 ## See the colors come to life
 
-The [theme explorer](https://zevarix.github.io/themes/) lets you move from a
+The [theme explorer](https://themes.zevarix.com/) lets you move from a
 palette to an interface. Browse the collection tree, switch between light and
 dark, and keep the same sample content as you compare.
 
@@ -57,7 +57,7 @@ either mode, swap sides, and use **Copy link** to share the exact pair.
 **Favorite** keeps a local shortlist; the navigator's **Favorites** filter
 helps you return to it. No account is needed.
 
-**[Compare NES and Sonoran Dusk](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=compare&compareCollection=gaming%2Fconsoles%2Fnintendo&comparePalette=nessy)**
+**[Compare NES and Sonoran Dusk](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=compare&compareCollection=gaming%2Fconsoles%2Fnintendo&comparePalette=nessy)**
 
 Take the explorer with you: **Export → Standalone preview** saves one HTML file
 that opens offline. The repository's [generated `index.html`](index.html) is the
@@ -79,17 +79,17 @@ landscapes, materials, and vintage audio into the same familiar interface.
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
-| **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
-| **Arcade Midnight** | Midnight navigation, slate and cyan | [Light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace) |
-| **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
-| **Aged Copper** | Warm copper and cool patina | [Light](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
-| **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace) |
+| **NES** | Shell grays and button red | [Light](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
+| **Arcade Midnight** | Midnight navigation, slate and cyan | [Light](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace) |
+| **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
+| **Aged Copper** | Warm copper and cool patina | [Light](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
+| **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://themes.zevarix.com/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace) |
 
 Each palette supplies 20 interface colors per mode and decorative pop colors.
 Each pack also provides shared error, warning, success, and information colors
 for consistent status meanings within each mode.
 
-**[Browse every collection and palette](https://zevarix.github.io/themes/browse/)** ·
+**[Browse every collection and palette](https://themes.zevarix.com/browse/)** ·
 [Repository directory](COLLECTIONS.md) ·
 [Gaming system index](gaming/SYSTEMS.md) ·
 [Make a theme](docs/THEME_GUIDE.md)
@@ -113,18 +113,18 @@ collections. Bring a different source of inspiration.
 
 ### Start with a working app
 
-The **[web starter](https://zevarix.github.io/themes/starter/)** is a small,
+The **[web starter](https://themes.zevarix.com/starter/)** is a small,
 editable workspace with **Sonoran Dusk** and **NES**, light/dark switching,
 cards, a form, and status feedback. Download the starter ZIP from
 [Releases](https://github.com/zevarix/themes/releases), extract it, and open
 `index.html`. It works offline with no installation or build step.
 
-**[Try it live](https://zevarix.github.io/themes/starter/)** ·
+**[Try it live](https://themes.zevarix.com/starter/)** ·
 [Download a release](https://github.com/zevarix/themes/releases) ·
 [Build with the themes](docs/INTEGRATION.md) ·
 [Versions and compatibility](docs/RELEASES.md)
 
-Using Tailwind? The **[Tailwind example](https://zevarix.github.io/themes/examples/tailwind/)**
+Using Tailwind? The **[Tailwind example](https://themes.zevarix.com/examples/tailwind/)**
 maps utility classes to the same generated colors. It includes palette and
 light/dark switching, a working form, and separate status and decorative colors.
 Its [setup guide](examples/tailwind/README.md) pins Tailwind **4.3.5** and
@@ -188,17 +188,17 @@ can download one selected palette in this format, including both modes and
 source credits. The [format guide](docs/DESIGN_TOKENS.md) explains group names,
 aliases, licensing, and the verified Style Dictionary **5.8.0** import.
 
-The [JSON catalog](https://zevarix.github.io/themes/catalog.json) lists the
+The [JSON catalog](https://themes.zevarix.com/catalog.json) lists the
 collection tree, palette IDs, previews, and original CSS/JSON files. Use it to
 find a theme from an app, script, or coding assistant without running the
 explorer. The [integration guide](docs/DISCOVERY.md) shows how to select colors,
 preserve credits, and pin a version. A concise
-[llms.txt directory](https://zevarix.github.io/themes/llms.txt) links the same
+[llms.txt directory](https://themes.zevarix.com/llms.txt) links the same
 public resources for tools that use that convention.
 
 ## Made with these themes
 
-The **[showcase](https://zevarix.github.io/themes/showcase/)** brings selected
+The **[showcase](https://themes.zevarix.com/showcase/)** brings selected
 palettes into focus with light and dark specimens, inspiration notes, and
 original credits. It also has a home for reviewed community projects using
 the themes.
@@ -215,7 +215,7 @@ Designers, developers, writers, and first-time contributors are welcome. A new
 palette, a clearer label, a better color pairing, or an idea with reference
 colors can all make the project better.
 
-Start in the **[browser workbench](https://zevarix.github.io/themes/workbench/)**:
+Start in the **[browser workbench](https://themes.zevarix.com/workbench/)**:
 adapt a palette, preview light and dark, undo or redo experiments, and download
 JSON to reopen later or CSS to use in a website. Both keep the original source notes, credit links,
 and MIT notice. No installation is needed. The
@@ -224,7 +224,7 @@ using the CSS, and turning your design into a contribution.
 
 | You want to… | Start here |
 | --- | --- |
-| Design a palette in your browser | [Open the workbench](https://zevarix.github.io/themes/workbench/) and [follow the guide](docs/WORKBENCH.md) |
+| Design a palette in your browser | [Open the workbench](https://themes.zevarix.com/workbench/) and [follow the guide](docs/WORKBENCH.md) |
 | Request a theme without writing code | [Request a theme](https://github.com/zevarix/themes/issues/new?template=02-theme-request.yml) — a description is enough. |
 | Build a theme someone requested | [Open requests](https://github.com/zevarix/themes/issues?q=is%3Aissue%20is%3Aopen%20label%3Atheme-request) and the [pickup guide](CONTRIBUTING.md#pick-up-a-request) |
 | Add or improve a theme | [Contribution walkthrough](CONTRIBUTING.md) and [theme design guide](docs/THEME_GUIDE.md) |

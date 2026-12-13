@@ -92,7 +92,7 @@ from generated theme colors so palette updates are straightforward to review.
   — add a stylesheet, map token roles, or read JSON in a native app.
 - [Full token reference](https://github.com/zevarix/themes/blob/main/docs/THEME_GUIDE.md#understand-the-colors)
   — interface, shared status, decorative colors, and generated aliases.
-- [Theme explorer](https://zevarix.github.io/themes/)
+- [Theme explorer](https://themes.zevarix.com/)
   — try the full collection and inspect specific contrast pairs.
 - [Releases](https://github.com/zevarix/themes/releases)
   — download a complete collection or another starter version.
