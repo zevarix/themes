@@ -77,6 +77,8 @@ test('static pages and sitemap share real canonical URLs and readable palette va
     assert.equal(structured['@graph'][0].url, canonical);
     assert.ok(content.includes(`href="${siteUrl}catalog.json"`));
     assert.ok(content.includes(`href="${siteUrl}llms.txt"`));
+    assert.ok(content.includes('<a href="https://www.pederklockmann.com/">Maintained by Peder Klockmann</a>'));
+    assert.ok(content.includes('<a href="https://zevarix.com/">Zevarix Studios</a>'));
     assert.doesNotMatch(content, /<script(?! type="application\/ld\+json")/);
   }
   const landscapes = outputs.get('browse/nature/landscapes/index.html');
