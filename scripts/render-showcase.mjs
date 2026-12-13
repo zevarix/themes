@@ -1,5 +1,5 @@
 // Presentation only: the build validates source data and owns every file write.
-const siteUrl = 'https://zevarix.github.io/themes/';
+const siteUrl = 'https://themes.zevarix.com/';
 const repository = 'https://github.com/zevarix/themes';
 const showcaseUrl = `${siteUrl}showcase/`;
 const submitUrl = `${repository}/discussions/new?category=show-and-tell`;

@@ -73,7 +73,7 @@ test('one build creates all artifacts, is deterministic, and never rewrites JSON
   const directory = await fixture(t);
   const source = await readFile(join(directory, 'sample/themes.json'), 'utf8');
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'index.html', 'browse/index.html', 'browse/sample/index.html', 'sitemap.xml', 'catalog.json', 'llms.txt']);
+  assert.deepEqual(paths, ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'index.html', 'browse/index.html', 'browse/sample/index.html', 'sitemap.xml', 'robots.txt', 'catalog.json', 'llms.txt']);
   const first = await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8')));
   await buildThemes(directory);
   assert.deepEqual(await Promise.all(paths.map(path => readFile(join(directory, path), 'utf8'))), first);
@@ -105,7 +105,7 @@ test('collections support arbitrary nesting, sources with children, and IDs reus
   await mkdir(join(directory, 'nature'));
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
   const paths = await buildThemes(directory);
-  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'sample/extra.css', 'sample/extra.preview.svg', 'sample/extra.tokens.json', 'nature/themes.css', 'nature/preview.svg', 'nature/themes.tokens.json', 'index.html']);
+  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'robots.txt', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'sample/extra.css', 'sample/extra.preview.svg', 'sample/extra.tokens.json', 'nature/themes.css', 'nature/preview.svg', 'nature/themes.tokens.json', 'index.html']);
   assert.match(await readFile(join(directory, 'sample/extra.css'), 'utf8'), /Palette values mirror extra\.json/);
   const normalized = await readCatalog(directory);
   assert.equal(normalized.collections[0].children[0].children[0].path, 'retro/computers/home');

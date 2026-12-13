@@ -4,7 +4,7 @@
 Every listed palette has light and dark interface colors and four decorative
 pop colors. Follow its pack link for the preview, CSS, JSON, defaults, and usage.
 
-[Gaming overview](README.md) · [Theme explorer](https://zevarix.github.io/themes/) ·
+[Gaming overview](README.md) · [Theme explorer](https://themes.zevarix.com/) ·
 [Consoles and handhelds](#consoles-and-handhelds) · [Computers](#computers) · [Arcade](#arcade)
 
 IDs select a palette within its pack. Manufacturer folders describe the hardware

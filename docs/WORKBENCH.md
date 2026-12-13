@@ -1,6 +1,6 @@
 # Make a palette in the workbench
 
-Use the [live theme workbench](https://zevarix.github.io/themes/workbench/) or
+Use the [live theme workbench](https://themes.zevarix.com/workbench/) or
 open `workbench/index.html` in an extracted release to design offline. Both let
 you adapt any palette in the collection, try its colors in a live interface,
 and download JSON or CSS. Reopen the JSON to continue editing, or use the CSS
@@ -14,7 +14,7 @@ A description is enough; exact colors are optional.
 
 ## Start with a palette
 
-1. Open the [live workbench](https://zevarix.github.io/themes/workbench/) or
+1. Open the [live workbench](https://themes.zevarix.com/workbench/) or
    open `workbench/index.html` in your browser from the extracted release.
 2. Choose a collection and starting palette, then select **Start from this
    palette**. The workbench copies that palette into your draft.

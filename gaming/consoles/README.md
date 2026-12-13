@@ -4,7 +4,7 @@
 Console shells, controller buttons, displays, and handheld details become colors
 for everyday interfaces. This subcollection belongs to [Gaming](../README.md).
 
-**[Explore the themes](https://zevarix.github.io/themes/)** ·
+**[Explore the themes](https://themes.zevarix.com/)** ·
 [Complete system index](../SYSTEMS.md#consoles-and-handhelds) ·
 [Contribute](../../CONTRIBUTING.md)
 

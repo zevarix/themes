@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://themes.zevarix.com/sitemap.xml

@@ -15,7 +15,7 @@ Useful starting points:
 - [Designing in the browser workbench](docs/WORKBENCH.md)
 - [Contributing a change](CONTRIBUTING.md)
 - [Developing the preview](preview/README.md)
-- [Exploring the showcase](https://zevarix.github.io/themes/showcase/)
+- [Exploring the showcase](https://themes.zevarix.com/showcase/)
 - [Sharing a project and optional showcase submission](docs/SHOWCASE.md)
 
 ## Showcase corrections and removal

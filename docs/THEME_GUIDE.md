@@ -6,7 +6,7 @@ contain subcollections. For example, **Gaming → Consoles → Nintendo → Game
 is one path in the current catalog. Other subjects and styles are welcome.
 
 To design without editing JSON, open the
-[browser workbench](https://zevarix.github.io/themes/workbench/). Adapt an
+[browser workbench](https://themes.zevarix.com/workbench/). Adapt an
 existing palette, preview both modes, and download a valid one-palette pack
 with its original source notes and credit links. The
 [workbench guide](WORKBENCH.md) explains drafts, exports, and how to contribute

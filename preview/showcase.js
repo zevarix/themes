@@ -339,7 +339,7 @@
     $("browser-theme-color").content = currentTokens.ground;
     document.title = `${entry.palette.label} · Zevarix Themes`;
     $("palette-title").textContent = entry.palette.label;
-    $("edit-palette").href = `https://zevarix.github.io/themes/workbench/#collection=${encodeURIComponent(entry.collection.path)}&palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
+    $("edit-palette").href = `https://themes.zevarix.com/workbench/#collection=${encodeURIComponent(entry.collection.path)}&palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
     $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
     $("palette-id").textContent = entry.palette.id;
     $("collection-label").textContent = entry.trail.join(" / ");
@@ -862,7 +862,7 @@
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
   function copySelectionLink() {
-    return copyText(`https://zevarix.github.io/themes/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, mode and view.`);
+    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, mode and view.`);
   }
   $("copy-link").addEventListener("click", copySelectionLink);
   $("copy-comparison").addEventListener("click", copySelectionLink);

@@ -4,7 +4,7 @@
 modes: **4 light/dark combinations**. Find this pack under
 **Gaming → Consoles → Magnavox** in the explorer.
 
-**[Try the default palette](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=light&view=workspace)** · [Gaming overview](../../README.md) · [System index](../../SYSTEMS.md) · [All manufacturers](../README.md)
+**[Try the default palette](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fmagnavox&palette=odyssey&mode=light&view=workspace)** · [Gaming overview](../../README.md) · [System index](../../SYSTEMS.md) · [All manufacturers](../README.md)
 
 [![Magnavox palettes: light and dark interface colors with decorative pop swatches](preview.svg)](preview.svg)
 

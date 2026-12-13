@@ -27,7 +27,9 @@ test('discovery index exposes every registered collection and palette without co
   const nodes = [...flatten(index.collections)];
   assert.equal(index.schemaVersion, 1);
   assert.equal(index.license, 'MIT');
+  assert.equal(siteUrl, 'https://themes.zevarix.com/');
   assert.equal(index.homepage, siteUrl);
+  assert.equal(outputs.get('robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`);
   assert.equal(index.packCount, new Set(sourceNodes.filter(node => node.pack).map(node => node.source)).size);
   assert.equal(index.paletteCount, sourceNodes.reduce((sum, node) => sum + (node.pack?.colorations.length ?? 0), 0));
   assert.deepEqual(nodes.map(node => node.path), sourceNodes.map(node => node.path));
@@ -154,7 +156,7 @@ test('contributor text cannot inject HTML, JSON-LD script endings, or Markdown n
   const index = JSON.parse(outputs.get('catalog.json'));
   assert.equal(index.collections[0].palettes[0].name, hostile);
   assert.equal(index.collections[0].palettes[0].description, hostile);
-  const collectionLine = outputs.get('llms.txt').split('\n').find(line => line.includes('](https://zevarix.github.io/themes/browse/sample/)'));
+  const collectionLine = outputs.get('llms.txt').split('\n').find(line => line.includes('](https://themes.zevarix.com/browse/sample/)'));
   assert.ok(collectionLine.includes('\\[link\\]'));
   assert.ok(collectionLine.endsWith('next'));
 });

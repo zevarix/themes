@@ -16,7 +16,7 @@ dependencies and need no package installation.
 
 The starter works directly from disk. Keep its files together when moving it.
 In the complete theme archive, the same example is at `starter/index.html`.
-You can also [try the starter online](https://zevarix.github.io/themes/starter/).
+You can also [try the starter online](https://themes.zevarix.com/starter/).
 
 Read the starter's [README](../starter/README.md) for its file map and the first
 changes to make. Its layout and controls are ordinary HTML, CSS, and JavaScript;
@@ -27,7 +27,7 @@ to use the same color roles.
 
 For Tailwind **4.3.5**, open [`examples/tailwind/index.html`](../examples/tailwind/index.html)
 from the complete theme archive or try the
-[live example](https://zevarix.github.io/themes/examples/tailwind/).
+[live example](https://themes.zevarix.com/examples/tailwind/).
 The compiled example uses the archive's shared starter colors and runs directly
 from disk. See the [Tailwind guide](../examples/tailwind/README.md) for the utility
 mappings and the source build instructions.

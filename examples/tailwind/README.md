@@ -5,7 +5,7 @@ note, and try the same components in a different atmosphere. It uses **Tailwind
 CSS 4.3.5** and **@tailwindcss/cli 4.3.5**, pinned with an npm lockfile. The
 application has no framework, bundler, remote fonts, or runtime CDN dependency.
 
-[Open the live example](https://zevarix.github.io/themes/examples/tailwind/),
+[Open the live example](https://themes.zevarix.com/examples/tailwind/),
 or extract the complete ZIP from [GitHub Releases](https://github.com/zevarix/themes/releases)
 and open [`examples/tailwind/index.html`](index.html) in your browser. You can
 open the same file from a repository checkout. The compiled CSS is ready to use.

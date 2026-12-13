@@ -4,7 +4,7 @@
 modes: **2 light/dark combinations**. Find this pack under
 **Gaming → Consoles → Watara** in the explorer.
 
-**[Try the default palette](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=light&view=workspace)** · [Gaming overview](../../README.md) · [System index](../../SYSTEMS.md) · [All manufacturers](../README.md)
+**[Try the default palette](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fwatara&palette=supervision&mode=light&view=workspace)** · [Gaming overview](../../README.md) · [System index](../../SYSTEMS.md) · [All manufacturers](../README.md)
 
 [![Watara palettes: light and dark interface colors with decorative pop swatches](preview.svg)](preview.svg)
 
