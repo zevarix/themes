@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "name": "gaming-arcade-colorations",
-  "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+  "description": "Colorations inspired by arcade hardware and arcade interface design, with light and dark interface colors and four decorative pop colors.",
   "defaultColoration": "cps2",
   "defaultTheme": "light",
   "semantic": {
@@ -170,6 +170,74 @@
         }
       ],
       "source": "The white NAOMI mainboard case, the black NAOMI wordmark whose O is coloured with the Dreamcast swirl's blue, and Sega's blue."
+    },
+    {
+      "id": "arcade-midnight",
+      "label": "Arcade Midnight",
+      "inspiration": "Arcade Builders branding, midnight arcade marquees and cool illuminated controls",
+      "source": "Original Zevarix Themes coloration developed for Arcade Builders with ChatGPT. The fixed midnight navigation surface reflects the Arcade Builders mark; blue and cyan provide restrained interface emphasis. No manufacturer color reproduction is intended.",
+      "light": {
+        "ground": "#f5f7fa",
+        "card": "#ffffff",
+        "panel": "#e8edf5",
+        "ink": "#182438",
+        "ink-2": "#33475f",
+        "ink-3": "#52647b",
+        "line": "#d7dfe9",
+        "line-2": "#788ca5",
+        "sidebar": "#0b1020",
+        "sidebar-2": "#17243a",
+        "sidebar-text": "#afbed2",
+        "side-ink": "#e7eff9",
+        "side-strong": "#ffffff",
+        "side-dim": "#9aadc5",
+        "side-line": "#34445c",
+        "track": "#d7dfe9",
+        "switch-off-bg": "#788ca5",
+        "on-ink": "#ffffff",
+        "ink-hover": "#33475f",
+        "detail": "#176b91"
+      },
+      "dark": {
+        "ground": "#141b2b",
+        "card": "#1b2538",
+        "panel": "#24334a",
+        "ink": "#f2f6fc",
+        "ink-2": "#c2cedf",
+        "ink-3": "#a0b0c6",
+        "line": "#34445c",
+        "line-2": "#657c99",
+        "sidebar": "#0b1020",
+        "sidebar-2": "#17243a",
+        "sidebar-text": "#afbed2",
+        "side-ink": "#e7eff9",
+        "side-strong": "#ffffff",
+        "side-dim": "#9aadc5",
+        "side-line": "#34445c",
+        "track": "#303b50",
+        "switch-off-bg": "#657c99",
+        "on-ink": "#0b1020",
+        "ink-hover": "#dbeafe",
+        "detail": "#7dd3fc"
+      },
+      "pop": [
+        {
+          "label": "Midnight",
+          "hex": "#0b1020"
+        },
+        {
+          "label": "Marquee cyan",
+          "hex": "#22d3ee"
+        },
+        {
+          "label": "Marquee pink",
+          "hex": "#ec4899"
+        },
+        {
+          "label": "Sky blue",
+          "hex": "#7dd3fc"
+        }
+      ]
     }
   ]
 }

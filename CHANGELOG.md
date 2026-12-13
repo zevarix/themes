@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Share the explorer's two-button Light/Dark selector stylesheet with consuming applications, including a sliding indicator and reduced-motion/forced-colors handling.
+- Add Arcade Midnight, an original light/dark slate and cyan coloration for Arcade Builders, with a fixed midnight navigation surface.
 - Keep explorer CSS exports consistent with generated collection CSS in both
   modes, including the accent mixture and resets for absent optional tokens.
 - Repair the Style Dictionary example's transitive dependency chain and check

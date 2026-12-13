@@ -1,6 +1,6 @@
 # Gaming system index
 
-**103 palettes · 206 light/dark combinations · 41 packs.**
+**104 palettes · 208 light/dark combinations · 41 packs.**
 Every listed palette has light and dark interface colors and four decorative
 pop colors. Follow its pack link for the preview, CSS, JSON, defaults, and usage.
 
@@ -128,16 +128,17 @@ contributions can expand its coverage.
 
 ## Arcade
 
-**2 palettes · 4 light/dark combinations.**
+**3 palettes · 6 light/dark combinations.**
 
 | Palette | ID | Pack |
 | --- | --- | --- |
 | Capcom CPS-2 | `cps2` | [gaming/arcade](arcade/README.md) |
 | Sega NAOMI | `naomi` | [gaming/arcade](arcade/README.md) |
+| Arcade Midnight | `arcade-midnight` | [gaming/arcade](arcade/README.md) |
 
 ## Credit and updates
 
-Original palette work by **Wren**, licensed under [MIT](../LICENSE). These are
+Imported hardware palette work by **Wren**, licensed under [MIT](../LICENSE). Arcade Midnight is original work for Arcade Builders. The hardware palettes are
 independent hardware-inspired interpretations, without a claim of official
 manufacturer color accuracy or endorsement. See the
 [import provenance](README.md#import-provenance) for the archive and preservation

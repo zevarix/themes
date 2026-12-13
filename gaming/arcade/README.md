@@ -1,7 +1,7 @@
 # Arcade colorations
 
-**2 palettes** inspired by arcade hardware families, with light and dark
-modes: **4 light/dark combinations**. Find this pack under
+**3 palettes** inspired by arcade hardware families and original arcade
+interface design, with light and dark modes: **6 light/dark combinations**. Find this pack under
 **Gaming → Arcade** in the explorer.
 
 **[Try the default palette](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=cps2&mode=light&view=workspace)** · [Gaming overview](../README.md) · [System index](../SYSTEMS.md)
@@ -59,14 +59,21 @@ colors; each semantic mode supplies 12 status tokens. See the shared
 | --- | --- |
 | `cps2` | Capcom CPS-2 |
 | `naomi` | Sega NAOMI |
+| `arcade-midnight` | Arcade Midnight |
 
 ## Credit and contribution
 
-Original palette work by **Wren**, distributed under the
+The CPS-2 and NAOMI palettes are original work by **Wren**, distributed under the
 [MIT License](../../LICENSE). These are independent interpretations of the
 named hardware, with source notes describing design intent. They do not claim
 official manufacturer color accuracy or endorsement. Review the contrast of
 the combinations and text sizes used in your interface.
+
+**Arcade Midnight** is an original Zevarix Themes palette developed with ChatGPT for [Arcade Builders](https://github.com/zevarix/arcade-builders). Cool white/slate reading surfaces and blue accents in light mode become midnight/slate surfaces with cyan accents in dark mode. The sidebar tokens deliberately remain midnight in both modes, matching the Arcade Builders navigation. Decorative pink stays a pop swatch rather than a reading accent. Review the actual foreground/background combinations in each consuming interface.
+
+[Preview Arcade Midnight — light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace).
+
+Actual explorer captures of Arcade Midnight: [light](screenshots/midnight-light.jpg) and [dark](screenshots/midnight-dark.jpg). Both use the shared Light/Dark control; no mockups or retouching.
 
 See the [import provenance](../README.md#import-provenance) for the
 source archive and preservation details. To contribute, read the

@@ -6,7 +6,7 @@
   "repository": "https://github.com/zevarix/themes",
   "license": "MIT",
   "licenseUrl": "https://zevarix.github.io/themes/LICENSE",
-  "paletteCount": 122,
+  "paletteCount": 123,
   "packCount": 46,
   "showcase": {
     "url": "https://zevarix.github.io/themes/showcase/",
@@ -1835,7 +1835,7 @@
           "id": "arcade",
           "path": "gaming/arcade",
           "name": "Arcade",
-          "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+          "description": "Colorations inspired by arcade hardware and arcade interface design, with light and dark interface colors and four decorative pop colors.",
           "url": "https://zevarix.github.io/themes/browse/gaming/arcade/",
           "assets": {
             "json": "https://zevarix.github.io/themes/gaming/arcade/themes.json",
@@ -1867,6 +1867,17 @@
                 "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=naomi&mode=dark&view=workspace"
               },
               "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Farcade&palette=naomi&mode=light"
+            },
+            {
+              "id": "arcade-midnight",
+              "name": "Arcade Midnight",
+              "description": "Arcade Builders branding, midnight arcade marquees and cool illuminated controls",
+              "url": "https://zevarix.github.io/themes/browse/gaming/arcade/#palette-arcade-midnight",
+              "preview": {
+                "light": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace",
+                "dark": "https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace"
+              },
+              "edit": "https://zevarix.github.io/themes/workbench/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light"
             }
           ]
         }

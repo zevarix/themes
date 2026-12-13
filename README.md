@@ -67,12 +67,12 @@ your personal favorites. [Comparison, favorites, and offline details](preview/RE
 
 ## Find your color
 
-**122 palettes. 244 light/dark combinations.** Four collections bring hardware,
+**123 palettes. 246 light/dark combinations.** Four collections bring hardware,
 landscapes, materials, and vintage audio into the same familiar interface.
 
 | Explore a collection | Palettes | What you will find |
 | --- | ---: | --- |
-| **[Gaming](gaming/README.md)** | 103 | Consoles and handhelds in 39 manufacturer packs, plus Computers and Arcade. |
+| **[Gaming](gaming/README.md)** | 104 | Consoles and handhelds in 39 manufacturer packs, plus Computers and Arcade. |
 | **[Nature](nature/README.md)** | 6 | Desert dusk, forest shade, tidal pools, alpine water, aurora, and autumn. |
 | **[Materials](materials/README.md)** | 6 | Walnut and maple, slate and travertine, brushed aluminum and aged copper. |
 | **[Retro](retro/README.md)** | 7 | Silver dials, glowing valves, cassette decks, portable players, tape reels, and studio consoles. |
@@ -80,6 +80,7 @@ landscapes, materials, and vintage audio into the same familiar interface.
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
 | **NES** | Shell grays and button red | [Light](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
+| **Arcade Midnight** | Midnight navigation, slate and cyan | [Light](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace) |
 | **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
 | **Aged Copper** | Warm copper and cool patina | [Light](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
 | **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace) · [Dark](https://zevarix.github.io/themes/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace) |

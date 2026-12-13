@@ -1,6 +1,6 @@
 # Find a palette
 
-**122 palettes · 244 light/dark combinations · 46 packs.**
+**123 palettes · 246 light/dark combinations · 46 packs.**
 
 Every pack supplies plain-hex JSON, ready-to-use CSS, a visual swatch sheet, and
 a usage guide. Browse the [live explorer](https://zevarix.github.io/themes/) to
@@ -8,7 +8,7 @@ compare the same interface in each palette and mode.
 
 | Collection | Palettes | Packs | Explore |
 | --- | ---: | ---: | --- |
-| **Gaming** | 103 | 41 | [Hardware palettes](gaming/README.md) · [Complete system index](gaming/SYSTEMS.md) |
+| **Gaming** | 104 | 41 | [Hardware palettes](gaming/README.md) · [Complete system index](gaming/SYSTEMS.md) |
 | **Nature** | 6 | 1 | [Landscape palettes](nature/README.md) |
 | **Materials** | 6 | 3 | [Wood, stone, and metals](materials/README.md) |
 | **Retro** | 7 | 1 | [Vintage audio palettes](retro/README.md) |
@@ -18,7 +18,7 @@ compare the same interface in each palette and mode.
 [Consoles and handhelds](gaming/consoles/README.md) contains 87 palettes in 39
 manufacturer packs, including Nintendo, Sega, Sony, Atari, Microsoft, and NEC.
 [Computers](gaming/computers/README.md) adds 14 palettes, and
-[Arcade](gaming/arcade/README.md) adds two. The
+[Arcade](gaming/arcade/README.md) adds three, including the original Arcade Midnight interface palette. The
 [system index](gaming/SYSTEMS.md) lists every hardware palette and its pack path.
 
 ## Nature
@@ -66,6 +66,6 @@ the document root. Each pack README lists its defaults and examples. For a new
 collection, start with the [theme guide](docs/THEME_GUIDE.md) and
 [contribution walkthrough](CONTRIBUTING.md).
 
-Gaming palette work is by **Wren**. Nature, Materials, and Retro Audio are
+Imported gaming hardware palette work is by **Wren**. Arcade Midnight is an original Zevarix Themes palette developed with ChatGPT for Arcade Builders. Nature, Materials, and Retro Audio are
 original Zevarix Themes palettes developed with **ChatGPT**. Theme data, code,
 and original documentation use the [MIT License](LICENSE).
