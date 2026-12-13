@@ -180,3 +180,19 @@ own `LICENSE` and `CREDITS.md` so it can travel on its own. NES is based on
 Wren's gaming palette work; Sonoran Dusk is an original Zevarix Themes palette
 developed with ChatGPT. Hardware names describe independent inspiration, not
 official specifications or manufacturer endorsement.
+
+
+## Reuse the Light / Dark control
+
+The explorer's two-button color-mode selector uses
+[`shared/mode-control.css`](../shared/mode-control.css). Copy or load that MIT
+stylesheet alongside your theme tokens. Keep Light before Dark in a labeled
+group, and synchronize each native button's `aria-pressed` state with the
+selected mode. The shared stylesheet supplies the sliding selection indicator,
+focus treatment, icons' sizing, and reduced-motion/forced-colors handling.
+
+The host application owns system preference initialization, persistence, and
+applying its chosen palette. The CSS does not read storage or add a third
+mode. Override the documented `--mode-control-*` properties in the stylesheet
+when the control sits on a surface with different token roles; otherwise the
+existing sidebar tokens supply its colors.

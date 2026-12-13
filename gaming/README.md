@@ -1,8 +1,8 @@
 # Gaming colorations
 
-**103 palettes · 206 light/dark combinations.**
-Hardware-inspired colors for interfaces, spanning home consoles, handhelds,
-home computers, and arcade hardware.
+**104 palettes · 208 light/dark combinations.**
+Gaming-inspired colors for interfaces, spanning home consoles, handhelds,
+home computers, arcade hardware, and original arcade interface palettes.
 
 **[Explore the themes](https://zevarix.github.io/themes/)** ·
 [Find a system](SYSTEMS.md) · [Contribute](../CONTRIBUTING.md)
@@ -13,7 +13,7 @@ home computers, and arcade hardware.
 | --- | ---: | ---: | --- |
 | **Consoles and handhelds** | 87 | 39 manufacturer packs | [Choose a manufacturer](consoles/README.md#choose-a-manufacturer) |
 | **Computers** | 14 | 1 | [Computer palettes](computers/README.md) |
-| **Arcade** | 2 | 1 | [Arcade palettes](arcade/README.md) |
+| **Arcade** | 3 | 1 | [Arcade palettes](arcade/README.md) |
 
 Browse **Gaming → Consoles → Nintendo**, for example, to try a palette in the
 same working interface as its neighbors. Computers and Arcade are sibling
@@ -72,6 +72,9 @@ measurements or a guarantee of exact hardware color reproduction. Additional
 hardware references appear in individual pack READMEs where they explain a
 manufacturer assignment.
 
+Arcade Midnight is a later original contribution for Arcade Builders, developed
+with ChatGPT. It is not part of the 103-palette import.
+
 ## Extend the collection
 
 A new palette belongs in the appropriate pack's `themes.json`. A new hardware
@@ -95,5 +98,5 @@ request. The [preview development guide](../preview/README.md) explains the
 catalog and tree navigation.
 
 Theme data, code, and original documentation are available under the
-[MIT License](../LICENSE). Original palette credit remains with **Wren**;
+[MIT License](../LICENSE). Imported palette credit remains with **Wren**;
 contributors should retain the credit and source information for work they adapt.

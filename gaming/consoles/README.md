@@ -72,7 +72,7 @@ Individual pack READMEs explain these choices and link to hardware references.
 
 Home consoles, handheld consoles, and handheld gaming PCs share this branch.
 [Computers](../computers/README.md) and [Arcade](../arcade/README.md) are sibling
-Gaming subcollections. The [system index](../SYSTEMS.md) lists all 103 palettes
+Gaming subcollections. The [system index](../SYSTEMS.md) lists all 104 palettes
 and their current pack paths.
 
 ## Use a pack

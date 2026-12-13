@@ -256,7 +256,7 @@
         {
           "id": "arcade",
           "name": "Arcade",
-          "description": "Colorations inspired by arcade hardware, with light and dark interface colors and four decorative pop colors.",
+          "description": "Colorations inspired by arcade hardware and arcade interface design, with light and dark interface colors and four decorative pop colors.",
           "source": "gaming/arcade/themes.json"
         }
       ]
