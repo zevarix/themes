@@ -63,6 +63,15 @@ for the native control alone. See the upstream
 [color configuration](https://zensical.org/docs/setup/colors/) and
 [JavaScript customization](https://zensical.org/docs/customization/).
 
+The actual-browser regression helper is `scripts/check-zensical-mode.mjs`.
+Set `DOCS_SITE` to a generated consumer site with the bridge, mounted at
+`/docs/`, and `PLAYWRIGHT_MODULE` to an existing Playwright installation.
+The current qualification uses PLT documentation with an article link to
+`doctor/`. Set `TEST_BROWSER` to select one engine; by default the script
+runs Chromium, Firefox, and WebKit. Tests cover fresh system preferences,
+explicit mode changes, persistence, keyboard activation, 320/390/1440px
+layouts, navigation and native fallback when the bridge cannot load.
+
 The export command is the first consumer-facing interface. A browser export UI
 can reuse the same dependency-free shared renderer after coordination with the
 active explorer and Workbench workstreams. This change does not publish an npm
