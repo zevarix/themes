@@ -201,6 +201,23 @@ Google's [property instructions](https://support.google.com/webmasters/answer/34
 and [sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 Sitemap submission is not evidence of indexing or ranking.
 
+### Notify participating search engines
+
+The root IndexNow text file is a deliberately public host-verification
+marker. After publishing a reviewed main commit, run from that exact clean
+checkout:
+
+    node scripts/notify-indexnow.mjs / /browse/ /workbench/
+
+Select only new or genuinely changed canonical sitemap paths. The command
+checks the live ownership file and selected page bytes against the reviewed
+checkout before sending one HTTPS request. HTTP 200 acknowledges receipt;
+202 means key validation is pending. Neither proves indexing or ranking.
+No notification runs as part of a build or release; do not retry an
+uncertain request. Record the receipt in the owning issue. Google sitemap
+submission remains separate. See the
+[official protocol](https://www.indexnow.org/documentation).
+
 Browser-local preferences, favorites and workbench drafts are scoped to their
 original web origin. Before a domain migration, export unfinished workbench
 palettes as JSON; open that JSON on the new site to resume. No automatic transfer
