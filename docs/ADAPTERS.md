@@ -29,7 +29,7 @@ commit when reproducing or updating it.
 | Zensical | 0.1.6 | Native default/slate scheme attributes and extra_css |
 | Astro + Starlight | 0.43.2 | Native data-theme attributes and customCss |
 | Tailwind CSS | 4.3.5 | Runtime theme.css plus @theme inline aliases in build input |
-| Bootstrap | 5.3 | Root data-bs-theme and scoped common component overrides |
+| Bootstrap | 5.3.9 | Root data-bs-theme and scoped common component overrides |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -39,6 +39,11 @@ control stylesheet does not replace platform-owned theme state or storage.
 Check actual text, backgrounds, focus, disabled controls and semantic states in
 your consuming application. Palette exports do not certify application accessibility.
 See the integration guide for the token and shared appearance-control contract.
+
+The role mappings were exercised in local real consumers using Zensical 0.1.6,
+Starlight 0.43.2, Tailwind 4.3.5, and compiled Bootstrap 5.3.9 in Chromium.
+This is limited qualification, not an exhaustive platform-component or
+cross-browser support guarantee.
 
 The export command is the first consumer-facing interface. A browser export UI
 can reuse the same dependency-free shared renderer after coordination with the

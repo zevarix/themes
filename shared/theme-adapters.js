@@ -14,7 +14,7 @@
     zensical: Object.freeze({ version: "0.1.6", label: "Zensical" }),
     starlight: Object.freeze({ version: "0.43.2", label: "Astro + Starlight" }),
     tailwind: Object.freeze({ version: "4.3.5", label: "Tailwind CSS" }),
-    bootstrap: Object.freeze({ version: "5.3", label: "Bootstrap" }),
+    bootstrap: Object.freeze({ version: "5.3.9", label: "Bootstrap" }),
   });
   const zensical = {
     "md-default-bg-color": "ground", "md-default-fg-color": "ink",

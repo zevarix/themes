@@ -24,6 +24,12 @@ function git(...args) {
   return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
 }
 
+async function committedBytes(sourceCommit, path) {
+  const bytes = execFileSync('git', ['-C', root, 'cat-file', 'blob', sourceCommit + ':' + path]);
+  if (!(await readFile(resolve(root, path))).equals(bytes)) throw new Error('Working file differs from committed source: ' + path);
+  return bytes;
+}
+
 function guide(target) {
   return {
     zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate appearance control; it owns the mode and persistence. If using the shared two-button control, connect it to the native palette mechanism and qualify it separately.',
@@ -49,8 +55,9 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   if (!selected) throw new Error('Unknown palette in collection: ' + palette);
   const sourceUrl = repository + '/blob/' + sourceCommit + '/' + node.source;
   const creditPath = node.source.slice(0, node.source.lastIndexOf('/') + 1) + 'README.md';
-  const license = await readFile(resolve(root, 'LICENSE'));
-  const credits = await readFile(resolve(root, creditPath));
+  const sourceBytes = await committedBytes(sourceCommit, node.source);
+  const license = await committedBytes(sourceCommit, 'LICENSE');
+  const credits = await committedBytes(sourceCommit, creditPath);
   const files = new Map(Object.entries(adapters.renderAdapter(node.pack, palette, target)));
   files.set('LICENSE', license);
   files.set('SOURCE-CREDITS.md', credits);
@@ -62,7 +69,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
     '', 'MIT licensed. Keep LICENSE and the original collection credits with redistributed files.',
     'Names describe independent inspiration, not official manufacturer endorsement.', '',
   ].join('\n'));
-  if (modeControl) files.set('mode-control.css', await readFile(resolve(root, 'shared/mode-control.css')));
+  if (modeControl) files.set('mode-control.css', await committedBytes(sourceCommit, 'shared/mode-control.css'));
   files.set('README.md', [
     '# ' + adapters.targets[target].label + ' palette export', '',
     'Selected palette: ' + selected.label + ' (' + collection + '/' + palette + ').',
@@ -77,7 +84,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   });
   const manifest = { schemaVersion: 1, sourceCommit, repository, source: node.source,
     collection, palette, target, targetVersion: adapters.targets[target].version,
-    modes: ['light', 'dark'], sourceSha256: sha256(await readFile(resolve(root, node.source))), files: records };
+    modes: ['light', 'dark'], sourceSha256: sha256(sourceBytes), files: records };
   // Recheck the source boundary before creating anything. Never replace outputs.
   if (git('rev-parse', 'HEAD') !== sourceCommit || git('status', '--porcelain=v1', '--untracked-files=all')) {
     throw new Error('Source changed during export.');
@@ -96,7 +103,8 @@ function parse(args) {
       options.modeControl = false;
       continue;
     }
-    const key = { '--collection': 'collection', '--palette': 'palette', '--target': 'target', '--output': 'output' }[arg];
+    const flags = { '--collection': 'collection', '--palette': 'palette', '--target': 'target', '--output': 'output' };
+    const key = Object.hasOwn(flags, arg) ? flags[arg] : undefined;
     if (!key || Object.hasOwn(options, key) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('Invalid or repeated export argument: ' + arg);
     options[key] = args[++i];
   }
