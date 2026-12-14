@@ -1137,10 +1137,83 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return (values[0] + 0.05) / (values[1] + 0.05);
   }
 
+  // One record per pair of distinct token identities, including aliases of
+  // the same literal color. Preserve identity for downstream role overrides.
+  // Contrast is symmetric; the display direction is independent of the ratio.
+  function contrastCombinations(tokens, lightText = false) {
+    const entries = Object.entries(tokens).map(([name, hex]) => ({ name, hex, luminance: luminance(hex) }));
+    const pairs = [];
+    for (let i = 0; i < entries.length; i++) {
+      for (let j = i + 1; j < entries.length; j++) {
+        const a = entries[i], b = entries[j];
+        const aFirst = lightText ? a.luminance >= b.luminance : a.luminance <= b.luminance;
+        const [foreground, background] = aFirst ? [a, b] : [b, a];
+        pairs.push({
+          foreground: foreground.name, foregroundHex: foreground.hex,
+          background: background.name, backgroundHex: background.hex,
+          ratio: contrastRatio(a.hex, b.hex),
+          involvesPop: /^pop-\d+$/.test(a.name) || /^pop-\d+$/.test(b.name),
+        });
+      }
+    }
+    return pairs;
+  }
+
+  function reverseContrastPair(pair) {
+    return { ...pair, foreground: pair.background, foregroundHex: pair.backgroundHex,
+      background: pair.foreground, backgroundHex: pair.foregroundHex };
+  }
+
+  const contrastThresholds = Object.freeze({ aa: 4.5, aaa: 7, large: 3, all: 1 });
+
+  function contrastCounts(pairs) {
+    return pairs.reduce((counts, pair) => {
+      if (pair.ratio >= 3) counts.large++;
+      if (pair.ratio >= 4.5) counts.aa++;
+      if (pair.ratio >= 7) counts.aaa++;
+      return counts;
+    }, { total: pairs.length, aa: 0, aaa: 0, large: 0 });
+  }
+
+  function filterContrastCombinations(pairs, { standard = "aa", query = "", popOnly = false, sort = "highest", labels = {}, reverse = false } = {}) {
+    const threshold = Object.hasOwn(contrastThresholds, standard) ? contrastThresholds[standard] : contrastThresholds.aa;
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const compareName = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+    const byName = (a, b) => compareName(a.foreground, b.foreground) || compareName(a.background, b.background);
+    const label = (name) => Object.hasOwn(labels, name) ? labels[name] : "";
+    return pairs.filter(pair => {
+      if (pair.ratio < threshold || (popOnly && !pair.involvesPop)) return false;
+      const haystack = [pair.foreground, pair.background, "--" + pair.foreground, "--" + pair.background,
+        pair.foregroundHex, pair.backgroundHex, label(pair.foreground), label(pair.background)].join(" ").toLowerCase();
+      return terms.every(term => haystack.includes(term));
+    }).map(pair => reverse ? reverseContrastPair(pair) : pair)
+      .sort((a, b) => (sort === "name" ? 0 : sort === "lowest" ? a.ratio - b.ratio : b.ratio - a.ratio) || byName(a, b));
+  }
+
+  function contrastCombinationsCsv(pairs, { collection, palette, mode }) {
+    // Context uses validated collection paths, palette IDs and mode; color
+    // fields use validated token names and hex values. Protect any text cell
+    // against spreadsheet formula interpretation as an additional precaution.
+    const cell = (value) => {
+      if (typeof value === "number") return String(value);
+      let text = String(value);
+      if (/^[\s]*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    };
+    const header = ["collection", "palette", "mode", "foreground_token", "foreground_hex",
+      "background_token", "background_hex", "contrast_ratio", "aa_normal_text", "aaa_normal_text",
+      "aa_large_text", "aaa_large_text", "non_text_3_to_1", "involves_pop"];
+    const rows = pairs.map(pair => [collection, palette, mode, pair.foreground, pair.foregroundHex,
+      pair.background, pair.backgroundHex, pair.ratio, pair.ratio >= 4.5, pair.ratio >= 7,
+      pair.ratio >= 3, pair.ratio >= 4.5, pair.ratio >= 3, pair.involvesPop]);
+    return [header, ...rows].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
   globalThis.ThemeExplorerState = Object.freeze({
     views, defaultComparison, resolveSelection, selectionParameters, diceRollFaces, randomDistinctPair, randomContrastPair,
     normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
+    contrastCombinations, reverseContrastPair, contrastThresholds, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
   });
 })();
 

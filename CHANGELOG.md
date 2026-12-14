@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Explore every contrast token pair in the selected appearance, with threshold/search/pop filters, orientation, sorting, pagination, custom preview, token CSS copy and CSV export.
+
 - Add a shared animated six-face dice icon to explore random contrast token pairs and random palette comparisons without changing appearance settings or theme data; respect reduced motion.
 
 - Start new comparisons with the current palette in light and dark, and support independent appearance controls, swap, reset, and exact shared/offline comparisons.

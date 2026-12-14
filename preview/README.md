@@ -59,6 +59,33 @@ publishes the same file from the root of `main`; the root `.nojekyll` file keeps
 it as ordinary static content. Commit the generated page with its source changes
 so subsequent Pages deployments include the update.
 
+## Explore contrast combinations
+
+Below **Try another pair**, **Explore combinations** calculates every unordered
+pair of distinct token identities in the current palette and appearance.
+Interface, shared status, optional, and numbered pop colors are included.
+Different tokens with the same literal color are still distinct; their 1:1
+results appear when you choose **All combinations**.
+
+Normal-text AA (4.5:1) is the default. Filter by AAA (7:1), AA large text (3:1),
+or all results, search token names, hex values, or pop labels, and restrict to
+pairs involving pop colors. Sort by highest/lowest ratio or token name.
+The total counts always describe the complete current appearance, while the
+result count and pagination reflect your filters. Reversing text/background
+changes the roles, not the ratio; the default orientation follows light/dark.
+
+Use the **Explore combinations** shortcut at the top of Contrast to jump to
+the table. Select **Try** on a row to load its two tokens into the custom preview, or the
+copy icon to copy foreground/background CSS declarations. **Export CSV**
+includes every matching row across all pages, with stable token identities,
+literal hex values, palette/mode, raw ratio and threshold flags. No source
+palette or draft changes. Both the existing checks and these combinations use
+the same contrast calculation embedded in the explorer and Workbench.
+Thresholds use unrounded ratios; this is a color-pair evaluation, not a full
+[WCAG accessibility assessment](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+The explorer works offline and exported standalone previews rebuild the table
+with default filters.
+
 ## Compare palettes and keep a shortlist
 
 Open **Compare** to start with the current palette in Light (A) and Dark (B).

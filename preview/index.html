@@ -191,10 +191,32 @@
         </section>
 
         <section id="view-contrast" class="view-panel" role="tabpanel" aria-labelledby="tab-contrast" tabindex="0" hidden>
-          <div class="section-caption"><p>Check specific text and background pairs without changing the palette.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <div class="section-caption contrast-caption"><p>Check specific text and background pairs without changing the palette.</p><div class="contrast-links"><button type="button" class="button button-secondary" id="jump-combinations">Explore combinations<svg class="icon combination-jump-icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div></div>
           <section class="contrast-intro specimen-card"><div><h2>Color pair checks</h2><p>Normal text needs at least <strong>4.5:1</strong> for WCAG AA contrast; large text needs <strong>3:1</strong>. These results cover the displayed colors, not a complete accessibility audit.</p></div><div class="contrast-summary"><strong id="contrast-passed"></strong><span>sample pairs meet 4.5:1</span></div></section>
           <div id="contrast-pairs" class="contrast-grid"></div>
           <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><button type="button" class="icon-button outlined" id="random-contrast" data-dice-button title="Randomize color pair" aria-label="Randomize color pair"><svg class="icon dice-icon" data-dice-face="5" aria-hidden="true"><use href="#icon-dice"/></svg></button></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
+          <section class="specimen-card combination-explorer" aria-labelledby="combination-title">
+            <div class="combination-heading"><div><h2 id="combination-title" tabindex="-1">Explore combinations</h2><p id="combination-context" class="subtle-note"></p></div><button type="button" class="button button-secondary" id="combination-export"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export CSV</button></div>
+            <div class="combination-stats" aria-label="All token pairs in this appearance">
+              <div><strong id="combination-count-aa">0</strong><span>AA text · 4.5:1</span></div>
+              <div><strong id="combination-count-aaa">0</strong><span>AAA text · 7:1</span></div>
+              <div><strong id="combination-count-large">0</strong><span>At least 3:1</span></div>
+            </div>
+            <div class="combination-filters">
+              <div class="field"><label for="combination-search">Find colors</label><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" id="combination-search" placeholder="Token, hex or pop name…"></div></div>
+              <div class="field"><label for="combination-standard">Minimum contrast</label><select id="combination-standard"><option value="aa">AA normal text (4.5:1)</option><option value="aaa">AAA normal text (7:1)</option><option value="large">AA large text (3:1)</option><option value="all">All combinations</option></select></div>
+              <div class="field"><label for="combination-sort">Sort by</label><select id="combination-sort"><option value="highest">Highest contrast</option><option value="lowest">Lowest contrast</option><option value="name">Token name</option></select></div>
+            </div>
+            <div class="combination-options"><label><input type="checkbox" id="combination-pop-only">Pop colors only</label><label><input type="checkbox" id="combination-reverse">Reverse text and background</label><button type="button" class="button button-quiet" id="combination-reset">Reset filters</button></div>
+            <p id="combination-status" class="combination-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <table class="combination-table" aria-label="Calculated token contrast pairs">
+              <thead><tr><th scope="col">Preview</th><th scope="col"><span class="combination-token-headings"><span>Text color</span><span>Background</span></span></th><th scope="col">Contrast</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="combination-rows"></tbody>
+            </table>
+            <p id="combination-empty" class="empty-copy" hidden>No pairs match these filters. Try another search or minimum contrast.</p>
+            <div class="combination-pagination"><span id="combination-page" class="muted"></span><div><button type="button" class="button button-secondary" id="combination-prev" aria-label="Previous contrast results page"><svg class="icon combination-prev-icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Previous</button><button type="button" class="button button-secondary" id="combination-next" aria-label="Next contrast results page">Next<svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button></div></div>
+            <p class="combination-footnote">One row per pair of distinct tokens, including different tokens with the same hex value. Reverse the colors without changing their ratio. AA large text needs 3:1; AAA large text needs 4.5:1. A 3:1 ratio is also relevant to certain <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">non-text elements</a>. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">WCAG contrast guidance</a>. Thresholds use unrounded results; passing a pair does not certify an interface.</p>
+          </section>
         </section>
         <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
           <div class="section-caption comparison-caption"><p>One interface, two appearances. Compare light and dark of one palette, or keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">A · Light / B · Dark</span></div>
