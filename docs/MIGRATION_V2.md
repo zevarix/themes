@@ -75,8 +75,10 @@ testing a 2.0.0 candidate does not create a Git tag or publish a release.
 
 ## Consumer inventory (pre-merge)
 
-- Arcade Builders vendors a pinned source tree (`3a20e8cb5a6e398e87e61df7863646a1572fe2a6`); existing vendored files need no rewrite.
-- Retro Gateway stores its own palette values plus upstream paths and blob hashes. Its moved upstream path references need review before cutover; existing colors are embedded.
+- Arcade Builders vendors a pinned source tree (`3a20e8cb5a6e398e87e61df7863646a1572fe2a6`); existing vendored files need no rewrite. Its current importer uses path-derived selection keys and a hardcoded Arcade Midnight path. A v2 import fails until [Arcade Builders #178](https://github.com/zevarix/arcade-builders/issues/178) is addressed. Preserve existing saved selections on upgrade.
+- Retro Gateway embeds palette values and retains upstream paths and blob hashes. The Nintendo, Sega and Arcade source blobs are unchanged at their new paths. [Retro Gateway #11](https://github.com/zevarix/retro-gateway/issues/11) tracks exact-revision provenance reconciliation; the existing runtime and root explorer links do not depend on the old paths.
+- Retro Distro's SNES and Genesis themes use pinned historical source links. Audio Workshop's Studio Slate is embedded from a pinned historical source. Neither requires an immediate runtime upgrade.
 - Pantheon Local Tools vendors an adapter bundle pinned to `d0f92a7626e929f35c1d335851c3f783f1196986`. Existing bundle stays valid; update future export commands and source references when selecting the terminal palette.
+- The GitHub profile links to the explorer and repository roots, which remain unchanged.
 
-These checks cover the identified integration metadata, not an exhaustive consumer audit. Complete that audit and coordinate any downstream changes before merging v2.
+These checks cover identified integrations in the controlled repositories, including indexed code searches for the upstream repository and site URLs. They cannot guarantee coverage of unindexed code or independent external consumers. Preserve pinned snapshots; coordinate downstream upgrades in their owning issues and complete reviewed integration and publication gates before cutover.
