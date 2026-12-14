@@ -7,6 +7,7 @@
   const storageKey = "zevarix-themes-preview:v1";
   const {
     views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
+    randomDistinctPair, randomContrastPair,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
   } = ThemeExplorerState;
@@ -505,6 +506,18 @@
   }
   $("contrast-foreground").addEventListener("change", renderCustomContrast);
   $("contrast-background").addEventListener("change", renderCustomContrast);
+  $("random-contrast").addEventListener("click", () => {
+    const foreground = $("contrast-foreground");
+    const background = $("contrast-background");
+    const pair = randomContrastPair(currentTokens, [foreground.value, background.value]);
+    if (!pair) {
+      notify("No other distinct color pair is available.");
+      return;
+    }
+    [foreground.value, background.value] = pair;
+    renderCustomContrast();
+    notify("Random pair: " + pair[0] + " on " + pair[1] + ".");
+  });
 
   function updateDocumentTitle() {
     const pinned = palettes.get(state.compareKey);
@@ -643,6 +656,25 @@
     expandAncestors(state.key);
     renderTree(state.key);
     applyPalette();
+  });
+  $("random-comparison").addEventListener("click", () => {
+    const pair = randomDistinctPair([...palettes.keys()], [state.compareKey, state.key]);
+    if (!pair) {
+      notify("No other distinct palette comparison is available.");
+      return;
+    }
+    [state.compareKey, state.key] = pair;
+    state.invalidComparison = false;
+    // The dice explores the full catalog. Reveal the new B in the navigator
+    // without changing the user's saved favorites or either appearance.
+    state.favoritesOnly = false;
+    state.treeQuery = "";
+    $("palette-search").value = "";
+    comparisonNotice();
+    expandAncestors(state.key);
+    renderTree(state.key);
+    applyPalette();
+    comparisonNotice("Comparing " + palettes.get(state.compareKey).palette.label + " and " + selectedEntry().palette.label + ".");
   });
   $("swap-comparison").addEventListener("click", () => {
     if (!palettes.has(state.compareKey)) return;

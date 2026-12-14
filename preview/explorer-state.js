@@ -92,6 +92,29 @@
     return params;
   }
 
+  // Choose uniformly from the available ordered pairs. Enumeration avoids
+  // retry loops when a catalog is small or many tokens share a color.
+  function randomDistinctPair(keys, previous, random = Math.random, allowed = () => true) {
+    const candidates = [];
+    for (const a of keys) {
+      for (const b of keys) {
+        if (a === b || (a === previous[0] && b === previous[1]) || !allowed(a, b)) continue;
+        candidates.push([a, b]);
+      }
+    }
+    return candidates.length ? candidates[Math.floor(random() * candidates.length)] : null;
+  }
+
+  function randomContrastPair(tokens, previous, random = Math.random) {
+    const hex = (name) => {
+      const value = tokens[name]?.toLowerCase();
+      return value?.length === 4 ? "#" + [...value.slice(1)].map((digit) => digit + digit).join("") : value;
+    };
+    const [oldForeground, oldBackground] = previous.map(hex);
+    return randomDistinctPair(Object.keys(tokens), previous, random, (a, b) =>
+      hex(a) !== hex(b) && !(hex(a) === oldForeground && hex(b) === oldBackground));
+  }
+
   function normalizeFavorites(value, palettes) {
     if (!Array.isArray(value)) return [];
     return [...new Set(value.filter((key) => validKey(key, palettes)))];
@@ -158,7 +181,8 @@
   }
 
   globalThis.ThemeExplorerState = Object.freeze({
-    views, defaultComparison, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
+    views, defaultComparison, resolveSelection, selectionParameters, randomDistinctPair, randomContrastPair,
+    normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
   });
 })();

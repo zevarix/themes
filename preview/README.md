@@ -68,12 +68,18 @@ or use the labeled A/B selectors. **Swap** exchanges the palette and appearance
 together. **Reset comparison** restores the current B palette in light and dark.
 The sidebar light/dark control affects the explorer, not the two specimens.
 Existing explicit comparison selections persist, and the panels stack on narrow
-screens.
+screens. **Random comparison** rolls two different palettes from the entire
+catalog while retaining both appearance settings. The navigator returns to all
+palettes to reveal B; saved favorites are unchanged.
 
 Both panels use the same component examples and ten color-pair checks as the
 explorer. Their colors are scoped separately, including status colors and
 optional tokens. The checks describe individual foreground/background pairs;
-they are not a certification of an entire palette or application.
+they are not a certification of an entire palette or application. In the
+Contrast view, the dice next to **Try another pair** chooses two distinct colors
+from the current palette's interface, status, and signature tokens. It also
+shows low-contrast combinations, so you can explore rather than only see passing
+pairs. Neither dice modifies theme data.
 
 **Copy link** includes both palette identities, independent appearances, the
 explorer's mode, and the current view. The ordinary `collection` and `palette`

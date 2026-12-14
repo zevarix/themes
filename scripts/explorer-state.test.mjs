@@ -369,3 +369,36 @@ test('legacy distinct-palette links retain shared appearance; invalid side modes
   assert.equal(invalid.compareModeA, 'light');
   assert.equal(invalid.compareModeB, 'dark');
 });
+
+test('dice selects distinct ordered pairs without repeating the current pair', () => {
+  const keys = Object.freeze(['a', 'b', 'c']);
+  const previous = Object.freeze(['a', 'b']);
+  const expected = [['a', 'c'], ['b', 'a'], ['b', 'c'], ['c', 'a'], ['c', 'b']];
+  for (let i = 0; i < expected.length; i++) {
+    assert.deepEqual(plain(explorer.randomDistinctPair(keys, previous, () => (i + .5) / expected.length)), expected[i]);
+  }
+  assert.equal(explorer.randomDistinctPair([], previous), null);
+  assert.equal(explorer.randomDistinctPair(['a'], previous), null);
+  assert.deepEqual(plain(explorer.randomDistinctPair(['a', 'b'], previous, () => 0)), ['b', 'a']);
+  assert.equal(explorer.randomDistinctPair(['a', 'b'], previous, () => 0, () => false), null);
+  assert.deepEqual(keys, ['a', 'b', 'c']);
+  assert.deepEqual(previous, ['a', 'b']);
+});
+
+test('contrast dice uses real current tokens, excludes visually identical colors and the old visible pair', () => {
+  const tokens = Object.freeze({ ink: '#000', card: '#FFF', alias: '#000000', 'pop-1': '#f00' });
+  for (const r of [0, .125, .25, .5, .75, .999]) {
+    const [a, b] = explorer.randomContrastPair(tokens, ['ink', 'card'], () => r);
+    assert.ok(Object.hasOwn(tokens, a) && Object.hasOwn(tokens, b));
+    assert.notEqual(a, b);
+    assert.ok(explorer.contrastRatio(tokens[a], tokens[b]) > 1);
+    assert.ok(!(tokens[a] === '#000' || tokens[a] === '#000000') || b !== 'card');
+  }
+  assert.equal(explorer.randomContrastPair({ ink: '#000', alias: '#000000' }, ['ink', 'alias']), null);
+  const palette = palettes.get(sony);
+  for (const mode of ['light', 'dark']) {
+    const actual = explorer.paletteTokens(palette, mode);
+    const pair = explorer.randomContrastPair(actual, ['ink', 'card'], () => .9);
+    assert.ok(pair && pair.every(name => Object.hasOwn(actual, name)));
+  }
+});
