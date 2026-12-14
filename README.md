@@ -130,7 +130,7 @@ light/dark switching, a working form, and separate status and decorative colors.
 Its [setup guide](examples/tailwind/README.md) pins Tailwind **4.3.5** and
 explains the production build. Dependencies stay inside the example.
 
-The full **v1.1.0 download** includes the explorer, workbench, plain web starter,
+The full **v2.0.0 download** includes the explorer, workbench, plain web starter,
 and compiled Tailwind example. Extract it and open the page you need; no build
 step is required. The [release guide](docs/RELEASES.md) lists the entry points
 and explains how to verify the download.

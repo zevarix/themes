@@ -9,7 +9,7 @@ dependencies and need no package installation.
 1. Open the [releases page](https://github.com/zevarix/themes/releases) and choose
    the version you want to use.
 2. Download the matching starter ZIP, such as
-   `zevarix-themes-starter-v1.1.0.zip`.
+   `zevarix-themes-starter-v2.0.0.zip`.
 3. Extract the entire ZIP, then open `index.html` in its extracted folder.
 4. Switch between **Sonoran Dusk** and **NES**, try both modes, and use the sample
    form to see the same components respond in each palette.

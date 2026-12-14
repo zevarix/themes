@@ -1,6 +1,6 @@
 # Migrating to Zevarix Themes v2
 
-This is the planned v2.0 breaking catalog change. It is not a release announcement.
+This guide covers the v2.0 breaking catalog change.
 The existing v1.1.0 release remains available unchanged.
 
 ## What changes
@@ -68,14 +68,13 @@ into the new interface. Save favorites again using their unchanged IDs.
 
 ## Release boundary
 
-The live site currently follows main. This breaking branch must be reviewed
-before main integration. Check live-path users, pinned source consumers,
-regenerated examples, release archives and browser behavior. Building or
-testing a 2.0.0 candidate does not create a Git tag or publish a release.
+The live site follows main. Pin the exact release tag or commit when consuming
+palette assets. Review live-path references, pinned source consumers and
+browser behavior before upgrading. Published v1 release archives are unchanged.
 
-## Consumer inventory (pre-merge)
+## Consumer migration inventory
 
-- Arcade Builders vendors a pinned source tree (`3a20e8cb5a6e398e87e61df7863646a1572fe2a6`); existing vendored files need no rewrite. Its current importer uses path-derived selection keys and a hardcoded Arcade Midnight path. A v2 import fails until [Arcade Builders #178](https://github.com/zevarix/arcade-builders/issues/178) is addressed. Preserve existing saved selections on upgrade.
+- Arcade Builders vendors a pinned source tree (`3a20e8cb5a6e398e87e61df7863646a1572fe2a6`); existing vendored files need no rewrite. The v1 importer uses path-derived selection keys and a hardcoded Arcade Midnight path. [Arcade Builders #178](https://github.com/zevarix/arcade-builders/issues/178) tracks the v2 upgrade, including preservation of existing saved selections.
 - Retro Gateway embeds palette values and retains upstream paths and blob hashes. The Nintendo, Sega and Arcade source blobs are unchanged at their new paths. [Retro Gateway #11](https://github.com/zevarix/retro-gateway/issues/11) tracks exact-revision provenance reconciliation; the existing runtime and root explorer links do not depend on the old paths.
 - Retro Distro's SNES and Genesis themes use pinned historical source links. Audio Workshop's Studio Slate is embedded from a pinned historical source. Neither requires an immediate runtime upgrade.
 - Pantheon Local Tools vendors an adapter bundle pinned to `d0f92a7626e929f35c1d335851c3f783f1196986`. Existing bundle stays valid; update future export commands and source references when selecting the terminal palette.
