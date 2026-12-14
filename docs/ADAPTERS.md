@@ -5,6 +5,24 @@ The canonical palette JSON, interface roles, shared semantic colors and decorati
 swatches remain the only color source. A platform export translates existing roles;
 it does not add another palette format.
 
+## Export from the browser
+
+Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
+Choose Zensical, Astro + Starlight, Tailwind CSS or Bootstrap, and optionally
+include the shared appearance assets. The file list and platform version are
+shown before downloading. Both appearances are included.
+
+The archive contains the platform files, original embedded collection snapshot
+(source.json), integration instructions, MIT license, collection credits and a
+SHA-256 manifest. Temporary experiments and saved preferences are not included.
+The browser export identifies its embedded snapshot by its content hash; it
+does not claim to know the Git revision containing the HTML. Use the reviewed
+checkout command below when a precise committed source revision is required.
+
+The export also works from a downloaded standalone preview without network
+access, provided the browser exposes secure checksum calculation. If that is
+unavailable, use the local export command.
+
 ## Export from a reviewed checkout
 
 With Node.js 24 or newer, from a clean committed checkout:
@@ -72,7 +90,9 @@ runs Chromium, Firefox, and WebKit. Tests cover fresh system preferences,
 explicit mode changes, persistence, keyboard activation, 320/390/1440px
 layouts, navigation and native fallback when the bridge cannot load.
 
-The export command is the first consumer-facing interface. A browser export UI
-can reuse the same dependency-free shared renderer after coordination with the
-active explorer and Workbench workstreams. This change does not publish an npm
-package or modify existing release archive contracts.
+The browser and command-line exports use the same dependency-free adapter
+renderer. The browser archive is tested against the original source, platform
+bytes, credits and every manifest checksum. The optional real-browser test is
+scripts/check-platform-export.mjs, using an existing Playwright installation
+(PLAYWRIGHT_MODULE and optional TEST_BROWSER). No npm package is published and
+the existing release archive contracts remain unchanged.

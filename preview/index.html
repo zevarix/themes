@@ -32,6 +32,7 @@
   <style>/*__SHOWCASE_CSS__*/</style>
   <script id="theme-catalog" type="application/json">__THEME_CATALOG_JSON__</script>
   <script id="theme-license" type="application/json">__THEME_LICENSE_JSON__</script>
+  <script id="theme-adapter-inputs" type="application/json">__ADAPTER_INPUTS_JSON__</script>
 </head>
 <body>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -139,6 +140,7 @@
               <button type="button" data-export="css">Selected palette · CSS<span>Light and dark variables</span></button>
               <button type="button" data-export="json">Selected palette · JSON<span>Colors and semantic tokens</span></button>
               <button type="button" data-export="dtcg">Selected palette · DTCG<span>Design tokens · light and dark</span></button>
+              <button type="button" data-export="adapter">Platform adapter · ZIP<span>Zensical, Starlight, Tailwind, Bootstrap</span></button>
               <button type="button" data-export="collection">Current collection · JSON<span>The complete source pack</span></button>
             </div>
           </details>
@@ -310,6 +312,21 @@
   </dialog>
   <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title">A destructive action, in context.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>This demonstrates confirmation styling. No project or real data will be deleted.</p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog autofocus>Cancel</button><button type="button" class="button button-danger" id="confirm-demo">Confirm sample action</button></div></dialog>
   <dialog id="copy-dialog" class="app-dialog" aria-labelledby="copy-title"><div class="dialog-heading"><h2 id="copy-title">Copy this text</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Automatic clipboard access is unavailable here. The text is selected for you to copy.</p><label class="sr-only" for="copy-fallback">Text to copy</label><textarea id="copy-fallback" rows="8" readonly autofocus></textarea><div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Done</button></div></dialog>
+  <dialog id="adapter-dialog" class="app-dialog adapter-dialog" aria-labelledby="adapter-title">
+    <form id="adapter-form">
+      <div class="dialog-heading"><div><span class="small-label">Platform export</span><h2 id="adapter-title">Use this palette in your project.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+      <p id="adapter-selection"></p>
+      <div class="field"><label for="adapter-target">Target platform</label><select id="adapter-target" autofocus>
+        <option value="zensical">Zensical</option><option value="starlight">Astro + Starlight</option><option value="tailwind">Tailwind CSS</option><option value="bootstrap">Bootstrap</option>
+      </select></div>
+      <p id="adapter-compatibility" class="subtle-note"></p>
+      <div class="adapter-option"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
+      <div class="adapter-files"><h3>Included files</h3><ul id="adapter-files"></ul></div>
+      <p class="subtle-note">Both appearances are included. Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
+      <p id="adapter-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div>
+    </form>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <noscript><p class="noscript">The interactive explorer uses JavaScript. <a href="https://themes.zevarix.com/browse/">Browse every palette, light/dark samples, and CSS or JSON files without JavaScript</a>.</p></noscript>
   <script>/*__SHOWCASE_JS__*/</script>

@@ -476,3 +476,13 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
 @media (max-width: 370px) { .comparison-scope .form-grid { grid-template-columns: 1fr; gap: 0; }.comparison-scope .sample-team { display: none; }.comparison-scope .avatar { margin-left: auto; }.comparison-scope .specimen-card { padding: 16px; }.comparison-sample-body { padding: 14px; }.comparison-header { padding: 15px; }.comparison-letter { width: 30px; }.comparison-heading { gap: 9px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .tree-leaf[aria-selected="true"] > .tree-row { outline: 1px solid Highlight; }.hero-swatch, .token-color, .contrast-sample, .custom-contrast-sample, .comparison-swatch { forced-color-adjust: none; }.switch { border: 1px solid ButtonText; }.switch[aria-checked="true"] { background: Highlight; }.switch span { background: ButtonText; } }
+
+/* Platform exports reuse the existing dialog and semantic tokens. */
+.adapter-dialog .adapter-option { display: flex; align-items: center; gap: 9px; margin-block: 15px; font-size: 13px; }
+.adapter-dialog .adapter-option input { accent-color: var(--ink); flex-shrink: 0; }
+.adapter-dialog .adapter-files { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin-bottom: 15px; }
+.adapter-dialog .adapter-files h3 { font-size: 12px; margin: 0 0 8px; }
+.adapter-dialog .adapter-files ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 5px 12px; }
+.adapter-dialog .adapter-files li { font: 11px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+.adapter-dialog #adapter-status:empty { display: none; }
+.adapter-dialog #adapter-status { margin-bottom: 0; }

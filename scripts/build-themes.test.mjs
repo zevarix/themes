@@ -19,10 +19,11 @@ async function fixture(t, { pack = structuredClone(sourcePack), catalog = struct
     await copyFile(join(root, 'preview', filename), join(directory, 'preview', filename));
   }
   await mkdir(join(directory, 'shared'));
-  for (const filename of ['theme-validation.js', 'theme-css.js', 'design-tokens.js', 'mode-control.css', 'select-control.css']) {
+  for (const filename of ['theme-validation.js', 'theme-css.js', 'design-tokens.js', 'mode-control.css', 'select-control.css', 'theme-adapters.js', 'theme-adapter-bundle.js', 'zensical-mode-control.css', 'zensical-mode-control.js']) {
     await copyFile(join(root, 'shared', filename), join(directory, 'shared', filename));
   }
   await copyFile(join(root, 'LICENSE'), join(directory, 'LICENSE'));
+  await writeFile(join(directory, 'sample/README.md'), '# Sample collection credits\n');
   await writeFile(join(directory, 'sample/themes.json'), `${JSON.stringify(pack, null, 2)}\n`);
   await writeFile(join(directory, 'collections.json'), JSON.stringify(catalog));
   return directory;
@@ -103,6 +104,7 @@ test('collections support arbitrary nesting, sources with children, and IDs reus
   const directory = await fixture(t, { catalog });
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'sample/extra.json'));
   await mkdir(join(directory, 'nature'));
+  await writeFile(join(directory, 'nature/README.md'), '# Nature collection credits\n');
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
   const paths = await buildThemes(directory);
   assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'robots.txt', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'sample/extra.css', 'sample/extra.preview.svg', 'sample/extra.tokens.json', 'nature/themes.css', 'nature/preview.svg', 'nature/themes.tokens.json', 'index.html']);

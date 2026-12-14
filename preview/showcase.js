@@ -1494,6 +1494,84 @@
     $("export-menu").open = false;
   }
 
+  // Capture the selected original entry when opening the dialog, so a later
+  // navigation cannot mix palette identity, source snapshot and export name.
+  let adapterEntry;
+  let adapterAttempt = 0;
+  const adapterInputs = JSON.parse($("theme-adapter-inputs").textContent);
+  function updateAdapterDialog() {
+    const target = $("adapter-target").value;
+    const modeControl = $("adapter-control").checked;
+    const platform = ThemeAdapters.targets[target];
+    $("adapter-compatibility").textContent = "Target version " + platform.version + ". " +
+      (target === "bootstrap" ? "Common components only; additional Bootstrap styling may be needed." :
+       target === "zensical" ? "Native palette configuration with an optional shared sliding selector." :
+       "Both appearances, using the platform's existing mode hooks.");
+    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl }));
+    names.push("source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json");
+    if (modeControl) {
+      names.push("mode-control.css");
+      if (target === "zensical") names.push("zensical-mode-control.css", "zensical-mode-control.js");
+    }
+    $("adapter-files").replaceChildren(...names.sort().map(name => element("li", "", name)));
+  }
+  function openAdapterDialog(entry) {
+    adapterEntry = entry;
+    adapterAttempt++;
+    $("adapter-target").disabled = false;
+    $("adapter-control").disabled = false;
+    $("export-menu").open = false;
+    $("adapter-target").value = "zensical";
+    $("adapter-control").checked = true;
+    $("adapter-status").textContent = "";
+    $("adapter-download").disabled = false;
+    $("adapter-selection").textContent = entry.trail.join(" / ") + " · " + entry.palette.label;
+    updateAdapterDialog();
+    $("adapter-dialog").showModal();
+  }
+  $("adapter-target").addEventListener("change", updateAdapterDialog);
+  $("adapter-control").addEventListener("change", updateAdapterDialog);
+  $("adapter-dialog").addEventListener("close", () => {
+    adapterAttempt++;
+    $("adapter-target").disabled = false;
+    $("adapter-control").disabled = false;
+    $("adapter-download").disabled = false;
+    $("adapter-status").textContent = "";
+    $("export-menu").querySelector("summary").focus();
+  });
+  $("adapter-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!$("adapter-dialog").open || $("adapter-download").disabled) return;
+    const attempt = ++adapterAttempt;
+    const entry = adapterEntry;
+    const target = $("adapter-target").value;
+    const modeControl = $("adapter-control").checked;
+    $("adapter-download").disabled = true;
+    $("adapter-target").disabled = true;
+    $("adapter-control").disabled = true;
+    $("adapter-status").textContent = "Preparing verified export…";
+    try {
+      const { archive } = await ThemeAdapterBundle.createBrowserExport({
+        pack: entry.pack, paletteId: entry.palette.id, target,
+        collection: entry.collection.path, source: entry.collection.source, licenseText,
+        creditsText: adapterInputs.credits[entry.collection.path],
+        controlAssets: adapterInputs.controlAssets, modeControl,
+      });
+      if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
+      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + ".zip", "application/zip");
+      $("adapter-dialog").close();
+      notify("Downloaded " + ThemeAdapters.targets[target].label + " adapter.");
+    } catch (error) {
+      if (attempt === adapterAttempt) $("adapter-status").textContent = error.message;
+    } finally {
+      if (attempt === adapterAttempt) {
+        $("adapter-download").disabled = false;
+        $("adapter-target").disabled = false;
+        $("adapter-control").disabled = false;
+      }
+    }
+  });
+
   function standaloneDocument() {
     const snapshot = root.cloneNode(true);
     snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, compareModeA: state.compareModeA, compareModeB: state.compareModeB });
@@ -1547,6 +1625,7 @@
     else if (button.dataset.export === "css") download(selectedCss(), `${exportName()}.css`, "text/css;charset=utf-8");
     else if (button.dataset.export === "json") download(JSON.stringify({ version: entry.pack.version, collection: entry.collection.path, semantic: entry.pack.semantic, coloration: entry.palette }, null, 2) + "\n", `${exportName()}.json`, "application/json");
     else if (button.dataset.export === "dtcg") download(ThemeDesignTokens.serializeDesignTokens(entry.pack, { sourcePath: entry.collection.source, collectionPath: entry.collection.path, licenseText, paletteId: entry.palette.id }), `${exportName()}.tokens.json`, "application/design-tokens+json");
+    else if (button.dataset.export === "adapter") openAdapterDialog(entry);
     else if (button.dataset.export === "collection") download(JSON.stringify(entry.pack, null, 2) + "\n", `${entry.collection.path.replaceAll("/", "-")}.json`, "application/json");
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
