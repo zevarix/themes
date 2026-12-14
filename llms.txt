@@ -2,7 +2,7 @@
 
 > Open color palettes for apps and websites, with light and dark modes, live previews, and CSS and JSON exports.
 
-This community project publishes 123 palettes in 46 source packs. Every palette has light and dark interface colors. Theme data, code, and original documentation use the MIT license; the Code of Conduct has separate attribution. Hardware names describe independent inspiration, not official specifications or endorsements.
+This community project publishes 128 palettes in 47 source packs. Every palette has light and dark interface colors. Theme data, code, and original documentation use the MIT license; the Code of Conduct has separate attribution. Hardware names describe independent inspiration, not official specifications or endorsements.
 
 This file is an optional navigation aid for tools that support llms.txt. It does not grant permissions, replace project instructions, or promise search rankings. The JSON source packs are authoritative for color values.
 
@@ -33,6 +33,7 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 - [Nature](https://themes.zevarix.com/browse/nature/): Colorations inspired by landscapes, seasons, and natural light.
 - [Materials](https://themes.zevarix.com/browse/materials/): Colorations inspired by the character of wood, stone, and metal finishes.
 - [Retro](https://themes.zevarix.com/browse/retro/): Colorations inspired by the materials, displays, and graphic character of earlier eras.
+- [Development](https://themes.zevarix.com/browse/development/): Original palettes for developer tools, command-line interfaces and technical documentation.
 
 ## Project and participation
 

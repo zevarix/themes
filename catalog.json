@@ -6,8 +6,8 @@
   "repository": "https://github.com/zevarix/themes",
   "license": "MIT",
   "licenseUrl": "https://themes.zevarix.com/LICENSE",
-  "paletteCount": 123,
-  "packCount": 46,
+  "paletteCount": 128,
+  "packCount": 47,
   "showcase": {
     "url": "https://themes.zevarix.com/showcase/",
     "metadataUrl": "https://themes.zevarix.com/showcase/data.json",
@@ -2199,6 +2199,87 @@
                 "dark": "https://themes.zevarix.com/#collection=retro%2Faudio&palette=mixing-room&mode=dark&view=workspace"
               },
               "edit": "https://themes.zevarix.com/workbench/#collection=retro%2Faudio&palette=mixing-room&mode=light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "path": "development",
+      "name": "Development",
+      "description": "Original palettes for developer tools, command-line interfaces and technical documentation.",
+      "url": "https://themes.zevarix.com/browse/development/",
+      "children": [
+        {
+          "id": "terminals",
+          "path": "development/terminals",
+          "name": "Terminals",
+          "description": "Five original terminal-inspired colorations with complete light and dark interface colors.",
+          "url": "https://themes.zevarix.com/browse/development/terminals/",
+          "assets": {
+            "json": "https://themes.zevarix.com/development/terminals/themes.json",
+            "css": "https://themes.zevarix.com/development/terminals/themes.css",
+            "dtcg": "https://themes.zevarix.com/development/terminals/themes.tokens.json",
+            "preview": "https://themes.zevarix.com/development/terminals/preview.svg"
+          },
+          "defaultPalette": "command-blue",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "command-blue",
+              "name": "Command Blue",
+              "description": "Deep navy consoles, crisp cyan prompts and cool paper-white documentation.",
+              "url": "https://themes.zevarix.com/browse/development/terminals/#palette-command-blue",
+              "preview": {
+                "light": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=command-blue&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=command-blue&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#collection=development%2Fterminals&palette=command-blue&mode=light"
+            },
+            {
+              "id": "phosphor",
+              "name": "Phosphor",
+              "description": "Green phosphor displays translated into modern, readable forest and mint interface colors.",
+              "url": "https://themes.zevarix.com/browse/development/terminals/#palette-phosphor",
+              "preview": {
+                "light": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=phosphor&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=phosphor&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#collection=development%2Fterminals&palette=phosphor&mode=light"
+            },
+            {
+              "id": "amber-screen",
+              "name": "Amber Screen",
+              "description": "Amber monochrome displays, espresso-colored navigation and warm cream reading surfaces.",
+              "url": "https://themes.zevarix.com/browse/development/terminals/#palette-amber-screen",
+              "preview": {
+                "light": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=amber-screen&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=amber-screen&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#collection=development%2Fterminals&palette=amber-screen&mode=light"
+            },
+            {
+              "id": "graphite-prompt",
+              "name": "Graphite Prompt",
+              "description": "Neutral charcoal command windows and minimal silver-gray tooling, with restrained steel-blue accents.",
+              "url": "https://themes.zevarix.com/browse/development/terminals/#palette-graphite-prompt",
+              "preview": {
+                "light": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=graphite-prompt&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=graphite-prompt&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#collection=development%2Fterminals&palette=graphite-prompt&mode=light"
+            },
+            {
+              "id": "violet-shell",
+              "name": "Violet Shell",
+              "description": "Night-violet editor surfaces, lavender prompts and subdued indigo navigation.",
+              "url": "https://themes.zevarix.com/browse/development/terminals/#palette-violet-shell",
+              "preview": {
+                "light": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=violet-shell&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#collection=development%2Fterminals&palette=violet-shell&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#collection=development%2Fterminals&palette=violet-shell&mode=light"
             }
           ]
         }
