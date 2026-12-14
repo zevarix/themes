@@ -11,6 +11,7 @@
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
     contrastCombinations, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
+    experimentTokens, applyExperimentOverrides, annotateContrastChanges, experimentImpact,
   } = ThemeExplorerState;
   const treeIndex = new Map();
   const palettes = new Map();
@@ -86,6 +87,12 @@
   let combinationPage = 1;
   let combinationCache = null;
   let matchingCombinations = [];
+  // Deliberately not stored in preferences, hash or palette exports.
+  const experiments = new Map();
+  let contrastVariant = "original";
+  let lastPaletteContext = "";
+  const initialExperimentMarkup = $("view-experiment").innerHTML;
+  const initialContrastMarkup = $("view-contrast").innerHTML;
   let toastTimeout;
   let typeAhead = "";
   let lastTypeTime = 0;
@@ -150,6 +157,47 @@
   });
 
   function selectedEntry() { return palettes.get(state.key); }
+
+  function experimentKey() { return state.key + ":" + state.mode; }
+
+  function currentExperiment(create = false) {
+    const key = experimentKey();
+    if (create && !experiments.has(key)) {
+      experiments.set(key, { overrides: [], history: [], variant: "original",
+        foreground: "on-ink", background: "pop-1", targetForeground: "on-ink",
+        targetBackground: "ink", preset: "primary", preview: "both" });
+    }
+    return experiments.get(key);
+  }
+
+  function contrastTokens() {
+    const overrides = currentExperiment()?.overrides;
+    return contrastVariant === "experiment" && overrides?.length
+      ? experimentTokens(selectedEntry(), state.mode, overrides)
+      : paletteTokens(selectedEntry(), state.mode);
+  }
+
+  function renderExperimentIndicator() {
+    const count = currentExperiment()?.overrides.length || 0;
+    $("experiment-tab-count").hidden = !count;
+    $("experiment-tab-count").textContent = count ? String(count) : "";
+    if (!count) contrastVariant = "original";
+    $("contrast-variant-controls").hidden = !count;
+    $("combination-change-field").hidden = contrastVariant !== "experiment";
+    if (contrastVariant !== "experiment") $("combination-change").value = "all";
+    for (const button of document.querySelectorAll("[data-contrast-variant]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.contrastVariant === contrastVariant));
+    }
+  }
+
+  function setContrastVariant(variant) {
+    contrastVariant = variant === "experiment" && currentExperiment()?.overrides.length ? "experiment" : "original";
+    combinationCache = null;
+    combinationPage = 1;
+    $("combination-change").value = "all";
+    renderExperimentIndicator();
+    renderContrast();
+  }
 
   function expandAncestors(key) {
     let node = treeIndex.get(key);
@@ -395,7 +443,14 @@
   function applyPalette(updateUrl = true) {
     cancelDiceRoll();
     const entry = selectedEntry();
+    if (lastPaletteContext !== experimentKey()) {
+      contrastVariant = "original";
+      lastPaletteContext = experimentKey();
+      combinationCache = null;
+      $("experiment-status").textContent = "";
+    }
     currentTokens = paletteTokens(entry, state.mode);
+    renderExperimentIndicator();
     // Exported documents may already contain another palette's inline tokens.
     for (const [key, color] of Object.entries(scopedPaletteTokens(entry, state.mode, tokenNames))) root.style.setProperty(`--${key}`, color);
     root.dataset.theme = state.mode;
@@ -430,6 +485,7 @@
     renderTokens();
     renderContrast();
     renderComparison();
+    if (state.view === "experiment") renderExperiment();
     renderFavoriteControls();
     rememberSelection(updateUrl);
   }
@@ -454,7 +510,14 @@
       button.tabIndex = selected ? 0 : -1;
     }
     for (const name of views) $(`view-${name}`).hidden = name !== view;
+    // Keep the active tab visible horizontally without changing page scroll.
+    const selectedTab = $(`tab-${view}`);
+    const tabList = selectedTab.parentElement;
+    const tabRect = selectedTab.getBoundingClientRect(), listRect = tabList.getBoundingClientRect();
+    if (tabRect.right > listRect.right) tabList.scrollLeft += tabRect.right - listRect.right;
+    else if (tabRect.left < listRect.left) tabList.scrollLeft -= listRect.left - tabRect.left;
     if (view === "contrast") renderCombinationExplorer();
+    if (view === "experiment") renderExperiment();
     updateDocumentTitle();
     rememberSelection(updateUrl);
   }
@@ -531,15 +594,16 @@
   }
 
   function renderContrast() {
+    const tokens = contrastTokens();
     let passed = 0;
     $("contrast-pairs").replaceChildren();
     for (const [name, foreground, background] of contrastPairs) {
-      const ratio = contrastRatio(currentTokens[foreground], currentTokens[background]);
+      const ratio = contrastRatio(tokens[foreground], tokens[background]);
       if (ratio >= 4.5) passed += 1;
       const card = element("article", "contrast-card");
       const sample = element("div", "contrast-sample");
-      sample.style.color = currentTokens[foreground];
-      sample.style.background = currentTokens[background];
+      sample.style.color = tokens[foreground];
+      sample.style.background = tokens[background];
       sample.append(element("strong", "", "Aa"), element("p", "", "Color gives words a voice."));
       const result = element("div", "contrast-result");
       const score = element("div", "contrast-score");
@@ -553,12 +617,12 @@
       const select = $(id);
       const previous = select.value;
       select.replaceChildren();
-      for (const [name, hex] of Object.entries(currentTokens)) {
+      for (const [name, hex] of Object.entries(tokens)) {
         const option = element("option", "", `--${name} · ${hex}`);
         option.value = name;
         select.append(option);
       }
-      select.value = Object.hasOwn(currentTokens, previous) ? previous : defaultToken;
+      select.value = Object.hasOwn(tokens, previous) ? previous : defaultToken;
     }
     renderCustomContrast();
     if (state.view === "contrast") renderCombinationExplorer();
@@ -566,8 +630,9 @@
 
   function renderCustomContrast() {
     cancelDiceRoll("contrast");
-    const foreground = currentTokens[$("contrast-foreground").value];
-    const background = currentTokens[$("contrast-background").value];
+    const tokens = contrastTokens();
+    const foreground = tokens[$("contrast-foreground").value];
+    const background = tokens[$("contrast-background").value];
     const ratio = contrastRatio(foreground, background);
     $("custom-contrast-sample").style.color = foreground;
     $("custom-contrast-sample").style.background = background;
@@ -578,7 +643,7 @@
   bindDiceRoll("random-contrast", "contrast", () => {
     const foreground = $("contrast-foreground");
     const background = $("contrast-background");
-    const pair = randomContrastPair(currentTokens, [foreground.value, background.value]);
+    const pair = randomContrastPair(contrastTokens(), [foreground.value, background.value]);
     if (!pair) {
       notify("No other distinct color pair is available.");
       return;
@@ -589,12 +654,13 @@
   });
 
   function combinationData() {
-    if (combinationCache?.key !== state.key || combinationCache?.mode !== state.mode) {
+    if (combinationCache?.key !== state.key || combinationCache?.mode !== state.mode || combinationCache?.variant !== contrastVariant) {
       const entry = selectedEntry();
-      const pairs = contrastCombinations(paletteTokens(entry, state.mode), state.mode === "dark");
+      let pairs = contrastCombinations(contrastTokens(), state.mode === "dark");
+      if (contrastVariant === "experiment") pairs = annotateContrastChanges(pairs, paletteTokens(entry, state.mode));
       const labels = Object.create(null);
       entry.palette.pop.forEach((color, i) => { labels[`pop-${i + 1}`] = color.label; });
-      combinationCache = { key: state.key, mode: state.mode, pairs, labels, counts: contrastCounts(pairs) };
+      combinationCache = { key: state.key, mode: state.mode, variant: contrastVariant, pairs, labels, counts: contrastCounts(pairs) };
       combinationPage = 1;
     }
     return combinationCache;
@@ -635,12 +701,13 @@
     if (resetPage) combinationPage = 1;
     const { pairs, labels, counts } = combinationData();
     const entry = selectedEntry();
-    $("combination-context").textContent = entry.palette.label + " · " + (state.mode === "dark" ? "Dark" : "Light") + " · " + Object.keys(paletteTokens(entry, state.mode)).length + " tokens · " + counts.total + " unique token pairs";
+    $("combination-context").textContent = entry.palette.label + " · " + (state.mode === "dark" ? "Dark" : "Light") + " · " + Object.keys(paletteTokens(entry, state.mode)).length + " tokens · " + counts.total + " unique token pairs" + (contrastVariant === "experiment" ? " · Experiment" : "");
     for (const name of ["aa", "aaa", "large"]) $(`combination-count-${name}`).textContent = String(counts[name]);
     matchingCombinations = filterContrastCombinations(pairs, {
       standard: $("combination-standard").value, query: $("combination-search").value,
       popOnly: $("combination-pop-only").checked, sort: $("combination-sort").value,
       reverse: $("combination-reverse").checked, labels,
+      change: contrastVariant === "experiment" ? $("combination-change").value : "all",
     });
     const total = matchingCombinations.length;
     const pages = Math.max(1, Math.ceil(total / combinationPageSize));
@@ -673,12 +740,21 @@
       const score = element("td", "combination-score");
       const classification = pair.ratio >= 7 ? "AAA text" : pair.ratio >= 4.5 ? "AA text" : pair.ratio >= 3 ? "AA large" : "Below 3:1";
       score.append(element("strong", "", ratioLabel(pair.ratio)), element("small", "", classification));
+      if (contrastVariant === "experiment" && pair.affected) {
+        score.append(element("small", "", "Was " + ratioLabel(pair.originalRatio) +
+          (pair.aaChange === "gained" ? " · AA gained" : pair.aaChange === "lost" ? " · AA lost" : "")));
+      }
       const actionCell = element("td");
       const actions = element("div", "combination-actions");
       const name = pair.foreground + " on " + pair.background;
+      const variant = contrastVariant;
       actions.append(combinationAction("Try " + name, "", () => loadCombination(pair), "Try"),
+        combinationAction("Experiment with " + name, "experiment", () => openExperiment(pair, variant)),
         combinationAction("Copy CSS for " + name, "copy", () => copyText(
-          `color: var(--${pair.foreground});\nbackground-color: var(--${pair.background});`, "Color pair CSS copied.")));
+          variant === "experiment"
+            ? `/* Temporary experiment */\ncolor: ${pair.foregroundHex};\nbackground-color: ${pair.backgroundHex};`
+            : `color: var(--${pair.foreground});\nbackground-color: var(--${pair.background});`,
+          variant === "experiment" ? "Experimental literal colors copied." : "Color pair CSS copied.")));
       actionCell.append(actions);
       row.append(specimenCell, tokenCell, score, actionCell);
       tbody.append(row);
@@ -691,6 +767,7 @@
     $("combination-sort").value = "highest";
     $("combination-pop-only").checked = false;
     $("combination-reverse").checked = false;
+    $("combination-change").value = "all";
     combinationPage = 1;
   }
 
@@ -703,13 +780,24 @@
     $(id).addEventListener("change", () => renderCombinationExplorer(true));
   }
   $("combination-reset").addEventListener("click", () => { resetCombinationFilters(); renderCombinationExplorer(); });
+  $("combination-change").addEventListener("change", () => {
+    if ($("combination-change").value !== "all") $("combination-standard").value = "all";
+    renderCombinationExplorer(true);
+  });
+  for (const button of document.querySelectorAll("[data-contrast-variant]")) {
+    button.addEventListener("click", () => setContrastVariant(button.dataset.contrastVariant));
+  }
+  $("contrast-return-experiment").addEventListener("click", () => selectView("experiment"));
+  $("experiment-custom-pair").addEventListener("click", () => openExperiment({
+    foreground: $("contrast-foreground").value, background: $("contrast-background").value,
+  }, contrastVariant));
   $("combination-prev").addEventListener("click", () => { combinationPage--; renderCombinationExplorer(); if ($("combination-prev").disabled) $("combination-next").focus(); });
   $("combination-next").addEventListener("click", () => { combinationPage++; renderCombinationExplorer(); if ($("combination-next").disabled) $("combination-prev").focus(); });
   $("combination-export").addEventListener("click", () => {
     const entry = selectedEntry();
     if (!matchingCombinations.length) return;
-    const csv = contrastCombinationsCsv(matchingCombinations, { collection: entry.collection.path, palette: entry.palette.id, mode: state.mode });
-    download(csv, exportName() + "-" + state.mode + "-contrast.csv", "text/csv;charset=utf-8");
+    const csv = contrastCombinationsCsv(matchingCombinations, { collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, variant: contrastVariant });
+    download(csv, exportName() + "-" + state.mode + (contrastVariant === "experiment" ? "-experiment" : "") + "-contrast.csv", "text/csv;charset=utf-8");
     notify("Exported " + matchingCombinations.length + " contrast pairs.");
   });
 
@@ -731,13 +819,23 @@
     if (message) notify(message);
   }
 
+  function initializeSpecimen(scope, prefix, label) {
+    scope.replaceChildren($("comparison-specimen").content.cloneNode(true));
+    // Recolor without rebuilding inputs; each specimen has independent IDs.
+    for (const node of scope.querySelectorAll("[id]")) node.id = prefix + "-" + node.id;
+    for (const node of scope.querySelectorAll("label[for]")) node.htmlFor = prefix + "-" + node.htmlFor;
+    scope.addEventListener("click", (event) => {
+      const toggle = event.target.closest("[data-comparison-switch]");
+      if (toggle) toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"));
+      const action = event.target.closest("[data-comparison-action]");
+      if (action) scope.querySelector(".comparison-feedback").textContent = action.dataset.comparisonAction + " · " + label;
+    });
+  }
+
   function initializeComparison() {
     for (const slot of ["a", "b"]) {
       const scope = $(`comparison-${slot}-sample`);
-      scope.replaceChildren($("comparison-specimen").content.cloneNode(true));
-      // Each copy has its own labels and controls; recoloring never rebuilds them.
-      for (const node of scope.querySelectorAll("[id]")) node.id = `${slot}-${node.id}`;
-      for (const label of scope.querySelectorAll("label[for]")) label.htmlFor = `${slot}-${label.htmlFor}`;
+      initializeSpecimen(scope, slot, "Palette " + slot.toUpperCase());
       const select = $(`comparison-${slot}-select`);
       const modeKey = slot === "a" ? "compareModeA" : "compareModeB";
       for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
@@ -761,12 +859,6 @@
         option.value = entry.key;
         group.append(option);
       }
-      scope.addEventListener("click", (event) => {
-        const toggle = event.target.closest("[data-comparison-switch]");
-        if (toggle) toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"));
-        const action = event.target.closest("[data-comparison-action]");
-        if (action) scope.querySelector(".comparison-feedback").textContent = `${action.dataset.comparisonAction} This is a sample in palette ${slot.toUpperCase()}.`;
-      });
     }
   }
 
@@ -789,39 +881,41 @@
       for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
         button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
       }
-      const scope = $(`comparison-${slot}-sample`);
-      const tokens = paletteTokens(entry, mode);
-      // Missing optional colors must not inherit the other palette from :root.
-      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
-      scope.style.colorScheme = mode;
-      scope.dataset.theme = mode;
-      const swatches = scope.querySelector(".comparison-pops");
-      swatches.replaceChildren();
-      for (const color of entry.palette.pop) {
-        const swatch = element("button", "comparison-swatch");
-        swatch.type = "button";
-        swatch.style.background = color.hex;
-        swatch.setAttribute("aria-label", `Palette ${slot.toUpperCase()}: copy ${color.label}, ${color.hex}`);
-        swatch.title = `${color.label} · ${color.hex}`;
-        swatch.addEventListener("click", () => copyText(color.hex, `${color.hex} copied.`));
-        swatches.append(swatch);
-      }
-      let passed = 0;
-      const pairs = scope.querySelector(".comparison-contrast-pairs");
-      pairs.replaceChildren();
-      for (const [name, foreground, background] of contrastPairs) {
-        const ratio = contrastRatio(tokens[foreground], tokens[background]);
-        if (ratio >= 4.5) passed += 1;
-        const pair = element("div", "comparison-pair");
-        const label = element("dt", "", name);
-        label.append(element("small", "", `--${foreground} / --${background}`));
-        const result = element("dd");
-        result.append(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio), element("small", "", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
-        pair.append(label, result);
-        pairs.append(pair);
-      }
-      scope.querySelector(".comparison-contrast-count").textContent = `${passed} / ${contrastPairs.length} meet 4.5:1`;
+      renderSpecimen($(`comparison-${slot}-sample`), entry, mode, paletteTokens(entry, mode), "Palette " + slot.toUpperCase());
     }
+  }
+
+  function renderSpecimen(scope, entry, mode, tokens, label) {
+    // Missing optional colors must not inherit the other palette from :root.
+    for (const [name, value] of Object.entries({ ...Object.fromEntries(tokenNames.map(name => [name, "initial"])), ...tokens })) scope.style.setProperty(`--${name}`, value);
+    scope.style.colorScheme = mode;
+    scope.dataset.theme = mode;
+    const swatches = scope.querySelector(".comparison-pops");
+    swatches.replaceChildren();
+    for (const color of entry.palette.pop) {
+      const swatch = element("button", "comparison-swatch");
+      swatch.type = "button";
+      swatch.style.background = color.hex;
+      swatch.setAttribute("aria-label", `${label}: copy ${color.label}, ${color.hex}`);
+      swatch.title = `${color.label} · ${color.hex}`;
+      swatch.addEventListener("click", () => copyText(color.hex, `${color.hex} copied.`));
+      swatches.append(swatch);
+    }
+    let passed = 0;
+    const pairs = scope.querySelector(".comparison-contrast-pairs");
+    pairs.replaceChildren();
+    for (const [name, foreground, background] of contrastPairs) {
+      const ratio = contrastRatio(tokens[foreground], tokens[background]);
+      if (ratio >= 4.5) passed += 1;
+      const pair = element("div", "comparison-pair");
+      const label = element("dt", "", name);
+      label.append(element("small", "", `--${foreground} / --${background}`));
+      const result = element("dd");
+      result.append(element("strong", "", ratioLabel(ratio)), contrastBadge(ratio), element("small", "", ratio >= 3 ? "Large text: meets 3:1" : "Large text: below 3:1"));
+      pair.append(label, result);
+      pairs.append(pair);
+    }
+    scope.querySelector(".comparison-contrast-count").textContent = `${passed} / ${contrastPairs.length} meet 4.5:1`;
   }
 
   function pinCurrentPalette() {
@@ -887,6 +981,281 @@
     renderComparison();
     renderFavoriteControls();
     rememberSelection();
+  });
+
+  const experimentPresets = {
+    primary: ["on-ink", "ink"],
+    card: ["ink", "card"],
+    sidebar: ["sidebar-text", "sidebar"],
+  };
+  const roleDescriptions = {
+    ink: "Main text, primary buttons, active switches and accent aliases",
+    "on-ink": "Text and icons on primary actions and active controls",
+    card: "Card surfaces and form fields",
+    ground: "Main page and specimen backgrounds",
+    panel: "Subtle panels, headers and inactive surfaces",
+    "ink-2": "Secondary text and quiet controls",
+    "ink-3": "Muted text and metadata",
+    sidebar: "Navigation and sample header backgrounds",
+    "sidebar-text": "Secondary navigation text",
+    "side-strong": "Emphasized navigation text and icons",
+    "side-ink": "Navigation foreground and icons",
+    "ink-hover": "Hovered primary actions and accent hover",
+    "sidebar-2": "Raised navigation surfaces",
+    line: "Dividers and subtle borders",
+    "line-2": "Control and stronger borders",
+    track: "Progress track",
+    "switch-off-bg": "Inactive switch track",
+    "side-dim": "Muted navigation text",
+    "side-line": "Navigation borders",
+    detail: "Decorative interface details",
+  };
+
+  function experimentSourceTokens(session) {
+    return session.variant === "experiment"
+      ? experimentTokens(selectedEntry(), state.mode, session.overrides)
+      : paletteTokens(selectedEntry(), state.mode);
+  }
+
+  function fillExperimentSelect(id, entries, selected, allowNone = false) {
+    const select = $(id);
+    select.replaceChildren();
+    if (allowNone) {
+      const option = element("option", "", "Do not replace");
+      option.value = "";
+      select.append(option);
+    }
+    for (const [name, label] of entries) {
+      const option = element("option", "", label);
+      option.value = name;
+      select.append(option);
+    }
+    select.value = selected;
+  }
+
+  function renderExperimentChoices(session) {
+    const entry = selectedEntry();
+    const tokens = experimentSourceTokens(session);
+    const effective = experimentTokens(entry, state.mode, session.overrides);
+    const pops = Object.fromEntries(entry.palette.pop.map((color, i) => ["pop-" + (i + 1), color.label]));
+    const sourceChoices = Object.entries(tokens).map(([name, hex]) => [
+      name, "--" + name + " · " + hex + (Object.hasOwn(pops, name) ? " · " + pops[name] : ""),
+    ]);
+    const destinations = Object.keys(entry.palette[state.mode]).map(name => [name, "--" + name + " · " + effective[name]]);
+    fillExperimentSelect("experiment-source-fg", sourceChoices, session.foreground);
+    fillExperimentSelect("experiment-source-bg", sourceChoices, session.background);
+    fillExperimentSelect("experiment-target-fg", destinations, session.targetForeground, true);
+    fillExperimentSelect("experiment-target-bg", destinations, session.targetBackground, true);
+    $("experiment-role-preset").value = session.preset;
+    for (const button of document.querySelectorAll("[data-experiment-source]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.experimentSource === session.variant));
+      button.disabled = button.dataset.experimentSource === "experiment" && !session.overrides.length;
+    }
+    updateExperimentMapping(session);
+  }
+
+  function experimentAssignments(session) {
+    const tokens = experimentSourceTokens(session);
+    return [
+      { target: session.targetForeground, source: session.foreground, hex: tokens[session.foreground] },
+      { target: session.targetBackground, source: session.background, hex: tokens[session.background] },
+    ].filter(item => item.target);
+  }
+
+  function updateExperimentMapping(session) {
+    const tokens = experimentSourceTokens(session);
+    const foreground = tokens[session.foreground], background = tokens[session.background];
+    const ratio = contrastRatio(foreground, background);
+    $("experiment-pair-sample").style.color = foreground;
+    $("experiment-pair-sample").style.background = background;
+    $("experiment-pair-ratio").textContent = ratioLabel(ratio);
+    $("experiment-pair-standard").textContent = ratio >= 7 ? "AAA normal text" : ratio >= 4.5 ? "AA normal text" : ratio >= 3 ? "AA large text" : "Below 3:1";
+    const assignments = experimentAssignments(session);
+    const duplicate = assignments.length === 2 && assignments[0].target === assignments[1].target;
+    $("experiment-apply").disabled = !assignments.length || duplicate;
+    if (duplicate) $("experiment-role-help").textContent = "Choose two different destination roles, or leave one unchanged.";
+    else if (!assignments.length) $("experiment-role-help").textContent = "Choose at least one destination role.";
+    else $("experiment-role-help").textContent = assignments.map(item =>
+      "--" + item.target + ": " + (Object.hasOwn(roleDescriptions, item.target) ? roleDescriptions[item.target] : "This custom interface token may affect multiple components")
+    ).join(" · ") + ". Overrides affect every use of the selected token, not only this example.";
+  }
+
+  function updateExperimentHistory(session, next, message) {
+    if (JSON.stringify(next) === JSON.stringify(session.overrides)) {
+      $("experiment-status").textContent = "No color changes to apply.";
+      return;
+    }
+    session.history.push(session.overrides);
+    if (session.history.length > 50) session.history.shift();
+    session.overrides = next;
+    refreshExperiment(message);
+  }
+
+  function refreshExperiment(message) {
+    combinationCache = null;
+    combinationPage = 1;
+    const session = currentExperiment(true);
+    if (!session.overrides.length) session.variant = "original";
+    renderExperimentIndicator();
+    renderContrast();
+    renderExperiment();
+    $("experiment-status").textContent = message;
+  }
+
+  function renderExperiment() {
+    const entry = selectedEntry();
+    const session = currentExperiment(true);
+    const count = session.overrides.length;
+    const appearance = state.mode === "dark" ? "Dark" : "Light";
+    $("experiment-context").textContent = entry.palette.label + " · " + appearance + " · " + entry.trail.join(" / ");
+    $("experiment-undo").disabled = !session.history.length;
+    $("experiment-reset").disabled = !count;
+    $("experiment-changes").hidden = !count;
+    $("experiment-change-count").textContent = count + (count === 1 ? " role" : " roles");
+    const original = paletteTokens(entry, state.mode);
+    const effective = experimentTokens(entry, state.mode, session.overrides);
+    renderExperimentChoices(session);
+    const list = $("experiment-override-list");
+    list.replaceChildren();
+    for (const item of session.overrides) {
+      const row = element("div", "experiment-override-row");
+      row.dataset.target = item.target;
+      row.append(element("code", "", "--" + item.target),
+        combinationToken(item.target, original[item.target], "Original", "Original"),
+        combinationToken(item.source, item.hex, item.variant === "experiment" ? "From experiment" : "From original", "Replacement"));
+      const restore = element("button", "button button-secondary", "Restore");
+      restore.type = "button";
+      restore.setAttribute("aria-label", "Restore " + item.target);
+      restore.addEventListener("click", () => {
+        updateExperimentHistory(session, session.overrides.filter(override => override.target !== item.target), "Restored --" + item.target + ".");
+        $("experiment-apply").focus();
+      });
+      row.append(restore);
+      list.append(row);
+    }
+
+    const impact = experimentImpact(entry, state.mode, session.overrides);
+    const beforeChecks = impact.checks.filter(check => check.originalRatio >= 4.5).length;
+    const afterChecks = impact.checks.filter(check => check.ratio >= 4.5).length;
+    $("experiment-impact-summary").textContent = beforeChecks + " → " + afterChecks +
+      " of " + impact.checks.length + " sample checks meet AA · " + impact.affected + " of " + impact.pairs.length + " token pairs affected";
+    $("experiment-explore-impact").disabled = !count;
+    const thresholds = $("experiment-thresholds");
+    thresholds.replaceChildren();
+    for (const record of impact.thresholds) {
+      const card = element("div", "experiment-impact-card");
+      card.dataset.threshold = String(record.threshold);
+      const title = record.threshold === 3 ? "At least 3:1" : record.threshold === 4.5 ? "AA normal text" : "AAA normal text";
+      card.append(element("span", "", title), element("strong", "", record.before + " → " + record.after),
+        element("span", "", record.gained + " gained · " + record.lost + " lost"));
+      thresholds.append(card);
+    }
+    const rows = $("experiment-check-rows");
+    rows.replaceChildren();
+    for (const check of impact.checks) {
+      const row = element("tr");
+      const name = element("td", "", check.label);
+      name.append(element("code", "", "--" + check.foreground + " / --" + check.background));
+      row.append(name, element("td", "", ratioLabel(check.originalRatio)), element("td", "", ratioLabel(check.ratio)),
+        element("td", "", check.aaChange === "gained" ? "Gained AA" : check.aaChange === "lost" ? "Lost AA" : check.affected ? "Same status" : "Unchanged"));
+      rows.append(row);
+    }
+    $("experiment-original-caption").textContent = entry.palette.label + " · " + appearance;
+    $("experiment-edited-caption").textContent = entry.palette.label + " · " + appearance + " · " + count + (count === 1 ? " override" : " overrides");
+    renderSpecimen($("experiment-original-sample"), entry, state.mode, original, "Original");
+    renderSpecimen($("experiment-edited-sample"), entry, state.mode, effective, "Experiment");
+    renderExperimentPreview(session);
+  }
+
+  function renderExperimentPreview(session) {
+    $("experiment-preview-grid").dataset.preview = session.preview;
+    $("experiment-original-panel").hidden = session.preview === "experiment";
+    $("experiment-edited-panel").hidden = session.preview === "original";
+    for (const button of document.querySelectorAll("[data-experiment-preview]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.experimentPreview === session.preview));
+    }
+  }
+
+  function openExperiment(pair, variant) {
+    const session = currentExperiment(true);
+    session.variant = variant === "experiment" && session.overrides.length ? "experiment" : "original";
+    session.foreground = pair.foreground;
+    session.background = pair.background;
+    selectView("experiment");
+    $("experiment-status").textContent = "Pair selected. Choose the roles to override.";
+    $("experiment-title").closest("section").scrollIntoView({ block: "start" });
+    $("experiment-source-fg").focus({ preventScroll: true });
+  }
+
+  for (const button of document.querySelectorAll("[data-experiment-source]")) {
+    button.addEventListener("click", () => {
+      const session = currentExperiment(true);
+      session.variant = button.dataset.experimentSource;
+      renderExperimentChoices(session);
+    });
+  }
+  for (const button of document.querySelectorAll("[data-experiment-preview]")) {
+    button.addEventListener("click", () => {
+      const session = currentExperiment(true);
+      session.preview = button.dataset.experimentPreview;
+      renderExperimentPreview(session);
+    });
+  }
+  for (const [id, key] of [["experiment-source-fg", "foreground"], ["experiment-source-bg", "background"],
+      ["experiment-target-fg", "targetForeground"], ["experiment-target-bg", "targetBackground"]]) {
+    $(id).addEventListener("change", () => {
+      const session = currentExperiment(true);
+      session[key] = $(id).value;
+      if (key.startsWith("target")) {
+        session.preset = "custom";
+        $("experiment-role-preset").value = "custom";
+      }
+      updateExperimentMapping(session);
+    });
+  }
+  $("experiment-role-preset").addEventListener("change", () => {
+    const session = currentExperiment(true);
+    session.preset = $("experiment-role-preset").value;
+    if (Object.hasOwn(experimentPresets, session.preset)) {
+      [session.targetForeground, session.targetBackground] = experimentPresets[session.preset];
+      renderExperimentChoices(session);
+    }
+  });
+  $("experiment-apply").addEventListener("click", () => {
+    const session = currentExperiment(true);
+    try {
+      const next = applyExperimentOverrides(selectedEntry(), state.mode, session.overrides, experimentAssignments(session), session.variant);
+      updateExperimentHistory(session, next, "Applied to the temporary experiment.");
+    } catch (error) { $("experiment-status").textContent = error.message; }
+  });
+  $("experiment-undo").addEventListener("click", () => {
+    const session = currentExperiment(true);
+    if (session.history.length) {
+      session.overrides = session.history.pop();
+      refreshExperiment("Undid the last change.");
+      if ($("experiment-undo").disabled) $("experiment-apply").focus();
+    }
+  });
+  $("experiment-reset").addEventListener("click", () => {
+    const session = currentExperiment(true);
+    updateExperimentHistory(session, [], "Restored this appearance to the original. You can undo the reset.");
+    $("experiment-apply").focus();
+  });
+  $("experiment-jump-preview").addEventListener("click", () => {
+    $("experiment-preview-title").focus({ preventScroll: true });
+    $("experiment-preview-title").closest(".experiment-preview-toolbar").scrollIntoView({ block: "start" });
+  });
+  $("experiment-find-pair").addEventListener("click", () => {
+    selectView("contrast");
+    $("jump-combinations").click();
+  });
+  $("experiment-explore-impact").addEventListener("click", () => {
+    setContrastVariant("experiment");
+    resetCombinationFilters();
+    $("combination-change").value = "affected";
+    $("combination-standard").value = "all";
+    selectView("contrast");
+    $("jump-combinations").click();
   });
 
   const projects = [
@@ -1100,8 +1469,15 @@
     }
     // Rebuild the derived contrast table rather than serializing a filtered
     // page or personal search. Reopened previews start with default filters.
-    snapshot.querySelector("#combination-rows").replaceChildren();
-    snapshot.querySelector("#combination-search").setAttribute("value", "");
+    snapshot.querySelector("#view-contrast").innerHTML = initialContrastMarkup;
+    // Keep the harmless settled dice face, but never an in-progress roll.
+    snapshot.querySelector("#random-contrast .dice-icon").dataset.diceFace = activeDiceRoll?.view === "contrast"
+      ? String(activeDiceRoll.initialFace) : $("random-contrast").querySelector(".dice-icon").dataset.diceFace;
+    snapshot.querySelector("#view-experiment").innerHTML = initialExperimentMarkup;
+    snapshot.querySelector("#experiment-tab-count").textContent = "";
+    snapshot.querySelector("#experiment-tab-count").hidden = true;
+    snapshot.querySelector("#copy-fallback").textContent = "";
+    snapshot.querySelector("#copy-fallback").value = "";
     snapshot.querySelector("#comparison-status").textContent = "";
     snapshot.querySelector("#comparison-status").hidden = true;
     for (const slot of ["a", "b"]) snapshot.querySelector(`#comparison-${slot}-sample`).replaceChildren();
@@ -1118,7 +1494,9 @@
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
   function copySelectionLink() {
-    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, appearance and view.`);
+    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, currentExperiment()?.overrides.length
+      ? "Original palette link copied. Temporary overrides are not shared."
+      : `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, appearance and view.`);
   }
   $("copy-link").addEventListener("click", copySelectionLink);
   $("copy-comparison").addEventListener("click", copySelectionLink);
@@ -1129,11 +1507,13 @@
     if (event.key === "Escape") { $("export-menu").open = false; $("export-menu").querySelector("summary").focus(); }
   });
   window.addEventListener("hashchange", () => {
+    contrastVariant = "original";
+    combinationCache = null;
     Object.assign(state, resolveSelection({ hash: location.hash, saved: state, palettes, defaultKey }));
     expandAncestors(state.key);
     renderTree(state.key);
-    selectView(state.view, false);
     applyPalette(false);
+    selectView(state.view, false);
     reportComparisonRecovery();
   });
 
@@ -1144,6 +1524,8 @@
   $("project-search").value = "";
   $("project-filter").value = "all";
   initializeComparison();
+  initializeSpecimen($("experiment-original-sample"), "experiment-original", "Original");
+  initializeSpecimen($("experiment-edited-sample"), "experiment-edited", "Experiment");
   expandAncestors(state.key);
   renderTree(state.key);
   renderWorkspace();

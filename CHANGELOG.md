@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Experiment with reversible interface-role overrides from contrast pairs, inspect original and experimental specimens, and evaluate all affected contrast combinations without editing the catalog.
+
 - Normalize native single-select heights and indicators across browsers in the explorer, Workbench and starter examples using one reusable stylesheet.
 
 - Explore every contrast token pair in the selected appearance, with threshold/search/pop filters, orientation, sorting, pagination, custom preview, token CSS copy and CSV export.

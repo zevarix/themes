@@ -975,7 +975,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
 
   // Shared by the online explorer and its self-contained offline snapshots.
   // These helpers do not access the DOM, location, or storage on their own.
-  const views = Object.freeze(["workspace", "components", "tokens", "contrast", "compare"]);
+  const views = Object.freeze(["workspace", "components", "tokens", "contrast", "compare", "experiment"]);
   const modes = ["light", "dark"];
   const favoritesStorageKey = "zevarix-themes-favorites:v1";
   const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -1191,6 +1191,84 @@ SOFTWARE.`.replace(/\s+/g, " ");
       background: pair.foreground, backgroundHex: pair.foregroundHex };
   }
 
+  // Temporary role overrides use literal source values, not live aliases.
+  const validHex = value => typeof value === "string" && /^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(value);
+  const canonicalHex = value => {
+    const hex = value.toLowerCase();
+    return hex.length === 4 ? "#" + [...hex.slice(1)].map(c => c + c).join("") : hex;
+  };
+  const sameHex = (a, b) => canonicalHex(a) === canonicalHex(b);
+  function experimentTokens(entry, mode, overrides = []) {
+    if (!modes.includes(mode) || !Array.isArray(overrides)) throw new Error("Invalid experiment scope.");
+    const original = paletteTokens(entry, mode);
+    const tokens = { ...original };
+    const targets = new Set();
+    for (const item of overrides) {
+      if (!isRecord(item) || !Object.hasOwn(entry.palette[mode], item.target) ||
+          !Object.hasOwn(original, item.source) || !validHex(item.hex) ||
+          !["original", "experiment"].includes(item.variant) || targets.has(item.target)) {
+        throw new Error("Invalid experiment override.");
+      }
+      targets.add(item.target);
+      Object.defineProperty(tokens, item.target, { value: item.hex, enumerable: true, writable: true, configurable: true });
+    }
+    return tokens;
+  }
+
+  function applyExperimentOverrides(entry, mode, overrides, assignments, variant = "original") {
+    const effective = experimentTokens(entry, mode, overrides);
+    const original = paletteTokens(entry, mode);
+    if (!["original", "experiment"].includes(variant) || !Array.isArray(assignments) || !assignments.length) {
+      throw new Error("Choose at least one interface role.");
+    }
+    const sources = variant === "experiment" ? effective : original;
+    const targets = new Set();
+    const next = new Map(overrides.map(item => [item.target, { ...item }]));
+    // Resolve both assignments against the same pre-edit snapshot.
+    for (const item of assignments) {
+      if (!isRecord(item) || !Object.hasOwn(entry.palette[mode], item.target) ||
+          !Object.hasOwn(sources, item.source) || !validHex(item.hex) ||
+          !sameHex(sources[item.source], item.hex) || targets.has(item.target)) {
+        throw new Error("Choose distinct interface roles and current source colors.");
+      }
+      targets.add(item.target);
+      if (sameHex(original[item.target], item.hex)) next.delete(item.target);
+      else next.set(item.target, { target: item.target, source: item.source, hex: item.hex, variant });
+    }
+    return [...next.values()];
+  }
+
+  function annotateContrastChanges(pairs, original) {
+    return pairs.map(pair => {
+      const originalRatio = contrastRatio(original[pair.foreground], original[pair.background]);
+      const affected = !sameHex(pair.foregroundHex, original[pair.foreground]) ||
+        !sameHex(pair.backgroundHex, original[pair.background]);
+      return { ...pair, originalRatio, affected,
+        aaChange: originalRatio < 4.5 && pair.ratio >= 4.5 ? "gained" :
+          originalRatio >= 4.5 && pair.ratio < 4.5 ? "lost" : "unchanged" };
+    });
+  }
+
+  function experimentImpact(entry, mode, overrides) {
+    const original = paletteTokens(entry, mode);
+    const effective = experimentTokens(entry, mode, overrides);
+    const pairs = annotateContrastChanges(contrastCombinations(effective, mode === "dark"), original);
+    const checks = contrastPairs.map(([label, foreground, background]) => ({
+      label, ...annotateContrastChanges([{
+        foreground, background, foregroundHex: effective[foreground], backgroundHex: effective[background],
+        ratio: contrastRatio(effective[foreground], effective[background]),
+      }], original)[0],
+    }));
+    const thresholds = [3, 4.5, 7].map(threshold => ({
+      threshold,
+      before: pairs.filter(pair => pair.originalRatio >= threshold).length,
+      after: pairs.filter(pair => pair.ratio >= threshold).length,
+      gained: pairs.filter(pair => pair.originalRatio < threshold && pair.ratio >= threshold).length,
+      lost: pairs.filter(pair => pair.originalRatio >= threshold && pair.ratio < threshold).length,
+    }));
+    return { pairs, checks, thresholds, affected: pairs.filter(pair => pair.affected).length };
+  }
+
   const contrastThresholds = Object.freeze({ aa: 4.5, aaa: 7, large: 3, all: 1 });
 
   function contrastCounts(pairs) {
@@ -1202,7 +1280,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     }, { total: pairs.length, aa: 0, aaa: 0, large: 0 });
   }
 
-  function filterContrastCombinations(pairs, { standard = "aa", query = "", popOnly = false, sort = "highest", labels = {}, reverse = false } = {}) {
+  function filterContrastCombinations(pairs, { standard = "aa", query = "", popOnly = false, sort = "highest", labels = {}, reverse = false, change = "all" } = {}) {
     const threshold = Object.hasOwn(contrastThresholds, standard) ? contrastThresholds[standard] : contrastThresholds.aa;
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const compareName = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -1210,6 +1288,9 @@ SOFTWARE.`.replace(/\s+/g, " ");
     const label = (name) => Object.hasOwn(labels, name) ? labels[name] : "";
     return pairs.filter(pair => {
       if (pair.ratio < threshold || (popOnly && !pair.involvesPop)) return false;
+      if (change === "affected" && !pair.affected) return false;
+      if (change === "gained" && pair.aaChange !== "gained") return false;
+      if (change === "lost" && pair.aaChange !== "lost") return false;
       const haystack = [pair.foreground, pair.background, "--" + pair.foreground, "--" + pair.background,
         pair.foregroundHex, pair.backgroundHex, label(pair.foreground), label(pair.background)].join(" ").toLowerCase();
       return terms.every(term => haystack.includes(term));
@@ -1217,7 +1298,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       .sort((a, b) => (sort === "name" ? 0 : sort === "lowest" ? a.ratio - b.ratio : b.ratio - a.ratio) || byName(a, b));
   }
 
-  function contrastCombinationsCsv(pairs, { collection, palette, mode }) {
+  function contrastCombinationsCsv(pairs, { collection, palette, mode, variant = "original" }) {
     // Context uses validated collection paths, palette IDs and mode; color
     // fields use validated token names and hex values. Protect any text cell
     // against spreadsheet formula interpretation as an additional precaution.
@@ -1233,6 +1314,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
     const rows = pairs.map(pair => [collection, palette, mode, pair.foreground, pair.foregroundHex,
       pair.background, pair.backgroundHex, pair.ratio, pair.ratio >= 4.5, pair.ratio >= 7,
       pair.ratio >= 3, pair.ratio >= 4.5, pair.ratio >= 3, pair.involvesPop]);
+    if (variant === "experiment") {
+      header.push("variant", "original_contrast_ratio", "aa_change");
+      rows.forEach((row, i) => row.push("experiment", pairs[i].originalRatio, pairs[i].aaChange));
+    }
     return [header, ...rows].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
   }
 
@@ -1241,6 +1326,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
     contrastCombinations, reverseContrastPair, contrastThresholds, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
+    experimentTokens, applyExperimentOverrides, annotateContrastChanges, experimentImpact,
   });
 })();
 

@@ -65,6 +65,12 @@ for (const name of ['webkit', 'chromium', 'firefox']) {
         await page.locator('#tab-compare').click();
         await dimensions(page, ['#comparison-a-select', '#comparison-b-select', '#a-compare-name', '#a-compare-role', '#b-compare-name', '#b-compare-role'], 39);
 
+        await page.locator('#tab-experiment').click();
+        await dimensions(page, ['#experiment-source-fg', '#experiment-source-bg', '#experiment-role-preset',
+          '#experiment-target-fg', '#experiment-target-bg'], 39);
+        await page.locator('#experiment-source-bg').selectOption('pop-1');
+        assert.equal(await page.locator('#experiment-source-bg').inputValue(), 'pop-1');
+
         await page.goto(url('workbench/index.html') + theme(mode));
         await page.waitForFunction(() => !document.getElementById('workbench').hidden);
         await dimensions(page, ['#collection-select', '#palette-select', '#draft-label', '#draft-id'], 44);
@@ -86,7 +92,7 @@ for (const name of ['webkit', 'chromium', 'firefox']) {
         await page.locator('#note-state').selectOption('ready');
         assert.equal(await page.locator('#note-state').inputValue(), 'ready');
         assert.deepEqual(errors, []);
-        console.log('PASS ' + name + ' ' + width + 'px ' + mode + ': explorer (Contrast, workspace, components, Compare), Workbench and both starter examples');
+        console.log('PASS ' + name + ' ' + width + 'px ' + mode + ': explorer (Contrast, workspace, components, Compare, Experiment), Workbench and both starter examples');
       } finally { await context.close(); }
     }
     if (name === 'chromium') {
