@@ -30,6 +30,27 @@ the export. Your notes add to them. Loading a palette creates an editable copy;
 the published collection only changes through a reviewed repository
 contribution.
 
+## Continue a palette experiment
+
+In the explorer's Experiment tab, apply your desired overrides in either or
+both appearances. **Continue in Workbench** opens a new editor tab with the
+existing editable palette format, including the original source fingerprint,
+literal color values, and an adaptation note recording the replaced roles and
+source tokens. The original catalog, signature colors, and locked shared
+semantic colors stay unchanged.
+
+Review the source and the light/dark override counts. **Open experiment**
+replaces the current editor and saved draft only after confirmation; **Keep
+editing** preserves them. If another tab changes the saved draft during
+review, Workbench refuses to replace it. An accepted transfer starts a fresh
+undo history, with the original palette still available through **Reset edits**.
+
+For offline work, or if the transfer link is too large, choose **Download
+draft JSON** in Experiment and open it using **Open palette JSON** in Workbench.
+Both routes carry the same validated version-1 editable palette. A source
+fingerprint mismatch prevents the transfer. The direct link payload is removed
+before review; save a portable JSON copy when you want to keep the result.
+
 ## Shape both modes
 
 Use the light and dark controls to edit and preview each mode. Each has its own
@@ -81,6 +102,24 @@ controls, focus states, and status messages in their actual context, with
 non-color cues where needed. Review the
 [theme checklist](THEME_GUIDE.md#review-a-theme-in-use) before contributing.
 
+### Explore contrast combinations
+
+Below the ten light/dark sample checks, **Explore combinations** enumerates
+every distinct token pair for the selected appearance. The table uses the
+same calculation as the theme explorer, and uses the current draft's last
+valid preview values while any color field is unfinished.
+
+Filter by normal-text AA (4.5:1), AAA (7:1), large-text AA (3:1), or all pairs.
+Search token names, hex values or swatch labels, restrict to pop colors, sort,
+and reverse text/background direction. **Try** opens a larger specimen without
+editing the draft. The selected pair follows valid edits in that appearance.
+CSV exports contain all matching rows, marked as draft preview data with the
+source palette and draft ID. They are not portable palette JSON exports.
+
+Threshold checks use unrounded ratios; these results are advisory, not an
+accessibility certification. The normal palette validation rules still govern
+JSON and CSS downloads.
+
 ## Keep and resume your draft
 
 The workbench keeps one draft in this browser. When local storage is available,
@@ -110,7 +149,8 @@ editable workbench draft.
 ### Reopen an exported palette
 
 1. Select **Open palette JSON** and choose a `.themes.json` file previously
-   downloaded from the workbench. The file is read locally, without an upload.
+   downloaded from the workbench or the explorer's experiment transfer. The
+   file is read locally, without an upload.
 2. Review the palette name, ID, original collection, modes, and swatch count.
    Read any compatibility warning before continuing.
 3. Select **Open palette** to replace the current editor and saved draft, or

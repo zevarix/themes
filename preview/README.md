@@ -141,8 +141,22 @@ the original palette.
 
 Overrides and their undo history belong only to the selected palette and
 appearance in the current tab. Switch back to resume an experiment; reload
-clears it. No saved draft is modified, and no edits are published. Transferring
-an experiment into Workbench is a separate planned feature.
+clears it. No saved draft is modified, and no edits are published.
+
+When the experiment is ready, **Continue in Workbench** opens a separate tab
+with a review of the original palette identity and the number of overrides in
+both appearances. The explicit transfer uses the existing fingerprinted
+Workbench JSON, carried in the URL fragment (not sent in the HTTP request).
+Workbench removes the fragment and validates the source, roles, credits and
+license before offering to replace the current draft. Cancel preserves the
+existing draft; a concurrent save from another tab also prevents replacement.
+The explorer's temporary experiment remains available in its own tab.
+
+**Download draft JSON** produces the same portable editable copy for offline
+use or when a direct link is too large or cannot open a tab. Open that file
+with **Open palette JSON** in Workbench. Override provenance is included in the
+adaptation notes. Ordinary palette exports still contain the original, not
+the experiment.
 
 Run the optional browser regression check with an existing Playwright installation
 and its WebKit, Chromium and Firefox browser runtimes:

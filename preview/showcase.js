@@ -3,6 +3,7 @@
 
   const catalog = JSON.parse(document.getElementById("theme-catalog").textContent);
   const licenseText = JSON.parse(document.getElementById("theme-license").textContent);
+  const Workbench = globalThis.ThemeWorkbenchState;
   const root = document.documentElement;
   const storageKey = "zevarix-themes-preview:v1";
   const {
@@ -448,6 +449,7 @@
       lastPaletteContext = experimentKey();
       combinationCache = null;
       $("experiment-status").textContent = "";
+      $("experiment-transfer-status").textContent = "";
     }
     currentTokens = paletteTokens(entry, state.mode);
     renderExperimentIndicator();
@@ -1112,6 +1114,7 @@
     $("experiment-reset").disabled = !count;
     $("experiment-changes").hidden = !count;
     $("experiment-change-count").textContent = count + (count === 1 ? " role" : " roles");
+    renderExperimentTransfer();
     const original = paletteTokens(entry, state.mode);
     const effective = experimentTokens(entry, state.mode, session.overrides);
     renderExperimentChoices(session);
@@ -1166,6 +1169,60 @@
     renderSpecimen($("experiment-edited-sample"), entry, state.mode, effective, "Experiment");
     renderExperimentPreview(session);
   }
+
+  function transferOverrides() {
+    return Object.fromEntries(["light", "dark"].map(mode => [
+      mode, experiments.get(state.key + ":" + mode)?.overrides || [],
+    ]));
+  }
+
+  function renderExperimentTransfer() {
+    const overrides = transferOverrides();
+    const count = overrides.light.length + overrides.dark.length;
+    $("experiment-transfer-summary").textContent = overrides.light.length + " light · " + overrides.dark.length + " dark overrides";
+    $("experiment-send-workbench").disabled = !Workbench || !count || location.protocol === "file:";
+    $("experiment-download-draft").disabled = !Workbench || !count;
+    if (!Workbench) $("experiment-transfer-status").textContent = "This catalog does not include the Workbench transfer helper.";
+    else if (location.protocol === "file:") $("experiment-transfer-status").textContent = "Offline: download the draft JSON and open it in your local Workbench.";
+  }
+
+  function experimentDraftPack() {
+    const entry = selectedEntry();
+    const draft = Workbench.createExperimentDraft(entry, transferOverrides(), ThemeExplorerState);
+    const pack = Workbench.buildPack(draft, entry, licenseText);
+    return { draft, json: JSON.stringify(pack) };
+  }
+
+  $("experiment-download-draft").addEventListener("click", () => {
+    try {
+      const { draft, json } = experimentDraftPack();
+      download(json + "\n", draft.id + ".themes.json", "application/json");
+      $("experiment-transfer-status").textContent = "Draft downloaded. Open this JSON in Workbench to continue.";
+    } catch (error) { $("experiment-transfer-status").textContent = error.errors?.[0]?.message || error.message; }
+  });
+  $("experiment-send-workbench").addEventListener("click", () => {
+    try {
+      const { json } = experimentDraftPack();
+      // Fragments are not sent in the HTTP request. Keep the payload bounded;
+      // the ordinary portable JSON route works for large and offline drafts.
+      const entry = selectedEntry();
+      const params = new URLSearchParams({ collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, experiment: json });
+      if (params.toString().length > 32768) {
+        $("experiment-transfer-status").textContent = "This draft is too large for a direct link. Download its JSON and open it in Workbench.";
+        return;
+      }
+      const href = new URL("workbench/", location.origin + "/");
+      href.hash = params.toString();
+      const link = element("a");
+      link.href = href.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      $("experiment-transfer-status").textContent = "Review the transfer in Workbench. If the new tab did not open, download the draft JSON instead.";
+    } catch (error) { $("experiment-transfer-status").textContent = error.errors?.[0]?.message || error.message; }
+  });
 
   function renderExperimentPreview(session) {
     $("experiment-preview-grid").dataset.preview = session.preview;

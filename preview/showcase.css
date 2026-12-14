@@ -337,7 +337,12 @@ progress::-moz-progress-bar { background: var(--ink); }
   .combination-specimen, .combination-swatch { forced-color-adjust: none; }
 }
 #experiment-tab-count { font: 10px var(--mono); padding: 2px 5px; border-radius: 4px; background: var(--panel); color: var(--ink); }
-.experiment-editor, .experiment-impact { margin-bottom: 24px; }
+.experiment-editor, .experiment-impact, .experiment-transfer { margin-bottom: 24px; }
+.experiment-transfer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; justify-content: space-between; }
+.experiment-transfer > div:first-child { flex: 1; min-width: 200px; }
+.experiment-transfer h2 { margin-bottom: 6px; }
+#experiment-transfer-summary { font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+#experiment-transfer-status:not(:empty) { flex-basis: 100%; }
 .experiment-heading, .experiment-source-row, .experiment-preview-toolbar, .experiment-contrast-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; }
 .experiment-heading { margin-bottom: 14px; }
 .experiment-heading h2, .experiment-preview-toolbar h2 { margin-bottom: 4px; }

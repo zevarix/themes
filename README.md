@@ -51,7 +51,7 @@ dark, and keep the same sample content as you compare.
 | **Colors & code** | Exact color values, token roles, and CSS or JSON exports. |
 | **Contrast** | Common foreground/background checks, a custom dice preview, and a searchable explorer of all token pairings with WCAG contrast filters and CSV export. |
 | **Compare** | See the current palette in light and dark, or choose two palettes with independent appearances and matching components and color-pair checks. |
-| **Experiment** | Try reversible interface-role overrides from contrast combinations and compare original versus experimental colors. |
+| **Experiment** | Try reversible interface-role overrides, compare original versus experimental colors, then transfer both modes into Workbench. |
 
 Open **Compare** to start with the current palette in light and dark.
 Choose each side's palette and appearance independently, pin A while browsing

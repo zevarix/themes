@@ -157,7 +157,7 @@ function createDocument(captureDownload) {
   return document;
 }
 
-function workbench(initialSave = null) {
+function workbench(initialSave = null, hash = '') {
   const downloads = [];
   const blobs = new Map();
   const document = createDocument(link => downloads.push({ filename: link.download, blob: blobs.get(link.href) }));
@@ -187,6 +187,7 @@ function workbench(initialSave = null) {
   const navigator = {};
   const window = Object.assign(new SimulatedTarget(), { localStorage: storage });
   const errors = [];
+  const location = { hash };
   app.runInContext(createContext({
     window, document, navigator, Blob, TextEncoder, URLSearchParams,
     URL: {
@@ -198,7 +199,7 @@ function workbench(initialSave = null) {
       revokeObjectURL(href) { blobs.delete(href); },
     },
     setTimeout() {},
-    location: { hash: '' }, history: { replaceState() {} },
+    location, history: { replaceState(_state, _title, url) { location.hash = url; } },
     console: { error(...args) { errors.push(args); } },
   }));
   assert.deepEqual(errors, []);
@@ -211,7 +212,7 @@ function workbench(initialSave = null) {
   }
 
   return {
-    document, element, dialog, storage, navigator, downloads, beginDialogClose,
+    document, element, dialog, storage, navigator, downloads, beginDialogClose, location,
     closeEvent: () => dialog.dispatch('close'),
     answer(answer) {
       beginDialogClose(answer);
@@ -671,4 +672,79 @@ test('undo moves keyboard focus from validation controls it hides', async () => 
     assert.equal(target.hidden, true);
     assert.equal(ui.document.activeElement.id, 'redo-edit');
   }
+});
+
+
+test('direct experiment handoff reviews both modes and never replaces a draft without confirmation', async () => {
+  const nes = state.indexCatalog(catalog).get('palette:gaming/consoles/nintendo:nessy');
+  const draft = state.createDraft(nes);
+  draft.light.ink = nes.palette.pop[0].hex;
+  draft.dark.ink = nes.palette.pop[0].hex;
+  draft.adaptation = 'Transferred from a palette experiment.';
+  const payload = JSON.stringify(state.buildPack(draft, nes, license));
+  const hash = '#' + new URLSearchParams({ mode: 'dark', experiment: payload });
+  const saved = JSON.stringify(savedDraft('Existing work'));
+  const cancelled = workbench(saved, hash);
+  assert.equal(cancelled.dialog.open, true);
+  assert.doesNotMatch(cancelled.location.hash, /experiment=/);
+  assert.match(cancelled.element('confirm-details').children.map(node => node.textContent).join(' '), /1 light · 1 dark/);
+  assert.equal(cancelled.storage.raw, saved);
+  assert.equal(cancelled.element('draft-label').value, 'Existing work');
+  await cancelled.answer('cancel');
+  assert.equal(cancelled.storage.raw, saved);
+  const accepted = workbench(saved, hash);
+  await accepted.answer('confirm');
+  assert.equal(accepted.element('draft-label').value, draft.label);
+  assert.equal(JSON.parse(accepted.storage.raw).light.ink, draft.light.ink);
+  assert.equal(JSON.parse(accepted.storage.raw).dark.ink, draft.dark.ink);
+  assert.equal(accepted.element('undo-edit').disabled, true);
+  const raced = workbench(saved, hash);
+  await raced.savedElsewhere('Newer saved draft');
+  const newer = raced.storage.raw;
+  await raced.answer('confirm');
+  assert.equal(raced.storage.raw, newer);
+  assert.equal(raced.element('draft-label').value, 'Existing work');
+  for (const invalid of [
+    '#' + new URLSearchParams({ experiment: '{invalid' }),
+    hash + '&experiment=' + encodeURIComponent(payload),
+    '#' + new URLSearchParams({ experiment: JSON.stringify({ ...JSON.parse(payload), workbench: { ...JSON.parse(payload).workbench, source: { ...JSON.parse(payload).workbench.source, signature: 'stale' } } }) }),
+  ]) {
+    const failed = workbench(saved, invalid);
+    assert.equal(failed.dialog.open, false);
+    assert.equal(failed.element('import-status').dataset.state, 'error');
+    assert.equal(failed.storage.raw, saved);
+  }
+});
+
+test('workbench contrast table follows last-valid draft colors, filters, and exports preview rows', async () => {
+  const nes = state.indexCatalog(catalog).get('palette:gaming/consoles/nintendo:nessy');
+  const draft = state.createDraft(nes);
+  const ui = workbench(JSON.stringify(draft), '#mode=light');
+  assert.equal(ui.element('draft-combination-aa').textContent, '188');
+  assert.equal(ui.element('draft-combination-rows').children.length, 20);
+  assert.match(ui.element('draft-combination-context').textContent, /630 unique token pairs/);
+  const original = ui.storage.raw;
+  await ui.press('draft-combination-next');
+  assert.match(ui.element('draft-combination-page').textContent, /Page 2/);
+  ui.element('draft-combination-standard').value = 'all';
+  await ui.element('draft-combination-standard').dispatch('change');
+  ui.element('draft-combination-search').value = 'Button red';
+  await ui.element('draft-combination-search').dispatch('input');
+  assert.match(ui.element('draft-combination-status').textContent, /^35 of 630/);
+  await ui.press('draft-combination-export');
+  const exported = ui.downloads.at(-1);
+  assert.match(exported.filename, /-draft-contrast.csv$/);
+  const csv = await exported.blob.text();
+  assert.equal(csv.trim().split('\r\n').length, 36);
+  assert.match(csv, /"variant","draft_id"/);
+  assert.match(csv, /"draft_preview"/);
+  assert.equal(ui.storage.raw, original);
+  await ui.press('draft-combination-reset');
+  const ink = [...ui.document.body.descendants()].find(el => el.dataset.field === 'light.ink');
+  assert.ok(ink);
+  await ui.edit(ink.id, '#e60012');
+  assert.equal(ui.element('draft-combination-aa').textContent, '170');
+  await ui.edit(ink.id, '#e');
+  assert.equal(ui.element('draft-combination-aa').textContent, '170');
+  assert.equal(ui.element('download-theme').disabled, true);
 });
