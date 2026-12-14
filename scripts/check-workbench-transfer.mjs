@@ -32,8 +32,18 @@ const openExperiment = async page => {
   return wb;
 };
 const confirm = async (page, yes) => {
+  // The dialog can become hidden before its queued close event runs the
+  // application's synchronous confirmation handler. Observe that event after
+  // the existing handler, rather than assuming visibility means completion.
+  await page.evaluate(() => {
+    window.__testConfirmationFinished = false;
+    document.getElementById('confirm-dialog').addEventListener('close', () => {
+      window.__testConfirmationFinished = true;
+    }, { once: true });
+  });
   await page.locator(yes ? '#confirm-action' : '#confirm-dialog button[value=cancel]').click();
   await page.locator('#confirm-dialog').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => window.__testConfirmationFinished === true);
 };
 const edit = async (page, mode, token, value) => {
   await page.locator('#mode-' + mode).click();
