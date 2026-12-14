@@ -25,6 +25,10 @@ to use the same color roles.
 
 ## Add a pack to an existing page
 
+For Zensical, Starlight, Tailwind or Bootstrap, see the [platform adapter export
+guide](ADAPTERS.md) for generating a selected palette with native role mappings
+and pinned source provenance.
+
 For Tailwind **4.3.5**, open [`examples/tailwind/index.html`](../examples/tailwind/index.html)
 from the complete theme archive or try the
 [live example](https://themes.zevarix.com/examples/tailwind/).
