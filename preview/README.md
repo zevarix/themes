@@ -111,6 +111,51 @@ Thresholds use unrounded ratios; this is a color-pair evaluation, not a full
 The explorer works offline and exported standalone previews rebuild the table
 with default filters.
 
+## Experiment with palette roles
+
+Select the flask on a contrast-table row, **Experiment with pair** in the
+custom preview, or the **Experiment** tab. Choose source colors from the
+original or your experiment, then map either or both to existing interface
+roles. Presets select the roles used by primary actions, card text or sidebar
+text. Custom destinations include all interface tokens in the current mode.
+Read the role hints: replacing ink affects text and buttons wherever that
+token is used, not just one button. Shared status colors and signature colors
+can supply a source value, but are not editable destinations.
+
+Apply records literal source colors and role identities, not dynamic aliases.
+See each original/replacement value, restore individual roles, undo the last
+50 edits, or reset the selected appearance. **View result** jumps to the
+original/experiment specimens, which reuse Compare's component examples with
+separate IDs and controls. View them side by side or individually. Normal
+browsing, the original catalog and pinned A/B comparison remain unchanged.
+
+The impact panel recalculates the ten component checks and all token-pair
+threshold changes at 3, 4.5 and 7. **Explore changed pairs** opens Contrast with
+experimental colors selected and affected pairs visible, including failures.
+Filter for pairs that gained or lost normal-text AA; compare against original
+ratios. The Original/Experiment switch selects the color data for that tab.
+Experimental CSS pair copies use literal values and a temporary-experiment
+comment; experimental CSV includes original ratios and AA transitions.
+Ordinary CSS, palette JSON, shared links and standalone preview exports retain
+the original palette.
+
+Overrides and their undo history belong only to the selected palette and
+appearance in the current tab. Switch back to resume an experiment; reload
+clears it. No saved draft is modified, and no edits are published. Transferring
+an experiment into Workbench is a separate planned feature.
+
+Run the optional browser regression check with an existing Playwright installation
+and its WebKit, Chromium and Firefox browser runtimes:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/check-experiments.mjs
+```
+
+The check exercises the actual generated explorer in both desktop and mobile
+viewports, including palette isolation, original-only exports, and contrast
+regressions. Set `EXPERIMENT_EVIDENCE` to an explicit directory for screenshots
+and downloads; otherwise it creates a temporary evidence directory.
+
 ## Compare palettes and keep a shortlist
 
 Open **Compare** to start with the current palette in Light (A) and Dark (B).

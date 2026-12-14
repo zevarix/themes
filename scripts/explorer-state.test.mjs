@@ -37,7 +37,7 @@ const resolveSelection = (options = {}) => {
 };
 
 test('classic-script API includes the comparison view and defaults to a current palette', () => {
-  assert.deepEqual(Array.from(explorer.views), ['workspace', 'components', 'tokens', 'contrast', 'compare']);
+  assert.deepEqual(Array.from(explorer.views), ['workspace', 'components', 'tokens', 'contrast', 'compare', 'experiment']);
   assert.deepEqual(resolveSelection(), { key: sony, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: false });
   assert.equal(resolveSelection({ defaultKey: 'palette:removed:old' }).key, palettes.keys().next().value);
   const dark = structuredClone(palettes.get(audio));
@@ -496,4 +496,70 @@ test('optional token names never inherit pop labels from the object prototype', 
   const pairs = explorer.contrastCombinations({ constructor: '#000', prototype: '#fff' });
   assert.equal(explorer.filterContrastCombinations(pairs, { query: 'native code', standard: 'all' }).length, 0);
   assert.equal(explorer.filterContrastCombinations(pairs, { query: 'constructor', standard: 'all' }).length, 1);
+});
+
+test('experiment overrides are atomic literal assignments to interface roles', () => {
+  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const before = structuredClone(entry);
+  const original = explorer.paletteTokens(entry, 'light');
+  const first = explorer.applyExperimentOverrides(entry, 'light', [], [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }]);
+  const effective = explorer.experimentTokens(entry, 'light', first);
+  assert.equal(effective.ink, original['pop-1']);
+  assert.equal(effective['on-ink'], original['on-ink']);
+  assert.deepEqual(plain(explorer.experimentTokens(entry, 'dark', [])), plain(explorer.paletteTokens(entry, 'dark')));
+  const next = explorer.applyExperimentOverrides(entry, 'light', first, [
+    { target: 'ink', source: 'on-ink', hex: effective['on-ink'] },
+    { target: 'on-ink', source: 'ink', hex: effective.ink },
+  ], 'experiment');
+  const swapped = explorer.experimentTokens(entry, 'light', next);
+  assert.equal(swapped.ink, effective['on-ink']);
+  assert.equal(swapped['on-ink'], effective.ink);
+  assert.equal(first[0].hex, original['pop-1']);
+  assert.deepEqual(plain(explorer.applyExperimentOverrides(entry, 'light', first, [{ target: 'ink', source: 'ink', hex: original.ink }])), []);
+  for (const assignments of [
+    [{ target: 'red', source: 'ink', hex: original.ink }],
+    [{ target: 'pop-1', source: 'ink', hex: original.ink }],
+    [{ target: 'ink', source: 'missing', hex: '#123' }],
+    [{ target: 'ink', source: 'pop-1', hex: '#123' }],
+    [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }, { target: 'ink', source: 'card', hex: original.card }],
+  ]) assert.throws(() => explorer.applyExperimentOverrides(entry, 'light', first, assignments));
+  assert.deepEqual(entry, before);
+});
+
+test('experiment impact measures all actual catalog pair threshold transitions', () => {
+  for (const entry of palettes.values()) for (const mode of ['light', 'dark']) {
+    const original = explorer.paletteTokens(entry, mode);
+    const overrides = explorer.applyExperimentOverrides(entry, mode, [], [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }]);
+    const impact = explorer.experimentImpact(entry, mode, overrides);
+    const effective = explorer.experimentTokens(entry, mode, overrides);
+    const n = Object.keys(original).length;
+    assert.equal(impact.pairs.length, n * (n - 1) / 2);
+    assert.equal(impact.checks.length, explorer.contrastPairs.length);
+    assert.equal(impact.affected, overrides.length ? n - 1 : 0);
+    for (const pair of impact.pairs) {
+      assert.equal(pair.ratio, explorer.contrastRatio(effective[pair.foreground], effective[pair.background]));
+      assert.equal(pair.originalRatio, explorer.contrastRatio(original[pair.foreground], original[pair.background]));
+    }
+    for (const t of impact.thresholds) assert.equal(t.before + t.gained - t.lost, t.after);
+    const lost = explorer.filterContrastCombinations(impact.pairs, { standard: 'all', change: 'lost' });
+    assert.equal(lost.length, impact.thresholds.find(t => t.threshold === 4.5).lost);
+    assert.ok(lost.every(pair => pair.originalRatio >= 4.5 && pair.ratio < 4.5));
+    const gained = explorer.filterContrastCombinations(impact.pairs, { standard: 'all', change: 'gained' });
+    assert.equal(gained.length, impact.thresholds.find(t => t.threshold === 4.5).gained);
+  }
+});
+
+test('experimental CSV is labeled and share parameters exclude overrides', () => {
+  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const original = explorer.paletteTokens(entry, 'light');
+  const overrides = explorer.applyExperimentOverrides(entry, 'light', [], [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }]);
+  const rows = explorer.experimentImpact(entry, 'light', overrides).pairs;
+  const context = { collection: entry.collection.path, palette: entry.palette.id, mode: 'light' };
+  const csv = explorer.contrastCombinationsCsv(rows, { ...context, variant: 'experiment' });
+  assert.match(csv, /"variant","original_contrast_ratio","aa_change"/);
+  assert.equal(csv.trim().split('\r\n').length, rows.length + 1);
+  assert.doesNotMatch(explorer.contrastCombinationsCsv(rows, context), /"original_contrast_ratio"/);
+  const params = explorer.selectionParameters({ key: entry.key, mode: 'light', view: 'experiment', overrides }, palettes);
+  assert.equal(params.get('view'), 'experiment');
+  assert.equal(params.has('overrides'), false);
 });
