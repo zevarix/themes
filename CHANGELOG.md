@@ -7,7 +7,7 @@ archives and their exact source revisions.
 
 ## Unreleased
 
-- Add a shared dice icon to explore random contrast token pairs and random palette comparisons without changing appearance settings or theme data.
+- Add a shared animated six-face dice icon to explore random contrast token pairs and random palette comparisons without changing appearance settings or theme data; respect reduced motion.
 
 - Start new comparisons with the current palette in light and dark, and support independent appearance controls, swap, reset, and exact shared/offline comparisons.
 

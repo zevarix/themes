@@ -92,6 +92,18 @@
     return params;
   }
 
+  // Every face appears once during the tumble; the settled face is an
+  // independent random draw. This cosmetic roll never selects the palette.
+  function diceRollFaces(currentFace, random = Math.random) {
+    const faces = [1, 2, 3, 4, 5, 6];
+    for (let i = faces.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [faces[i], faces[j]] = [faces[j], faces[i]];
+    }
+    if (faces[0] === currentFace) [faces[0], faces[1]] = [faces[1], faces[0]];
+    return [...faces, 1 + Math.floor(random() * 6)];
+  }
+
   // Choose uniformly from the available ordered pairs. Enumeration avoids
   // retry loops when a catalog is small or many tokens share a color.
   function randomDistinctPair(keys, previous, random = Math.random, allowed = () => true) {
@@ -181,7 +193,7 @@
   }
 
   globalThis.ThemeExplorerState = Object.freeze({
-    views, defaultComparison, resolveSelection, selectionParameters, randomDistinctPair, randomContrastPair,
+    views, defaultComparison, resolveSelection, selectionParameters, diceRollFaces, randomDistinctPair, randomContrastPair,
     normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
   });

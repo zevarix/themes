@@ -79,7 +79,10 @@ they are not a certification of an entire palette or application. In the
 Contrast view, the dice next to **Try another pair** chooses two distinct colors
 from the current palette's interface, status, and signature tokens. It also
 shows low-contrast combinations, so you can explore rather than only see passing
-pairs. Neither dice modifies theme data.
+pairs. Both dice tumble through all six faces and settle before applying the
+selection. With reduced motion, selection is immediate. While a roll is in
+progress, repeat activation is ignored; changing the relevant selection or
+view cancels the pending roll. Neither dice modifies theme data.
 
 **Copy link** includes both palette identities, independent appearances, the
 explorer's mode, and the current view. The ordinary `collection` and `palette`

@@ -402,3 +402,15 @@ test('contrast dice uses real current tokens, excludes visually identical colors
     assert.ok(pair && pair.every(name => Object.hasOwn(actual, name)));
   }
 });
+
+test('dice tumble cycles through six distinct faces and settles independently', () => {
+  for (const current of [1, 2, 3, 4, 5, 6]) {
+    for (const draw of [0, .125, .5, .75, .999]) {
+      const faces = plain(explorer.diceRollFaces(current, () => draw));
+      assert.equal(faces.length, 7);
+      assert.notEqual(faces[0], current);
+      assert.deepEqual(faces.slice(0, 6).sort(), [1, 2, 3, 4, 5, 6]);
+      assert.equal(faces[6], Math.floor(draw * 6) + 1);
+    }
+  }
+});
