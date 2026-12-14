@@ -30,14 +30,7 @@ async function committedBytes(sourceCommit, path) {
   return bytes;
 }
 
-function guide(target) {
-  return {
-    zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate mode entries and their media queries (system preference on first visit). When included, copy mode-control.css and zensical-mode-control.css to docs/stylesheets/ and zensical-mode-control.js to docs/javascripts/, then merge the matching extra_css and extra_javascript entries. The optional two-state bridge uses native palette inputs; Zensical still owns mode persistence.',
-    starlight: 'Copy theme.css into your source styles directory and append its path to Starlight customCss in astro.config.mjs. Keep Starlight’s data-theme and native mode behavior. The adapter assumes light and dark root attributes.',
-    tailwind: 'Load theme.css as a normal stylesheet. Import tailwind.css after @import "tailwindcss" in the Tailwind build input. The generated aliases use @theme inline. Set data-theme="light" or "dark" on html.',
-    bootstrap: 'Load theme.css after the compiled Bootstrap 5.3 stylesheet. Set data-bs-theme="light" or "dark" on html. This covers global roles, primary buttons, cards, form controls/selects, tables, alerts and navigation; other component-specific or Sass-derived values remain Bootstrap defaults. Do not assume full Bootstrap theme coverage.',
-  }[target];
-}
+
 
 export async function exportAdapter({ collection, palette, target, output, modeControl = true }) {
   if (!Object.hasOwn(adapters.targets, target)) throw new Error('Unknown adapter target: ' + target);
@@ -81,7 +74,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
     '# ' + adapters.targets[target].label + ' palette export', '',
     'Selected palette: ' + selected.label + ' (' + collection + '/' + palette + ').',
     'Target compatibility: ' + adapters.targets[target].version + '. Both modes included.', '',
-    guide(target), '',
+    adapters.integrationGuide(target), '',
     modeControl
       ? target === 'zensical'
         ? 'Optional Zensical mode bridge uses the shared sliding Light/Dark control and native palette state. System preference is used initially; native saved choices remain authoritative. Unsupported palette markup retains the native control.'

@@ -88,7 +88,7 @@ export async function readCatalog(rootDirectory = root) {
 }
 
 export async function renderPreview(rootDirectory, catalog) {
-  const [template, styles, modeControl, selectControl, explorerState, workbenchState, script, validation, themeCss, designTokens, license] = await Promise.all([
+  const [template, styles, modeControl, selectControl, explorerState, workbenchState, script, validation, themeCss, designTokens, license, adapters, adapterBundle, zensicalCss, zensicalJs] = await Promise.all([
     readFile(resolve(rootDirectory, 'preview/index.html'), 'utf8'),
     readFile(resolve(rootDirectory, 'preview/showcase.css'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/mode-control.css'), 'utf8'),
@@ -103,7 +103,26 @@ export async function renderPreview(rootDirectory, catalog) {
     readFile(resolve(rootDirectory, 'shared/theme-css.js'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/design-tokens.js'), 'utf8'),
     readFile(resolve(rootDirectory, 'LICENSE'), 'utf8'),
+    readFile(resolve(rootDirectory, 'shared/theme-adapters.js'), 'utf8'),
+    readFile(resolve(rootDirectory, 'shared/theme-adapter-bundle.js'), 'utf8'),
+    readFile(resolve(rootDirectory, 'shared/zensical-mode-control.css'), 'utf8'),
+    readFile(resolve(rootDirectory, 'shared/zensical-mode-control.js'), 'utf8'),
   ]);
+  const repositoryRoot = await realpath(rootDirectory);
+  const credits = Object.create(null);
+  async function collectCredits(nodes) {
+    for (const node of nodes) {
+      if (node.pack) {
+        const file = resolve(repositoryRoot, dirname(node.source), 'README.md');
+        requireValue(withinRoot(await realpath(file), repositoryRoot), 'Collection credits must stay inside the repository.');
+        requireValue((await lstat(file)).isFile(), 'Collection credits must be a regular file.');
+        credits[node.path] = await readFile(file, 'utf8');
+        requireText(credits[node.path], node.path + ' credits');
+      }
+      if (node.children) await collectCredits(node.children);
+    }
+  }
+  await collectCredits(catalog.collections);
   const embeddedJson = value => JSON.stringify(value)
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
@@ -111,7 +130,12 @@ export async function renderPreview(rootDirectory, catalog) {
   let html = replaceMarker(template, '/*__SHOWCASE_CSS__*/', replaceMarker(styles, '/*__MODE_CONTROL_CSS__*/', modeControl) + '\n\n' + selectControl);
   html = replaceMarker(html, '__THEME_CATALOG_JSON__', embeddedJson(catalog));
   html = replaceMarker(html, '__THEME_LICENSE_JSON__', embeddedJson(license));
-  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', `${validation}\n\n${themeCss}\n\n${designTokens}\n\n${explorerState}\n\n${workbenchState}\n\n${script}`);
+  html = replaceMarker(html, '__ADAPTER_INPUTS_JSON__', embeddedJson({
+    credits,
+    controlAssets: { 'mode-control.css': modeControl, 'zensical-mode-control.css': zensicalCss,
+      'zensical-mode-control.js': zensicalJs },
+  }));
+  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', `${validation}\n\n${themeCss}\n\n${designTokens}\n\n${adapters}\n\n${adapterBundle}\n\n${explorerState}\n\n${workbenchState}\n\n${script}`);
   return html;
 }
 

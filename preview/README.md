@@ -212,6 +212,13 @@ optional colors that are absent from a mode, so light-only colors cannot leak
 into dark mode. The selected palette does not require a `data-coloration`
 attribute.
 
+**Export → Platform adapter · ZIP** provides Zensical, Astro + Starlight,
+Tailwind CSS and Bootstrap exports of the original selected palette. Both
+appearances, platform integration files, optional shared appearance assets,
+source snapshot, original credits and checksums are included. The same action
+works in the downloaded standalone preview. See the [platform adapter
+guide](../docs/ADAPTERS.md) for setup instructions and provenance details.
+
 Use **Favorite** on a selected palette, then **Favorites** above the
 collection tree to browse your shortlist. Search works within that filter.
 Favorites are palette identities, not separate light/dark copies. They stay in
