@@ -10,6 +10,7 @@
     diceRollFaces, randomDistinctPair, randomContrastPair,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
+    contrastCombinations, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
   } = ThemeExplorerState;
   const treeIndex = new Map();
   const palettes = new Map();
@@ -81,6 +82,10 @@
   let favoritesAvailable = favoriteState.available;
   const tokenNames = catalogTokenNames(palettes);
   let currentTokens = {};
+  const combinationPageSize = 20;
+  let combinationPage = 1;
+  let combinationCache = null;
+  let matchingCombinations = [];
   let toastTimeout;
   let typeAhead = "";
   let lastTypeTime = 0;
@@ -449,6 +454,7 @@
       button.tabIndex = selected ? 0 : -1;
     }
     for (const name of views) $(`view-${name}`).hidden = name !== view;
+    if (view === "contrast") renderCombinationExplorer();
     updateDocumentTitle();
     rememberSelection(updateUrl);
   }
@@ -555,6 +561,7 @@
       select.value = Object.hasOwn(currentTokens, previous) ? previous : defaultToken;
     }
     renderCustomContrast();
+    if (state.view === "contrast") renderCombinationExplorer();
   }
 
   function renderCustomContrast() {
@@ -579,6 +586,131 @@
     [foreground.value, background.value] = pair;
     renderCustomContrast();
     notify("Random pair: " + pair[0] + " on " + pair[1] + ".");
+  });
+
+  function combinationData() {
+    if (combinationCache?.key !== state.key || combinationCache?.mode !== state.mode) {
+      const entry = selectedEntry();
+      const pairs = contrastCombinations(paletteTokens(entry, state.mode), state.mode === "dark");
+      const labels = Object.create(null);
+      entry.palette.pop.forEach((color, i) => { labels[`pop-${i + 1}`] = color.label; });
+      combinationCache = { key: state.key, mode: state.mode, pairs, labels, counts: contrastCounts(pairs) };
+      combinationPage = 1;
+    }
+    return combinationCache;
+  }
+
+  function combinationToken(name, hex, label, role) {
+    const token = element("span", "combination-token");
+    const swatch = element("span", "combination-swatch");
+    swatch.style.background = hex;
+    swatch.setAttribute("aria-hidden", "true");
+    const nameText = element("code", "", "--" + name);
+    nameText.prepend(element("span", "sr-only", role + ": "));
+    token.append(swatch, nameText, element("small", "", hex + (label ? " · " + label : "")));
+    return token;
+  }
+
+  function combinationAction(label, iconName, action, visibleLabel = "") {
+    const button = element("button", "icon-button outlined");
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    if (visibleLabel) button.textContent = visibleLabel;
+    else button.append(icon(iconName));
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function loadCombination(pair) {
+    $("contrast-foreground").value = pair.foreground;
+    $("contrast-background").value = pair.background;
+    renderCustomContrast();
+    $("contrast-foreground").focus({ preventScroll: true });
+    $("custom-contrast-sample").closest("section").scrollIntoView({ block: "start" });
+    notify("Loaded " + pair.foreground + " on " + pair.background + ".");
+  }
+
+  function renderCombinationExplorer(resetPage = false) {
+    if (resetPage) combinationPage = 1;
+    const { pairs, labels, counts } = combinationData();
+    const entry = selectedEntry();
+    $("combination-context").textContent = entry.palette.label + " · " + (state.mode === "dark" ? "Dark" : "Light") + " · " + Object.keys(paletteTokens(entry, state.mode)).length + " tokens · " + counts.total + " unique token pairs";
+    for (const name of ["aa", "aaa", "large"]) $(`combination-count-${name}`).textContent = String(counts[name]);
+    matchingCombinations = filterContrastCombinations(pairs, {
+      standard: $("combination-standard").value, query: $("combination-search").value,
+      popOnly: $("combination-pop-only").checked, sort: $("combination-sort").value,
+      reverse: $("combination-reverse").checked, labels,
+    });
+    const total = matchingCombinations.length;
+    const pages = Math.max(1, Math.ceil(total / combinationPageSize));
+    combinationPage = Math.max(1, Math.min(combinationPage, pages));
+    const start = (combinationPage - 1) * combinationPageSize;
+    const end = Math.min(start + combinationPageSize, total);
+    $("combination-status").textContent = total + " of " + counts.total + " pairs match · " + (total ? `Showing ${start + 1}–${end}` : "No results");
+    $("combination-page").textContent = `Page ${combinationPage} of ${pages}`;
+    $("combination-prev").disabled = combinationPage <= 1;
+    $("combination-next").disabled = combinationPage >= pages;
+    $("combination-export").disabled = total === 0;
+    $("combination-empty").hidden = total !== 0;
+    const tbody = $("combination-rows");
+    tbody.replaceChildren();
+    for (const pair of matchingCombinations.slice(start, end)) {
+      const row = element("tr");
+      row.dataset.foreground = pair.foreground;
+      row.dataset.background = pair.background;
+      const specimenCell = element("td");
+      const specimen = element("span", "combination-specimen", "Aa");
+      specimen.setAttribute("aria-hidden", "true");
+      specimen.style.color = pair.foregroundHex;
+      specimen.style.background = pair.backgroundHex;
+      specimenCell.append(specimen);
+      const tokenCell = element("td");
+      const tokens = element("span", "combination-tokens");
+      tokens.append(combinationToken(pair.foreground, pair.foregroundHex, labels[pair.foreground], "Text"),
+        combinationToken(pair.background, pair.backgroundHex, labels[pair.background], "Background"));
+      tokenCell.append(tokens);
+      const score = element("td", "combination-score");
+      const classification = pair.ratio >= 7 ? "AAA text" : pair.ratio >= 4.5 ? "AA text" : pair.ratio >= 3 ? "AA large" : "Below 3:1";
+      score.append(element("strong", "", ratioLabel(pair.ratio)), element("small", "", classification));
+      const actionCell = element("td");
+      const actions = element("div", "combination-actions");
+      const name = pair.foreground + " on " + pair.background;
+      actions.append(combinationAction("Try " + name, "", () => loadCombination(pair), "Try"),
+        combinationAction("Copy CSS for " + name, "copy", () => copyText(
+          `color: var(--${pair.foreground});\nbackground-color: var(--${pair.background});`, "Color pair CSS copied.")));
+      actionCell.append(actions);
+      row.append(specimenCell, tokenCell, score, actionCell);
+      tbody.append(row);
+    }
+  }
+
+  function resetCombinationFilters() {
+    $("combination-search").value = "";
+    $("combination-standard").value = "aa";
+    $("combination-sort").value = "highest";
+    $("combination-pop-only").checked = false;
+    $("combination-reverse").checked = false;
+    combinationPage = 1;
+  }
+
+  $("jump-combinations").addEventListener("click", () => {
+    $("combination-title").focus({ preventScroll: true });
+    $("combination-title").closest("section").scrollIntoView({ block: "start" });
+  });
+  $("combination-search").addEventListener("input", () => renderCombinationExplorer(true));
+  for (const id of ["combination-standard", "combination-sort", "combination-pop-only", "combination-reverse"]) {
+    $(id).addEventListener("change", () => renderCombinationExplorer(true));
+  }
+  $("combination-reset").addEventListener("click", () => { resetCombinationFilters(); renderCombinationExplorer(); });
+  $("combination-prev").addEventListener("click", () => { combinationPage--; renderCombinationExplorer(); if ($("combination-prev").disabled) $("combination-next").focus(); });
+  $("combination-next").addEventListener("click", () => { combinationPage++; renderCombinationExplorer(); if ($("combination-next").disabled) $("combination-prev").focus(); });
+  $("combination-export").addEventListener("click", () => {
+    const entry = selectedEntry();
+    if (!matchingCombinations.length) return;
+    const csv = contrastCombinationsCsv(matchingCombinations, { collection: entry.collection.path, palette: entry.palette.id, mode: state.mode });
+    download(csv, exportName() + "-" + state.mode + "-contrast.csv", "text/csv;charset=utf-8");
+    notify("Exported " + matchingCombinations.length + " contrast pairs.");
   });
 
   function updateDocumentTitle() {
@@ -966,6 +1098,10 @@
       button.setAttribute("aria-label", "Favorite");
       button.removeAttribute("title");
     }
+    // Rebuild the derived contrast table rather than serializing a filtered
+    // page or personal search. Reopened previews start with default filters.
+    snapshot.querySelector("#combination-rows").replaceChildren();
+    snapshot.querySelector("#combination-search").setAttribute("value", "");
     snapshot.querySelector("#comparison-status").textContent = "";
     snapshot.querySelector("#comparison-status").hidden = true;
     for (const slot of ["a", "b"]) snapshot.querySelector(`#comparison-${slot}-sample`).replaceChildren();
@@ -1004,6 +1140,7 @@
   // Runtime content is rebuilt so downloaded snapshots remain reusable offline.
   $("palette-search").value = "";
   $("token-search").value = "";
+  resetCombinationFilters();
   $("project-search").value = "";
   $("project-filter").value = "all";
   initializeComparison();

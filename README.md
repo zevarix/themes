@@ -49,7 +49,7 @@ dark, and keep the same sample content as you compare.
 | **Live preview** | A sample workspace with projects, filters, forms, and dialogs. |
 | **Components** | Buttons, inputs, navigation, and other interface states together. |
 | **Colors & code** | Exact color values, token roles, and CSS or JSON exports. |
-| **Contrast** | Common foreground/background pairs and a custom token comparison with a dice button for random colors. |
+| **Contrast** | Common foreground/background checks, a custom dice preview, and a searchable explorer of all token pairings with WCAG contrast filters and CSV export. |
 | **Compare** | See the current palette in light and dark, or choose two palettes with independent appearances and matching components and color-pair checks. |
 
 Open **Compare** to start with the current palette in light and dark.

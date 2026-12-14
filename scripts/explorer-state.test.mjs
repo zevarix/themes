@@ -414,3 +414,86 @@ test('dice tumble cycles through six distinct faces and settles independently', 
     }
   }
 });
+
+test('contrast enumeration covers every actual catalog token pair in both appearances', () => {
+  for (const entry of palettes.values()) for (const mode of ['light', 'dark']) {
+    const tokens = explorer.paletteTokens(entry, mode);
+    const n = Object.keys(tokens).length;
+    const pairs = explorer.contrastCombinations(tokens, mode === 'dark');
+    assert.equal(pairs.length, n * (n - 1) / 2, entry.key + ' ' + mode);
+    const keys = new Set();
+    for (const pair of pairs) {
+      assert.notEqual(pair.foreground, pair.background);
+      assert.equal(pair.foregroundHex, tokens[pair.foreground]);
+      assert.equal(pair.backgroundHex, tokens[pair.background]);
+      assert.equal(pair.ratio, explorer.contrastRatio(pair.foregroundHex, pair.backgroundHex));
+      assert.ok(pair.ratio >= 1 && pair.ratio <= 21);
+      const key = [pair.foreground, pair.background].sort().join('/');
+      assert.ok(!keys.has(key), entry.key + ' ' + key);
+      keys.add(key);
+    }
+    const counts = explorer.contrastCounts(pairs);
+    assert.equal(counts.total, pairs.length);
+    assert.ok(counts.aaa <= counts.aa && counts.aa <= counts.large && counts.large <= counts.total);
+  }
+});
+
+test('NES pair totals and exact AA/AAA/3:1 counts match actual palette data', () => {
+  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  for (const [mode, expected] of [
+    ['light', { total: 630, aa: 188, aaa: 109, large: 291 }],
+    ['dark', { total: 630, aa: 175, aaa: 97, large: 287 }],
+  ]) {
+    const rows = explorer.contrastCombinations(explorer.paletteTokens(entry, mode), mode === 'dark');
+    assert.deepEqual(plain(explorer.contrastCounts(rows)), expected);
+    for (const standard of ['aa', 'aaa', 'large']) {
+      assert.equal(explorer.filterContrastCombinations(rows, { standard }).length, expected[standard]);
+    }
+  }
+});
+
+test('combination filters use unrounded ratios, real token identity, labels, sorting and reversible direction', () => {
+  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const pairs = explorer.contrastCombinations(explorer.paletteTokens(entry, 'light'));
+  const passing = explorer.filterContrastCombinations(pairs);
+  assert.equal(passing.length, 188);
+  assert.ok(passing.every(p => p.ratio >= 4.5));
+  assert.ok(passing.every((p, i) => !i || passing[i-1].ratio >= p.ratio));
+  const pop = explorer.filterContrastCombinations(pairs, { standard: 'all', query: 'button RED', popOnly: true, labels: { 'pop-1': 'Button red' }, sort: 'lowest' });
+  assert.equal(pop.length, 35);
+  assert.ok(pop.every(p => p.foreground === 'pop-1' || p.background === 'pop-1'));
+  assert.ok(pop.every((p, i) => !i || pop[i-1].ratio <= p.ratio));
+  const selected = explorer.filterContrastCombinations(pairs, { query: 'pop-1 #fff', standard: 'aa' });
+  assert.ok(selected.length > 0);
+  for (const pair of selected) {
+    const reversed = explorer.reverseContrastPair(pair);
+    assert.equal(reversed.foreground, pair.background);
+    assert.equal(reversed.backgroundHex, pair.foregroundHex);
+    assert.equal(reversed.ratio, pair.ratio);
+    assert.deepEqual(plain(explorer.reverseContrastPair(reversed)), plain(pair));
+  }
+  const same = explorer.contrastCombinations({ a: '#fff', b: '#FFFFFF' });
+  assert.equal(same.length, 1);
+  assert.equal(same[0].ratio, 1);
+  assert.equal(explorer.filterContrastCombinations(same).length, 0);
+  assert.equal(explorer.filterContrastCombinations(same, { standard: 'all' }).length, 1);
+  const boundary = [4.49999, 4.5, 6.99999, 7].map((ratio, i) => ({ foreground: 'a' + i, background: 'b', ratio }));
+  assert.deepEqual(Array.from(explorer.filterContrastCombinations(boundary), p => p.ratio), [7, 6.99999, 4.5]);
+  assert.deepEqual(Array.from(explorer.filterContrastCombinations(boundary, { standard: 'aaa' }), p => p.ratio), [7]);
+});
+
+test('CSV exports all supplied rows with raw contrast, mode and threshold flags', () => {
+  const rows = explorer.contrastCombinations({ ink: '#000', card: '#fff', 'pop-1': '#e60012' });
+  const csv = explorer.contrastCombinationsCsv(rows, { collection: 'gaming/consoles/nintendo', palette: 'nessy', mode: 'light' });
+  assert.equal(csv.trim().split('\r\n').length, 4);
+  assert.match(csv, /"contrast_ratio","aa_normal_text","aaa_normal_text"/);
+  assert.match(csv, /"gaming\/consoles\/nintendo","nessy","light","ink","#000","card","#fff",21,"true","true","true","true","true","false"/);
+  const guarded = explorer.contrastCombinationsCsv(rows.slice(0, 1), { collection: '=bad', palette: 'nessy', mode: 'light' });
+  assert.ok(guarded.includes('"\'=bad"'));
+});
+
+test('optional token names never inherit pop labels from the object prototype', () => {
+  const pairs = explorer.contrastCombinations({ constructor: '#000', prototype: '#fff' });
+  assert.equal(explorer.filterContrastCombinations(pairs, { query: 'native code', standard: 'all' }).length, 0);
+  assert.equal(explorer.filterContrastCombinations(pairs, { query: 'constructor', standard: 'all' }).length, 1);
+});

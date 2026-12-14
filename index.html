@@ -375,6 +375,77 @@ progress::-moz-progress-bar { background: var(--ink); }
 .contrast-intro { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; margin-bottom: 20px; }.contrast-intro h2 { font-size: 20px; margin-bottom: 10px; }.contrast-intro p { font-size: 12px; color: var(--ink-2); max-width: 650px; }.contrast-summary { text-align: right; min-width: 140px; }.contrast-summary strong { display: block; font-size: 36px; font-weight: 550; letter-spacing: -.05em; }.contrast-summary span { display: block; font-size: 10px; color: var(--ink-2); margin-top: 6px; }
 .contrast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }.contrast-card { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--card); }.contrast-sample { padding: 22px 17px; border-bottom: 1px solid var(--line); }.contrast-sample strong { display: block; font-size: 29px; letter-spacing: -.06em; font-weight: 500; margin-bottom: 10px; }.contrast-sample p { font-size: 12px; }.contrast-result { padding: 14px; }.contrast-result h3 { font-size: 12px; margin-bottom: 6px; letter-spacing: 0; }.contrast-result > p { font: 9px var(--mono); color: var(--ink-2); margin-bottom: 12px; line-height: 1.6; overflow-wrap: anywhere; }.contrast-score { display: flex; align-items: center; justify-content: space-between; gap: 8px; }.contrast-score strong { font-size: 21px; font-weight: 550; letter-spacing: -.04em; }.contrast-score .badge { font-size: 9px; padding: 5px; }.contrast-result small { display: block; font-size: 10px; color: var(--ink-2); margin-top: 9px; }
 .custom-contrast { margin-top: 24px; }.custom-contrast .form-grid { max-width: 600px; }.custom-contrast-sample { padding: 23px; border: 1px solid var(--line); border-radius: 6px; }.custom-contrast-sample span { font-size: 44px; font-weight: 550; letter-spacing: -.04em; display: block; margin-bottom: 8px; }.custom-contrast-sample p { font-size: 16px; }.custom-contrast-result { margin-top: 15px; display: flex; gap: 12px; align-items: center; font-size: 12px; }.custom-contrast-result strong { font-size: 23px; letter-spacing: -.04em; }
+.contrast-caption { flex-wrap: wrap; }
+.contrast-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.contrast-links .button { padding: 7px 10px; min-height: 34px; }
+.combination-jump-icon { width: 13px; height: 13px; transform: rotate(90deg); }
+.combination-explorer { margin-top: 24px; min-width: 0; }
+.combination-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
+.combination-heading h2 { font-size: 20px; margin-bottom: 6px; }
+.combination-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); margin-bottom: 22px; }
+.combination-stats > div { min-width: 0; padding: 16px 20px; }
+.combination-stats > div + div { border-left: 1px solid var(--line); }
+.combination-stats strong { display: block; font-size: 27px; font-weight: 550; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.combination-stats span { display: block; color: var(--ink-2); font-size: 11px; margin-top: 5px; }
+.combination-filters { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, .85fr); gap: 14px; }
+.combination-filters .field { min-width: 0; margin-bottom: 0; }
+.combination-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 12px; margin: 13px 0 18px; }
+.combination-options label { display: inline-flex; align-items: center; gap: 8px; }
+.combination-options > button { margin-left: auto; }
+.combination-status { color: var(--ink-2); font-size: 12px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.combination-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 12px; }
+.combination-table th { padding: 12px 10px; background: var(--panel); font-size: 10px; font-weight: 600; color: var(--ink-2); border-block: 1px solid var(--line); }
+.combination-table th:first-child { width: 84px; }
+.combination-table th:nth-child(3) { width: 106px; }
+.combination-table th:last-child { width: 102px; }
+.combination-table td { border-bottom: 1px solid var(--line); padding: 12px 10px; vertical-align: middle; overflow-wrap: anywhere; }
+.combination-table tbody tr:hover { background: var(--accent-soft); }
+.combination-specimen { display: grid; place-items: center; min-height: 44px; width: 62px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 24px; font-weight: 550; }
+.combination-tokens, .combination-token-headings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; min-width: 0; }
+.combination-token-headings { gap: 0 14px; }
+.combination-token { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 3px 7px; align-items: center; min-width: 0; }
+.combination-swatch { display: block; width: 14px; height: 14px; border: 1px solid var(--line-2); border-radius: 3px; }
+.combination-token code { font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+.combination-token small { grid-column: 2; font: 10px var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.combination-score strong { display: block; font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 550; }
+.combination-score small { display: block; margin-top: 5px; color: var(--ink-2); font-size: 10px; }
+.combination-actions { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+.combination-actions .icon-button { width: 36px; min-height: 36px; padding: 6px; }
+.combination-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.combination-pagination > div { display: flex; gap: 8px; }
+.combination-pagination .icon { width: 13px; height: 13px; }
+.combination-prev-icon { transform: rotate(180deg); }
+.combination-footnote { margin-top: 18px; font-size: 11px; color: var(--ink-2); }
+@media (max-width: 1180px) {
+  .combination-tokens { grid-template-columns: 1fr; }
+  .combination-token-headings { display: inline; }
+  .combination-token-headings > span + span::before { content: " / "; }
+}
+@media (max-width: 650px) {
+  .combination-stats > div { padding: 12px 8px; }
+  .combination-stats strong { font-size: 22px; }
+  .combination-stats span { font-size: 10px; }
+  .combination-filters { grid-template-columns: 1fr; gap: 10px; }
+  .combination-options { gap: 8px 12px; }
+  .combination-options > button { margin-left: 0; }
+  .combination-table th:first-child { width: 50px; }
+  .combination-table th:nth-child(3) { width: 66px; }
+  .combination-table th:last-child { width: 40px; }
+  .combination-table th, .combination-table td { padding: 10px 4px; }
+  .combination-specimen { width: 42px; min-height: 38px; font-size: 20px; }
+  .combination-tokens { gap: 7px; }
+  .combination-token { grid-template-columns: 10px minmax(0, 1fr); gap: 3px 4px; }
+  .combination-swatch { width: 10px; height: 10px; }
+  .combination-token code { font-size: 10px; }
+  .combination-token small, .combination-score small { font-size: 9px; }
+  .combination-score strong { font-size: 13px; }
+  .combination-actions { flex-direction: column; align-items: flex-end; }
+  .combination-actions .icon-button { width: 32px; min-height: 32px; padding: 5px; }
+  .combination-actions .icon { width: 14px; height: 14px; }
+}
+@media (forced-colors: active) {
+  .combination-specimen, .combination-swatch { forced-color-adjust: none; }
+}
 .comparison-notice { font-size: 12px; color: var(--ink); background: var(--panel); border-left: 2px solid var(--ink); padding: 12px 15px; margin-bottom: 18px; }
 .comparison-empty { padding: 42px 28px; text-align: center; }
 .comparison-empty > .icon { width: 38px; height: 38px; color: var(--ink-2); margin-bottom: 17px; }
@@ -618,10 +689,32 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
         </section>
 
         <section id="view-contrast" class="view-panel" role="tabpanel" aria-labelledby="tab-contrast" tabindex="0" hidden>
-          <div class="section-caption"><p>Check specific text and background pairs without changing the palette.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <div class="section-caption contrast-caption"><p>Check specific text and background pairs without changing the palette.</p><div class="contrast-links"><button type="button" class="button button-secondary" id="jump-combinations">Explore combinations<svg class="icon combination-jump-icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div></div>
           <section class="contrast-intro specimen-card"><div><h2>Color pair checks</h2><p>Normal text needs at least <strong>4.5:1</strong> for WCAG AA contrast; large text needs <strong>3:1</strong>. These results cover the displayed colors, not a complete accessibility audit.</p></div><div class="contrast-summary"><strong id="contrast-passed"></strong><span>sample pairs meet 4.5:1</span></div></section>
           <div id="contrast-pairs" class="contrast-grid"></div>
           <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><button type="button" class="icon-button outlined" id="random-contrast" data-dice-button title="Randomize color pair" aria-label="Randomize color pair"><svg class="icon dice-icon" data-dice-face="5" aria-hidden="true"><use href="#icon-dice"/></svg></button></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
+          <section class="specimen-card combination-explorer" aria-labelledby="combination-title">
+            <div class="combination-heading"><div><h2 id="combination-title" tabindex="-1">Explore combinations</h2><p id="combination-context" class="subtle-note"></p></div><button type="button" class="button button-secondary" id="combination-export"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Export CSV</button></div>
+            <div class="combination-stats" aria-label="All token pairs in this appearance">
+              <div><strong id="combination-count-aa">0</strong><span>AA text · 4.5:1</span></div>
+              <div><strong id="combination-count-aaa">0</strong><span>AAA text · 7:1</span></div>
+              <div><strong id="combination-count-large">0</strong><span>At least 3:1</span></div>
+            </div>
+            <div class="combination-filters">
+              <div class="field"><label for="combination-search">Find colors</label><div class="input-with-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" id="combination-search" placeholder="Token, hex or pop name…"></div></div>
+              <div class="field"><label for="combination-standard">Minimum contrast</label><select id="combination-standard"><option value="aa">AA normal text (4.5:1)</option><option value="aaa">AAA normal text (7:1)</option><option value="large">AA large text (3:1)</option><option value="all">All combinations</option></select></div>
+              <div class="field"><label for="combination-sort">Sort by</label><select id="combination-sort"><option value="highest">Highest contrast</option><option value="lowest">Lowest contrast</option><option value="name">Token name</option></select></div>
+            </div>
+            <div class="combination-options"><label><input type="checkbox" id="combination-pop-only">Pop colors only</label><label><input type="checkbox" id="combination-reverse">Reverse text and background</label><button type="button" class="button button-quiet" id="combination-reset">Reset filters</button></div>
+            <p id="combination-status" class="combination-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <table class="combination-table" aria-label="Calculated token contrast pairs">
+              <thead><tr><th scope="col">Preview</th><th scope="col"><span class="combination-token-headings"><span>Text color</span><span>Background</span></span></th><th scope="col">Contrast</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="combination-rows"></tbody>
+            </table>
+            <p id="combination-empty" class="empty-copy" hidden>No pairs match these filters. Try another search or minimum contrast.</p>
+            <div class="combination-pagination"><span id="combination-page" class="muted"></span><div><button type="button" class="button button-secondary" id="combination-prev" aria-label="Previous contrast results page"><svg class="icon combination-prev-icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Previous</button><button type="button" class="button button-secondary" id="combination-next" aria-label="Next contrast results page">Next<svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button></div></div>
+            <p class="combination-footnote">One row per pair of distinct tokens, including different tokens with the same hex value. Reverse the colors without changing their ratio. AA large text needs 3:1; AAA large text needs 4.5:1. A 3:1 ratio is also relevant to certain <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">non-text elements</a>. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">WCAG contrast guidance</a>. Thresholds use unrounded results; passing a pair does not certify an interface.</p>
+          </section>
         </section>
         <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
           <div class="section-caption comparison-caption"><p>One interface, two appearances. Compare light and dark of one palette, or keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">A · Light / B · Dark</span></div>
@@ -1259,10 +1352,83 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return (values[0] + 0.05) / (values[1] + 0.05);
   }
 
+  // One record per pair of distinct token identities, including aliases of
+  // the same literal color. Preserve identity for downstream role overrides.
+  // Contrast is symmetric; the display direction is independent of the ratio.
+  function contrastCombinations(tokens, lightText = false) {
+    const entries = Object.entries(tokens).map(([name, hex]) => ({ name, hex, luminance: luminance(hex) }));
+    const pairs = [];
+    for (let i = 0; i < entries.length; i++) {
+      for (let j = i + 1; j < entries.length; j++) {
+        const a = entries[i], b = entries[j];
+        const aFirst = lightText ? a.luminance >= b.luminance : a.luminance <= b.luminance;
+        const [foreground, background] = aFirst ? [a, b] : [b, a];
+        pairs.push({
+          foreground: foreground.name, foregroundHex: foreground.hex,
+          background: background.name, backgroundHex: background.hex,
+          ratio: contrastRatio(a.hex, b.hex),
+          involvesPop: /^pop-\d+$/.test(a.name) || /^pop-\d+$/.test(b.name),
+        });
+      }
+    }
+    return pairs;
+  }
+
+  function reverseContrastPair(pair) {
+    return { ...pair, foreground: pair.background, foregroundHex: pair.backgroundHex,
+      background: pair.foreground, backgroundHex: pair.foregroundHex };
+  }
+
+  const contrastThresholds = Object.freeze({ aa: 4.5, aaa: 7, large: 3, all: 1 });
+
+  function contrastCounts(pairs) {
+    return pairs.reduce((counts, pair) => {
+      if (pair.ratio >= 3) counts.large++;
+      if (pair.ratio >= 4.5) counts.aa++;
+      if (pair.ratio >= 7) counts.aaa++;
+      return counts;
+    }, { total: pairs.length, aa: 0, aaa: 0, large: 0 });
+  }
+
+  function filterContrastCombinations(pairs, { standard = "aa", query = "", popOnly = false, sort = "highest", labels = {}, reverse = false } = {}) {
+    const threshold = Object.hasOwn(contrastThresholds, standard) ? contrastThresholds[standard] : contrastThresholds.aa;
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const compareName = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+    const byName = (a, b) => compareName(a.foreground, b.foreground) || compareName(a.background, b.background);
+    const label = (name) => Object.hasOwn(labels, name) ? labels[name] : "";
+    return pairs.filter(pair => {
+      if (pair.ratio < threshold || (popOnly && !pair.involvesPop)) return false;
+      const haystack = [pair.foreground, pair.background, "--" + pair.foreground, "--" + pair.background,
+        pair.foregroundHex, pair.backgroundHex, label(pair.foreground), label(pair.background)].join(" ").toLowerCase();
+      return terms.every(term => haystack.includes(term));
+    }).map(pair => reverse ? reverseContrastPair(pair) : pair)
+      .sort((a, b) => (sort === "name" ? 0 : sort === "lowest" ? a.ratio - b.ratio : b.ratio - a.ratio) || byName(a, b));
+  }
+
+  function contrastCombinationsCsv(pairs, { collection, palette, mode }) {
+    // Context uses validated collection paths, palette IDs and mode; color
+    // fields use validated token names and hex values. Protect any text cell
+    // against spreadsheet formula interpretation as an additional precaution.
+    const cell = (value) => {
+      if (typeof value === "number") return String(value);
+      let text = String(value);
+      if (/^[\s]*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    };
+    const header = ["collection", "palette", "mode", "foreground_token", "foreground_hex",
+      "background_token", "background_hex", "contrast_ratio", "aa_normal_text", "aaa_normal_text",
+      "aa_large_text", "aaa_large_text", "non_text_3_to_1", "involves_pop"];
+    const rows = pairs.map(pair => [collection, palette, mode, pair.foreground, pair.foregroundHex,
+      pair.background, pair.backgroundHex, pair.ratio, pair.ratio >= 4.5, pair.ratio >= 7,
+      pair.ratio >= 3, pair.ratio >= 4.5, pair.ratio >= 3, pair.involvesPop]);
+    return [header, ...rows].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
   globalThis.ThemeExplorerState = Object.freeze({
     views, defaultComparison, resolveSelection, selectionParameters, diceRollFaces, randomDistinctPair, randomContrastPair,
     normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
+    contrastCombinations, reverseContrastPair, contrastThresholds, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
   });
 })();
 
@@ -1279,6 +1445,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     diceRollFaces, randomDistinctPair, randomContrastPair,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
+    contrastCombinations, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
   } = ThemeExplorerState;
   const treeIndex = new Map();
   const palettes = new Map();
@@ -1350,6 +1517,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
   let favoritesAvailable = favoriteState.available;
   const tokenNames = catalogTokenNames(palettes);
   let currentTokens = {};
+  const combinationPageSize = 20;
+  let combinationPage = 1;
+  let combinationCache = null;
+  let matchingCombinations = [];
   let toastTimeout;
   let typeAhead = "";
   let lastTypeTime = 0;
@@ -1718,6 +1889,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       button.tabIndex = selected ? 0 : -1;
     }
     for (const name of views) $(`view-${name}`).hidden = name !== view;
+    if (view === "contrast") renderCombinationExplorer();
     updateDocumentTitle();
     rememberSelection(updateUrl);
   }
@@ -1824,6 +1996,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       select.value = Object.hasOwn(currentTokens, previous) ? previous : defaultToken;
     }
     renderCustomContrast();
+    if (state.view === "contrast") renderCombinationExplorer();
   }
 
   function renderCustomContrast() {
@@ -1848,6 +2021,131 @@ SOFTWARE.`.replace(/\s+/g, " ");
     [foreground.value, background.value] = pair;
     renderCustomContrast();
     notify("Random pair: " + pair[0] + " on " + pair[1] + ".");
+  });
+
+  function combinationData() {
+    if (combinationCache?.key !== state.key || combinationCache?.mode !== state.mode) {
+      const entry = selectedEntry();
+      const pairs = contrastCombinations(paletteTokens(entry, state.mode), state.mode === "dark");
+      const labels = Object.create(null);
+      entry.palette.pop.forEach((color, i) => { labels[`pop-${i + 1}`] = color.label; });
+      combinationCache = { key: state.key, mode: state.mode, pairs, labels, counts: contrastCounts(pairs) };
+      combinationPage = 1;
+    }
+    return combinationCache;
+  }
+
+  function combinationToken(name, hex, label, role) {
+    const token = element("span", "combination-token");
+    const swatch = element("span", "combination-swatch");
+    swatch.style.background = hex;
+    swatch.setAttribute("aria-hidden", "true");
+    const nameText = element("code", "", "--" + name);
+    nameText.prepend(element("span", "sr-only", role + ": "));
+    token.append(swatch, nameText, element("small", "", hex + (label ? " · " + label : "")));
+    return token;
+  }
+
+  function combinationAction(label, iconName, action, visibleLabel = "") {
+    const button = element("button", "icon-button outlined");
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    if (visibleLabel) button.textContent = visibleLabel;
+    else button.append(icon(iconName));
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function loadCombination(pair) {
+    $("contrast-foreground").value = pair.foreground;
+    $("contrast-background").value = pair.background;
+    renderCustomContrast();
+    $("contrast-foreground").focus({ preventScroll: true });
+    $("custom-contrast-sample").closest("section").scrollIntoView({ block: "start" });
+    notify("Loaded " + pair.foreground + " on " + pair.background + ".");
+  }
+
+  function renderCombinationExplorer(resetPage = false) {
+    if (resetPage) combinationPage = 1;
+    const { pairs, labels, counts } = combinationData();
+    const entry = selectedEntry();
+    $("combination-context").textContent = entry.palette.label + " · " + (state.mode === "dark" ? "Dark" : "Light") + " · " + Object.keys(paletteTokens(entry, state.mode)).length + " tokens · " + counts.total + " unique token pairs";
+    for (const name of ["aa", "aaa", "large"]) $(`combination-count-${name}`).textContent = String(counts[name]);
+    matchingCombinations = filterContrastCombinations(pairs, {
+      standard: $("combination-standard").value, query: $("combination-search").value,
+      popOnly: $("combination-pop-only").checked, sort: $("combination-sort").value,
+      reverse: $("combination-reverse").checked, labels,
+    });
+    const total = matchingCombinations.length;
+    const pages = Math.max(1, Math.ceil(total / combinationPageSize));
+    combinationPage = Math.max(1, Math.min(combinationPage, pages));
+    const start = (combinationPage - 1) * combinationPageSize;
+    const end = Math.min(start + combinationPageSize, total);
+    $("combination-status").textContent = total + " of " + counts.total + " pairs match · " + (total ? `Showing ${start + 1}–${end}` : "No results");
+    $("combination-page").textContent = `Page ${combinationPage} of ${pages}`;
+    $("combination-prev").disabled = combinationPage <= 1;
+    $("combination-next").disabled = combinationPage >= pages;
+    $("combination-export").disabled = total === 0;
+    $("combination-empty").hidden = total !== 0;
+    const tbody = $("combination-rows");
+    tbody.replaceChildren();
+    for (const pair of matchingCombinations.slice(start, end)) {
+      const row = element("tr");
+      row.dataset.foreground = pair.foreground;
+      row.dataset.background = pair.background;
+      const specimenCell = element("td");
+      const specimen = element("span", "combination-specimen", "Aa");
+      specimen.setAttribute("aria-hidden", "true");
+      specimen.style.color = pair.foregroundHex;
+      specimen.style.background = pair.backgroundHex;
+      specimenCell.append(specimen);
+      const tokenCell = element("td");
+      const tokens = element("span", "combination-tokens");
+      tokens.append(combinationToken(pair.foreground, pair.foregroundHex, labels[pair.foreground], "Text"),
+        combinationToken(pair.background, pair.backgroundHex, labels[pair.background], "Background"));
+      tokenCell.append(tokens);
+      const score = element("td", "combination-score");
+      const classification = pair.ratio >= 7 ? "AAA text" : pair.ratio >= 4.5 ? "AA text" : pair.ratio >= 3 ? "AA large" : "Below 3:1";
+      score.append(element("strong", "", ratioLabel(pair.ratio)), element("small", "", classification));
+      const actionCell = element("td");
+      const actions = element("div", "combination-actions");
+      const name = pair.foreground + " on " + pair.background;
+      actions.append(combinationAction("Try " + name, "", () => loadCombination(pair), "Try"),
+        combinationAction("Copy CSS for " + name, "copy", () => copyText(
+          `color: var(--${pair.foreground});\nbackground-color: var(--${pair.background});`, "Color pair CSS copied.")));
+      actionCell.append(actions);
+      row.append(specimenCell, tokenCell, score, actionCell);
+      tbody.append(row);
+    }
+  }
+
+  function resetCombinationFilters() {
+    $("combination-search").value = "";
+    $("combination-standard").value = "aa";
+    $("combination-sort").value = "highest";
+    $("combination-pop-only").checked = false;
+    $("combination-reverse").checked = false;
+    combinationPage = 1;
+  }
+
+  $("jump-combinations").addEventListener("click", () => {
+    $("combination-title").focus({ preventScroll: true });
+    $("combination-title").closest("section").scrollIntoView({ block: "start" });
+  });
+  $("combination-search").addEventListener("input", () => renderCombinationExplorer(true));
+  for (const id of ["combination-standard", "combination-sort", "combination-pop-only", "combination-reverse"]) {
+    $(id).addEventListener("change", () => renderCombinationExplorer(true));
+  }
+  $("combination-reset").addEventListener("click", () => { resetCombinationFilters(); renderCombinationExplorer(); });
+  $("combination-prev").addEventListener("click", () => { combinationPage--; renderCombinationExplorer(); if ($("combination-prev").disabled) $("combination-next").focus(); });
+  $("combination-next").addEventListener("click", () => { combinationPage++; renderCombinationExplorer(); if ($("combination-next").disabled) $("combination-prev").focus(); });
+  $("combination-export").addEventListener("click", () => {
+    const entry = selectedEntry();
+    if (!matchingCombinations.length) return;
+    const csv = contrastCombinationsCsv(matchingCombinations, { collection: entry.collection.path, palette: entry.palette.id, mode: state.mode });
+    download(csv, exportName() + "-" + state.mode + "-contrast.csv", "text/csv;charset=utf-8");
+    notify("Exported " + matchingCombinations.length + " contrast pairs.");
   });
 
   function updateDocumentTitle() {
@@ -2235,6 +2533,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
       button.setAttribute("aria-label", "Favorite");
       button.removeAttribute("title");
     }
+    // Rebuild the derived contrast table rather than serializing a filtered
+    // page or personal search. Reopened previews start with default filters.
+    snapshot.querySelector("#combination-rows").replaceChildren();
+    snapshot.querySelector("#combination-search").setAttribute("value", "");
     snapshot.querySelector("#comparison-status").textContent = "";
     snapshot.querySelector("#comparison-status").hidden = true;
     for (const slot of ["a", "b"]) snapshot.querySelector(`#comparison-${slot}-sample`).replaceChildren();
@@ -2273,6 +2575,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   // Runtime content is rebuilt so downloaded snapshots remain reusable offline.
   $("palette-search").value = "";
   $("token-search").value = "";
+  resetCombinationFilters();
   $("project-search").value = "";
   $("project-filter").value = "all";
   initializeComparison();
