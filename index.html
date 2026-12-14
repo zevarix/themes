@@ -598,6 +598,8 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
 .adapter-dialog #adapter-status:empty { display: none; }
 .adapter-dialog #adapter-status { margin-bottom: 0; }
 
+.adapter-dialog .adapter-option[hidden] { display: none; }
+
 
 /* Zevarix Themes single-select control (MIT).
    Keep the native HTML select and its keyboard/picker behavior, but normalize
@@ -915,9 +917,12 @@ select:where(:not([multiple]):not([size]), :not([multiple])[size="1"]) {
         <option value="zensical">Zensical</option><option value="starlight">Astro + Starlight</option><option value="tailwind">Tailwind CSS</option><option value="bootstrap">Bootstrap</option>
       </select></div>
       <p id="adapter-compatibility" class="subtle-note"></p>
-      <div class="adapter-option"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
+      <div class="field"><label for="adapter-appearance">Appearance</label><select id="adapter-appearance">
+        <option value="both">Light and dark</option><option value="light">Light only</option><option value="dark">Dark only</option>
+      </select></div>
+      <div class="adapter-option" id="adapter-control-row"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
       <div class="adapter-files"><h3>Included files</h3><ul id="adapter-files"></ul></div>
-      <p class="subtle-note">Both appearances are included. Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
+      <p class="subtle-note">Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
       <p id="adapter-status" role="status" aria-live="polite"></p>
       <div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div>
     </form>
@@ -1400,7 +1405,15 @@ SOFTWARE.`.replace(/\s+/g, " ");
   };
   const maps = { zensical, starlight, bootstrap, tailwind: {} };
 
-  function renderAdapter(pack, paletteId, target, { modeControl = false } = {}) {
+  function appearanceModes(appearance = "both") {
+    if (appearance === "both") return ["light", "dark"];
+    if (!validation.modes.includes(appearance)) throw new Error("Unknown export appearance: " + appearance);
+    return [appearance];
+  }
+
+  function renderAdapter(pack, paletteId, target, { modeControl = false, appearance = "both" } = {}) {
+    const modes = appearanceModes(appearance);
+    modeControl = modeControl && appearance === "both";
     validation.assertPack(pack, "adapter export");
     if (!Object.hasOwn(targets, target)) throw new Error("Unknown adapter target: " + target);
     const palette = pack.colorations.find(item => item.id === paletteId);
@@ -1409,7 +1422,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       ...Object.keys(pack.semantic[mode]), ...Object.keys(palette[mode]),
     ]))].sort();
     const rules = [];
-    for (const mode of validation.modes) {
+    for (const mode of modes) {
       const values = { ...pack.semantic[mode], ...palette[mode] };
       const declarations = [
         "color-scheme: " + mode,
@@ -1424,7 +1437,13 @@ SOFTWARE.`.replace(/\s+/g, " ");
       }
       // Documentation generators own their mode selectors. Never compete with
       // their bootstrap/persistence scripts or set an unrelated data attribute.
-      rules.push(block(selectors[target][mode], declarations));
+      // A fixed export contains only the chosen color values. Supply them
+      // even if a consumer retains an old root mode attribute. The native
+      // setup instructions also fix the platform's own scheme-dependent UI.
+      const selector = appearance === "both" ? selectors[target][mode] :
+        target === "zensical" ? "body[data-md-color-scheme]" :
+        target === "bootstrap" ? ":root, :root[data-bs-theme]" : ":root, :root[data-theme]";
+      rules.push(block(selector, declarations));
     }
     if (target === "bootstrap") {
       // Bootstrap 5.3 sets button/alert/table/nav variables at component scope.
@@ -1457,14 +1476,23 @@ SOFTWARE.`.replace(/\s+/g, " ");
       files["tailwind.css"] = "/* Import after tailwindcss in your build input. Keep theme.css separate. */\n" +
         block("@theme inline", Object.entries(utilities).map(([name, role]) => "--color-" + name + ": var(--" + role + ")"));
     }
+    if (target === "starlight" && appearance !== "both") {
+      files["FixedThemeProvider.astro"] = '<script is:inline>document.documentElement.dataset.theme = "' + appearance + '";</scr' + 'ipt>\n';
+      files["FixedThemeSelect.astro"] = '{/* Fixed appearance: no mode selector. */}\n';
+    }
     if (target === "zensical") {
       files["zensical-config.yml"] = [
         "# Merge these keys into mkdocs.yml; do not replace the site configuration.",
         "theme:", "  name: material", "  variant: modern", "  font: false", "  palette:",
-        "    - scheme: default", '      media: "(prefers-color-scheme: light)"', "      primary: custom", "      accent: custom",
-        "      toggle:", "        icon: material/weather-night", "        name: Switch to dark mode",
-        "    - scheme: slate", '      media: "(prefers-color-scheme: dark)"', "      primary: custom", "      accent: custom",
-        "      toggle:", "        icon: material/weather-sunny", "        name: Switch to light mode",
+        ...(appearance === "both" ? [
+          "    - scheme: default", '      media: "(prefers-color-scheme: light)"', "      primary: custom", "      accent: custom",
+          "      toggle:", "        icon: material/weather-night", "        name: Switch to dark mode",
+          "    - scheme: slate", '      media: "(prefers-color-scheme: dark)"', "      primary: custom", "      accent: custom",
+          "      toggle:", "        icon: material/weather-sunny", "        name: Switch to light mode",
+        ] : [
+          "    scheme: " + (appearance === "light" ? "default" : "slate"),
+          "    primary: custom", "    accent: custom",
+        ]),
         "extra_css:", "  - stylesheets/theme.css",
         ...(modeControl ? ["  - stylesheets/mode-control.css", "  - stylesheets/zensical-mode-control.css", "extra_javascript:", "  - javascripts/zensical-mode-control.js"] : []), "",
       ].join("\n");
@@ -1472,7 +1500,18 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return Object.freeze(files);
   }
 
-  function integrationGuide(target) {
+  function integrationGuide(target, appearance = "both") {
+    appearanceModes(appearance);
+    if (appearance !== "both") {
+      const fixed = {
+        zensical: "Copy theme.css to docs/stylesheets/theme.css. Replace the existing palette configuration with the single scheme in zensical-config.yml and merge extra_css. Remove any previous appearance bridge assets and mode-switching scripts.",
+        starlight: "Copy theme.css into src/styles and append its path to customCss in astro.config.mjs. Copy FixedThemeProvider.astro and FixedThemeSelect.astro into src/components, then set Starlight components.ThemeProvider and components.ThemeSelect to their paths. Replace previous theme provider/selector overrides rather than layering another mode switch.",
+        tailwind: 'Load theme.css as a normal stylesheet. Import tailwind.css after @import "tailwindcss" in the Tailwind build input. Set data-theme="' + appearance + '" on html and remove the host mode switch. The emitted aliases resolve the fixed palette.',
+        bootstrap: 'Load theme.css after compiled Bootstrap 5.3. Set data-bs-theme="' + appearance + '" on html and remove the host mode switch. Avoid nested opposite-mode Bootstrap scopes. Common component overrides only; review other component-specific and Sass-derived colors.',
+      }[target];
+      if (!fixed) throw new Error("Unknown adapter target: " + target);
+      return fixed + " This export uses only the " + appearance + " color values; it does not provide a second appearance.";
+    }
     return {
       zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate mode entries and their media queries (system preference on first visit). When included, copy mode-control.css and zensical-mode-control.css to docs/stylesheets/ and zensical-mode-control.js to docs/javascripts/, then merge the matching extra_css and extra_javascript entries. The optional two-state bridge uses native palette inputs; Zensical still owns mode persistence.',
       starlight: 'Copy theme.css into your source styles directory and append its path to Starlight customCss in astro.config.mjs. Keep Starlight’s data-theme and native mode behavior. The adapter assumes light and dark root attributes.',
@@ -1481,7 +1520,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     }[target];
   }
 
-  return Object.freeze({ targets, renderAdapter, integrationGuide });
+  return Object.freeze({ targets, renderAdapter, integrationGuide, appearanceModes });
 });
 
 
@@ -1559,8 +1598,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   async function createBrowserExport({ pack, paletteId, target, collection, source, licenseText, creditsText,
-    controlAssets, modeControl = true }) {
-    const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl }) };
+    controlAssets, modeControl = true, appearance = 'both' }) {
+    const modes = adapters.appearanceModes(appearance);
+    modeControl = modeControl && appearance === 'both';
+    const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl, appearance }) };
     const palette = pack.colorations.find(item => item.id === paletteId);
     if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
         !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/[a-z0-9-]+\.json$/.test(source)) {
@@ -1595,8 +1636,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
     files["README.md"] = [
       "# " + adapters.targets[target].label + " palette export", "",
       "Selected original palette: " + palette.label + " (" + collection + "/" + paletteId + ").",
-      "Target compatibility: " + adapters.targets[target].version + ". Both appearances included.",
-      "", adapters.integrationGuide(target), "",
+      "Target compatibility: " + adapters.targets[target].version + (appearance === "both" ? ". Both appearances included." : ". Fixed " + appearance + " appearance."),
+      "", adapters.integrationGuide(target, appearance), "",
       modeControl ? "Shared appearance assets included. Follow the native platform integration instructions. The host owns appearance state; no universal mode-switching script is installed." : "Shared appearance assets omitted.",
       "", "source.json preserves the embedded original collection; temporary experiments and saved preferences are not included.",
       "This browser snapshot has no claimed Git revision. For an exact committed-source export, use scripts/export-adapter.mjs in a clean reviewed checkout.",
@@ -1610,7 +1651,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       schemaVersion: 1, provenance: "embedded-catalog-snapshot", sourceCommit: null,
       sourceEncoding: "normalized-json", repository, source, collection, palette: paletteId,
       sourceSha256: await sha256(files["source.json"]), target, targetVersion: adapters.targets[target].version,
-      modes: ["light", "dark"], files: records,
+      modes, files: records,
     };
     files["manifest.json"] = json(manifest);
     return { archive: createZip(files), manifest };
@@ -3981,13 +4022,17 @@ SOFTWARE.`.replace(/\s+/g, " ");
   const adapterInputs = JSON.parse($("theme-adapter-inputs").textContent);
   function updateAdapterDialog() {
     const target = $("adapter-target").value;
-    const modeControl = $("adapter-control").checked;
+    const appearance = $("adapter-appearance").value;
+    $("adapter-control").disabled = appearance !== "both";
+    $("adapter-control-row").hidden = appearance !== "both";
+    const modeControl = appearance === "both" && $("adapter-control").checked;
     const platform = ThemeAdapters.targets[target];
     $("adapter-compatibility").textContent = "Target version " + platform.version + ". " +
       (target === "bootstrap" ? "Common components only; additional Bootstrap styling may be needed." :
        target === "zensical" ? "Native palette configuration with an optional shared sliding selector." :
-       "Both appearances, using the platform's existing mode hooks.");
-    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl }));
+       "Uses the platform's existing mode hooks.") +
+      (appearance === "both" ? " Both appearances." : " Fixed " + appearance + " appearance; no mode switch.");
+    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl, appearance }));
     names.push("source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json");
     if (modeControl) {
       names.push("mode-control.css");
@@ -4002,6 +4047,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
     $("adapter-control").disabled = false;
     $("export-menu").open = false;
     $("adapter-target").value = "zensical";
+    $("adapter-appearance").disabled = false;
+    $("adapter-appearance").value = "both";
     $("adapter-control").checked = true;
     $("adapter-status").textContent = "";
     $("adapter-download").disabled = false;
@@ -4011,9 +4058,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
   $("adapter-target").addEventListener("change", updateAdapterDialog);
   $("adapter-control").addEventListener("change", updateAdapterDialog);
+  $("adapter-appearance").addEventListener("change", updateAdapterDialog);
   $("adapter-dialog").addEventListener("close", () => {
     adapterAttempt++;
     $("adapter-target").disabled = false;
+    $("adapter-appearance").disabled = false;
     $("adapter-control").disabled = false;
     $("adapter-download").disabled = false;
     $("adapter-status").textContent = "";
@@ -4025,8 +4074,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
     const attempt = ++adapterAttempt;
     const entry = adapterEntry;
     const target = $("adapter-target").value;
-    const modeControl = $("adapter-control").checked;
+    const appearance = $("adapter-appearance").value;
+    const modeControl = appearance === "both" && $("adapter-control").checked;
     $("adapter-download").disabled = true;
+    $("adapter-appearance").disabled = true;
     $("adapter-target").disabled = true;
     $("adapter-control").disabled = true;
     $("adapter-status").textContent = "Preparing verified export…";
@@ -4035,10 +4086,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
         pack: entry.pack, paletteId: entry.palette.id, target,
         collection: entry.collection.path, source: entry.collection.source, licenseText,
         creditsText: adapterInputs.credits[entry.collection.path],
-        controlAssets: adapterInputs.controlAssets, modeControl,
+        controlAssets: adapterInputs.controlAssets, modeControl, appearance,
       });
       if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
-      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + ".zip", "application/zip");
+      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip", "application/zip");
       $("adapter-dialog").close();
       notify("Downloaded " + ThemeAdapters.targets[target].label + " adapter.");
     } catch (error) {
@@ -4047,7 +4098,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
       if (attempt === adapterAttempt) {
         $("adapter-download").disabled = false;
         $("adapter-target").disabled = false;
-        $("adapter-control").disabled = false;
+        $("adapter-appearance").disabled = false;
+        $("adapter-control").disabled = $("adapter-appearance").value !== "both";
       }
     }
   });

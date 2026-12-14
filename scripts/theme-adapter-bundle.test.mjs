@@ -84,3 +84,22 @@ test('browser export rejects invalid identity, missing attribution and absent br
   await assert.rejects(bundle.createBrowserExport({ ...options, target: 'zensical', creditsText: '' }), /credits/);
   await assert.rejects(bundle.createBrowserExport({ ...options, target: 'zensical', controlAssets: {} }), /Missing shared appearance/);
 });
+
+test('fixed browser ZIPs record one emitted appearance, retain the full original source, and omit switcher assets', async () => {
+  for (const target of Object.keys(adapters.targets)) for (const appearance of ['light', 'dark']) {
+    const result = await bundle.createBrowserExport({ ...options, target, appearance, modeControl: true });
+    const files = unzip(result.archive);
+    const manifest = JSON.parse(files.get('manifest.json'));
+    assert.deepEqual(manifest.modes, [appearance]);
+    assert.deepEqual(JSON.parse(files.get('source.json')), source.pack);
+    assert.equal(manifest.sourceSha256, digest(files.get('source.json')));
+    assert.equal(files.has('mode-control.css'), false);
+    assert.equal(files.has('zensical-mode-control.js'), false);
+    assert.equal(files.has('zensical-mode-control.css'), false);
+    assert.match(files.get('README.md').toString(), new RegExp('Fixed ' + appearance + ' appearance'));
+    for (const [name, value] of Object.entries(adapters.renderAdapter(source.pack, options.paletteId, target, { appearance }))) {
+      assert.equal(files.get(name).toString(), value);
+    }
+    for (const record of manifest.files) assert.equal(record.sha256, digest(files.get(record.path)));
+  }
+});

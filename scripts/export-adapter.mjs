@@ -32,7 +32,9 @@ async function committedBytes(sourceCommit, path) {
 
 
 
-export async function exportAdapter({ collection, palette, target, output, modeControl = true }) {
+export async function exportAdapter({ collection, palette, target, output, modeControl = true, appearance = 'both' }) {
+  const modes = adapters.appearanceModes(appearance);
+  modeControl = modeControl && appearance === 'both';
   if (!Object.hasOwn(adapters.targets, target)) throw new Error('Unknown adapter target: ' + target);
   const sourceCommit = git('rev-parse', 'HEAD');
   if (!/^[a-f0-9]{40}$/.test(sourceCommit) || git('status', '--porcelain=v1', '--untracked-files=all')) {
@@ -51,7 +53,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   const sourceBytes = await committedBytes(sourceCommit, node.source);
   const license = await committedBytes(sourceCommit, 'LICENSE');
   const credits = await committedBytes(sourceCommit, creditPath);
-  const files = new Map(Object.entries(adapters.renderAdapter(node.pack, palette, target, { modeControl })));
+  const files = new Map(Object.entries(adapters.renderAdapter(node.pack, palette, target, { modeControl, appearance })));
   files.set('LICENSE', license);
   files.set('SOURCE-CREDITS.md', credits);
   files.set('CREDITS.md', [
@@ -73,8 +75,8 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   files.set('README.md', [
     '# ' + adapters.targets[target].label + ' palette export', '',
     'Selected palette: ' + selected.label + ' (' + collection + '/' + palette + ').',
-    'Target compatibility: ' + adapters.targets[target].version + '. Both modes included.', '',
-    adapters.integrationGuide(target), '',
+    'Target compatibility: ' + adapters.targets[target].version + (appearance === 'both' ? '. Both modes included.' : '. Fixed ' + appearance + ' appearance.'), '',
+    adapters.integrationGuide(target, appearance), '',
     modeControl
       ? target === 'zensical'
         ? 'Optional Zensical mode bridge uses the shared sliding Light/Dark control and native palette state. System preference is used initially; native saved choices remain authoritative. Unsupported palette markup retains the native control.'
@@ -88,7 +90,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   });
   const manifest = { schemaVersion: 1, sourceCommit, repository, source: node.source,
     collection, palette, target, targetVersion: adapters.targets[target].version,
-    modes: ['light', 'dark'], sourceSha256: sha256(sourceBytes), files: records };
+    modes, sourceSha256: sha256(sourceBytes), files: records };
   // Recheck the source boundary before creating anything. Never replace outputs.
   if (git('rev-parse', 'HEAD') !== sourceCommit || git('status', '--porcelain=v1', '--untracked-files=all')) {
     throw new Error('Source changed during export.');
@@ -107,13 +109,13 @@ function parse(args) {
       options.modeControl = false;
       continue;
     }
-    const flags = { '--collection': 'collection', '--palette': 'palette', '--target': 'target', '--output': 'output' };
+    const flags = { '--collection': 'collection', '--palette': 'palette', '--target': 'target', '--output': 'output', '--appearance': 'appearance' };
     const key = Object.hasOwn(flags, arg) ? flags[arg] : undefined;
     if (!key || Object.hasOwn(options, key) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('Invalid or repeated export argument: ' + arg);
     options[key] = args[++i];
   }
   if (!['collection', 'palette', 'target', 'output'].every(key => options[key])) {
-    throw new Error('Usage: node scripts/export-adapter.mjs --collection PATH --palette ID --target zensical|starlight|tailwind|bootstrap --output NEW_DIRECTORY [--no-mode-control]');
+    throw new Error('Usage: node scripts/export-adapter.mjs --collection PATH --palette ID --target zensical|starlight|tailwind|bootstrap --output NEW_DIRECTORY [--appearance both|light|dark] [--no-mode-control]');
   }
   return options;
 }

@@ -49,22 +49,29 @@ async function open(page) {
   assert.ok(await page.locator('#adapter-dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
 }
 
-async function verify(page, target, include, label) {
+async function verify(page, target, include, label, appearance = 'both') {
   await open(page);
   await page.locator('#adapter-target').selectOption(target);
-  await page.locator('#adapter-control').setChecked(include);
+  await page.locator('#adapter-appearance').selectOption(appearance);
+  if (appearance === 'both') await page.locator('#adapter-control').setChecked(include);
+  else {
+    assert.equal(await page.locator('#adapter-control').isDisabled(), true);
+    assert.equal(await page.locator('#adapter-control-row').isVisible(), false);
+    include = false;
+  }
   const names = await page.locator('#adapter-files li').allTextContents();
   const promise = page.waitForEvent('download', { timeout: 10000 });
   await page.locator('#adapter-download').click();
   const download = await promise;
-  assert.equal(download.suggestedFilename(), 'gaming-arcade-arcade-midnight-' + target + '.zip');
-  const dest = join(out, label + '-' + target + '-' + include + '.zip');
+  assert.equal(download.suggestedFilename(), 'gaming-arcade-arcade-midnight-' + target + (appearance === 'both' ? '' : '-' + appearance) + '.zip');
+  const dest = join(out, label + '-' + target + '-' + appearance + '-' + include + '.zip');
   await download.saveAs(dest);
   const files = unzip(await readFile(dest));
   assert.deepEqual([...files.keys()].sort(), names.sort());
   const manifest = JSON.parse(files.get('manifest.json'));
   assert.equal(manifest.target, target);
   assert.equal(manifest.sourceCommit, null);
+  assert.deepEqual(manifest.modes, adapters.appearanceModes(appearance));
   assert.equal(manifest.sourceSha256, hash(files.get('source.json')));
   assert.deepEqual(JSON.parse(files.get('source.json')), source);
   assert.equal(files.get('LICENSE').toString(), license);
@@ -73,7 +80,7 @@ async function verify(page, target, include, label) {
     assert.equal(item.bytes, files.get(item.path).length);
     assert.equal(item.sha256, hash(files.get(item.path)));
   }
-  for (const [name, value] of Object.entries(adapters.renderAdapter(source, 'arcade-midnight', target, { modeControl: include }))) {
+  for (const [name, value] of Object.entries(adapters.renderAdapter(source, 'arcade-midnight', target, { modeControl: include, appearance }))) {
     assert.equal(files.get(name).toString(), value);
   }
   assert.equal(files.has('mode-control.css'), include);
@@ -99,8 +106,13 @@ for (const name of (process.env.TEST_BROWSER ? [process.env.TEST_BROWSER] : ['ch
       await open(page);
       await page.keyboard.press('Escape');
       await page.locator('#adapter-dialog').waitFor({ state: 'hidden' });
-      assert.equal(await page.locator('#export-menu summary').evaluate(el => el === document.activeElement), true);
-      for (const target of Object.keys(adapters.targets)) await verify(page, target, width === 1440, name + '-' + width);
+      await page.waitForFunction(() => document.querySelector('#export-menu summary') === document.activeElement);
+      for (const target of Object.keys(adapters.targets)) {
+        await verify(page, target, width === 1440, name + '-' + width);
+        for (const appearance of ['light', 'dark']) {
+          await verify(page, target, false, name + '-' + width, appearance);
+        }
+      }
       // Download the standalone preview, open its actual saved bytes and export
       // without network. Nothing needs the repository's separate source files.
       await page.locator('#export-menu summary').click();

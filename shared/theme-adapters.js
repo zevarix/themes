@@ -85,7 +85,15 @@
   };
   const maps = { zensical, starlight, bootstrap, tailwind: {} };
 
-  function renderAdapter(pack, paletteId, target, { modeControl = false } = {}) {
+  function appearanceModes(appearance = "both") {
+    if (appearance === "both") return ["light", "dark"];
+    if (!validation.modes.includes(appearance)) throw new Error("Unknown export appearance: " + appearance);
+    return [appearance];
+  }
+
+  function renderAdapter(pack, paletteId, target, { modeControl = false, appearance = "both" } = {}) {
+    const modes = appearanceModes(appearance);
+    modeControl = modeControl && appearance === "both";
     validation.assertPack(pack, "adapter export");
     if (!Object.hasOwn(targets, target)) throw new Error("Unknown adapter target: " + target);
     const palette = pack.colorations.find(item => item.id === paletteId);
@@ -94,7 +102,7 @@
       ...Object.keys(pack.semantic[mode]), ...Object.keys(palette[mode]),
     ]))].sort();
     const rules = [];
-    for (const mode of validation.modes) {
+    for (const mode of modes) {
       const values = { ...pack.semantic[mode], ...palette[mode] };
       const declarations = [
         "color-scheme: " + mode,
@@ -109,7 +117,13 @@
       }
       // Documentation generators own their mode selectors. Never compete with
       // their bootstrap/persistence scripts or set an unrelated data attribute.
-      rules.push(block(selectors[target][mode], declarations));
+      // A fixed export contains only the chosen color values. Supply them
+      // even if a consumer retains an old root mode attribute. The native
+      // setup instructions also fix the platform's own scheme-dependent UI.
+      const selector = appearance === "both" ? selectors[target][mode] :
+        target === "zensical" ? "body[data-md-color-scheme]" :
+        target === "bootstrap" ? ":root, :root[data-bs-theme]" : ":root, :root[data-theme]";
+      rules.push(block(selector, declarations));
     }
     if (target === "bootstrap") {
       // Bootstrap 5.3 sets button/alert/table/nav variables at component scope.
@@ -142,14 +156,23 @@
       files["tailwind.css"] = "/* Import after tailwindcss in your build input. Keep theme.css separate. */\n" +
         block("@theme inline", Object.entries(utilities).map(([name, role]) => "--color-" + name + ": var(--" + role + ")"));
     }
+    if (target === "starlight" && appearance !== "both") {
+      files["FixedThemeProvider.astro"] = '<script is:inline>document.documentElement.dataset.theme = "' + appearance + '";</scr' + 'ipt>\n';
+      files["FixedThemeSelect.astro"] = '{/* Fixed appearance: no mode selector. */}\n';
+    }
     if (target === "zensical") {
       files["zensical-config.yml"] = [
         "# Merge these keys into mkdocs.yml; do not replace the site configuration.",
         "theme:", "  name: material", "  variant: modern", "  font: false", "  palette:",
-        "    - scheme: default", '      media: "(prefers-color-scheme: light)"', "      primary: custom", "      accent: custom",
-        "      toggle:", "        icon: material/weather-night", "        name: Switch to dark mode",
-        "    - scheme: slate", '      media: "(prefers-color-scheme: dark)"', "      primary: custom", "      accent: custom",
-        "      toggle:", "        icon: material/weather-sunny", "        name: Switch to light mode",
+        ...(appearance === "both" ? [
+          "    - scheme: default", '      media: "(prefers-color-scheme: light)"', "      primary: custom", "      accent: custom",
+          "      toggle:", "        icon: material/weather-night", "        name: Switch to dark mode",
+          "    - scheme: slate", '      media: "(prefers-color-scheme: dark)"', "      primary: custom", "      accent: custom",
+          "      toggle:", "        icon: material/weather-sunny", "        name: Switch to light mode",
+        ] : [
+          "    scheme: " + (appearance === "light" ? "default" : "slate"),
+          "    primary: custom", "    accent: custom",
+        ]),
         "extra_css:", "  - stylesheets/theme.css",
         ...(modeControl ? ["  - stylesheets/mode-control.css", "  - stylesheets/zensical-mode-control.css", "extra_javascript:", "  - javascripts/zensical-mode-control.js"] : []), "",
       ].join("\n");
@@ -157,7 +180,18 @@
     return Object.freeze(files);
   }
 
-  function integrationGuide(target) {
+  function integrationGuide(target, appearance = "both") {
+    appearanceModes(appearance);
+    if (appearance !== "both") {
+      const fixed = {
+        zensical: "Copy theme.css to docs/stylesheets/theme.css. Replace the existing palette configuration with the single scheme in zensical-config.yml and merge extra_css. Remove any previous appearance bridge assets and mode-switching scripts.",
+        starlight: "Copy theme.css into src/styles and append its path to customCss in astro.config.mjs. Copy FixedThemeProvider.astro and FixedThemeSelect.astro into src/components, then set Starlight components.ThemeProvider and components.ThemeSelect to their paths. Replace previous theme provider/selector overrides rather than layering another mode switch.",
+        tailwind: 'Load theme.css as a normal stylesheet. Import tailwind.css after @import "tailwindcss" in the Tailwind build input. Set data-theme="' + appearance + '" on html and remove the host mode switch. The emitted aliases resolve the fixed palette.',
+        bootstrap: 'Load theme.css after compiled Bootstrap 5.3. Set data-bs-theme="' + appearance + '" on html and remove the host mode switch. Avoid nested opposite-mode Bootstrap scopes. Common component overrides only; review other component-specific and Sass-derived colors.',
+      }[target];
+      if (!fixed) throw new Error("Unknown adapter target: " + target);
+      return fixed + " This export uses only the " + appearance + " color values; it does not provide a second appearance.";
+    }
     return {
       zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate mode entries and their media queries (system preference on first visit). When included, copy mode-control.css and zensical-mode-control.css to docs/stylesheets/ and zensical-mode-control.js to docs/javascripts/, then merge the matching extra_css and extra_javascript entries. The optional two-state bridge uses native palette inputs; Zensical still owns mode persistence.',
       starlight: 'Copy theme.css into your source styles directory and append its path to Starlight customCss in astro.config.mjs. Keep Starlight’s data-theme and native mode behavior. The adapter assumes light and dark root attributes.',
@@ -166,5 +200,5 @@
     }[target];
   }
 
-  return Object.freeze({ targets, renderAdapter, integrationGuide });
+  return Object.freeze({ targets, renderAdapter, integrationGuide, appearanceModes });
 });
