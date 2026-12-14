@@ -21,6 +21,7 @@ const sources = {
   'LICENSE': 'MIT fixture notice.\n',
   'shared/theme-validation.js': 'const fixtureValidation = true;',
   'shared/theme-css.js': 'const fixtureCss = true;',
+  'shared/select-control.css': 'select { appearance: none; }',
   'preview/explorer-state.js': 'const fixtureContrast = true;',
   'workbench/state.js': 'const fixtureState = true;',
   'workbench/app.js': 'const fixtureApp = true;',
@@ -76,6 +77,7 @@ test('workbench remains optional for generic catalogs and present sources must b
   const [output] = await createWorkbenchOutputs(directory, data);
   assert.equal(output.path, 'workbench/index.html');
   assert.equal(embedded(output.content, 'theme-license'), sources.LICENSE);
+  assert.ok(output.content.includes(sources['shared/select-control.css']));
   assert.equal(await readFile(join(directory, 'workbench/page.html'), 'utf8'), before);
   assert.ok(output.content.indexOf('fixtureValidation') < output.content.indexOf('fixtureState'));
   assert.ok(output.content.indexOf('fixtureValidation') < output.content.indexOf('fixtureCss'));

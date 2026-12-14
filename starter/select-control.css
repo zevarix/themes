@@ -1,0 +1,25 @@
+/* Zevarix Themes single-select control (MIT).
+   Keep the native HTML select and its keyboard/picker behavior, but normalize
+   the closed control's box across WebKit, Chromium and Firefox. Hosts supply
+   their usual field colors, font, border, padding and --select-control-height
+   (the same height as neighboring single-line inputs). Load after host styles.
+   Multiple selects and listboxes keep their native appearance. */
+select:where(:not([multiple]):not([size]), :not([multiple])[size="1"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  height: var(--select-control-height, auto);
+  padding-inline-end: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  select:where(:not([multiple]):not([size]), :not([multiple])[size="1"]) {
+    -webkit-appearance: auto;
+    appearance: auto;
+    background-image: none;
+  }
+}

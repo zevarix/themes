@@ -52,11 +52,11 @@ export async function createWorkbenchOutputs(rootDirectory, catalog) {
   try { info = await lstat(resolve(repositoryRoot, 'workbench')); }
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
   if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('workbench must be a direct directory.');
-  const [template, styles, license, ...scripts] = await Promise.all([
-    'workbench/page.html', 'workbench/styles.css', 'LICENSE',
+  const [template, styles, selectControl, license, ...scripts] = await Promise.all([
+    'workbench/page.html', 'workbench/styles.css', 'shared/select-control.css', 'LICENSE',
     'shared/theme-validation.js', 'shared/theme-css.js', 'preview/explorer-state.js', 'workbench/state.js', 'workbench/app.js',
   ].map(path => directText(repositoryRoot, path)));
   return [{ path: 'workbench/index.html', content: renderWorkbench({
-    template, styles, license, script: scripts.join('\n\n'), catalog,
+    template, styles: styles + '\n\n' + selectControl, license, script: scripts.join('\n\n'), catalog,
   }) }];
 }

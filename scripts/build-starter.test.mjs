@@ -21,8 +21,10 @@ test('starter exports preserve both selected packs, every mode, and their notice
   const themes = selectStarterThemes(catalog);
   assert.deepEqual(themes.map(theme => theme.key), ['nature/landscapes/sonoran-dusk', 'gaming/consoles/nintendo/nessy']);
   const outputs = await createStarterOutputs(root, catalog);
-  assert.deepEqual(outputs.map(output => output.path), ['starter/themes.css', 'starter/themes.js', 'starter/LICENSE', 'starter/CREDITS.md']);
-  const css = outputs.find(output => output.path.endsWith('.css')).content;
+  assert.deepEqual(outputs.map(output => output.path), ['starter/themes.css', 'starter/select-control.css', 'starter/themes.js', 'starter/LICENSE', 'starter/CREDITS.md']);
+  const css = outputs.find(output => output.path === 'starter/themes.css').content;
+  assert.equal(outputs.find(output => output.path === 'starter/select-control.css').content,
+    await readFile(join(root, 'shared/select-control.css'), 'utf8'));
   for (const theme of themes) {
     const source = JSON.parse(await readFile(join(root, theme.sourcePath), 'utf8'));
     const palette = source.colorations.find(item => item.id === theme.id);

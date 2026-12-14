@@ -16,11 +16,11 @@ import { siteUrl } from './build-discovery.mjs';
 
 const run = promisify(execFile);
 const repository = 'https://github.com/zevarix/themes';
-const starterFiles = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'LICENSE', 'CREDITS.md', 'README.md'];
+const starterFiles = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'select-control.css', 'LICENSE', 'CREDITS.md', 'README.md'];
 const tailwindFiles = ['index.html', 'styles.css', 'app.js', 'README.md', 'LICENSE-TAILWIND.txt', 'LICENSE-LUCIDE.txt'];
 const documentFiles = [
   'CHANGELOG.md', 'COLLECTIONS.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'SUPPORT.md',
-  'shared/mode-control.css', 'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md', 'docs/WORKBENCH.md',
+  'shared/mode-control.css', 'shared/select-control.css', 'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md', 'docs/WORKBENCH.md',
   'assets/README.md', 'assets/licenses/octicons.txt', 'assets/social-preview.jpg',
 ];
 const sha256 = value => createHash('sha256').update(value).digest('hex');
