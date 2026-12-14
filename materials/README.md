@@ -6,7 +6,7 @@ The warmth of wood, the quiet weight of stone, and the changing color of metal.
 Materials turns those familiar finishes into complete interface palettes, with
 considered light and dark modes and four decorative swatches for each design.
 
-**[Explore Walnut](https://themes.zevarix.com/#collection=materials%2Fwood&palette=walnut&mode=light&view=workspace)** · [All themes](../README.md) · [Make a theme](../docs/THEME_GUIDE.md)
+**[Explore Walnut](https://themes.zevarix.com/#palette=walnut&mode=light&view=workspace)** · [All themes](../README.md) · [Make a theme](../docs/THEME_GUIDE.md)
 
 ## Find your finish
 

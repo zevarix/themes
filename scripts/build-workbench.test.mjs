@@ -120,7 +120,7 @@ test('workbench discovery and per-palette edit links retain full nested identiti
         const edit = new URL(palette.edit);
         assert.equal(edit.origin + edit.pathname, siteUrl + 'workbench/');
         const params = new URLSearchParams(edit.hash.slice(1));
-        assert.equal(params.get('collection'), node.path);
+        assert.equal(params.get('collection'), null);
         assert.equal(params.get('palette'), palette.id);
         assert.equal(params.get('mode'), node.defaultMode);
         assert.ok(outputs.get('browse/' + node.path + '/index.html').includes(palette.edit.replaceAll('&', '&amp;')));

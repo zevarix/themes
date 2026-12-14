@@ -64,7 +64,7 @@ The starter identifies a palette by its full collection path and palette ID,
 so its two packs can safely share token names. To choose NES in dark mode:
 
 ```js
-document.documentElement.dataset.palette = 'gaming/consoles/nintendo/nessy';
+document.documentElement.dataset.palette = 'nessy';
 document.documentElement.dataset.theme = 'dark';
 ```
 

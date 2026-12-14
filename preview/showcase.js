@@ -5,11 +5,11 @@
   const licenseText = JSON.parse(document.getElementById("theme-license").textContent);
   const Workbench = globalThis.ThemeWorkbenchState;
   const root = document.documentElement;
-  const storageKey = "zevarix-themes-preview:v1";
+  const storageKey = "zevarix-themes-preview:v2";
   const {
     views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
     diceRollFaces, randomDistinctPair, randomContrastPair,
-    loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
+    loadFavorites, saveFavorites, paletteTags, matchesPaletteSearch, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
     contrastCombinations, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
     experimentTokens, applyExperimentOverrides, annotateContrastChanges, experimentImpact,
@@ -48,7 +48,7 @@
       if (source.pack) {
         for (const palette of source.pack.colorations) {
           const entry = {
-            type: "palette", key: `palette:${source.path}:${palette.id}`, name: palette.label,
+            type: "palette", key: "palette:" + palette.id, name: palette.label, tags: paletteTags(source, palette),
             palette, pack: source.pack, collection: source, trail: branch.trail, parentKey: branch.key,
           };
           palettes.set(entry.key, entry);
@@ -72,7 +72,7 @@
   try { preset = JSON.parse(root.dataset.previewPreset || "{}"); } catch { /* Invalid snapshots use defaults. */ }
   if (!saved || typeof saved !== "object") saved = {};
   if (!preset || typeof preset !== "object") preset = {};
-  const defaultKey = `palette:${firstPalette.collection.path}:${firstPalette.pack.defaultColoration}`;
+  const defaultKey = "palette:" + firstPalette.pack.defaultColoration;
   const initialSelection = resolveSelection({ hash: location.hash, preset, saved, palettes, defaultKey });
   const state = {
     ...initialSelection,
@@ -254,15 +254,13 @@
     if (moveFocus) item.querySelector(":scope > .tree-row").scrollIntoView({ block: "nearest" });
   }
 
-  function filterTree(nodes, inheritedMatch = false) {
-    return nodes.flatMap((node) => {
-      const haystack = node.type === "palette"
-        ? `${node.name} ${node.palette.id} ${node.palette.inspiration || ""} ${node.trail.join(" ")}`
-        : `${node.name} ${node.source.path}`;
-      const matched = inheritedMatch || haystack.toLowerCase().includes(state.treeQuery);
-      if (node.type === "palette") return matched && (!state.favoritesOnly || favorites.has(node.key)) ? [node] : [];
-      const children = filterTree(node.children, matched);
-      const count = state.favoritesOnly ? children.reduce((total, child) => total + (child.type === "palette" ? 1 : child.count), 0) : node.count;
+  function filterTree(nodes) {
+    return nodes.flatMap(node => {
+      if (node.type === "palette") {
+        return matchesPaletteSearch(node, state.treeQuery) && (!state.favoritesOnly || favorites.has(node.key)) ? [node] : [];
+      }
+      const children = filterTree(node.children);
+      const count = children.reduce((total, child) => total + (child.type === "palette" ? 1 : child.count), 0);
       return children.length ? [{ ...node, children, count }] : [];
     });
   }
@@ -462,10 +460,26 @@
     $("browser-theme-color").content = currentTokens.ground;
     document.title = `${entry.palette.label} · Zevarix Themes`;
     $("palette-title").textContent = entry.palette.label;
-    $("edit-palette").href = `https://themes.zevarix.com/workbench/#collection=${encodeURIComponent(entry.collection.path)}&palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
+    $("edit-palette").href = `https://themes.zevarix.com/workbench/#palette=${encodeURIComponent(entry.palette.id)}&mode=${state.mode}`;
     $("palette-description").textContent = entry.palette.source || entry.palette.inspiration || entry.collection.description || "A palette for independent interfaces.";
     $("palette-id").textContent = entry.palette.id;
     $("collection-label").textContent = entry.trail.join(" / ");
+    $("palette-tags").replaceChildren(...entry.tags.map(tag => {
+      const button = element("button", "palette-tag", tag);
+      button.type = "button";
+      button.setAttribute("aria-label", "Browse tag " + tag);
+      button.addEventListener("click", () => {
+        state.favoritesOnly = false;
+        state.treeQuery = "tag:" + tag;
+        $("palette-search").value = state.treeQuery;
+        renderFavoriteControls();
+        renderTree();
+        if (window.matchMedia("(max-width: 950px)").matches && !$("palette-drawer").open) {
+          $("open-navigator").click();
+        } else $("palette-search").focus();
+      });
+      return button;
+    }));
     $("selection-summary").textContent = `${entry.palette.label} · ${state.mode === "light" ? "Light" : "Dark"}`;
     $("breadcrumbs").replaceChildren();
     entry.trail.forEach((name, index) => {
@@ -1206,7 +1220,7 @@
       // Fragments are not sent in the HTTP request. Keep the payload bounded;
       // the ordinary portable JSON route works for large and offline drafts.
       const entry = selectedEntry();
-      const params = new URLSearchParams({ collection: entry.collection.path, palette: entry.palette.id, mode: state.mode, experiment: json });
+      const params = new URLSearchParams({ palette: entry.palette.id, mode: state.mode, experiment: json });
       if (params.toString().length > 32768) {
         $("experiment-transfer-status").textContent = "This draft is too large for a direct link. Download its JSON and open it in Workbench.";
         return;
@@ -1470,7 +1484,7 @@
     if (event.matches && $("palette-drawer").open) $("palette-drawer").close();
   });
 
-  function exportName() { const entry = selectedEntry(); return `${entry.collection.path.replaceAll("/", "-")}-${entry.palette.id}`; }
+  function exportName() { return selectedEntry().palette.id; }
 
   function selectedCss() {
     const entry = selectedEntry();
@@ -1568,7 +1582,7 @@
         controlAssets: adapterInputs.controlAssets, modeControl, appearance,
       });
       if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
-      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip", "application/zip");
+      download(archive, entry.palette.id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip", "application/zip");
       $("adapter-dialog").close();
       notify("Downloaded " + ThemeAdapters.targets[target].label + " adapter.");
     } catch (error) {
@@ -1600,6 +1614,7 @@
     }
     // A shared document carries its comparison, never the sender's personal shortlist.
     snapshot.querySelector("#collection-tree").replaceChildren();
+    snapshot.querySelector("#palette-tags").replaceChildren();
     snapshot.querySelector("#palette-count").textContent = "";
     snapshot.querySelector("#favorites-count").textContent = "0";
     snapshot.querySelector("#show-all-palettes").setAttribute("aria-pressed", "true");

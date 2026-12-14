@@ -7,12 +7,14 @@ version in your project. The live GitHub Pages site follows `main`.
 
 ## Choose a download
 
-Version `1.1.0` uses tag `v1.1.0` and has two ZIP downloads.
+The v2.0 migration is described in [MIGRATION_V2.md](MIGRATION_V2.md). The published v1.1.0 archives remain unchanged.
+
+Version `2.0.0` uses tag `v2.0.0` and has two ZIP downloads.
 
 | File | Contents |
 | --- | --- |
-| `zevarix-themes-v1.1.0.zip` | All registered palette packs with JSON, CSS, SVG previews, and DTCG 2025.10 color tokens. It also includes the release catalog, explorer, workbench, plain starter, compiled Tailwind example, guides, licenses, and credits. |
-| `zevarix-themes-starter-v1.1.0.zip` | The small web starter, its generated theme colors, README, license, and credits. |
+| `zevarix-themes-v2.0.0.zip` | All registered palette packs with JSON, CSS, SVG previews, and DTCG 2025.10 color tokens. It also includes the release catalog, explorer, workbench, plain starter, compiled Tailwind example, guides, licenses, and credits. |
+| `zevarix-themes-starter-v2.0.0.zip` | The small web starter, its generated theme colors, README, license, and credits. |
 | `SHA256SUMS.txt` | SHA-256 checksums for both ZIP files. |
 
 Each ZIP has one containing directory with the same name as the archive minus
@@ -45,13 +47,13 @@ If you downloaded only one ZIP, compare its digest to the matching line in
 `SHA256SUMS.txt`:
 
 ```sh
-shasum -a 256 zevarix-themes-starter-v1.1.0.zip
+shasum -a 256 zevarix-themes-starter-v2.0.0.zip
 ```
 
 In PowerShell, compute the same digest with:
 
 ```powershell
-Get-FileHash .\zevarix-themes-starter-v1.1.0.zip -Algorithm SHA256
+Get-FileHash .\zevarix-themes-starter-v2.0.0.zip -Algorithm SHA256
 ```
 
 The digest should match exactly, ignoring letter case. Checksums detect
@@ -77,7 +79,7 @@ to change archive contents.
 
 ### Release catalog versus live catalog
 
-The complete archive's `catalog.json` retains `schemaVersion: 1` and adds
+The v2 complete archive's `catalog.json` uses `schemaVersion: 2` and adds
 `release.version`, `release.sourceCommit`, and `urlBase: "."`. Its asset,
 preview, collection, and license references resolve relative to the directory
 containing that catalog. Collection and palette preview links open the bundled
@@ -94,7 +96,7 @@ or explicitly vendor files from a full Git commit SHA, for reproducible input.
 ## Compatibility policy
 
 Project releases use `MAJOR.MINOR.PATCH` versions. The public data contract
-includes collection paths, palette IDs within their collections, required token
+includes collection paths, globally unique palette IDs, required token
 names and meanings, and documented source/export shapes. The release archive's
 documented asset paths are part of that contract.
 
@@ -160,11 +162,11 @@ Build the same clean, reviewed commit twice, using new output directories
 outside the checkout.
 
 ```sh
-node scripts/build-release.mjs --version 1.1.0 --output ../themes-release-1.1.0
-node scripts/build-release.mjs --version 1.1.0 --output ../themes-release-1.1.0-repeat
-cmp ../themes-release-1.1.0/SHA256SUMS.txt ../themes-release-1.1.0-repeat/SHA256SUMS.txt
-(cd ../themes-release-1.1.0 && shasum -a 256 -c SHA256SUMS.txt)
-(cd ../themes-release-1.1.0-repeat && shasum -a 256 -c SHA256SUMS.txt)
+node scripts/build-release.mjs --version 2.0.0 --output ../themes-release-2.0.0
+node scripts/build-release.mjs --version 2.0.0 --output ../themes-release-2.0.0-repeat
+cmp ../themes-release-2.0.0/SHA256SUMS.txt ../themes-release-2.0.0-repeat/SHA256SUMS.txt
+(cd ../themes-release-2.0.0 && shasum -a 256 -c SHA256SUMS.txt)
+(cd ../themes-release-2.0.0-repeat && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 The builder refuses dirty or untracked checkout content, stale generated files,
@@ -181,7 +183,7 @@ and Tailwind palette switch and note form.
 
 Publish a release whose tag points to the manifest's exact `sourceCommit`,
 attach the two ZIPs and `SHA256SUMS.txt`, and use the matching
-[changelog entry](../CHANGELOG.md#110) for release notes. After publication,
+[changelog entry](../CHANGELOG.md#200) for release notes. After publication,
 verify that the tag resolves to the reviewed commit. Download the three
 published assets into a new directory. Compare the downloaded
 `SHA256SUMS.txt` byte for byte with the locally reviewed copy, then verify both

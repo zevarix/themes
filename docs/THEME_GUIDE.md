@@ -37,10 +37,7 @@ palettes and shared settings.
 4. Add inspiration and attribution, update the collection README's palette list
    and any counts in the root README, then build and review the generated files.
 
-Keep existing palette IDs and collection paths stable: they appear in exported
-CSS, links, and applications. Use lowercase letters and digits separated by
-single hyphens for new IDs, such as `soft-moss`. IDs must be unique within a pack;
-the same ID can be used in a different collection. Human-readable labels can use
+Keep palette IDs stable regardless of collection location. Use lowercase letters and digits separated by single hyphens. IDs must be globally unique across the catalog. Human-readable labels can use
 spaces and punctuation.
 
 ## Understand the colors
@@ -133,8 +130,7 @@ exist in the current catalog. To extend an existing collection, add to its
 `children` instead of repeating that collection's ID at the same level.
 A collection can have a `source`, `children`, or
 both, and nesting can continue further. Sibling collection IDs must be unique.
-Sources use repository-relative paths with forward slashes and must stay inside
-the repository. The build derives `path` and `pack`; do not add those fields to
+Sources use repository-relative paths with forward slashes and must stay inside their canonical collection directory. Optional tags inherit from ancestors; paletteTags maps existing palette IDs to additional descriptive tags. The build derives `path` and `pack`; do not add those fields to
 the catalog yourself.
 
 The [preview development guide](../preview/README.md) has another hierarchy
@@ -145,7 +141,7 @@ example and explains how the catalog drives the tree.
 Use the pack locations registered in the current catalog and choose the
 collection that fits the incoming work. Sort gaming palettes into Consoles,
 Computers, or Arcade; console and handheld palettes
-belong in their maker's pack, such as `gaming/consoles/nintendo/themes.json`.
+belong in their maker's pack, such as `technology/gaming/consoles/nintendo/themes.json`.
 Compare and merge entries by stable palette ID within each pack, preserving
 existing palettes and reviewing changes to colors, defaults, shared semantic
 colors, and credits.
@@ -171,9 +167,7 @@ Include those generated files in your commit. Do not separately hand-edit them.
 The check command reports stale output without rewriting it.
 
 The exported CSS uses `data-coloration` and `data-theme` on the document root.
-Load one collection stylesheet at a time: different packs may reuse palette
-IDs and expose the same custom-property names. The explorer identifies themes
-by collection path and palette ID together.
+Load one collection stylesheet at a time because packs expose the same custom-property names. The explorer identifies themes by globally unique palette ID.
 
 Use the generated SVG overview to introduce a collection in its README. If you
 add other images, keep them consistent with the data and ensure that you have

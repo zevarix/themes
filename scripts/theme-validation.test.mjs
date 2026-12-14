@@ -138,7 +138,7 @@ test('catalog reads use the same validator and retain source plus palette error 
   const directory = await mkdtemp(join(tmpdir(), 'theme-validation-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await mkdir(join(directory, 'sample'));
-  await writeFile(join(directory, 'collections.json'), JSON.stringify({ version: 1, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] }));
+  await writeFile(join(directory, 'collections.json'), JSON.stringify({ version: 2, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] }));
   const pack = validPack();
   pack.colorations[0].light.ink = '#12';
   await writeFile(join(directory, 'sample/themes.json'), JSON.stringify(pack));

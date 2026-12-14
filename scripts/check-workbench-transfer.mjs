@@ -19,7 +19,7 @@ const server = createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
-const hash = '#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light';
+const hash = '#palette=nessy&mode=light';
 const storageKey = 'zevarix-themes-workbench:v1';
 const save = page => page.evaluate(key => localStorage.getItem(key), storageKey);
 const ready = page => page.waitForFunction(() => !document.getElementById('workbench').hidden);
@@ -184,7 +184,7 @@ try {
           const pack = JSON.parse(await readFile(jsonPath, 'utf8'));
           assert.equal(pack.colorations[0].light.ink, '#e60012');
           assert.equal(pack.colorations[0].dark.ink, '#e60012');
-          assert.match(pack.workbench.source.signature, /^v1:/);
+          assert.match(pack.workbench.source.signature, /^v2:/);
           await wb.locator('#reset-draft').click();
           await confirm(wb, true);
           await wb.locator('#mode-light').click();

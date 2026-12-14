@@ -1,7 +1,7 @@
 // Generated metadata; colors are applied by themes.css.
 window.ZEVARIX_STARTER_THEMES = [
   {
-    "key": "nature/landscapes/sonoran-dusk",
+    "key": "sonoran-dusk",
     "name": "Sonoran Dusk",
     "collection": "nature/landscapes",
     "collectionName": "Nature / Landscapes",
@@ -30,12 +30,12 @@ window.ZEVARIX_STARTER_THEMES = [
     ]
   },
   {
-    "key": "gaming/consoles/nintendo/nessy",
+    "key": "nessy",
     "name": "NES",
-    "collection": "gaming/consoles/nintendo",
-    "collectionName": "Gaming / Consoles / Nintendo",
+    "collection": "technology/gaming/consoles/nintendo",
+    "collectionName": "Technology / Gaming / Consoles & handhelds / Nintendo",
     "id": "nessy",
-    "sourcePath": "gaming/consoles/nintendo/themes.json",
+    "sourcePath": "technology/gaming/consoles/nintendo/themes.json",
     "inspiration": "Nintendo Entertainment System",
     "source": "The NES controller: its red buttons and lettering, the black controller face, and the greys of the console shell.",
     "credit": "Gaming palette work by Wren, shared as theme exports.",

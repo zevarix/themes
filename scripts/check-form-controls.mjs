@@ -11,7 +11,7 @@ const playwright = await import(process.env.PLAYWRIGHT_MODULE
 const evidence = process.env.FORM_CONTROL_SCREENSHOTS;
 if (evidence) await mkdir(evidence, { recursive: true });
 const url = path => pathToFileURL(join(root, path)).href;
-const theme = mode => '#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=' + mode;
+const theme = mode => '#collection=technology%2Fgaming%2Fconsoles%2Fnintendo&palette=nessy&mode=' + mode;
 
 async function dimensions(page, selectors, expected) {
   const values = await page.evaluate(selectors => selectors.map(selector => {

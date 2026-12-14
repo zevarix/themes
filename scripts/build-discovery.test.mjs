@@ -16,7 +16,7 @@ function* flatten(nodes) {
 
 const outputMap = catalog => new Map(createDiscoveryOutputs(catalog).map(output => [output.path, output.content]));
 const metadata = page => JSON.parse(page.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1]);
-const fixture = () => ({ version: 1, collections: [{ id: 'sample', path: 'sample', name: 'Sample', source: 'sample/themes.json', pack: structuredClone(pack) }] });
+const fixture = () => ({ version: 2, collections: [{ id: 'sample', path: 'sample', name: 'Sample', source: 'sample/themes.json', pack: structuredClone(pack) }] });
 
 test('discovery index exposes every registered collection and palette without copying colors', async () => {
   const catalog = await readCatalog();
@@ -25,7 +25,7 @@ test('discovery index exposes every registered collection and palette without co
   const index = JSON.parse(outputs.get('catalog.json'));
   const sourceNodes = [...flatten(catalog.collections)];
   const nodes = [...flatten(index.collections)];
-  assert.equal(index.schemaVersion, 1);
+  assert.equal(index.schemaVersion, 2);
   assert.equal(index.license, 'MIT');
   assert.equal(siteUrl, 'https://themes.zevarix.com/');
   assert.equal(index.homepage, siteUrl);
@@ -48,7 +48,7 @@ test('discovery index exposes every registered collection and palette without co
       assert.equal(palette.url, `${node.url}#palette-${palette.id}`);
       for (const mode of ['light', 'dark']) {
         const state = new URLSearchParams(new URL(palette.preview[mode]).hash.slice(1));
-        assert.equal(state.get('collection'), source.path);
+        assert.equal(state.get('collection'), null);
         assert.equal(state.get('palette'), palette.id);
         assert.equal(state.get('mode'), mode);
       }
@@ -94,19 +94,22 @@ test('static pages and sitemap share real canonical URLs and readable palette va
   }
 });
 
-test('nested collections can own palettes and children, reuse IDs, and share source packs', () => {
+test('nested collections can own palettes and children with independent global identities', () => {
   const catalog = fixture();
   const parent = catalog.collections[0];
-  parent.children = [{ id: 'child', path: 'sample/child', name: 'Child', source: 'sample/themes.json', pack: structuredClone(pack) }];
+  const other = structuredClone(pack);
+  other.colorations = other.colorations.map(palette => ({ ...palette, id: 'child-' + palette.id }));
+  other.defaultColoration = 'child-' + other.defaultColoration;
+  parent.children = [{ id: 'child', path: 'sample/child', name: 'Child', source: 'sample/child/themes.json', pack: other }];
   const outputs = outputMap(catalog);
   const index = JSON.parse(outputs.get('catalog.json'));
-  assert.equal(index.packCount, 1);
+  assert.equal(index.packCount, 2);
   assert.equal(index.paletteCount, pack.colorations.length * 2);
   const [node] = index.collections;
-  assert.equal(node.palettes[0].id, node.children[0].palettes[0].id);
-  assert.notEqual(node.palettes[0].url, node.children[0].palettes[0].url);
+  assert.notEqual(node.palettes[0].id, node.children[0].palettes[0].id);
+  assert.notEqual(node.palettes[0].preview.light, node.children[0].palettes[0].preview.light);
   const page = outputs.get('browse/sample/index.html');
-  assert.ok(page.includes(`href="${siteUrl}browse/sample/child/"`));
+  assert.ok(page.includes('https://themes.zevarix.com/browse/sample/child/'));
   assert.ok(page.includes('id="palette-sonoran-dusk"'));
   assert.deepEqual(metadata(outputs.get('browse/sample/child/index.html'))['@graph'][1].itemListElement.map(item => item.name), ['All palettes', 'Sample', 'Child']);
 });

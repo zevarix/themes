@@ -7,14 +7,17 @@
   if (!validation) throw new Error("Load theme-validation.js before the workbench state model.");
 
   const { modes, idPattern, hexPattern, validatePack, ValidationError } = validation;
-  const version = 1;
+  const version = 2;
+  // Keep the original storage slot so the existing recovery guard can expose
+  // a v1 draft for backup rather than silently abandon or overwrite it.
+  // The embedded draft.version, not the historical slot name, is the schema.
   const storageKey = "zevarix-themes-workbench:v1";
   const repository = "https://github.com/zevarix/themes";
   // These limits apply to workbench drafts and imports, not the theme pack format.
   const limits = Object.freeze({ storedCharacters: 262144, importBytes: 1048576, id: 200, label: 500, note: 16000, color: 128, swatches: 256, historySteps: 50 });
   const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const clone = value => JSON.parse(JSON.stringify(value));
-  const paletteKey = (collection, palette) => `palette:${collection}:${palette}`;
+  const paletteKey = palette => "palette:" + palette;
 
   // Only the active page owns these snapshots. In-progress gestures keep their
   // starting point until commit, so returning to it also preserves the redo path.
@@ -72,13 +75,15 @@
 
   function indexCatalog(catalog) {
     const entries = new Map();
+    const registeredIds = new Set();
     function visit(nodes, trail) {
       for (const collection of nodes) {
         const nextTrail = [...trail, collection];
         if (collection.pack) for (const palette of collection.pack.colorations) {
-          const key = paletteKey(collection.path, palette.id);
+          const key = paletteKey(palette.id);
           if (entries.has(key)) throw new Error(`The catalog repeats ${key}.`);
-          entries.set(key, { key, collection, pack: collection.pack, palette, trail: nextTrail });
+          registeredIds.add(palette.id);
+          entries.set(key, { key, collection, pack: collection.pack, palette, trail: nextTrail, registeredIds });
         }
         if (collection.children) visit(collection.children, nextTrail);
       }
@@ -97,22 +102,26 @@
     // A deterministic change detector, not authentication. Source/role values
     // always come from the current catalog, never the stored signature.
     const { colorations, ...metadata } = entry.pack;
-    const value = stableJson({ collection: entry.collection.path, source: entry.collection.source, metadata, palette: entry.palette });
+    const value = stableJson({ metadata, palette: entry.palette });
     let first = 2166136261;
     let second = 5381;
     for (let index = 0; index < value.length; index += 1) {
       first = Math.imul(first ^ value.charCodeAt(index), 16777619) >>> 0;
       second = (Math.imul(second, 33) ^ value.charCodeAt(index)) >>> 0;
     }
-    return `v1:${value.length}:${first.toString(16)}:${second.toString(16)}`;
+    return `v2:${value.length}:${first.toString(16)}:${second.toString(16)}`;
   }
 
   function baseIdentity(entry) {
-    return { collection: entry.collection.path, palette: entry.palette.id, source: entry.collection.source, signature: sourceSignature(entry) };
+    return { palette: entry.palette.id, signature: sourceSignature(entry) };
+  }
+
+  function usedIds(entry) {
+    return new Set([...(entry.registeredIds ?? []), ...entry.pack.colorations.map(palette => palette.id)]);
   }
 
   function createDraft(entry) {
-    const used = new Set(entry.pack.colorations.map(palette => palette.id));
+    const used = usedIds(entry);
     const stem = `${entry.palette.id}-custom`;
     let id = stem;
     let suffix = 2;
@@ -138,9 +147,9 @@
     if (!isRecord(draft)) return [{ path: "$", message: "The local draft must be an object." }];
     keys(draft, ["version", "base", "id", "label", "inspiration", "adaptation", "light", "dark", "pop"], "");
     if (draft.version !== version) add("version", "This local draft uses an unsupported workbench version.");
-    if (!isRecord(draft.base)) add("base", "The draft needs its original collection and palette identity.");
+    if (!isRecord(draft.base)) add("base", "The draft needs its globally unique original palette identity.");
     else {
-      keys(draft.base, ["collection", "palette", "source", "signature"], "base");
+      keys(draft.base, ["palette", "signature"], "base");
       const expected = baseIdentity(entry);
       for (const key of Object.keys(expected)) if (draft.base[key] !== expected[key]) {
         add(`base.${key}`, "This draft no longer matches its source palette in the current catalog. Preserve the saved draft before starting again.");
@@ -185,6 +194,10 @@
     };
   }
 
+  function paletteUrl(entry) {
+    return "https://themes.zevarix.com/#palette=" + encodeURIComponent(entry.palette.id);
+  }
+
   function editedPalette(draft, entry) {
     const palette = clone(entry.palette);
     palette.id = draft.id;
@@ -196,10 +209,9 @@
       ...(Number.isInteger(swatch.baseIndex) ? clone(entry.palette.pop[swatch.baseIndex]) : {}),
       label: swatch.label, hex: swatch.hex,
     }));
-    const { sourceUrl, readmeUrl } = sourceLinks(entry);
     const notes = [];
     if (Object.hasOwn(entry.palette, "source")) notes.push(entry.palette.source);
-    notes.push(`Adapted from "${entry.palette.label}" (${entry.collection.path}/${entry.palette.id}) in Zevarix Themes.\nSource JSON: ${sourceUrl}\nCollection credits: ${readmeUrl}`);
+    notes.push(`Adapted from "${entry.palette.label}" (${entry.palette.id}) in Zevarix Themes.\nOriginal palette and current collection credits: ${paletteUrl(entry)}`);
     if (draft.adaptation.trim()) notes.push(`Adaptation notes: ${draft.adaptation}`);
     palette.source = notes.join("\n\n");
     return palette;
@@ -251,8 +263,8 @@
       if (error.path === "defaultColoration" && packErrors.some(item => item.path === "colorations[0].id")) continue;
       errors.push({ path: path === "defaultColoration" ? "id" : path, message: error.message });
     }
-    if (entry.pack.colorations.some(palette => palette.id === draft.id)) errors.push({
-      path: "id", message: `The palette ID ${draft.id} already exists in the source pack. Choose a new ID so this adaptation can be added without replacing an existing palette.`,
+    if (usedIds(entry).has(draft.id)) errors.push({
+      path: "id", message: `The palette ID ${draft.id} already exists in the catalog. Choose a globally unique new ID for this adaptation.`,
     });
     return errors;
   }
@@ -265,9 +277,9 @@
     pack.workbench = {
       version,
       source: {
-        repository, collection: entry.collection.path, palette: entry.palette.id, signature: draft.base.signature,
+        repository, palette: entry.palette.id, signature: draft.base.signature,
         packName: entry.pack.name, packVersion: entry.pack.version,
-        sourcePath: entry.collection.source, ...sourceLinks(entry),
+        paletteUrl: paletteUrl(entry),
         originalSource: entry.palette.source ?? null,
         originalInspiration: entry.palette.inspiration ?? null,
         originalDescription: clone(entry.pack.description ?? null),
@@ -382,19 +394,18 @@
       importError("colorations", "The workbench can reopen only a single-palette export.");
     }
     const { source, license, adaptation } = pack.workbench;
-    if (!isRecord(source) || source.repository !== repository || typeof source.collection !== "string" || typeof source.palette !== "string") {
-      importError("workbench.source", "The export needs its original Zevarix Themes collection and palette identity.");
+    if (!isRecord(source) || source.repository !== repository || typeof source.palette !== "string") {
+      importError("workbench.source", "The export needs its globally unique Zevarix Themes palette identity.");
     }
-    const entry = entries.get(paletteKey(source.collection, source.palette));
-    if (!entry || source.sourcePath !== entry.collection.source) {
-      importError("workbench.source", "The original source palette or collection path could not be found in this catalog.");
+    const entry = entries.get(paletteKey(source.palette));
+    if (!entry) {
+      importError("workbench.source", "The original source palette could not be found in this catalog.");
     }
     if (!isRecord(license) || license.spdx !== "MIT" || typeof licenseText !== "string" || !licenseText.trim() || license.text !== licenseText) {
       importError("workbench.license", "The export must include the full original MIT license notice.");
     }
     const base = baseIdentity(entry);
-    const hasSignature = Object.hasOwn(source, "signature");
-    if (hasSignature && source.signature !== base.signature) {
+    if (source.signature !== base.signature) {
       importError("workbench.source.signature", "The source palette, shared colors, or source metadata have changed since this export.");
     }
     const [palette] = pack.colorations;
@@ -405,22 +416,17 @@
     // Rebuilding also validates editable fields. Comparing the complete export protects
     // credits, semantic roles, license, and unknown metadata even in older exports.
     const expected = buildPack(draft, entry, licenseText);
-    if (!hasSignature) delete expected.workbench.source.signature;
     for (const key of new Set([...Object.keys(expected), ...Object.keys(pack)])) {
       if (!Object.hasOwn(expected, key) || !Object.hasOwn(pack, key) || stableJson(expected[key]) !== stableJson(pack[key])) {
         importError(key, `The export's ${key} data does not match the current source or workbench format. Its metadata cannot be restored faithfully.`);
       }
     }
-    return { draft, entry, warnings: hasSignature ? [] : ["This older export has no source signature. Its original source revision cannot be fully verified."] };
+    return { draft, entry, warnings: [] };
   }
 
-  // The explicit handoff uses the same validated single-palette JSON.
-  // A handoff must include a current source fingerprint; legacy files may
-  // still be opened through the ordinary file-import workflow.
+  // Both file import and the explicit handoff require the same v2 fingerprint.
   function importExperiment(text, entries, licenseText) {
-    const candidate = importPack(text, entries, licenseText);
-    if (candidate.warnings.length) importError("workbench.source.signature", "Experiment transfer requires a current source signature.");
-    return candidate;
+    return importPack(text, entries, licenseText);
   }
 
   function previewEntry(draft, entry) {
@@ -458,11 +464,11 @@
     catch { return { status: "malformed", raw, message: `The saved draft is not valid JSON. ${preserved}` }; }
     if (!isRecord(draft)) return { status: "malformed", raw, message: `The saved draft is not a draft object. ${preserved}` };
     if (draft.version !== version) return { status: "stale", raw, message: `The saved draft uses a different workbench version. ${preserved}` };
-    if (!isRecord(draft.base) || typeof draft.base.collection !== "string" || typeof draft.base.palette !== "string") return { status: "malformed", raw, message: `The saved draft has no complete source identity. ${preserved}` };
-    const entry = entries.get(paletteKey(draft.base.collection, draft.base.palette));
-    if (!entry) return { status: "stale", raw, message: `The original collection and palette are not in the current catalog. ${preserved}` };
+    if (!isRecord(draft.base) || typeof draft.base.palette !== "string") return { status: "malformed", raw, message: `The saved draft has no complete source identity. ${preserved}` };
+    const entry = entries.get(paletteKey(draft.base.palette));
+    if (!entry) return { status: "stale", raw, message: `The original palette is not in the current catalog. ${preserved}` };
     const expected = baseIdentity(entry);
-    if (draft.base.source !== expected.source || draft.base.signature !== expected.signature) return { status: "stale", raw, message: `The original palette, shared status colors, or credit metadata changed since this draft was saved. ${preserved}` };
+    if (draft.base.signature !== expected.signature) return { status: "stale", raw, message: `The original palette, shared status colors, or credit metadata changed since this draft was saved. ${preserved}` };
     const errors = shapeErrors(draft, entry);
     if (errors.length) return { status: "malformed", raw, errors, message: `The saved draft has unsupported or damaged fields. ${preserved}` };
     return { status: "restored", raw, draft: clone(draft), entry, message: "Restored the saved local draft, including unfinished edits." };

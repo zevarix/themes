@@ -5,7 +5,7 @@
   // These helpers do not access the DOM, location, or storage on their own.
   const views = Object.freeze(["workspace", "components", "tokens", "contrast", "compare", "experiment"]);
   const modes = ["light", "dark"];
-  const favoritesStorageKey = "zevarix-themes-favorites:v1";
+  const favoritesStorageKey = "zevarix-themes-favorites:v2";
   const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
   const preferences = (value) => isRecord(value) ? value : {};
   const validKey = (key, palettes) => typeof key === "string" && palettes.has(key);
@@ -17,10 +17,9 @@
     return new URLSearchParams(hash.replace(/^#/, ""));
   }
 
-  function parameterKey(params, collectionName, paletteName) {
-    const collection = params.get(collectionName);
+  function parameterKey(params, paletteName) {
     const palette = params.get(paletteName);
-    return collection && palette ? `palette:${collection}:${palette}` : null;
+    return palette ? "palette:" + palette : null;
   }
 
   function defaultComparison(key) {
@@ -31,7 +30,7 @@
     preset = preferences(preset);
     saved = preferences(saved);
     const params = hashParameters(hash);
-    const urlKey = parameterKey(params, "collection", "palette");
+    const urlKey = parameterKey(params, "palette");
     const key = [urlKey, preset.key, saved.key, defaultKey, palettes.keys().next().value]
       .find((candidate) => validKey(candidate, palettes)) || null;
     const mode = [params.get("mode"), preset.mode, saved.mode, palettes.get(key)?.pack.defaultTheme]
@@ -39,12 +38,12 @@
     const view = [params.get("view"), preset.view, saved.view]
       .find((candidate) => views.includes(candidate)) || "workspace";
 
-    const hasUrlSelection = params.has("collection") || params.has("palette");
-    const hasUrlComparison = params.has("compareCollection") || params.has("comparePalette");
+    const hasUrlSelection = params.has("palette");
+    const hasUrlComparison = params.has("comparePalette");
     let compareKey = null;
     let invalidComparison = false;
     if (hasUrlComparison) {
-      const candidate = parameterKey(params, "compareCollection", "comparePalette");
+      const candidate = parameterKey(params, "comparePalette");
       // A shared pair requires both URL identities, never a recipient's saved B.
       if (!validKey(urlKey, palettes)) invalidComparison = true;
       else if (validKey(candidate, palettes)) compareKey = candidate;
@@ -78,13 +77,11 @@
     const params = new URLSearchParams();
     if (!validKey(state.key, palettes)) return params;
     const entry = palettes.get(state.key);
-    params.set("collection", entry.collection.path);
     params.set("palette", entry.palette.id);
     params.set("mode", modes.includes(state.mode) ? state.mode : entry.pack.defaultTheme);
     params.set("view", views.includes(state.view) ? state.view : "workspace");
     if (validKey(state.compareKey, palettes)) {
       const comparison = palettes.get(state.compareKey);
-      params.set("compareCollection", comparison.collection.path);
       params.set("comparePalette", comparison.palette.id);
       if (modes.includes(state.compareModeA)) params.set("compareModeA", state.compareModeA);
       if (modes.includes(state.compareModeB)) params.set("compareModeB", state.compareModeB);
@@ -150,6 +147,18 @@
       storage.setItem(favoritesStorageKey, JSON.stringify([...new Set(keys)]));
       return true;
     } catch { return false; }
+  }
+
+  function paletteTags(collection, palette) {
+    return [...new Set([...(collection.tags ?? []), ...(collection.paletteTags?.[palette.id] ?? [])])];
+  }
+
+  function matchesPaletteSearch(entry, query) {
+    const tags = entry.tags ?? paletteTags(entry.collection, entry.palette);
+    const haystack = [entry.palette.label, entry.palette.id, entry.palette.inspiration,
+      entry.collection.path, ...(entry.trail ?? []), ...tags].filter(Boolean).join(" ").toLowerCase();
+    return query.trim().toLowerCase().split(/\s+/).filter(Boolean).every(term =>
+      term.startsWith("tag:") ? tags.includes(term.slice(4)) : haystack.includes(term));
   }
 
   function paletteTokens(entry, mode) {
@@ -355,7 +364,7 @@
   globalThis.ThemeExplorerState = Object.freeze({
     views, defaultComparison, resolveSelection, selectionParameters, diceRollFaces, randomDistinctPair, randomContrastPair,
     normalizeFavorites, loadFavorites, saveFavorites,
-    paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
+    paletteTags, matchesPaletteSearch, paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
     contrastCombinations, reverseContrastPair, contrastThresholds, contrastCounts, filterContrastCombinations, contrastCombinationsCsv,
     experimentTokens, applyExperimentOverrides, annotateContrastChanges, experimentImpact,
   });

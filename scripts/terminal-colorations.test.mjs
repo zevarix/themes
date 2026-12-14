@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import '../preview/explorer-state.js';
 import validation from '../shared/theme-validation.js';
 
-const pack = JSON.parse(await readFile(new URL('../development/terminals/themes.json', import.meta.url), 'utf8'));
+const pack = JSON.parse(await readFile(new URL('../technology/terminals/themes.json', import.meta.url), 'utf8'));
 const { contrastPairs, contrastRatio } = globalThis.ThemeExplorerState;
 
 test('terminal palette intended text, navigation, and control pairs retain contrast', () => {

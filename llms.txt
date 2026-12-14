@@ -29,11 +29,9 @@ This file is an optional navigation aid for tools that support llms.txt. It does
 
 ## Collections
 
-- [Gaming](https://themes.zevarix.com/browse/gaming/): Colorations inspired by gaming hardware, from classic systems to current generations.
+- [Technology](https://themes.zevarix.com/browse/technology/): Gaming hardware, home computers, terminal-inspired interfaces and audio equipment.
 - [Nature](https://themes.zevarix.com/browse/nature/): Colorations inspired by landscapes, seasons, and natural light.
 - [Materials](https://themes.zevarix.com/browse/materials/): Colorations inspired by the character of wood, stone, and metal finishes.
-- [Retro](https://themes.zevarix.com/browse/retro/): Colorations inspired by the materials, displays, and graphic character of earlier eras.
-- [Development](https://themes.zevarix.com/browse/development/): Original palettes for developer tools, command-line interfaces and technical documentation.
 
 ## Project and participation
 

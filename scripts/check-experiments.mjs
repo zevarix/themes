@@ -11,8 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.EXPERIMENT_EVIDENCE || await mkdtemp(join(tmpdir(), 'themes-experiment-check-'));
 await mkdir(out,{recursive:true});
 const url=pathToFileURL(root+'/index.html').href;
-const start=new URLSearchParams({collection:'gaming/consoles/nintendo',palette:'nessy',mode:'light',view:'contrast'});
-const nes='palette:gaming/consoles/nintendo:nessy';
+const start=new URLSearchParams({collection:'technology/gaming/consoles/nintendo',palette:'nessy',mode:'light',view:'contrast'});
+const nes='palette:nessy';
 const swatch=(page,id,token)=>page.locator(id).evaluate((el,t)=>getComputedStyle(el).getPropertyValue('--'+t).trim(),token);
 const pairState=page=>page.evaluate(()=>[document.getElementById('comparison-a-select').value,document.getElementById('comparison-b-select').value,document.getElementById('comparison-a-sample').dataset.theme,document.getElementById('comparison-b-sample').dataset.theme]);
 for(const [name,engine] of Object.entries({chromium,webkit,firefox})){
@@ -26,7 +26,7 @@ for(const [name,engine] of Object.entries({chromium,webkit,firefox})){
     await page.goto(url+'#'+start);
     await page.waitForFunction(()=>document.querySelectorAll('#combination-rows tr').length===20);
     await page.locator('#tab-compare').click();
-    await page.locator('#comparison-a-select').selectOption('palette:nature/landscapes:sonoran-dusk');
+    await page.locator('#comparison-a-select').selectOption('palette:sonoran-dusk');
     const pinned=await pairState(page);
     await page.locator('#tab-contrast').click();
     await page.locator('#combination-search').fill('pop-1 #fff');
@@ -123,7 +123,7 @@ for(const [name,engine] of Object.entries({chromium,webkit,firefox})){
     // A different palette starts without NES overrides. Return to NES via
     // the navigator; the original pinned pair and temporary scope are intact.
     if(width<950)await page.locator('#open-navigator').click();
-    await page.locator('.tree-leaf[data-key="palette:gaming/consoles/nintendo:snessy"] > .tree-row').click();
+    await page.locator('.tree-leaf[data-key="palette:snessy"] > .tree-row').click();
     assert.equal(await page.locator('#experiment-override-list > div').count(),0);
     if(width<950)await page.locator('#open-navigator').click();
     await page.locator('.tree-leaf[data-key="'+nes+'"] > .tree-row').click();

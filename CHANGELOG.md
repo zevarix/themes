@@ -5,10 +5,13 @@ See [releases and compatibility](docs/RELEASES.md) for the version policy and
 [GitHub Releases](https://github.com/zevarix/themes/releases) for downloadable
 archives and their exact source revisions.
 
-## Unreleased
+## 2.0.0
 
-- Add five original developer-terminal colorations in Development → Terminals, with complete light and dark interface roles and decorative swatches.
+- Establish a canonical Technology hierarchy, globally unique stable palette IDs, searchable classification tags, and the v2 discovery/Workbench contracts. See the [migration guide](docs/MIGRATION_V2.md).
 
+- Add five original developer-terminal colorations in Technology → Terminals, with complete light and dark interface roles and decorative swatches.
+
+- Export palettes for Zensical, Starlight, Tailwind and Bootstrap through the explorer or CLI, with both-mode and fixed-appearance bundles and source provenance.
 - Transfer experiments into the Workbench as a validated editable palette, with protected draft review and offline JSON; explore all contrast combinations in the current valid draft preview.
 
 - Experiment with reversible interface-role overrides from contrast pairs, inspect original and experimental specimens, and evaluate all affected contrast combinations without editing the catalog.
@@ -22,6 +25,7 @@ archives and their exact source revisions.
 - Start new comparisons with the current palette in light and dark, and support independent appearance controls, swap, reset, and exact shared/offline comparisons.
 
 - Share the explorer's two-button Light/Dark selector stylesheet with consuming applications, including a sliding indicator and reduced-motion/forced-colors handling.
+- Add Mixing Room, an original audio-equipment coloration.
 - Add Arcade Midnight, an original light/dark slate and cyan coloration for Arcade Builders, with a fixed midnight navigation surface.
 - Keep explorer CSS exports consistent with generated collection CSS in both
   modes, including the accent mixture and resets for absent optional tokens.

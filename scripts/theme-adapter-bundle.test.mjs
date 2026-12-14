@@ -14,9 +14,9 @@ function* packs(nodes) {
   }
 }
 const catalog = await readCatalog();
-const source = [...packs(catalog.collections)].find(node => node.path === 'gaming/arcade');
+const source = [...packs(catalog.collections)].find(node => node.path === 'technology/gaming/arcade');
 const licenseText = await readFile(root + '/LICENSE', 'utf8');
-const creditsText = await readFile(root + '/gaming/arcade/README.md', 'utf8');
+const creditsText = await readFile(root + '/technology/gaming/arcade/README.md', 'utf8');
 const controlAssets = Object.fromEntries(await Promise.all(
   ['mode-control.css', 'zensical-mode-control.css', 'zensical-mode-control.js'].map(async name => [
     name, await readFile(root + '/shared/' + name, 'utf8'),

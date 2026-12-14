@@ -9,7 +9,7 @@ dependencies and need no package installation.
 1. Open the [releases page](https://github.com/zevarix/themes/releases) and choose
    the version you want to use.
 2. Download the matching starter ZIP, such as
-   `zevarix-themes-starter-v1.1.0.zip`.
+   `zevarix-themes-starter-v2.0.0.zip`.
 3. Extract the entire ZIP, then open `index.html` in its extracted folder.
 4. Switch between **Sonoran Dusk** and **NES**, try both modes, and use the sample
    form to see the same components respond in each palette.
@@ -156,8 +156,7 @@ const decorativeColors = palette.pop;
 
 The same operation works in other languages: read the hex strings and map the
 named roles to your application's components. Identify a palette by
-**collection path and palette ID together**, such as
-`nature/landscapes` + `sonoran-dusk`.
+its **globally unique palette ID**, such as `sonoran-dusk`.
 
 The [discovery guide](DISCOVERY.md) describes the catalog and live HTTP usage.
 A browser page opened from disk should use the bundled starter, whose colors

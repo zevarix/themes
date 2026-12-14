@@ -6,7 +6,7 @@ Warm grain, quiet surfaces, and the glow of a well-kept finish. Walnut brings
 rich heartwood and cream; Maple opens the workspace with pale honey and gold.
 Find this pack under **Materials → Wood** in the explorer.
 
-**[Try Walnut](https://themes.zevarix.com/#collection=materials%2Fwood&palette=walnut&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
+**[Try Walnut](https://themes.zevarix.com/#palette=walnut&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
 
 [![Wood palettes: Walnut and Maple, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
 
@@ -14,8 +14,8 @@ Find this pack under **Materials → Wood** in the explorer.
 
 | Palette | ID | Color story | Preview |
 | --- | --- | --- | --- |
-| Walnut | `walnut` | Cream surfaces and deep heartwood navigation; soft amber lettering in dark mode. | [Light](https://themes.zevarix.com/#collection=materials%2Fwood&palette=walnut&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fwood&palette=walnut&mode=dark&view=workspace) |
-| Maple | `maple` | Pale honey surfaces and light grain navigation; toasted gold in dark mode. | [Light](https://themes.zevarix.com/#collection=materials%2Fwood&palette=maple&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fwood&palette=maple&mode=dark&view=workspace) |
+| Walnut | `walnut` | Cream surfaces and deep heartwood navigation; soft amber lettering in dark mode. | [Light](https://themes.zevarix.com/#palette=walnut&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=walnut&mode=dark&view=workspace) |
+| Maple | `maple` | Pale honey surfaces and light grain navigation; toasted gold in dark mode. | [Light](https://themes.zevarix.com/#palette=maple&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=maple&mode=dark&view=workspace) |
 
 Walnut's decorative swatches trace heartwood, end grain, sapwood, and an oil
 glow. Maple uses pale grain, honey curl, a toasted edge, and a light polish.

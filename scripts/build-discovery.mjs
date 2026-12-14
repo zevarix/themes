@@ -47,11 +47,11 @@ function assets(source) {
 }
 
 function explorerUrl(node, palette, mode) {
-  return `${siteUrl}#collection=${encodeURIComponent(node.path)}&palette=${encodeURIComponent(palette.id)}&mode=${mode}&view=workspace`;
+  return `${siteUrl}#palette=${encodeURIComponent(palette.id)}&mode=${mode}&view=workspace`;
 }
 
 function workbenchUrl(node, palette) {
-  return `${siteUrl}workbench/#collection=${encodeURIComponent(node.path)}&palette=${encodeURIComponent(palette.id)}&mode=${node.pack.defaultTheme}`;
+  return `${siteUrl}workbench/#palette=${encodeURIComponent(palette.id)}&mode=${node.pack.defaultTheme}`;
 }
 
 function countPalettes(node) {
@@ -66,9 +66,13 @@ function firstPalette(node) {
   }
 }
 
+function tagsFor(node, palette) {
+  return [...new Set([...(node.tags ?? []), ...(node.paletteTags?.[palette.id] ?? [])])];
+}
+
 function manifestNode(node, workbench = false) {
   const url = collectionUrl(node.path);
-  const result = { id: node.id, path: node.path, name: node.name, description: node.description ?? `${node.name} color palettes in light and dark modes.`, url };
+  const result = { id: node.id, path: node.path, name: node.name, tags: node.tags ?? [], description: node.description ?? `${node.name} color palettes in light and dark modes.`, url };
   if (node.pack) {
     result.assets = assets(node.source);
     result.defaultPalette = node.pack.defaultColoration;
@@ -76,6 +80,7 @@ function manifestNode(node, workbench = false) {
     result.palettes = node.pack.colorations.map(palette => ({
       id: palette.id,
       name: palette.label,
+      tags: tagsFor(node, palette),
       ...(palette.inspiration ? { description: palette.inspiration } : {}),
       url: `${url}#palette-${palette.id}`,
       preview: Object.fromEntries(modes.map(mode => [mode, explorerUrl(node, palette, mode)])),
@@ -167,7 +172,8 @@ function modePreview(palette, mode) {
 
 function paletteCard(node, palette, workbench = false) {
   const note = palette.source ?? palette.inspiration;
-  return `<article class="palette" id="palette-${palette.id}"><header class="palette-head"><span class="count">${html(node.name)} / ${html(palette.id)}</span><h3>${html(palette.label)}</h3>${note ? `<p>${html(note)}</p>` : ''}</header><div class="mode-grid">${modes.map(mode => modePreview(palette, mode)).join('')}</div><section class="pops" aria-label="Decorative pop colors"><h4>Decorative pop colors · shared by both modes</h4><div class="pop-list">${palette.pop.map(pop => `<span class="pop"><i aria-hidden="true" style="background:${pop.hex}"></i>${html(pop.label)}<code>${pop.hex}</code></span>`).join('')}</div></section><nav class="actions" aria-label="${html(palette.label)} preview"><a href="${html(explorerUrl(node, palette, 'light'))}">Try light mode ${externalIcon}</a><a href="${html(explorerUrl(node, palette, 'dark'))}">Try dark mode ${externalIcon}</a>${workbench ? `<a href="${html(workbenchUrl(node, palette))}">Adapt this palette ${externalIcon}</a>` : ''}<a href="#palette-${palette.id}">Link to this palette</a></nav></article>`;
+  const tags = tagsFor(node, palette);
+  return `<article class="palette" id="palette-${palette.id}"><header class="palette-head"><span class="count">${html(node.name)} / ${html(palette.id)}</span><h3>${html(palette.label)}</h3>${note ? `<p>${html(note)}</p>` : ''}${tags.length ? `<p class="palette-tags">Tags: ${html(tags.join(' · '))}</p>` : ''}</header><div class="mode-grid">${modes.map(mode => modePreview(palette, mode)).join('')}</div><section class="pops" aria-label="Decorative pop colors"><h4>Decorative pop colors · shared by both modes</h4><div class="pop-list">${palette.pop.map(pop => `<span class="pop"><i aria-hidden="true" style="background:${pop.hex}"></i>${html(pop.label)}<code>${pop.hex}</code></span>`).join('')}</div></section><nav class="actions" aria-label="${html(palette.label)} preview"><a href="${html(explorerUrl(node, palette, 'light'))}">Try light mode ${externalIcon}</a><a href="${html(explorerUrl(node, palette, 'dark'))}">Try dark mode ${externalIcon}</a>${workbench ? `<a href="${html(workbenchUrl(node, palette))}">Adapt this palette ${externalIcon}</a>` : ''}<a href="#palette-${palette.id}">Link to this palette</a></nav></article>`;
 }
 
 function usage(node) {
@@ -230,7 +236,7 @@ export function createDiscoveryOutputs(catalog, { showcase = false, workbench = 
   visit(catalog.collections);
   const paletteCount = catalog.collections.reduce((sum, node) => sum + countPalettes(node), 0);
   const manifest = {
-    schemaVersion: 1, name: 'Zevarix Themes', description, homepage: siteUrl, repository, license: 'MIT', licenseUrl,
+    schemaVersion: 2, name: 'Zevarix Themes', description, homepage: siteUrl, repository, license: 'MIT', licenseUrl,
     paletteCount, packCount: new Set(nodes.filter(({ node }) => node.pack).map(({ node }) => sourcePath(node.source))).size,
     ...(showcase ? { showcase: { url: `${siteUrl}showcase/`, metadataUrl: `${siteUrl}showcase/data.json`, guideUrl: `${repository}/blob/main/docs/SHOWCASE.md` } } : {}),
     ...(workbench ? { workbench: { url: `${siteUrl}workbench/`, guideUrl: `${repository}/blob/main/docs/WORKBENCH.md` } } : {}),

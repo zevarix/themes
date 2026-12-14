@@ -3,8 +3,8 @@ import { lstat, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const selections = [
-  { collection: 'nature/landscapes', id: 'sonoran-dusk', credit: 'Original Zevarix Themes palette developed with ChatGPT.' },
-  { collection: 'gaming/consoles/nintendo', id: 'nessy', credit: 'Gaming palette work by Wren, shared as theme exports.' },
+  { id: 'sonoran-dusk', credit: 'Original Zevarix Themes palette developed with ChatGPT.' },
+  { id: 'nessy', credit: 'Gaming palette work by Wren, shared as theme exports.' },
 ];
 const modes = ['light', 'dark'];
 const safeJson = value => JSON.stringify(value, null, 2).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -21,13 +21,13 @@ function* walk(nodes, trail = []) {
 export function selectStarterThemes(catalog) {
   const nodes = [...walk(catalog.collections)];
   return selections.map(selection => {
-    const found = nodes.find(({ node }) => node.path === selection.collection);
+    const found = nodes.find(({ node }) => node.pack?.colorations.some(palette => palette.id === selection.id));
     const palette = found?.node.pack?.colorations.find(item => item.id === selection.id);
-    if (!palette) throw new Error(`Starter palette is missing: ${selection.collection}/${selection.id}. Update its selection deliberately.`);
+    if (!palette) throw new Error(`Starter palette is missing: ${selection.id}. Update its selection deliberately.`);
     return {
-      key: `${selection.collection}/${selection.id}`,
+      key: selection.id,
       name: palette.label,
-      collection: selection.collection,
+      collection: found.node.path,
       collectionName: found.names.join(' / '),
       id: palette.id,
       sourcePath: found.node.source,
@@ -56,7 +56,7 @@ export function renderStarterCss(themes) {
     ];
     return `${themeIndex === 0 && mode === 'light' ? ':root,\n' : ''}${selector} {\n${declarations.join('\n')}\n}`;
   }));
-  return `/* Generated from the original Zevarix Themes JSON packs.\n   Rebuild with node scripts/build-themes.mjs; do not edit these values.\n   MIT licensed; see LICENSE and CREDITS.md in this directory.\n   Full collection/palette identities keep packs separate. */\n\n${blocks.join('\n\n')}\n`;
+  return `/* Generated from the original Zevarix Themes JSON packs.\n   Rebuild with node scripts/build-themes.mjs; do not edit these values.\n   MIT licensed; see LICENSE and CREDITS.md in this directory.\n   Globally unique palette IDs are independent of collection paths. */\n\n${blocks.join('\n\n')}\n`;
 }
 
 export async function createStarterOutputs(rootDirectory, catalog) {

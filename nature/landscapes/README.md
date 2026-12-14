@@ -6,7 +6,7 @@ foregrounds, surfaces, navigation colors, and small decorative accents.
 
 **6 palettes · 12 light/dark combinations** under **Nature → Landscapes**.
 
-**[Try Sonoran Dusk](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace)** · [Nature overview](../README.md) · [All collections](../../README.md)
+**[Try Sonoran Dusk](https://themes.zevarix.com/#palette=sonoran-dusk&mode=light&view=workspace)** · [Nature overview](../README.md) · [All collections](../../README.md)
 
 [![Six landscape palettes: light and dark interfaces, each with four decorative pop colors](preview.svg)](preview.svg)
 
@@ -26,12 +26,12 @@ foregrounds, surfaces, navigation colors, and small decorative accents.
 
 | Palette and ID | Color story | Preview |
 | --- | --- | --- |
-| **Sonoran Dusk** · `sonoran-dusk` | Warm sandstone and terracotta with sage, violet twilight, and plum shadows. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
-| **Redwood** · `redwood` | Mist and fern over deep evergreen, with the warmth of cedar bark. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=redwood&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=redwood&mode=dark&view=workspace) |
-| **Tidal Pool** · `tidal-pool` | Sea glass and teal water balanced by sand and a trace of coral. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=tidal-pool&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=tidal-pool&mode=dark&view=workspace) |
-| **Alpine Lake** · `alpine-lake` | Glacier blue against slate and granite, with a little lichen gold. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=alpine-lake&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=alpine-lake&mode=dark&view=workspace) |
-| **Aurora** · `aurora` | Pale violet and ink navy lit by mint, lilac, and a soft rose glow. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=aurora&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=aurora&mode=dark&view=workspace) |
-| **Autumn Orchard** · `autumn-orchard` | Oat and honey warmth with russet, ochre, and quiet olive shade. | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=autumn-orchard&mode=dark&view=workspace) |
+| **Sonoran Dusk** · `sonoran-dusk` | Warm sandstone and terracotta with sage, violet twilight, and plum shadows. | [Light](https://themes.zevarix.com/#palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=sonoran-dusk&mode=dark&view=workspace) |
+| **Redwood** · `redwood` | Mist and fern over deep evergreen, with the warmth of cedar bark. | [Light](https://themes.zevarix.com/#palette=redwood&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=redwood&mode=dark&view=workspace) |
+| **Tidal Pool** · `tidal-pool` | Sea glass and teal water balanced by sand and a trace of coral. | [Light](https://themes.zevarix.com/#palette=tidal-pool&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=tidal-pool&mode=dark&view=workspace) |
+| **Alpine Lake** · `alpine-lake` | Glacier blue against slate and granite, with a little lichen gold. | [Light](https://themes.zevarix.com/#palette=alpine-lake&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=alpine-lake&mode=dark&view=workspace) |
+| **Aurora** · `aurora` | Pale violet and ink navy lit by mint, lilac, and a soft rose glow. | [Light](https://themes.zevarix.com/#palette=aurora&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=aurora&mode=dark&view=workspace) |
+| **Autumn Orchard** · `autumn-orchard` | Oat and honey warmth with russet, ochre, and quiet olive shade. | [Light](https://themes.zevarix.com/#palette=autumn-orchard&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=autumn-orchard&mode=dark&view=workspace) |
 
 ## Use a palette
 

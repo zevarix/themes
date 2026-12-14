@@ -10,14 +10,14 @@ const context = { URLSearchParams };
 runInNewContext(await readFile(join(root, 'preview/explorer-state.js'), 'utf8'), context, { filename: 'explorer-state.js' });
 const explorer = context.ThemeExplorerState;
 const plain = (value) => structuredClone(value);
-const favoritesStorageKey = 'zevarix-themes-favorites:v1';
+const favoritesStorageKey = 'zevarix-themes-favorites:v2';
 const catalog = await readCatalog();
 const palettes = new Map();
 function indexCollections(collections) {
   for (const collection of collections) {
     if (collection.pack) {
       for (const palette of collection.pack.colorations) {
-        const key = `palette:${collection.path}:${palette.id}`;
+        const key = `palette:${palette.id}`;
         palettes.set(key, { key, palette, pack: collection.pack, collection });
       }
     }
@@ -25,9 +25,9 @@ function indexCollections(collections) {
   }
 }
 indexCollections(catalog.collections);
-const sony = 'palette:gaming/consoles/sony:psx';
-const landscape = 'palette:nature/landscapes:sonoran-dusk';
-const audio = 'palette:retro/audio:silver-dial';
+const sony = 'palette:psx';
+const landscape = 'palette:sonoran-dusk';
+const audio = 'palette:silver-dial';
 const resolveFullSelection = (options = {}) => plain(explorer.resolveSelection({ palettes, defaultKey: sony, ...options }));
 const resolveSelection = (options = {}) => {
   const { compareModeA, compareModeB, ...selection } = resolveFullSelection(options);
@@ -39,7 +39,7 @@ const resolveSelection = (options = {}) => {
 test('classic-script API includes the comparison view and defaults to a current palette', () => {
   assert.deepEqual(Array.from(explorer.views), ['workspace', 'components', 'tokens', 'contrast', 'compare', 'experiment']);
   assert.deepEqual(resolveSelection(), { key: sony, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: false });
-  assert.equal(resolveSelection({ defaultKey: 'palette:removed:old' }).key, palettes.keys().next().value);
+  assert.equal(resolveSelection({ defaultKey: 'palette:old' }).key, palettes.keys().next().value);
   const dark = structuredClone(palettes.get(audio));
   dark.pack.defaultTheme = 'dark';
   assert.equal(resolveSelection({ palettes: new Map([[audio, dark]]), defaultKey: audio }).mode, 'dark');
@@ -49,9 +49,9 @@ test('classic-script API includes the comparison view and defaults to a current 
 test('a complete comparison link round-trips two collections and overrides presets and local preferences', () => {
   const selected = { key: sony, compareKey: landscape, mode: 'dark', view: 'compare' };
   const params = explorer.selectionParameters(selected, palettes);
-  assert.equal(params.get('collection'), 'gaming/consoles/sony');
+  assert.equal(params.get('collection'), null);
   assert.equal(params.get('palette'), 'psx');
-  assert.equal(params.get('compareCollection'), 'nature/landscapes');
+  assert.equal(params.get('compareCollection'), null);
   assert.equal(params.get('comparePalette'), 'sonoran-dusk');
   const resolved = resolveSelection({
     hash: `#${params}`,
@@ -62,14 +62,16 @@ test('a complete comparison link round-trips two collections and overrides prese
   assert.equal(explorer.selectionParameters(resolved, palettes).toString(), params.toString());
 });
 
-test('collection paths disambiguate palette IDs reused across packs', () => {
+test('global IDs survive collection moves and old links with location parameters', () => {
   const original = palettes.get(sony);
-  const repeatedKey = 'palette:another/sony:psx';
-  const repeated = { ...original, key: repeatedKey, collection: { ...original.collection, path: 'another/sony' } };
-  const repeatedPalettes = new Map([[sony, original], [repeatedKey, repeated]]);
-  const state = { key: sony, compareKey: repeatedKey, mode: 'light', view: 'compare' };
-  const hash = explorer.selectionParameters(state, repeatedPalettes);
-  assert.deepEqual(resolveSelection({ hash, palettes: repeatedPalettes }), { ...state, invalidComparison: false });
+  const moved = { ...original, collection: { ...original.collection, path: 'future/sony' } };
+  const movedPalettes = new Map(palettes);
+  movedPalettes.set(sony, moved);
+  const state = { key: sony, compareKey: landscape, mode: 'light', view: 'compare' };
+  const hash = explorer.selectionParameters(state, movedPalettes);
+  assert.deepEqual(resolveSelection({ hash, palettes: movedPalettes }), { ...state, invalidComparison: false });
+  const oldHash = '#collection=gaming%2Fconsoles%2Fsony&palette=psx&compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk&mode=light&view=compare';
+  assert.deepEqual(resolveSelection({ hash: oldHash, palettes: movedPalettes }), { ...state, invalidComparison: false });
 });
 
 test('each valid URL, preset, and saved selection field takes precedence in order', () => {
@@ -82,7 +84,7 @@ test('each valid URL, preset, and saved selection field takes precedence in orde
   });
   assert.deepEqual(resolveSelection({
     hash: '#collection=missing&palette=gone&mode=invalid&view=invalid',
-    preset: { key: 'palette:missing:gone', mode: false, view: [] }, saved,
+    preset: { key: 'palette:gone', mode: false, view: [] }, saved,
   }), { key: audio, mode: 'dark', view: 'contrast', compareKey: null, invalidComparison: false });
 });
 
@@ -92,9 +94,9 @@ test('malformed preference containers and stale fields safely fall back to curre
   }
   assert.deepEqual(resolveSelection({
     preset: { key: { toString: () => sony }, mode: ['dark'], view: { name: 'compare' } },
-    saved: { key: 'palette:removed:old', mode: 'auto', view: 'removed' },
+    saved: { key: 'palette:old', mode: 'auto', view: 'removed' },
   }), resolveSelection());
-  assert.deepEqual(resolveSelection({ hash: { collection: 'gaming/consoles/sony', palette: 'psx' } }), resolveSelection());
+  assert.deepEqual(resolveSelection({ hash: { collection: 'technology/gaming/consoles/sony', palette: 'psx' } }), resolveSelection());
 });
 
 test('existing single-palette links never restore a preset or saved comparison pin', () => {
@@ -108,45 +110,31 @@ test('existing single-palette links never restore a preset or saved comparison p
   }
 });
 
-test('incomplete, empty, or stale comparison URL identities clear A and report invalidComparison', () => {
-  for (const comparison of [
-    'compareCollection=nature%2Flandscapes',
-    'comparePalette=sonoran-dusk',
-    'compareCollection=&comparePalette=',
-    'compareCollection=nature%2Flandscapes&comparePalette=removed',
-    'compareCollection=missing&comparePalette=sonoran-dusk',
-  ]) {
+test('empty or stale comparison IDs clear A and report invalidComparison', () => {
+  for (const comparison of ['comparePalette=', 'comparePalette=removed']) {
     const resolved = resolveSelection({
-      hash: `#collection=gaming%2Fconsoles%2Fsony&palette=psx&view=compare&${comparison}`,
+      hash: '#palette=psx&view=compare&' + comparison,
       preset: { compareKey: audio }, saved: { compareKey: landscape },
     });
-    assert.equal(resolved.key, sony, comparison);
-    assert.equal(resolved.compareKey, null, comparison);
-    assert.equal(resolved.invalidComparison, true, comparison);
+    assert.equal(resolved.key, sony);
+    assert.equal(resolved.compareKey, null);
+    assert.equal(resolved.invalidComparison, true);
   }
-  assert.equal(resolveSelection({ hash: '#collection=removed', saved: { compareKey: landscape } }).compareKey, null);
 });
 
-test('shared comparisons require a complete URL B instead of pairing A with recipient preferences', () => {
-  const comparison = 'compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk';
+test('shared comparisons require a valid URL B rather than recipient preferences', () => {
+  const comparison = 'comparePalette=sonoran-dusk';
   const saved = { key: audio, compareKey: sony, mode: 'light', view: 'workspace' };
-  for (const selection of [
-    '',
-    'collection=gaming%2Fconsoles%2Fsony',
-    'palette=psx',
-    'collection=&palette=',
-    'collection=gaming%2Fconsoles%2Fsony&palette=removed',
-    'collection=removed&palette=psx',
-  ]) {
+  for (const selection of ['', 'palette=', 'palette=removed']) {
     for (const fallback of [{ saved }, { preset: { key: audio, compareKey: sony }, saved: { key: sony } }]) {
-      const hash = `#${[selection, comparison, 'view=compare', 'mode=dark'].filter(Boolean).join('&')}`;
+      const hash = '#' + [selection, comparison, 'view=compare', 'mode=dark'].filter(Boolean).join('&');
       assert.deepEqual(resolveSelection({ hash, ...fallback }), {
         key: audio, mode: 'dark', view: 'compare', compareKey: null, invalidComparison: true,
-      }, selection || 'Both B identity fields are absent');
+      });
     }
   }
   assert.deepEqual(resolveSelection({
-    hash: `#collection=gaming%2Fconsoles%2Fsony&palette=psx&${comparison}&view=compare&mode=dark`, saved,
+    hash: '#palette=psx&' + comparison + '&view=compare&mode=dark', saved,
   }), { key: sony, mode: 'dark', view: 'compare', compareKey: landscape, invalidComparison: false });
   assert.deepEqual(resolveSelection({ hash: '#view=compare&mode=dark', saved }), {
     ...saved, mode: 'dark', view: 'compare', invalidComparison: false,
@@ -156,17 +144,17 @@ test('shared comparisons require a complete URL B instead of pairing A with reci
 test('an explicit null pin clears saved state, and invalid supplied pins never fall through', () => {
   assert.equal(resolveSelection({ preset: { compareKey: null }, saved: { compareKey: landscape } }).compareKey, null);
   assert.equal(resolveSelection({ saved: { compareKey: null } }).invalidComparison, false);
-  for (const compareKey of ['palette:removed:old', 1, false, [], {}, undefined]) {
+  for (const compareKey of ['palette:old', 1, false, [], {}, undefined]) {
     assert.deepEqual(resolveSelection({ preset: { compareKey }, saved: { compareKey: landscape } }), {
       key: sony, mode: 'light', view: 'workspace', compareKey: null, invalidComparison: true,
     });
   }
-  assert.equal(resolveSelection({ saved: { compareKey: 'palette:removed:old' } }).invalidComparison, true);
+  assert.equal(resolveSelection({ saved: { compareKey: 'palette:old' } }).invalidComparison, true);
 });
 
 test('ordinary fragment anchors and unrelated parameters preserve the current selection', () => {
   const saved = { key: audio, mode: 'dark', view: 'compare', compareKey: landscape };
-  for (const hash of ['', '#tokens', '#palette', '#comparePalette', '#palette:gaming/consoles/sony:psx', '#unrelated=value']) {
+  for (const hash of ['', '#tokens', '#palette', '#comparePalette', '#palette:psx', '#unrelated=value']) {
     assert.deepEqual(resolveSelection({ hash, saved }), { ...saved, invalidComparison: false }, hash);
   }
 });
@@ -183,13 +171,13 @@ test('hashchange resolution replaces a complete pair and clears the previous pin
 });
 
 test('link serialization drops invalid pins and emits no identity for an invalid selection', () => {
-  const params = explorer.selectionParameters({ key: audio, compareKey: 'palette:missing:old', mode: false, view: 'missing' }, palettes);
-  assert.deepEqual(Object.fromEntries(params), { collection: 'retro/audio', palette: 'silver-dial', mode: 'light', view: 'workspace' });
-  assert.equal(explorer.selectionParameters({ key: 'palette:missing:old', compareKey: sony }, palettes).toString(), '');
+  const params = explorer.selectionParameters({ key: audio, compareKey: 'palette:old', mode: false, view: 'missing' }, palettes);
+  assert.deepEqual(Object.fromEntries(params), { palette: 'silver-dial', mode: 'light', view: 'workspace' });
+  assert.equal(explorer.selectionParameters({ key: 'palette:old', compareKey: sony }, palettes).toString(), '');
 });
 
 test('favorites retain first occurrence order, discard stale IDs and malformed values, and do not mutate input', () => {
-  const keys = Object.freeze([landscape, sony, landscape, 'palette:removed:old', null, { key: sony }, [audio], 12, audio]);
+  const keys = Object.freeze([landscape, sony, landscape, 'palette:old', null, { key: sony }, [audio], 12, audio]);
   assert.deepEqual(Array.from(explorer.normalizeFavorites(keys, palettes)), [landscape, sony, audio]);
   assert.equal(keys.length, 9);
   for (const malformed of [null, undefined, false, '[]', sony, { keys: [sony] }, { 0: sony, length: 1 }]) {
@@ -204,7 +192,7 @@ test('favorite loading reads only its own key and gracefully recovers malformed 
     assert.deepEqual(plain(explorer.loadFavorites(storage, palettes)), { keys: [], available: true });
     assert.deepEqual(calls, [favoritesStorageKey]);
   }
-  assert.deepEqual(plain(explorer.loadFavorites({ getItem: () => JSON.stringify([audio, audio, 'palette:removed:old', sony]) }, palettes)), {
+  assert.deepEqual(plain(explorer.loadFavorites({ getItem: () => JSON.stringify([audio, audio, 'palette:old', sony]) }, palettes)), {
     keys: [audio, sony], available: true,
   });
 });
@@ -331,7 +319,7 @@ test('new comparisons start with the same palette in light and dark', () => {
   assert.deepEqual(plain(explorer.defaultComparison(sony)), {
     compareKey: sony, compareModeA: 'light', compareModeB: 'dark', invalidComparison: false,
   });
-  const single = resolveFullSelection({ hash: '#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=dark&view=compare' });
+  const single = resolveFullSelection({ hash: '#collection=technology%2Fgaming%2Fconsoles%2Fsony&palette=psx&mode=dark&view=compare' });
   assert.equal(single.compareKey, null);
   assert.equal(single.compareModeA, 'light');
   assert.equal(single.compareModeB, 'dark');
@@ -356,7 +344,7 @@ test('explicit independent appearance modes round-trip through links and offline
 });
 
 test('legacy distinct-palette links retain shared appearance; invalid side modes fall back safely', () => {
-  const base = '#collection=gaming%2Fconsoles%2Fsony&palette=psx&view=compare&mode=dark&compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk';
+  const base = '#collection=technology%2Fgaming%2Fconsoles%2Fsony&palette=psx&view=compare&mode=dark&compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk';
   const legacy = resolveFullSelection({ hash: base, saved: { compareModeA: 'light', compareModeB: 'light' } });
   assert.equal(legacy.compareModeA, 'dark');
   assert.equal(legacy.compareModeB, 'dark');
@@ -439,7 +427,7 @@ test('contrast enumeration covers every actual catalog token pair in both appear
 });
 
 test('NES pair totals and exact AA/AAA/3:1 counts match actual palette data', () => {
-  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const entry = palettes.get('palette:nessy');
   for (const [mode, expected] of [
     ['light', { total: 630, aa: 188, aaa: 109, large: 291 }],
     ['dark', { total: 630, aa: 175, aaa: 97, large: 287 }],
@@ -453,7 +441,7 @@ test('NES pair totals and exact AA/AAA/3:1 counts match actual palette data', ()
 });
 
 test('combination filters use unrounded ratios, real token identity, labels, sorting and reversible direction', () => {
-  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const entry = palettes.get('palette:nessy');
   const pairs = explorer.contrastCombinations(explorer.paletteTokens(entry, 'light'));
   const passing = explorer.filterContrastCombinations(pairs);
   assert.equal(passing.length, 188);
@@ -484,10 +472,10 @@ test('combination filters use unrounded ratios, real token identity, labels, sor
 
 test('CSV exports all supplied rows with raw contrast, mode and threshold flags', () => {
   const rows = explorer.contrastCombinations({ ink: '#000', card: '#fff', 'pop-1': '#e60012' });
-  const csv = explorer.contrastCombinationsCsv(rows, { collection: 'gaming/consoles/nintendo', palette: 'nessy', mode: 'light' });
+  const csv = explorer.contrastCombinationsCsv(rows, { collection: 'technology/gaming/consoles/nintendo', palette: 'nessy', mode: 'light' });
   assert.equal(csv.trim().split('\r\n').length, 4);
   assert.match(csv, /"contrast_ratio","aa_normal_text","aaa_normal_text"/);
-  assert.match(csv, /"gaming\/consoles\/nintendo","nessy","light","ink","#000","card","#fff",21,"true","true","true","true","true","false"/);
+  assert.match(csv, /"technology\/gaming\/consoles\/nintendo","nessy","light","ink","#000","card","#fff",21,"true","true","true","true","true","false"/);
   const guarded = explorer.contrastCombinationsCsv(rows.slice(0, 1), { collection: '=bad', palette: 'nessy', mode: 'light' });
   assert.ok(guarded.includes('"\'=bad"'));
 });
@@ -499,7 +487,7 @@ test('optional token names never inherit pop labels from the object prototype', 
 });
 
 test('experiment overrides are atomic literal assignments to interface roles', () => {
-  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const entry = palettes.get('palette:nessy');
   const before = structuredClone(entry);
   const original = explorer.paletteTokens(entry, 'light');
   const first = explorer.applyExperimentOverrides(entry, 'light', [], [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }]);
@@ -550,7 +538,7 @@ test('experiment impact measures all actual catalog pair threshold transitions',
 });
 
 test('experimental CSV is labeled and share parameters exclude overrides', () => {
-  const entry = palettes.get('palette:gaming/consoles/nintendo:nessy');
+  const entry = palettes.get('palette:nessy');
   const original = explorer.paletteTokens(entry, 'light');
   const overrides = explorer.applyExperimentOverrides(entry, 'light', [], [{ target: 'ink', source: 'pop-1', hex: original['pop-1'] }]);
   const rows = explorer.experimentImpact(entry, 'light', overrides).pairs;
@@ -562,4 +550,15 @@ test('experimental CSV is labeled and share parameters exclude overrides', () =>
   const params = explorer.selectionParameters({ key: entry.key, mode: 'light', view: 'experiment', overrides }, palettes);
   assert.equal(params.get('view'), 'experiment');
   assert.equal(params.has('overrides'), false);
+});
+
+test('tag searches cross collection and palette classification without changing identity', () => {
+  const phosphor = palettes.get('palette:phosphor');
+  assert.ok(Array.from(explorer.paletteTags(phosphor.collection, phosphor.palette)).includes('terminal'));
+  assert.equal(explorer.matchesPaletteSearch(phosphor, 'tag:retro green'), true);
+  assert.equal(explorer.matchesPaletteSearch(phosphor, 'technology terminal green'), true);
+  assert.equal(explorer.matchesPaletteSearch(phosphor, 'tag:amber'), false);
+  const c64 = palettes.get('palette:c64');
+  assert.equal(explorer.matchesPaletteSearch(c64, 'tag:gaming tag:computer'), true);
+  assert.equal(explorer.matchesPaletteSearch(c64, 'tag:terminal'), false);
 });

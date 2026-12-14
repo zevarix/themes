@@ -32,10 +32,10 @@ unavailable, use the local export command.
 With Node.js 24 or newer, from a clean committed checkout:
 
 ```sh
-node scripts/export-adapter.mjs --collection gaming/arcade --palette arcade-midnight --target zensical --output /tmp/arcade-midnight-zensical
+node scripts/export-adapter.mjs --palette arcade-midnight --target zensical --output /tmp/arcade-midnight-zensical
 ```
 
-Choose an existing collection path and palette ID from the catalog, a supported
+Choose a globally unique existing palette ID from the catalog, a supported
 target, and a new directory outside the checkout. The exporter will not overwrite
 an existing destination. Both light and dark modes are included by default. Use
 `--appearance light` or `--appearance dark` for a fixed appearance. Use
