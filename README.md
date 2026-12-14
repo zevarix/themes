@@ -50,10 +50,11 @@ dark, and keep the same sample content as you compare.
 | **Components** | Buttons, inputs, navigation, and other interface states together. |
 | **Colors & code** | Exact color values, token roles, and CSS or JSON exports. |
 | **Contrast** | Common foreground/background pairs and a custom token comparison. |
-| **Compare** | Pin a palette beside the one you are browsing, with matching components and color-pair checks. |
+| **Compare** | See the current palette in light and dark, or choose two palettes with independent appearances and matching components and color-pair checks. |
 
-Choose **Use as A** to pin a palette, then browse another for B. Compare them in
-either mode, swap sides, and use **Copy link** to share the exact pair.
+Open **Compare** to start with the current palette in light and dark.
+Choose each side's palette and appearance independently, pin A while browsing
+B, swap sides, and use **Copy link** to share the exact pair.
 **Favorite** keeps a local shortlist; the navigator's **Favorites** filter
 helps you return to it. No account is needed.
 
@@ -62,7 +63,7 @@ helps you return to it. No account is needed.
 Take the explorer with you: **Export → Standalone preview** saves one HTML file
 that opens offline. The repository's [generated `index.html`](index.html) is the
 same self-contained document.
-An exported comparison remembers both palettes and the mode, without including
+An exported comparison remembers both palettes and their appearances, without including
 your personal favorites. [Comparison, favorites, and offline details](preview/README.md#compare-palettes-and-keep-a-shortlist)
 
 ## Find your color

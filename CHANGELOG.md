@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Start new comparisons with the current palette in light and dark, and support independent appearance controls, swap, reset, and exact shared/offline comparisons.
+
 - Share the explorer's two-button Light/Dark selector stylesheet with consuming applications, including a sliding indicator and reduced-motion/forced-colors handling.
 - Add Arcade Midnight, an original light/dark slate and cyan coloration for Arcade Builders, with a fixed midnight navigation surface.
 - Keep explorer CSS exports consistent with generated collection CSS in both

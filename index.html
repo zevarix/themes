@@ -377,6 +377,7 @@ progress::-moz-progress-bar { background: var(--ink); }
 .comparison-letter { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 42px; border-radius: 6px; background: var(--panel); color: var(--ink); font: 18px var(--mono); }
 .comparison-trail { color: var(--ink-2); font-size: 11px; margin: 14px 0 11px; overflow-wrap: anywhere; }
 .comparison-header select { font-size: 12px; min-width: 0; }
+.comparison-mode-control { margin-top: 12px; max-width: 240px; }
 .comparison-scope { --accent: var(--ink); --accent-hover: var(--ink-hover); --accent-soft: var(--panel); background: var(--ground); color: var(--ink); border-top: 1px solid var(--line-2); }
 @supports (color: color-mix(in srgb, black, white)) {
   .comparison-scope { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }
@@ -605,20 +606,20 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
           <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
         </section>
         <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
-          <div class="section-caption comparison-caption"><p>One interface, two palettes. Keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">Light mode</span></div>
+          <div class="section-caption comparison-caption"><p>One interface, two appearances. Compare light and dark of one palette, or keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">A · Light / B · Dark</span></div>
           <p id="comparison-status" class="comparison-notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
           <div id="comparison-empty" class="comparison-empty specimen-card">
-            <svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg><h2>Find your favorite side by side.</h2><p>Pin the current palette as A, then choose another palette for B. Both previews use the same components and color-pair checks.</p><button type="button" class="button button-primary" id="start-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use current palette as A</button>
+            <svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg><h2>Find your favorite side by side.</h2><p>Compare the current palette in light and dark, or choose another palette for either side. Both previews use the same components and color-pair checks.</p><button type="button" class="button button-primary" id="start-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Compare light and dark</button>
           </div>
           <div id="comparison-content" hidden>
-            <div class="comparison-toolbar"><p>Choose either palette below, or browse the collection tree to change B.</p><div class="comparison-actions"><button type="button" class="button button-secondary" id="swap-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>Swap A &amp; B</button><button type="button" class="button button-secondary" id="copy-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy comparison link</button><button type="button" class="button button-quiet" id="clear-comparison">Clear comparison</button></div></div>
+            <div class="comparison-toolbar"><p>Choose a palette and appearance for each side, or browse the collection tree to change B. The sidebar mode controls the explorer itself.</p><div class="comparison-actions"><button type="button" class="button button-secondary" id="swap-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>Swap A &amp; B</button><button type="button" class="button button-secondary" id="copy-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy comparison link</button><button type="button" class="button button-quiet" id="clear-comparison">Reset comparison</button></div></div>
             <div class="comparison-grid">
               <article class="comparison-panel" aria-labelledby="comparison-a-title">
-                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">A</span><div><p class="small-label">Pinned palette</p><h2 id="comparison-a-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-a" aria-label="Save palette A as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-a-trail"></p><label class="sr-only" for="comparison-a-select">Palette A, pinned</label><select id="comparison-a-select"></select></header>
+                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">A</span><div><p class="small-label">Pinned palette</p><h2 id="comparison-a-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-a" aria-label="Save palette A as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-a-trail"></p><label class="sr-only" for="comparison-a-select">Palette A, pinned</label><select id="comparison-a-select"></select><div class="mode-control comparison-mode-control" id="comparison-a-mode" role="group" aria-label="Palette A appearance"><button type="button" data-mode="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>Dark</button></div></header>
                 <div id="comparison-a-sample" class="comparison-scope"></div>
               </article>
               <article class="comparison-panel" aria-labelledby="comparison-b-title">
-                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">B</span><div><p class="small-label">Browsing palette</p><h2 id="comparison-b-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-b" aria-label="Save palette B as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-b-trail"></p><label class="sr-only" for="comparison-b-select">Palette B, browsing</label><select id="comparison-b-select"></select></header>
+                <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">B</span><div><p class="small-label">Browsing palette</p><h2 id="comparison-b-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-b" aria-label="Save palette B as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-b-trail"></p><label class="sr-only" for="comparison-b-select">Palette B, browsing</label><select id="comparison-b-select"></select><div class="mode-control comparison-mode-control" id="comparison-b-mode" role="group" aria-label="Palette B appearance"><button type="button" data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>Dark</button></div></header>
                 <div id="comparison-b-sample" class="comparison-scope"></div>
               </article>
             </div>
@@ -1071,6 +1072,10 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return collection && palette ? `palette:${collection}:${palette}` : null;
   }
 
+  function defaultComparison(key) {
+    return { compareKey: key, compareModeA: "light", compareModeB: "dark", invalidComparison: false };
+  }
+
   function resolveSelection({ hash, preset = {}, saved = {}, palettes, defaultKey } = {}) {
     preset = preferences(preset);
     saved = preferences(saved);
@@ -1102,7 +1107,19 @@ SOFTWARE.`.replace(/\s+/g, " ");
         else invalidComparison = true;
       }
     }
-    return { key, mode, view, compareKey, invalidComparison };
+    // Old two-palette links and saved pairs used one shared mode. Keep those
+    // comparisons recognizable; the same-palette starting pair now contrasts
+    // light and dark. Explicit side modes always win. URL selections never
+    // inherit the recipient's saved comparison modes.
+    const comparisonSource = hasUrlComparison
+      ? { compareModeA: params.get("compareModeA"), compareModeB: params.get("compareModeB") }
+      : hasUrlSelection ? {} : Object.hasOwn(preset, "compareKey") ? preset : saved;
+    const legacyMode = compareKey && compareKey !== key ? mode : null;
+    const compareModeA = compareKey && modes.includes(comparisonSource.compareModeA)
+      ? comparisonSource.compareModeA : legacyMode || "light";
+    const compareModeB = compareKey && modes.includes(comparisonSource.compareModeB)
+      ? comparisonSource.compareModeB : legacyMode || "dark";
+    return { key, mode, view, compareKey, compareModeA, compareModeB, invalidComparison };
   }
 
   function selectionParameters(state, palettes) {
@@ -1118,6 +1135,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
       const comparison = palettes.get(state.compareKey);
       params.set("compareCollection", comparison.collection.path);
       params.set("comparePalette", comparison.palette.id);
+      if (modes.includes(state.compareModeA)) params.set("compareModeA", state.compareModeA);
+      if (modes.includes(state.compareModeB)) params.set("compareModeB", state.compareModeB);
     }
     return params;
   }
@@ -1188,7 +1207,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   globalThis.ThemeExplorerState = Object.freeze({
-    views, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
+    views, defaultComparison, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
   });
 })();
@@ -1202,7 +1221,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   const root = document.documentElement;
   const storageKey = "zevarix-themes-preview:v1";
   const {
-    views, resolveSelection, selectionParameters: parametersForSelection,
+    views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
   } = ThemeExplorerState;
@@ -1296,7 +1315,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
 
   function rememberSelection(updateUrl = true) {
     try {
-      storage?.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, expanded: [...state.expanded] }));
+      storage?.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, compareModeA: state.compareModeA, compareModeB: state.compareModeB, expanded: [...state.expanded] }));
     } catch { /* The explorer also works with storage disabled. */ }
     if (updateUrl) {
       try { history.replaceState(null, "", `#${selectionParameters()}`); } catch { /* Some file viewers restrict history. */ }
@@ -1546,7 +1565,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       $("breadcrumbs").append(element("span", "", name));
     });
     for (const item of $("collection-tree").querySelectorAll('[aria-selected]')) item.setAttribute("aria-selected", String(item.dataset.key === state.key));
-    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    for (const button of document.querySelectorAll(".sidebar-bottom [data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
     $("hero-swatches").replaceChildren();
     entry.palette.pop.forEach((color) => {
       const swatch = element("button", "hero-swatch");
@@ -1564,7 +1583,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     rememberSelection(updateUrl);
   }
 
-  for (const button of document.querySelectorAll("[data-mode]")) button.addEventListener("click", () => {
+  for (const button of document.querySelectorAll(".sidebar-bottom [data-mode]")) button.addEventListener("click", () => {
     state.mode = button.dataset.mode;
     applyPalette();
   });
@@ -1572,6 +1591,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
   function selectView(view, updateUrl = true) {
     if (!views.includes(view)) return;
     state.view = view;
+    if (view === "compare" && !state.compareKey && !state.invalidComparison) {
+      Object.assign(state, defaultComparison(state.key));
+      renderComparison();
+      renderFavoriteControls();
+    }
     for (const button of document.querySelectorAll('[role="tab"]')) {
       const selected = button.dataset.view === view;
       button.setAttribute("aria-selected", String(selected));
@@ -1700,7 +1724,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   function updateDocumentTitle() {
     const pinned = palettes.get(state.compareKey);
     document.title = state.view === "compare" && pinned
-      ? `${pinned.palette.label} + ${selectedEntry().palette.label} · Compare · Zevarix Themes`
+      ? `${pinned.palette.label} (${state.compareModeA}) + ${selectedEntry().palette.label} (${state.compareModeB}) · Compare · Zevarix Themes`
       : `${selectedEntry().palette.label} · Zevarix Themes`;
   }
 
@@ -1723,6 +1747,14 @@ SOFTWARE.`.replace(/\s+/g, " ");
       for (const node of scope.querySelectorAll("[id]")) node.id = `${slot}-${node.id}`;
       for (const label of scope.querySelectorAll("label[for]")) label.htmlFor = `${slot}-${label.htmlFor}`;
       const select = $(`comparison-${slot}-select`);
+      const modeKey = slot === "a" ? "compareModeA" : "compareModeB";
+      for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
+        button.addEventListener("click", () => {
+          state[modeKey] = button.dataset.mode;
+          renderComparison();
+          rememberSelection();
+        });
+      }
       select.replaceChildren();
       const groups = new Map();
       for (const entry of palettes.values()) {
@@ -1750,20 +1782,26 @@ SOFTWARE.`.replace(/\s+/g, " ");
     const pinned = palettes.get(state.compareKey);
     $("comparison-empty").hidden = Boolean(pinned);
     $("comparison-content").hidden = !pinned;
-    $("comparison-mode").textContent = `${state.mode === "dark" ? "Dark" : "Light"} mode · both palettes`;
+    const modeLabel = (mode) => mode === "dark" ? "Dark" : "Light";
+    $("comparison-mode").textContent = pinned
+      ? `A · ${modeLabel(state.compareModeA)} / B · ${modeLabel(state.compareModeB)}`
+      : "Compare appearances";
     updateDocumentTitle();
     if (!pinned) return;
-    $("swap-comparison").disabled = state.compareKey === state.key;
-    for (const [slot, entry] of [["a", pinned], ["b", selectedEntry()]]) {
+    $("swap-comparison").disabled = state.compareKey === state.key && state.compareModeA === state.compareModeB;
+    for (const [slot, entry, mode] of [["a", pinned, state.compareModeA], ["b", selectedEntry(), state.compareModeB]]) {
       $(`comparison-${slot}-title`).textContent = entry.palette.label;
       $(`comparison-${slot}-trail`).textContent = entry.trail.join(" / ");
       $(`comparison-${slot}-select`).value = entry.key;
+      for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+      }
       const scope = $(`comparison-${slot}-sample`);
-      const tokens = paletteTokens(entry, state.mode);
+      const tokens = paletteTokens(entry, mode);
       // Missing optional colors must not inherit the other palette from :root.
-      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, state.mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
-      scope.style.colorScheme = state.mode;
-      scope.dataset.theme = state.mode;
+      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
+      scope.style.colorScheme = mode;
+      scope.dataset.theme = mode;
       const swatches = scope.querySelector(".comparison-pops");
       swatches.replaceChildren();
       for (const color of entry.palette.pop) {
@@ -1794,12 +1832,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   function pinCurrentPalette() {
-    state.compareKey = state.key;
-    state.invalidComparison = false;
+    Object.assign(state, defaultComparison(state.key));
     renderComparison();
     renderFavoriteControls();
     selectView("compare");
-    comparisonNotice(`${selectedEntry().palette.label} is pinned as A. Choose another palette for B.`);
+    comparisonNotice(`${selectedEntry().palette.label} is pinned as A. Compare light and dark, or choose another palette for B.`);
     $("comparison-b-select").focus();
   }
   $("pin-comparison").addEventListener("click", pinCurrentPalette);
@@ -1825,20 +1862,19 @@ SOFTWARE.`.replace(/\s+/g, " ");
   $("swap-comparison").addEventListener("click", () => {
     if (!palettes.has(state.compareKey)) return;
     [state.key, state.compareKey] = [state.compareKey, state.key];
+    [state.compareModeA, state.compareModeB] = [state.compareModeB, state.compareModeA];
     comparisonNotice();
     expandAncestors(state.key);
     renderTree(state.key);
     applyPalette();
-    notify("Palettes A and B swapped.");
+    notify("Comparison sides swapped.");
   });
   $("clear-comparison").addEventListener("click", () => {
-    state.compareKey = null;
-    state.invalidComparison = false;
-    comparisonNotice();
+    Object.assign(state, defaultComparison(state.key));
+    comparisonNotice("Comparison reset to the current palette in light and dark.");
     renderComparison();
     renderFavoriteControls();
     rememberSelection();
-    $("start-comparison").focus();
   });
 
   const projects = [
@@ -2022,7 +2058,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
 
   function standaloneDocument() {
     const snapshot = root.cloneNode(true);
-    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey });
+    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, compareModeA: state.compareModeA, compareModeB: state.compareModeB });
     snapshot.querySelector("#sidebar-host").append(snapshot.querySelector("#sidebar"));
     snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
     snapshot.querySelector("#toast").classList.remove("is-visible");
@@ -2058,7 +2094,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
   function copySelectionLink() {
-    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, mode and view.`);
+    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, appearance and view.`);
   }
   $("copy-link").addEventListener("click", copySelectionLink);
   $("copy-comparison").addEventListener("click", copySelectionLink);
