@@ -6,7 +6,7 @@ collection its first six color stories.
 
 **6 palettes · 12 light/dark combinations · 1 subcollection**
 
-**[Explore Nature](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace)** · [All collections](../README.md) · [Contribute a palette](../CONTRIBUTING.md)
+**[Explore Nature](https://themes.zevarix.com/#palette=sonoran-dusk&mode=light&view=workspace)** · [All collections](../README.md) · [Contribute a palette](../CONTRIBUTING.md)
 
 [![Nature Landscapes: six palettes with light and dark interface colors and decorative swatches](landscapes/preview.svg)](landscapes/preview.svg)
 

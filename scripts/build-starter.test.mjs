@@ -19,7 +19,7 @@ test('starter exports preserve both selected packs, every mode, and their notice
   const catalog = await readCatalog();
   const original = structuredClone(catalog);
   const themes = selectStarterThemes(catalog);
-  assert.deepEqual(themes.map(theme => theme.key), ['nature/landscapes/sonoran-dusk', 'gaming/consoles/nintendo/nessy']);
+  assert.deepEqual(themes.map(theme => theme.key), ['sonoran-dusk', 'nessy']);
   const outputs = await createStarterOutputs(root, catalog);
   assert.deepEqual(outputs.map(output => output.path), ['starter/themes.css', 'starter/select-control.css', 'starter/themes.js', 'starter/LICENSE', 'starter/CREDITS.md']);
   const css = outputs.find(output => output.path === 'starter/themes.css').content;
@@ -71,7 +71,7 @@ test('the example fails clearly if a selected palette is removed and remains opt
   assert.deepEqual(await createStarterOutputs(directory, { collections: [] }), []);
   await mkdir(join(directory, 'starter'));
   await writeFile(join(directory, 'starter/index.html'), '<!doctype html>');
-  await assert.rejects(createStarterOutputs(directory, { collections: [] }), /Starter palette is missing: nature\/landscapes\/sonoran-dusk/);
+  await assert.rejects(createStarterOutputs(directory, { collections: [] }), /Starter palette is missing: sonoran-dusk/);
   const catalog = await readCatalog();
   catalog.collections.find(node => node.id === 'nature').children[0].pack.colorations = [];
   assert.throws(() => selectStarterThemes(catalog), /Starter palette is missing/);

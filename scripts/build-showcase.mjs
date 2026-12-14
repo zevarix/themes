@@ -48,7 +48,7 @@ function discussionUrl(value, location, allowComment = false) {
 
 export function createShowcaseModel(data, catalog) {
   object(data, 'showcase/data.json');
-  requireValue(data.version === 1, 'showcase/data.json.version must be 1.');
+  requireValue(data.version === 2, 'showcase/data.json.version must be 2.');
   requireValue(Array.isArray(data.featured), 'showcase/data.json.featured must be an array.');
   requireValue(Array.isArray(data.projects), 'showcase/data.json.projects must be an array.');
   const palettes = new Map();
@@ -56,7 +56,8 @@ export function createShowcaseModel(data, catalog) {
     for (const node of nodes) {
       const trail = [...ancestors, node.name];
       for (const palette of node.pack?.colorations ?? []) {
-        palettes.set(node.path + ':' + palette.id, {
+        requireValue(!palettes.has(palette.id), 'Catalog repeats global palette ID ' + palette.id);
+        palettes.set(palette.id, {
           collection: { path: node.path, name: node.name, trail, source: node.source }, palette,
         });
       }
@@ -66,17 +67,16 @@ export function createShowcaseModel(data, catalog) {
   visit(catalog.collections);
   function selection(value, location) {
     object(value, location);
-    text(value.collection, location + '.collection');
     text(value.palette, location + '.palette');
-    const found = palettes.get(value.collection + ':' + value.palette);
-    requireValue(found, location + ' references an unavailable palette: ' + value.collection + '/' + value.palette);
+    const found = palettes.get(value.palette);
+    requireValue(found, location + ' references an unavailable palette: ' + value.palette);
     return found;
   }
   const featuredKeys = new Set();
   const featured = data.featured.map((entry, index) => {
     const location = 'showcase/data.json.featured[' + index + ']';
     const found = selection(entry, location);
-    const key = entry.collection + ':' + entry.palette;
+    const key = entry.palette;
     requireValue(!featuredKeys.has(key), location + ' repeats a featured palette.');
     featuredKeys.add(key);
     return { ...found, credit: credit(entry.credit, location + '.credit'), note: text(entry.note, location + '.note') };
@@ -110,11 +110,11 @@ export function createShowcaseModel(data, catalog) {
     const projectPalettes = new Set();
     const selected = entry.palettes.map((item, paletteIndex) => {
       const found = selection(item, location + '.palettes[' + paletteIndex + ']');
-      const key = item.collection + ':' + item.palette;
+      const key = item.palette;
       requireValue(!projectPalettes.has(key), location + '.palettes repeats ' + key + '.');
       projectPalettes.add(key);
-      return { collection: item.collection, palette: item.palette, label: found.palette.label,
-        url: siteUrl + '#collection=' + encodeURIComponent(item.collection) + '&palette=' + encodeURIComponent(item.palette) + '&mode=light&view=workspace' };
+      return { collection: found.collection.path, palette: item.palette, label: found.palette.label,
+        url: siteUrl + '#palette=' + encodeURIComponent(item.palette) + '&mode=light&view=workspace' };
     });
     return { id: entry.id, title: entry.title, description: entry.description, url: entry.url, creator,
       screenshot: { src: siteUrl + entry.screenshot.path, alt: entry.screenshot.alt,
@@ -122,7 +122,7 @@ export function createShowcaseModel(data, catalog) {
       palettes: selected, submissionUrl: entry.submissionUrl,
       permission: { url: entry.permission.url, statement: entry.permission.statement } };
   });
-  return { version: 1, featured, projects };
+  return { version: 2, featured, projects };
 }
 
 async function directFile(rootDirectory, path, maxBytes = Infinity) {

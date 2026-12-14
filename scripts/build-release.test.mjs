@@ -13,7 +13,7 @@ import { buildRelease, createZip, releaseCatalog } from './build-release.mjs';
 
 const run = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const version = '1.1.0';
+const version = '2.0.0';
 const starter = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'select-control.css', 'LICENSE', 'CREDITS.md', 'README.md'];
 
 async function git(directory, ...args) {
@@ -166,7 +166,7 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
   for (const file of starter) assert.deepEqual(small.get(`${smallPrefix}/${file}`), full.get(`${prefix}/starter/${file}`));
   assert.equal(small.size, starter.length + 1);
   assert.deepEqual(full.get(`${prefix}/nature/landscapes/themes.json`), await readFile(join(source, 'nature/landscapes/themes.json')));
-  assert.deepEqual(full.get(`${prefix}/gaming/consoles/nintendo/themes.css`), await readFile(join(source, 'gaming/consoles/nintendo/themes.css')));
+  assert.deepEqual(full.get(`${prefix}/technology/gaming/consoles/nintendo/themes.css`), await readFile(join(source, 'technology/gaming/consoles/nintendo/themes.css')));
   const catalog = JSON.parse(full.get(`${prefix}/catalog.json`));
   assert.deepEqual(catalog.release, { version, sourceCommit });
   assert.equal(catalog.urlBase, '.');
@@ -175,7 +175,7 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
   let palettes = 0;
   function visit(nodes) {
     for (const node of nodes) {
-      assert.match(node.url, /^index\.html#collection=.+&palette=.+&mode=(?:light|dark)&view=workspace$/);
+      assert.match(node.url, /^index\.html#palette=.+&mode=(?:light|dark)&view=workspace$/);
       if (node.assets) {
         packs++;
         for (const path of Object.values(node.assets)) {
@@ -283,5 +283,5 @@ test('release packaging refuses overwrite, checkout output, unknown versions, an
   assert.equal(await readFile(join(output, 'keep.txt'), 'utf8'), 'preserve this');
   await assert.rejects(buildRelease(source, { version, outputDirectory: join(source, 'release') }), /outside the source checkout/);
   await assert.rejects(buildRelease(source, { version: '../bad', outputDirectory: `${output}-other` }), /stable version/);
-  await assert.rejects(buildRelease(source, { version: '2.0.0', outputDirectory: `${output}-other` }), /CHANGELOG.md is missing a heading for 2.0.0/);
+  await assert.rejects(buildRelease(source, { version: '99.0.0', outputDirectory: `${output}-other` }), /CHANGELOG.md is missing a heading for 99.0.0/);
 });

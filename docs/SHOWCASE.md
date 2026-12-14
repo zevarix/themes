@@ -89,7 +89,7 @@ For each accepted project:
    bytes). Use a regular local file, not an SVG, remote hotlink, or symlink.
 3. Add the entry with useful alt text, accurate image dimensions, and screenshot
    credit. All external links must use HTTPS and contain no embedded credentials.
-   Reference existing collection paths and palette IDs.
+   Reference existing globally unique palette IDs.
 4. Run `node scripts/build-themes.mjs` and
    `node scripts/build-themes.mjs --check`. Review the rendered card, image,
    links, credits, and narrow layout, then include source and generated changes
@@ -119,7 +119,7 @@ accepted project.
     "credit": "Screenshot by Example creator"
   },
   "palettes": [
-    { "collection": "nature/landscapes", "palette": "sonoran-dusk" }
+    { "palette": "sonoran-dusk" }
   ],
   "submissionUrl": "https://github.com/zevarix/themes/discussions/123",
   "permission": {

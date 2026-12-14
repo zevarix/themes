@@ -90,16 +90,15 @@ SOFTWARE.`.replace(/\s+/g, " ");
       throw new Error("CSS export requires the same complete MIT license as the workbench JSON pack.");
     }
     const palette = pack.colorations[0];
-    if (![source?.collection, source?.palette, source?.sourceUrl, source?.readmeUrl].every(value => typeof value === "string" && value.trim()) || typeof adaptation !== "string") {
+    if (![source?.palette, source?.paletteUrl].every(value => typeof value === "string" && value.trim()) || typeof adaptation !== "string") {
       throw new Error("CSS export requires the workbench palette source references and adaptation metadata.");
     }
     const notes = [
       `/* Zevarix Themes Workbench — adapted palette: ${comment(palette.label)}`,
       "   The accompanying local JSON pack is the source for these color values.",
       "   Apply data-theme and data-coloration directly to the root element.",
-      `   Adapted from ${comment(source.collection)}/${comment(source.palette)} in Zevarix Themes.`,
-      `   Reference source JSON: ${comment(source.sourceUrl)}`,
-      `   Collection credits: ${comment(source.readmeUrl)}`,
+      `   Adapted from ${comment(source.palette)} in Zevarix Themes.`,
+      `   Original palette and current collection credits: ${comment(source.paletteUrl)}`,
     ];
     if (typeof source.originalSource === "string" && source.originalSource.trim()) notes.push(`   Original source notes: ${comment(source.originalSource)}`);
     const originalInspiration = typeof source.originalInspiration === "string" ? source.originalInspiration.trim() : "";

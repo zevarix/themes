@@ -72,7 +72,7 @@
     const fields = new Map();
     const collections = new Map();
     for (const entry of entries.values()) if (!collections.has(entry.collection.path)) collections.set(entry.collection.path, entry);
-    const preferredKey = "palette:nature/landscapes:sonoran-dusk";
+    const preferredKey = "palette:sonoran-dusk";
     const defaultKey = entries.has(preferredKey) ? preferredKey : entries.keys().next().value;
     let storage = null;
     try { storage = window.localStorage; } catch { /* The editor and download work without local storage. */ }
@@ -367,15 +367,14 @@
 
     function readHash() {
       const parameters = new URLSearchParams(location.hash.replace(/^#/, ""));
-      const collection = parameters.get("collection");
       const palette = parameters.get("palette");
-      const key = collection && palette ? `palette:${collection}:${palette}` : null;
-      return { key: entries.has(key) ? key : null, hasSelection: parameters.has("collection") || parameters.has("palette"), mode: parameters.get("mode") };
+      const key = palette ? "palette:" + palette : null;
+      return { key: entries.has(key) ? key : null, hasSelection: parameters.has("palette"), mode: parameters.get("mode") };
     }
 
     function updateHash() {
       const selected = entries.get(chosenKey);
-      const parameters = new URLSearchParams({ collection: selected.collection.path, palette: selected.palette.id, mode });
+      const parameters = new URLSearchParams({ palette: selected.palette.id, mode });
       try { history.replaceState(null, "", `#${parameters}`); } catch { /* Some local file viewers restrict history. */ }
     }
 

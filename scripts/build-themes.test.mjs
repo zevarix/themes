@@ -7,8 +7,8 @@ import test from 'node:test';
 import { readCatalog, root, writeGeneratedFiles } from './build-preview.mjs';
 import { buildThemes, createThemeOutputs, renderCss, renderSvg } from './build-themes.mjs';
 
-const sourcePack = JSON.parse(await readFile(join(root, 'gaming/consoles/nintendo/themes.json'), 'utf8'));
-const simpleCatalog = { version: 1, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] };
+const sourcePack = JSON.parse(await readFile(join(root, 'technology/gaming/consoles/nintendo/themes.json'), 'utf8'));
+const simpleCatalog = { version: 2, collections: [{ id: 'sample', name: 'Sample', source: 'sample/themes.json' }] };
 
 async function fixture(t, { pack = structuredClone(sourcePack), catalog = structuredClone(simpleCatalog) } = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'zevarix-themes-'));
@@ -91,26 +91,53 @@ test('one build creates all artifacts, is deterministic, and never rewrites JSON
   assert.equal(tokens.$extensions['io.github.zevarix.themes'].license.text, license);
 });
 
-test('collections support arbitrary nesting, sources with children, and IDs reused in separate packs', async t => {
-  const catalog = { version: 1, collections: [
-    { id: 'retro', name: 'Retro', source: 'sample/themes.json', children: [
+test('canonical collections support arbitrary nesting and reject repeated global palette IDs', async t => {
+  const catalog = { version: 2, collections: [
+    { id: 'retro', name: 'Retro', tags: ['retro'], source: 'retro/themes.json', children: [
       { id: 'computers', name: 'Computers', children: [
-        { id: 'home', name: 'Home', source: 'sample/extra.json' },
+        { id: 'home', name: 'Home', tags: ['computer'], source: 'retro/computers/home/themes.json',
+          paletteTags: { child: ['green'] } },
       ] },
     ] },
     { id: 'nature', name: 'Nature', source: 'nature/themes.json' },
-    { id: 'shared', name: 'Shared', source: 'sample/themes.json' },
   ] };
   const directory = await fixture(t, { catalog });
-  await copyFile(join(directory, 'sample/themes.json'), join(directory, 'sample/extra.json'));
-  await mkdir(join(directory, 'nature'));
-  await writeFile(join(directory, 'nature/README.md'), '# Nature collection credits\n');
-  await copyFile(join(directory, 'sample/themes.json'), join(directory, 'nature/themes.json'));
-  const paths = await buildThemes(directory);
-  assert.deepEqual(paths.filter(path => !path.startsWith('browse/') && !['sitemap.xml', 'robots.txt', 'catalog.json', 'llms.txt'].includes(path)), ['sample/themes.css', 'sample/preview.svg', 'sample/themes.tokens.json', 'sample/extra.css', 'sample/extra.preview.svg', 'sample/extra.tokens.json', 'nature/themes.css', 'nature/preview.svg', 'nature/themes.tokens.json', 'index.html']);
-  assert.match(await readFile(join(directory, 'sample/extra.css'), 'utf8'), /Palette values mirror extra\.json/);
+  for (const [path, id] of [['retro', 'parent'], ['retro/computers/home', 'child'], ['nature', 'landscape']]) {
+    await mkdir(join(directory, path), { recursive: true });
+    const pack = structuredClone(sourcePack);
+    pack.colorations = [pack.colorations[0]];
+    pack.colorations[0].id = id;
+    pack.defaultColoration = id;
+    await writeFile(join(directory, path, 'themes.json'), JSON.stringify(pack));
+    await writeFile(join(directory, path, 'README.md'), '# Collection credits');
+  }
+  await buildThemes(directory);
   const normalized = await readCatalog(directory);
-  assert.equal(normalized.collections[0].children[0].children[0].path, 'retro/computers/home');
+  const child = normalized.collections[0].children[0].children[0];
+  assert.equal(child.path, 'retro/computers/home');
+  assert.deepEqual(child.tags, ['retro', 'computer']);
+  assert.deepEqual(child.paletteTags, { child: ['green'] });
+  const duplicate = JSON.parse(await readFile(join(directory, 'retro/computers/home/themes.json'), 'utf8'));
+  duplicate.colorations[0].id = 'parent';
+  duplicate.defaultColoration = 'parent';
+  await writeFile(join(directory, 'retro/computers/home/themes.json'), JSON.stringify(duplicate));
+  await assert.rejects(buildThemes(directory), /repeats global palette ID parent/);
+});
+
+test('catalog v2 rejects invalid tags, unknown palette tag IDs, and v1 hierarchy', async t => {
+  for (const [mutate, pattern] of [
+    [catalog => { catalog.version = 1; }, /version must be 2/],
+    [catalog => { catalog.collections[0].tags = ['UPPER']; }, /lowercase hyphenated/],
+    [catalog => { catalog.collections[0].tags = ['retro', 'retro']; }, /repeats a tag/],
+    [catalog => { catalog.collections[0].paletteTags = { missing: ['retro'] }; }, /unknown palette/],
+    [catalog => { catalog.collections[0].paletteTags = { nessy: 'retro' }; }, /lowercase hyphenated/],
+  ]) {
+    const catalog = structuredClone(simpleCatalog);
+    mutate(catalog);
+    const directory = await fixture(t, { catalog });
+    await assert.rejects(buildThemes(directory), pattern);
+    await assert.rejects(readFile(join(directory, 'index.html')), { code: 'ENOENT' });
+  }
 });
 
 test('dark defaults and different pop lengths export without inherited optional values', () => {
@@ -182,7 +209,7 @@ test('source paths cannot escape the repository or overwrite preview sources', a
   const directory = await fixture(t, { catalog });
   await copyFile(join(directory, 'sample/themes.json'), join(directory, 'preview/showcase.json'));
   const styles = await readFile(join(directory, 'preview/showcase.css'), 'utf8');
-  await assert.rejects(buildThemes(directory), /keep palette packs outside preview/);
+  await assert.rejects(buildThemes(directory), /canonical collection directory/);
   assert.equal(await readFile(join(directory, 'preview/showcase.css'), 'utf8'), styles);
 });
 
@@ -192,7 +219,7 @@ test('generated token JSON cannot overwrite another registered palette source', 
   const directory = await fixture(t, { catalog });
   const protectedSource = await readFile(join(directory, 'sample/themes.json'), 'utf8');
   await writeFile(join(directory, 'sample/themes.tokens.json'), protectedSource);
-  await assert.rejects(buildThemes(directory), /must not overwrite a registered palette source/);
+  await assert.rejects(buildThemes(directory), /canonical collection directory|repeats global palette ID/);
   assert.equal(await readFile(join(directory, 'sample/themes.tokens.json'), 'utf8'), protectedSource);
   await assert.rejects(readFile(join(directory, 'sample/themes.css')), { code: 'ENOENT' });
 });

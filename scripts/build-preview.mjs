@@ -34,7 +34,14 @@ function withinRoot(filename, repositoryRoot) {
   return path !== '..' && !path.startsWith(`..${sep}`) && !isAbsolute(path);
 }
 
-async function normalizeCollections(nodes, parent, repositoryRoot) {
+function checkedTags(value, location) {
+  requireValue(Array.isArray(value) && value.every(tag => typeof tag === 'string' && idPattern.test(tag)),
+    location + ' must contain lowercase hyphenated tag IDs.');
+  requireValue(new Set(value).size === value.length, location + ' repeats a tag.');
+  return value;
+}
+
+async function normalizeCollections(nodes, parent, repositoryRoot, inheritedTags, paletteIds) {
   requireValue(Array.isArray(nodes) && nodes.length > 0, `${parent || 'collections'} must contain at least one collection.`);
   const ids = new Set();
   const normalized = [];
@@ -47,7 +54,8 @@ async function normalizeCollections(nodes, parent, repositoryRoot) {
     requireText(node.name, `${path}.name`);
     if (Object.hasOwn(node, 'description')) requireText(node.description, `${path}.description`);
     requireValue(!Object.hasOwn(node, 'path') && !Object.hasOwn(node, 'pack'), `${path}: path and pack are generated fields; omit them from collections.json.`);
-    const result = { ...node, path };
+    const tags = [...new Set([...inheritedTags, ...checkedTags(node.tags ?? [], path + '.tags')])];
+    const result = { ...node, path, tags };
     let hasContent = false;
     if (Object.hasOwn(node, 'source')) {
       requireText(node.source, `${path}.source`);
@@ -59,10 +67,26 @@ async function normalizeCollections(nodes, parent, repositoryRoot) {
       requireValue((await stat(actualFilename)).isFile(), `${path}.source must identify a regular JSON file.`);
       result.pack = await readJson(actualFilename, node.source);
       validatePack(result.pack, node.source);
+      requireValue(dirname(node.source).replaceAll(sep, '/') === path &&
+        node.source === path + '/' + node.source.split('/').at(-1),
+        path + ': source must use its canonical collection directory; keep palette packs outside unrelated directories.');
+      const idsInPack = new Set(result.pack.colorations.map(palette => palette.id));
+      for (const id of idsInPack) {
+        requireValue(!paletteIds.has(id), 'Catalog repeats global palette ID ' + id + ' in ' + path + '.');
+        paletteIds.add(id);
+      }
+      if (Object.hasOwn(node, 'paletteTags')) {
+        requireObject(node.paletteTags, path + '.paletteTags');
+        for (const [id, values] of Object.entries(node.paletteTags)) {
+          requireValue(idsInPack.has(id), path + '.paletteTags references an unknown palette ' + id + '.');
+          checkedTags(values, path + '.paletteTags.' + id);
+        }
+      }
       hasContent = true;
     }
+    requireValue(!Object.hasOwn(node, 'paletteTags') || Boolean(result.pack), path + '.paletteTags requires a source pack.');
     if (Object.hasOwn(node, 'children')) {
-      result.children = await normalizeCollections(node.children, path, repositoryRoot);
+      result.children = await normalizeCollections(node.children, path, repositoryRoot, tags, paletteIds);
       hasContent = true;
     }
     requireValue(hasContent, `${path} must have a source, children, or both.`);
@@ -80,10 +104,10 @@ export async function readCatalog(rootDirectory = root) {
   const repositoryRoot = await realpath(rootDirectory);
   const catalog = await readJson(resolve(repositoryRoot, 'collections.json'), 'collections.json');
   requireObject(catalog, 'collections.json');
-  requireValue(catalog.version === 1, 'collections.json.version must be 1.');
+  requireValue(catalog.version === 2, 'collections.json.version must be 2.');
   return {
     version: catalog.version,
-    collections: await normalizeCollections(catalog.collections, '', repositoryRoot),
+    collections: await normalizeCollections(catalog.collections, '', repositoryRoot, [], new Set()),
   };
 }
 

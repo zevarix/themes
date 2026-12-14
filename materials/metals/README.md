@@ -6,7 +6,7 @@ Satin silver and weathered copper meet in a pair of contrasting finishes.
 Brushed Aluminum feels clear and precise; Aged Copper balances warm blush with
 green patina. Find this pack under **Materials → Metals** in the explorer.
 
-**[Try Brushed Aluminum](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
+**[Try Brushed Aluminum](https://themes.zevarix.com/#palette=brushed-aluminum&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
 
 [![Metal palettes: Brushed Aluminum and Aged Copper, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
 
@@ -14,8 +14,8 @@ green patina. Find this pack under **Materials → Metals** in the explorer.
 
 | Palette | ID | Color story | Preview |
 | --- | --- | --- | --- |
-| Brushed Aluminum | `brushed-aluminum` | Satin silver surfaces, light blue navigation, and graphite lettering; clean blue shadows in dark mode. | [Light](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=brushed-aluminum&mode=dark&view=workspace) |
-| Aged Copper | `aged-copper` | Copper blush surfaces and deep verdigris navigation; green oxide shadows with pale patina lettering in dark mode. | [Light](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
+| Brushed Aluminum | `brushed-aluminum` | Satin silver surfaces, light blue navigation, and graphite lettering; clean blue shadows in dark mode. | [Light](https://themes.zevarix.com/#palette=brushed-aluminum&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=brushed-aluminum&mode=dark&view=workspace) |
+| Aged Copper | `aged-copper` | Copper blush surfaces and deep verdigris navigation; green oxide shadows with pale patina lettering in dark mode. | [Light](https://themes.zevarix.com/#palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=aged-copper&mode=dark&view=workspace) |
 
 Brushed Aluminum's decorative swatches suggest satin metal, a burnished edge,
 a cold reflection, and a graphite fastener. Aged Copper moves through bare

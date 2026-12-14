@@ -24,7 +24,7 @@ automation is needed to read the public files.
 the source of color values; the index links to them rather than duplicating
 their colors.
 
-The top level has `schemaVersion: 1`, project information (`name`, `description`,
+The top level has `schemaVersion: 2`, project information (`name`, `description`,
 `homepage`, `repository`, `license`, and `licenseUrl`), `paletteCount`,
 `packCount`, and a `collections` array. Treat counts as information about the
 current catalog, not a fixed limit.
@@ -45,9 +45,8 @@ Collections containing a pack also provide:
 | `defaultPalette`, `defaultMode` | Pack defaults. |
 | `palettes` | Palette entries with `id`, display `name`, optional `description`, anchored browse `url`, and `preview.light` / `preview.dark` explorer URLs. When the workbench is present, `edit` opens that palette as a starting point. |
 
-URLs are absolute. Identify a selection by **collection path + palette ID**;
-the same palette ID may appear in different collections. Display names can
-change independently of those IDs. Ignore unfamiliar optional fields and check
+URLs are absolute. Identify a selection by its **globally unique palette ID**.
+Collection paths are locations, not palette identities. Tags describe classification; inherited collection tags and palette-specific tags are exposed in the index. Ignore unfamiliar optional fields and check
 `schemaVersion` before depending on this shape.
 
 ### Load a palette
@@ -70,10 +69,10 @@ function* walkCollections(nodes) {
 }
 
 const catalog = await readJson('https://themes.zevarix.com/catalog.json');
-if (catalog.schemaVersion !== 1) throw new Error('Unsupported catalog version');
+if (catalog.schemaVersion !== 2) throw new Error('Unsupported catalog version');
 
 const collection = [...walkCollections(catalog.collections)]
-  .find(node => node.path === 'nature/landscapes');
+  .find(node => node.palettes?.some(palette => palette.id === 'sonoran-dusk'));
 if (!collection?.assets) throw new Error('Collection pack not found');
 
 const pack = await readJson(collection.assets.json);
@@ -169,7 +168,7 @@ creator's rights and recorded display permission; the palette MIT license does
 not automatically apply to them. See the [showcase guide](SHOWCASE.md).
 
 The optional `workbench` object links the browser editor and its guide. Each palette
-then has an `edit` URL using its full collection path and palette ID. Editing
+then has an `edit` URL using its globally unique palette ID. Editing
 changes a browser-local draft; it does not change the authoritative source pack.
 Exports retain shared semantic colors, source attribution, and the MIT notice.
 See the [workbench guide](WORKBENCH.md) for the export and contribution steps.

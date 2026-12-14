@@ -23,7 +23,7 @@ function sourceUrl(collection) {
 }
 
 function explorerUrl(collection, palette, mode) {
-  return `${siteUrl}#collection=${encodeURIComponent(collection.path)}&palette=${encodeURIComponent(palette.id)}&mode=${mode}&view=workspace`;
+  return `${siteUrl}#palette=${encodeURIComponent(palette.id)}&mode=${mode}&view=workspace`;
 }
 
 function modeIcon(mode) {
@@ -180,8 +180,8 @@ function structuredData(model) {
 }
 
 export function renderShowcase(model, template, styles) {
-  if (model?.version !== 1 || !Array.isArray(model.featured) || !Array.isArray(model.projects)) {
-    throw new Error('Showcase renderer requires a validated version 1 model.');
+  if (model?.version !== 2 || !Array.isArray(model.featured) || !Array.isArray(model.projects)) {
+    throw new Error('Showcase renderer requires a validated version 2 model.');
   }
   if (typeof template !== 'string' || typeof styles !== 'string') {
     throw new Error('Showcase template and styles must be strings.');

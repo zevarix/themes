@@ -9,7 +9,7 @@ import { readCatalog, root } from './build-preview.mjs';
 
 const catalog = await readCatalog();
 const entries = state.indexCatalog(catalog);
-const entry = entries.get('palette:nature/landscapes:sonoran-dusk');
+const entry = entries.get('palette:sonoran-dusk');
 const license = await readFile(join(root, 'LICENSE'), 'utf8');
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -38,18 +38,16 @@ function customEntry() {
   return copy;
 }
 
-test('catalog index resolves full nested identity, including reused IDs across collections', () => {
+test('catalog index resolves globally unique palette identities independently of paths', () => {
   assert.ok(entries.size > 100);
   assert.deepEqual(entry.trail.map(node => node.name), ['Nature', 'Landscapes']);
   assert.equal(entry.collection.path, 'nature/landscapes');
   assert.equal(entry.pack, entry.collection.pack);
-  const first = structuredClone(entry.collection);
-  const second = structuredClone(entry.collection);
-  first.path = 'first/landscapes';
-  second.path = 'second/landscapes';
-  const index = state.indexCatalog({ collections: [first, second] });
-  assert.notEqual(index.get('palette:first/landscapes:sonoran-dusk'), index.get('palette:second/landscapes:sonoran-dusk'));
-  assert.throws(() => state.indexCatalog({ collections: [first, first] }), /repeats/);
+  const moved = structuredClone(entry.collection);
+  moved.path = 'another/landscapes';
+  const index = state.indexCatalog({ collections: [moved] });
+  assert.deepEqual(state.createDraft(index.get(entry.key)).base, state.createDraft(entry).base);
+  assert.throws(() => state.indexCatalog({ collections: [moved, entry.collection] }), /repeats/);
 });
 
 test('all registered palettes produce complete valid packs without mutating their sources', () => {
@@ -103,8 +101,8 @@ test('exports preserve unknown metadata, optional tokens, exact original credits
   assert.deepEqual(palette.pop[3].credit, current.palette.pop[0].credit, 'Original swatch metadata follows the swatch when reordered');
   assert.ok(!Object.hasOwn(palette.pop[4], 'baseIndex'), 'Draft bookkeeping is not exported');
   assert.ok(palette.source.startsWith(current.palette.source));
-  assert.ok(palette.source.includes('https://github.com/zevarix/themes/blob/main/nature/landscapes/themes.json'));
-  assert.ok(palette.source.includes('https://github.com/zevarix/themes/blob/main/nature/landscapes/README.md'));
+  assert.ok(palette.source.includes('https://themes.zevarix.com/#palette=sonoran-dusk'));
+  assert.equal(pack.workbench.source.paletteUrl, 'https://themes.zevarix.com/#palette=sonoran-dusk');
   assert.ok(palette.source.includes(draft.adaptation));
   assert.equal(pack.workbench.source.originalSource, current.palette.source);
   assert.equal(pack.workbench.source.originalInspiration, current.palette.inspiration);
@@ -245,11 +243,9 @@ test('stale bases, missing full identities, and future versions cannot silently 
   const draft = state.createDraft(entry);
   draft.light.ink = '#123';
   const cases = [
-    value => { value.base.collection = 'another/collection'; },
     value => { value.base.palette = 'missing'; },
-    value => { value.base.source = 'forged/themes.json'; },
     value => { value.base.signature = 'forged'; },
-    value => { value.version = 2; },
+    value => { value.version = 3; },
   ];
   for (const mutate of cases) {
     const value = structuredClone(draft);
@@ -278,7 +274,7 @@ test('stale bases, missing full identities, and future versions cannot silently 
   updatedEntries.set(entry.key, unrelatedChange);
   assert.equal(state.loadDraft(storage(JSON.stringify(draft)), updatedEntries).status, 'restored', 'Unrelated palette color changes do not strand a draft');
   const incomplete = structuredClone(draft);
-  delete incomplete.base.collection;
+  delete incomplete.base.palette;
   assert.equal(state.loadDraft(storage(JSON.stringify(incomplete)), entries).status, 'malformed');
 });
 
@@ -345,14 +341,12 @@ test('reopening restores editable values, source swatch metadata, and a resumabl
   original.pop.push({ label: 'Added', hex: '#999' });
   const pack = state.buildPack(original, current, license);
   assert.equal(pack.workbench.source.signature, original.base.signature);
-  for (const legacy of [false, true]) {
+  for (const legacy of [false]) {
     const input = structuredClone(pack);
-    if (legacy) delete input.workbench.source.signature;
     const { draft, entry: reopened, warnings } = state.importPack(JSON.stringify(input), index, license);
     assert.equal(reopened, current);
     assert.deepEqual(draft, original);
-    if (legacy) assert.match(warnings.join(' '), /source revision cannot be fully verified/);
-    else assert.deepEqual(warnings, []);
+    assert.deepEqual(warnings, []);
     const saved = storage();
     assert.equal(state.saveDraft(saved, draft, current).status, 'saved');
     assert.deepEqual(state.loadDraft(saved, index).draft, original);
@@ -394,12 +388,8 @@ test('changed source, metadata, credits, and incompatible edits produce actionab
     change(changed);
     assert.throws(() => state.importPack(JSON.stringify(legacy), new Map([[current.key, changed]]), license), validation.ValidationError);
   }
-  const changed = structuredClone(current);
-  changed.palette.dark.ink = '#0ef';
-  const reopened = state.importPack(JSON.stringify(legacy), new Map([[current.key, changed]]), license);
-  assert.equal(reopened.draft.dark.ink, original.dark.ink, 'Legacy exports keep the saved edit even when the starting color has changed');
-  assert.equal(reopened.warnings.length, 1);
-  assert.equal(state.buildPack(reopened.draft, changed, license).workbench.source.signature, reopened.draft.base.signature);
+  assert.throws(() => state.importPack(JSON.stringify(legacy), new Map([[current.key, current]]), license), /changed since/);
+
 });
 
 test('invalid, unsupported and hostile imports leave the catalog and current draft untouched', () => {
@@ -421,7 +411,7 @@ test('invalid, unsupported and hostile imports leave the catalog and current dra
     ['{"x":1e500}', /number/],
   ];
   for (const [change, message] of [
-    [value => { value.workbench.version = 2; }, /unsupported workbench version/],
+    [value => { value.workbench.version = 3; }, /unsupported workbench version/],
     [value => { delete value.workbench; }, /exported by this workbench/],
     [value => { value.colorations.push(value.colorations[0]); }, /single-palette/],
     [value => { delete value.workbench.license; }, /full original MIT/],
@@ -541,7 +531,7 @@ test('experiment transfer produces a normal fingerprinted palette export, for bo
   const context = vm.createContext({ URLSearchParams });
   vm.runInContext(await readFile(join(root, 'preview/explorer-state.js'), 'utf8'), context);
   const explorer = context.ThemeExplorerState;
-  const current = entries.get('palette:gaming/consoles/nintendo:nessy');
+  const current = entries.get('palette:nessy');
   const original = structuredClone(current);
   const light = explorer.applyExperimentOverrides(current, 'light', [], [
     { target: 'ink', source: 'pop-1', hex: current.palette.pop[0].hex },
@@ -568,11 +558,33 @@ test('experiment transfer produces a normal fingerprinted palette export, for bo
   assert.throws(() => state.importExperiment(JSON.stringify(pack), new Map([[current.key, stale]]), license), /changed since/);
   const legacy = structuredClone(pack);
   delete legacy.workbench.source.signature;
-  assert.throws(() => state.importExperiment(JSON.stringify(legacy), entries, license), /requires a current source signature/);
+  assert.throws(() => state.importExperiment(JSON.stringify(legacy), entries, license), /changed since/);
   const invalid = structuredClone(pack);
   invalid.semantic.light.red = '#abc';
   assert.throws(() => state.importExperiment(JSON.stringify(invalid), entries, license), /semantic.*does not match/);
   assert.throws(() => state.createExperimentDraft(current, { light: [] }, explorer), /Apply an experiment/);
   assert.throws(() => state.createExperimentDraft(current, { light: [{ target: 'red', source: 'ink', hex: '#fff', variant: 'original' }] }, explorer));
   assert.throws(() => state.createExperimentDraft(current, { light: [{ target: 'ink', source: 'missing', hex: '#fff', variant: 'original' }] }, explorer));
+});
+
+test('v1 drafts are preserved and v2 fingerprints, exports, and imports survive a directory move', () => {
+  const draft = state.createDraft(entry);
+  draft.dark.ink = '#abc';
+  const before = state.buildPack(draft, entry, license);
+  const moved = structuredClone(entry);
+  moved.collection.path = 'future/landscapes';
+  moved.collection.source = 'future/landscapes/themes.json';
+  assert.deepEqual(state.createDraft(moved).base, state.createDraft(entry).base);
+  assert.deepEqual(state.buildPack(draft, moved, license), before);
+  const index = new Map([[moved.key, moved]]);
+  assert.equal(state.loadDraft(storage(JSON.stringify(draft)), index).status, 'restored');
+  assert.deepEqual(state.importPack(JSON.stringify(before), index, license).draft, draft);
+  const old = JSON.stringify({ ...draft, version: 1, base: { collection: 'nature/landscapes', palette: 'sonoran-dusk', source: 'nature/landscapes/themes.json', signature: 'v1:legacy' } });
+  const saved = storage(old);
+  const result = state.loadDraft(saved, index);
+  assert.equal(result.status, 'stale');
+  assert.equal(result.raw, old);
+  assert.equal(saved.values.get(state.storageKey), old);
+  const collision = { ...draft, id: 'nessy' };
+  assert.ok(state.validateDraft(collision, entry).some(error => error.path === 'id' && /catalog/.test(error.message)));
 });

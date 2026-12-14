@@ -47,7 +47,7 @@ undo history, with the original palette still available through **Reset edits**.
 
 For offline work, or if the transfer link is too large, choose **Download
 draft JSON** in Experiment and open it using **Open palette JSON** in Workbench.
-Both routes carry the same validated version-1 editable palette. A source
+Both routes carry the same validated version-2 editable palette. A source
 fingerprint mismatch prevents the transfer. The direct link payload is removed
 before review; save a portable JSON copy when you want to keep the result.
 
@@ -159,7 +159,7 @@ editable workbench draft.
 4. Continue editing both modes, names, inspiration, adaptation notes, and
    swatches. Download JSON again when you want another portable copy.
 
-The importer supports the workbench's own version-1, single-palette exports,
+The importer supports the workbench's own version-2, single-palette exports,
 up to **1 MiB**. It does not open arbitrary collection packs, DTCG token files,
 CSS, or the raw recovery file produced by **Download saved data**. It checks
 the original source identity, shared status colors, complete license, and
@@ -169,10 +169,9 @@ palette data and credits without appending the same adaptation note again.
 New exports include a source fingerprint in `workbench.source.signature`.
 If the original palette is unavailable or its source has changed, the
 workbench explains the mismatch and leaves the file, current editor, and
-saved draft intact. Older exports without this fingerprint can reopen when
-their remaining data matches the current source; a warning explains that the
-original source revision cannot be fully verified. Ambiguous source metadata
-also requires manual review instead of being silently reassigned.
+saved draft intact. Version-2 exports require this fingerprint. Version-1
+exports need their original application snapshot; see the
+[migration guide](MIGRATION_V2.md).
 
 Malformed JSON, duplicate fields, unsupported versions, and changes to locked
 metadata are rejected without replacing your draft. If another tab changes
@@ -188,10 +187,10 @@ complete pack format and contains one entry in `colorations`.
 | In the file | What it contains |
 | --- | --- |
 | `colorations[0]` | Your new `id`, display `label`, optional inspiration, light and dark colors, and named pop swatches. |
-| `colorations[0].source` | The original source note, links to the source file and collection README, and your adaptation notes. |
+| `colorations[0].source` | The original source note, stable palette link resolving current collection credits, and adaptation notes. |
 | `semantic` | Both original shared status-color modes, unchanged. |
 | Pack defaults | `defaultColoration` set to your new ID and the starting pack's `defaultTheme`. |
-| `workbench.source` | The original repository, collection, palette, pack version, paths, source notes, and source fingerprint. |
+| `workbench.source` | The original repository, global palette ID, pack version, stable palette link, source notes, and content fingerprint. |
 | `workbench.adaptation` and `workbench.license` | Your adaptation notes and the original MIT notice, including its full text. |
 
 The export starts as a new pack at version `1.0.0`, with a pack name derived
@@ -239,7 +238,7 @@ body {
 
 Set `data-theme="dark"` to switch modes. Both modes are already in the CSS;
 the workbench's current preview mode does not restrict the export. The
-[integration guide](INTEGRATION.md) and [plain web starter](../starter/)
+[integration guide](INTEGRATION.md) and [plain web starter](../starter)
 show more ways to use the variables.
 
 The stylesheet header identifies the palette as an adaptation. It includes
@@ -266,14 +265,13 @@ that fits your contribution.
 
 ### Add the palette to its existing source pack
 
-1. Find the original `themes.json` through the export's
-   `workbench.source.sourcePath` or the
-   [collection directory](../COLLECTIONS.md). Open both the current repository
-   file and your downloaded file in a text editor.
+1. Find the original palette by `workbench.source.palette` using the
+   stable palette link or [collection directory](../COLLECTIONS.md). Open its
+   current `themes.json` and your downloaded file in a text editor.
 2. Copy the single object inside the download's `colorations` array into the
    current pack's `colorations` array. Preserve the entire object, including its
    `source` text. JSON array items are separated by commas.
-3. Check that the new ID is still unique in the current pack; someone may have
+3. Check that the new ID is still globally unique in the current catalog; someone may have
    added a palette since you started. Keep all existing palette entries, pack
    defaults, shared `semantic` colors, and existing metadata.
 4. Update the pack's README with the new palette, inspiration, and original and

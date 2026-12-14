@@ -6,7 +6,7 @@ Mineral blue and warm limestone offer two different kinds of calm. Slate is
 crisp and cool; Travertine brings sand, cream, and a quiet olive vein. Find this
 pack under **Materials → Stone** in the explorer.
 
-**[Try Slate](https://themes.zevarix.com/#collection=materials%2Fstone&palette=slate&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
+**[Try Slate](https://themes.zevarix.com/#palette=slate&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
 
 [![Stone palettes: Slate and Travertine, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
 
@@ -14,8 +14,8 @@ pack under **Materials → Stone** in the explorer.
 
 | Palette | ID | Color story | Preview |
 | --- | --- | --- | --- |
-| Slate | `slate` | Pale blue-gray surfaces, deep blue navigation, and mineral violet accents; cool layered shadows in dark mode. | [Light](https://themes.zevarix.com/#collection=materials%2Fstone&palette=slate&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fstone&palette=slate&mode=dark&view=workspace) |
-| Travertine | `travertine` | Sandy cream surfaces and light olive navigation; warm limestone lettering against earthy dark surfaces. | [Light](https://themes.zevarix.com/#collection=materials%2Fstone&palette=travertine&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fstone&palette=travertine&mode=dark&view=workspace) |
+| Slate | `slate` | Pale blue-gray surfaces, deep blue navigation, and mineral violet accents; cool layered shadows in dark mode. | [Light](https://themes.zevarix.com/#palette=slate&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=slate&mode=dark&view=workspace) |
+| Travertine | `travertine` | Sandy cream surfaces and light olive navigation; warm limestone lettering against earthy dark surfaces. | [Light](https://themes.zevarix.com/#palette=travertine&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=travertine&mode=dark&view=workspace) |
 
 Slate's decorative swatches suggest cleft blue, iron shadow, silver bloom, and
 mineral violet. Travertine brings pore cream, limestone white, ochre grain,

@@ -6,7 +6,7 @@ import { readCatalog, root } from './build-preview.mjs';
 import { createWorkbenchOutputs } from './build-workbench.mjs';
 
 const catalog = await readCatalog();
-const entry = state.indexCatalog(catalog).get('palette:nature/landscapes:sonoran-dusk');
+const entry = state.indexCatalog(catalog).get('palette:sonoran-dusk');
 const [{ content: page }] = await createWorkbenchOutputs(root, catalog);
 const runtime = page.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(runtime, 'The built workbench should contain an inline script');
@@ -676,7 +676,7 @@ test('undo moves keyboard focus from validation controls it hides', async () => 
 
 
 test('direct experiment handoff reviews both modes and never replaces a draft without confirmation', async () => {
-  const nes = state.indexCatalog(catalog).get('palette:gaming/consoles/nintendo:nessy');
+  const nes = state.indexCatalog(catalog).get('palette:nessy');
   const draft = state.createDraft(nes);
   draft.light.ink = nes.palette.pop[0].hex;
   draft.dark.ink = nes.palette.pop[0].hex;
@@ -717,7 +717,7 @@ test('direct experiment handoff reviews both modes and never replaces a draft wi
 });
 
 test('workbench contrast table follows last-valid draft colors, filters, and exports preview rows', async () => {
-  const nes = state.indexCatalog(catalog).get('palette:gaming/consoles/nintendo:nessy');
+  const nes = state.indexCatalog(catalog).get('palette:nessy');
   const draft = state.createDraft(nes);
   const ui = workbench(JSON.stringify(draft), '#mode=light');
   assert.equal(ui.element('draft-combination-aa').textContent, '188');

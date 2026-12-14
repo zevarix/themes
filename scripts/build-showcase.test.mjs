@@ -20,7 +20,7 @@ function project(extension = 'png') {
   return { id: 'test-project', title: 'Unpublished test project', description: 'A synthetic project used only by tests.',
     url: 'https://example.com/project', creator: { name: 'Test creator', url: 'https://example.com/creator' },
     screenshot: { path: 'showcase/images/test-project.' + extension, alt: 'A plain blue test image.', width: 3, height: 2, credit: 'Test creator' },
-    palettes: [{ collection: 'nature/landscapes', palette: 'sonoran-dusk' }],
+    palettes: [{ palette: 'sonoran-dusk' }],
     submissionUrl: 'https://github.com/zevarix/themes/discussions/123',
     permission: { url: 'https://github.com/zevarix/themes/discussions/123#discussioncomment-456',
       statement: 'Synthetic permission record used only by this test.' } };
@@ -49,7 +49,7 @@ test('featured selections preserve canonical palette values, source notes, and e
   for (const [index, featured] of model.featured.entries()) {
     const source = data.featured[index];
     assert.equal(featured.palette.id, source.palette);
-    assert.equal(featured.collection.path, source.collection);
+    assert.ok(featured.collection.path);
     assert.deepEqual(featured.credit, source.credit);
     assert.ok(featured.collection.trail.length >= 2);
     assert.ok(featured.palette.source);
@@ -59,7 +59,7 @@ test('featured selections preserve canonical palette values, source notes, and e
 
 test('missing and duplicate palette identities fail with a useful location', () => {
   const stale = structuredClone(data);
-  stale.featured[0].collection = 'removed/collection';
+  stale.featured[0].palette = 'removed';
   assert.throws(() => createShowcaseModel(stale, catalog), /featured\[0\].*unavailable palette/);
   const duplicate = structuredClone(data);
   duplicate.featured.push(duplicate.featured[0]);
@@ -134,7 +134,7 @@ test('valid PNG, JPEG, and WebP project images render with credits, exact dimens
     assert.match(content, /height="2"/);
     assert.ok(content.includes('Test creator'));
     assert.ok(content.includes('discussioncomment-456'));
-    assert.ok(content.includes('#collection=nature%2Flandscapes&amp;palette=sonoran-dusk'));
+    assert.ok(content.includes('#palette=sonoran-dusk'));
     assert.deepEqual(await createShowcaseOutputs(directory, catalog), [{ path, content }], 'Rendering is deterministic');
   }
 });
@@ -219,7 +219,7 @@ test('the live gallery and navigation are generated from the same build', async 
   assert.doesNotMatch(page, /Unpublished test project|example\.com/);
   for (const feature of data.featured) {
     assert.ok(page.includes(feature.credit.url));
-    const { palette } = createShowcaseModel(data, catalog).featured.find(item => item.collection.path === feature.collection && item.palette.id === feature.palette);
+    const { palette } = createShowcaseModel(data, catalog).featured.find(item => item.palette.id === feature.palette);
     for (const mode of ['light', 'dark']) {
       assert.ok(page.includes(palette[mode].ground));
       assert.ok(page.includes(palette[mode].ink));

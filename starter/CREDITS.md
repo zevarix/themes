@@ -16,7 +16,7 @@ Canonical source: [nature/landscapes/themes.json](https://github.com/zevarix/the
 
 ## NES
 
-Gaming / Consoles / Nintendo · `gaming/consoles/nintendo/nessy`
+Technology / Gaming / Consoles & handhelds / Nintendo · `technology/gaming/consoles/nintendo/nessy`
 
 Gaming palette work by Wren, shared as theme exports.
 
@@ -24,6 +24,6 @@ Gaming palette work by Wren, shared as theme exports.
 
 The NES controller: its red buttons and lettering, the black controller face, and the greys of the console shell.
 
-Canonical source: [gaming/consoles/nintendo/themes.json](https://github.com/zevarix/themes/blob/main/gaming/consoles/nintendo/themes.json).
+Canonical source: [technology/gaming/consoles/nintendo/themes.json](https://github.com/zevarix/themes/blob/main/technology/gaming/consoles/nintendo/themes.json).
 
 Hardware names describe independent interpretations, not official manufacturer color specifications or endorsements.

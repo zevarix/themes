@@ -5,7 +5,11 @@ See [releases and compatibility](docs/RELEASES.md) for the version policy and
 [GitHub Releases](https://github.com/zevarix/themes/releases) for downloadable
 archives and their exact source revisions.
 
-## Unreleased
+## 2.0.0
+
+Unreleased candidate — no tag or release has been published.
+
+- Establish a canonical Technology hierarchy, globally unique stable palette IDs, searchable classification tags, and the v2 discovery/Workbench contracts. See the [migration guide](docs/MIGRATION_V2.md).
 
 - Add five original developer-terminal colorations in Development → Terminals, with complete light and dark interface roles and decorative swatches.
 

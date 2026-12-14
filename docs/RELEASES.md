@@ -7,6 +7,8 @@ version in your project. The live GitHub Pages site follows `main`.
 
 ## Choose a download
 
+The planned v2.0 migration is described in [MIGRATION_V2.md](MIGRATION_V2.md). The published v1.1.0 archives remain unchanged.
+
 Version `1.1.0` uses tag `v1.1.0` and has two ZIP downloads.
 
 | File | Contents |
@@ -77,7 +79,7 @@ to change archive contents.
 
 ### Release catalog versus live catalog
 
-The complete archive's `catalog.json` retains `schemaVersion: 1` and adds
+The v2 complete archive's `catalog.json` uses `schemaVersion: 2` and adds
 `release.version`, `release.sourceCommit`, and `urlBase: "."`. Its asset,
 preview, collection, and license references resolve relative to the directory
 containing that catalog. Collection and palette preview links open the bundled
@@ -94,7 +96,7 @@ or explicitly vendor files from a full Git commit SHA, for reproducible input.
 ## Compatibility policy
 
 Project releases use `MAJOR.MINOR.PATCH` versions. The public data contract
-includes collection paths, palette IDs within their collections, required token
+includes collection paths, globally unique palette IDs, required token
 names and meanings, and documented source/export shapes. The release archive's
 documented asset paths are part of that contract.
 

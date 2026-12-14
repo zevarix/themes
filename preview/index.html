@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Open color palettes for apps and websites. Explore Gaming, Nature, Materials, and Retro themes in light and dark, with live previews and CSS or JSON exports.">
+  <meta name="description" content="Open color palettes for apps and websites. Explore Technology, Nature, and Materials themes in light and dark, with live previews and CSS or JSON exports.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e8e8e6" id="browser-theme-color">
   <title>Zevarix Themes — Open color palettes for apps and websites</title>
@@ -101,9 +101,9 @@
         </div>
         <div class="sidebar-heading"><h2>Collections</h2><span id="palette-count" class="sidebar-count"></span></div>
         <div class="navigator-search">
-          <label class="sr-only" for="palette-search">Search collections and palettes</label>
+          <label class="sr-only" for="palette-search">Search collections, palettes and tags</label>
           <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
-          <input id="palette-search" type="search" placeholder="Find a palette…" autocomplete="off" spellcheck="false">
+          <input id="palette-search" type="search" placeholder="Find a palette or tag…" autocomplete="off" spellcheck="false">
         </div>
         <div class="tree-filter" role="group" aria-label="Palettes to browse">
           <button type="button" id="show-all-palettes" aria-pressed="true">All palettes</button>
@@ -149,7 +149,7 @@
       </header>
       <main id="main-content" tabindex="-1">
         <section class="palette-intro" aria-labelledby="palette-title">
-          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p><div class="palette-actions"><a class="button button-secondary" id="edit-palette" href="https://themes.zevarix.com/workbench/">Adapt palette<svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></a><button type="button" class="button button-secondary favorite-button" id="toggle-favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span>Favorite</span></button><button type="button" class="button button-quiet" id="pin-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use as A</button></div></div>
+          <div class="palette-description"><div class="intro-meta"><span id="collection-label"></span><code id="palette-id"></code></div><h1 id="palette-title">Theme explorer</h1><p id="palette-description">Explore color in a working interface.</p><div id="palette-tags" class="palette-tags" role="group" aria-label="Palette tags"></div><div class="palette-actions"><a class="button button-secondary" id="edit-palette" href="https://themes.zevarix.com/workbench/">Adapt palette<svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></a><button type="button" class="button button-secondary favorite-button" id="toggle-favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span>Favorite</span></button><button type="button" class="button button-quiet" id="pin-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Use as A</button></div></div>
           <div class="pop-overview"><span class="small-label">Signature colors</span><div id="hero-swatches" class="hero-swatches"></div><p>Decorative accents · same in both modes</p></div>
         </section>
         <div class="view-tabs" role="tablist" aria-label="Preview views">

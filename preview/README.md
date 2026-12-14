@@ -196,8 +196,7 @@ progress, repeat activation is ignored; changing the relevant selection or
 view cancels the pending roll. Neither dice modifies theme data.
 
 **Copy link** includes both palette identities, independent appearances, the
-explorer's mode, and the current view. The ordinary `collection` and `palette`
-parameters still identify B. `compareCollection` and `comparePalette` identify A.
+explorer's mode, and the current view. The `palette` parameter identifies B and `comparePalette` identifies A.
 `compareModeA` and `compareModeB` record the individual appearances. Legacy
 links between distinct palettes retain their original shared mode.
 An unavailable comparison palette is cleared rather than replaced by an
@@ -268,49 +267,23 @@ files, then rebuild; the builder does not silently delete them.
 3. Rebuild and open the page. Verify its tree branch, both modes, and sample
    component colors before committing.
 
-This shortened example shows a maker pack under Consoles, the Computers and
-Arcade packs, and Nature / Landscapes. The full catalog also contains more
-console makers, Materials, and Retro; preserve those entries when extending it:
+The v2 catalog uses one matching source and browsing hierarchy:
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "collections": [
     {
-      "id": "gaming",
-      "name": "Gaming",
+      "id": "technology",
+      "name": "Technology",
+      "tags": ["technology"],
       "children": [
         {
-          "id": "consoles",
-          "name": "Consoles",
-          "children": [
-            {
-              "id": "nintendo",
-              "name": "Nintendo",
-              "source": "gaming/consoles/nintendo/themes.json"
-            }
-          ]
-        },
-        {
-          "id": "computers",
-          "name": "Computers",
-          "source": "gaming/computers/themes.json"
-        },
-        {
-          "id": "arcade",
-          "name": "Arcade",
-          "source": "gaming/arcade/themes.json"
-        }
-      ]
-    },
-    {
-      "id": "nature",
-      "name": "Nature",
-      "children": [
-        {
-          "id": "landscapes",
-          "name": "Landscapes",
-          "source": "nature/landscapes/themes.json"
+          "id": "terminals",
+          "name": "Terminals",
+          "tags": ["terminal", "developer"],
+          "source": "technology/terminals/themes.json",
+          "paletteTags": { "phosphor": ["retro", "green"] }
         }
       ]
     }
@@ -318,23 +291,16 @@ console makers, Materials, and Retro; preserve those entries when extending it:
 }
 ```
 
-Each collection has a stable `id` and display `name`, with an optional
-`description`. It can have a palette `source`, nested `children`, or both.
-Sibling collection IDs must be unique. IDs use lowercase letters, digits, and
-single separating hyphens. Source paths are relative to the repository and must
-resolve to JSON files inside it.
+This abbreviated example is not the complete catalog. Preserve all existing
+branches when contributing. Each collection has an ID, display name, and a
+source, children, or both. Source directories must match their collection path.
+Tags are lowercase slugs, inherited from ancestors, with optional paletteTags
+for extra classifications. Search by multiple terms or an exact tag such as
+tag:retro. Clicking a tag browses matching palettes.
 
-The build derives a collection path from its ancestor IDs, such as
-`gaming/consoles/nintendo`. Palette IDs are unique within their pack and may repeat in
-other collections. A selection is identified by its collection path and palette
-ID together. Keep these IDs stable when changing display names.
-
-Use a pack's complete path in explorer links and file references. For example,
-NES uses collection `gaming/consoles/nintendo` and palette `nessy`; Sonoran Dusk
-uses `nature/landscapes` and `sonoran-dusk`. The
-[collection directory](../COLLECTIONS.md) links the current packs and ID lists.
-For theme archives, see the
-[import guidance](../docs/THEME_GUIDE.md#import-a-theme-archive).
+Palette IDs are globally unique and independent of collection locations.
+Explorer links use #palette=nessy and comparison links use comparePalette.
+See the [v2 migration guide](../docs/MIGRATION_V2.md).
 
 ## Theme pack contract
 

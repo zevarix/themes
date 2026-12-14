@@ -32,7 +32,7 @@ async function committedBytes(sourceCommit, path) {
 
 
 
-export async function exportAdapter({ collection, palette, target, output, modeControl = true, appearance = 'both' }) {
+export async function exportAdapter({ palette, target, output, modeControl = true, appearance = 'both' }) {
   const modes = adapters.appearanceModes(appearance);
   modeControl = modeControl && appearance === 'both';
   if (!Object.hasOwn(adapters.targets, target)) throw new Error('Unknown adapter target: ' + target);
@@ -44,10 +44,10 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   const destination = resolve(parent, basename(resolve(output)));
   if (within(destination, await realpath(root))) throw new Error('Choose a new output directory outside the source checkout.');
   const catalog = await readCatalog();
-  const node = [...packs(catalog.collections)].find(item => item.path === collection);
-  if (!node) throw new Error('Unknown collection path: ' + collection);
+  const node = [...packs(catalog.collections)].find(item => item.pack.colorations.some(value => value.id === palette));
+  if (!node) throw new Error('Unknown palette ID: ' + palette);
+  const collection = node.path;
   const selected = node.pack.colorations.find(item => item.id === palette);
-  if (!selected) throw new Error('Unknown palette in collection: ' + palette);
   const sourceUrl = repository + '/blob/' + sourceCommit + '/' + node.source;
   const creditPath = node.source.slice(0, node.source.lastIndexOf('/') + 1) + 'README.md';
   const sourceBytes = await committedBytes(sourceCommit, node.source);
@@ -109,13 +109,13 @@ function parse(args) {
       options.modeControl = false;
       continue;
     }
-    const flags = { '--collection': 'collection', '--palette': 'palette', '--target': 'target', '--output': 'output', '--appearance': 'appearance' };
+    const flags = { '--palette': 'palette', '--target': 'target', '--output': 'output', '--appearance': 'appearance' };
     const key = Object.hasOwn(flags, arg) ? flags[arg] : undefined;
     if (!key || Object.hasOwn(options, key) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('Invalid or repeated export argument: ' + arg);
     options[key] = args[++i];
   }
-  if (!['collection', 'palette', 'target', 'output'].every(key => options[key])) {
-    throw new Error('Usage: node scripts/export-adapter.mjs --collection PATH --palette ID --target zensical|starlight|tailwind|bootstrap --output NEW_DIRECTORY [--appearance both|light|dark] [--no-mode-control]');
+  if (!['palette', 'target', 'output'].every(key => options[key])) {
+    throw new Error('Usage: node scripts/export-adapter.mjs --palette ID --target zensical|starlight|tailwind|bootstrap --output NEW_DIRECTORY [--appearance both|light|dark] [--no-mode-control]');
   }
   return options;
 }

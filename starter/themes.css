@@ -1,10 +1,10 @@
 /* Generated from the original Zevarix Themes JSON packs.
    Rebuild with node scripts/build-themes.mjs; do not edit these values.
    MIT licensed; see LICENSE and CREDITS.md in this directory.
-   Full collection/palette identities keep packs separate. */
+   Globally unique palette IDs are independent of collection paths. */
 
 :root,
-:root[data-palette="nature/landscapes/sonoran-dusk"][data-theme="light"] {
+:root[data-palette="sonoran-dusk"][data-theme="light"] {
   color-scheme: light;
   --amber: #7d5600;
   --amber-bg: #fff3d6;
@@ -47,7 +47,7 @@
   --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
 }
 
-:root[data-palette="nature/landscapes/sonoran-dusk"][data-theme="dark"] {
+:root[data-palette="sonoran-dusk"][data-theme="dark"] {
   color-scheme: dark;
   --amber: #edc56d;
   --amber-bg: #352b15;
@@ -90,7 +90,7 @@
   --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
 }
 
-:root[data-palette="gaming/consoles/nintendo/nessy"][data-theme="light"] {
+:root[data-palette="nessy"][data-theme="light"] {
   color-scheme: light;
   --amber: #8a5f00;
   --amber-bg: #f8edd3;
@@ -133,7 +133,7 @@
   --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
 }
 
-:root[data-palette="gaming/consoles/nintendo/nessy"][data-theme="dark"] {
+:root[data-palette="nessy"][data-theme="dark"] {
   color-scheme: dark;
   --amber: #d2a24a;
   --amber-bg: #3a2f14;

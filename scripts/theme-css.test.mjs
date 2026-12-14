@@ -14,7 +14,7 @@ const [catalog, license, validatorSource, cssSource, explorerSource] = await Pro
   readCatalog(),
   ...['LICENSE', 'shared/theme-validation.js', 'shared/theme-css.js', 'preview/showcase.js'].map(path => readFile(join(root, path), 'utf8')),
 ]);
-const entry = state.indexCatalog(catalog).get('palette:nature/landscapes:sonoran-dusk');
+const entry = state.indexCatalog(catalog).get('palette:sonoran-dusk');
 const removeComments = css => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // Run the actual export function with the libraries embedded in the generated
@@ -198,8 +198,7 @@ test('workbench CSS contains the full notice and credits, with the local JSON as
   assert.match(css, /Zevarix Themes Workbench — adapted palette: Edited landscape/);
   assert.match(css, /The accompanying local JSON pack is the source for these color values\./);
   assert.match(css, /Original source notes: Reference credited to the original designer\. https:\/\/example\.test\/reference/);
-  assert.ok(css.includes(`Reference source JSON: ${pack.workbench.source.sourceUrl}`));
-  assert.ok(css.includes(`Collection credits: ${pack.workbench.source.readmeUrl}`));
+  assert.ok(css.includes(`Original palette and current collection credits: ${pack.workbench.source.paletteUrl}`));
   assert.ok(css.includes(`Adaptation notes: ${draft.adaptation}`));
   assert.doesNotMatch(css, /Edited inspiration:/);
   assert.doesNotMatch(css, /Palette values mirror/);
@@ -222,7 +221,7 @@ test('comment metadata cannot inject rules or close an inline style block', () =
   const original = renderWorkbenchCss(pack);
   const hostile = 'End */ :root { --injected: red; } </StYlE>\r\n\u0000\u0085\u2028';
   pack.colorations[0].label = hostile;
-  Object.assign(pack.workbench.source, { originalSource: hostile, originalInspiration: hostile, sourceUrl: hostile, readmeUrl: hostile });
+  Object.assign(pack.workbench.source, { originalSource: hostile, originalInspiration: hostile, paletteUrl: hostile });
   pack.workbench.adaptation = hostile;
 
   const css = renderWorkbenchCss(pack);

@@ -13,10 +13,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = await mkdtemp(join(tmpdir(), 'themes-platform-export-check-'));
 const playwright = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright');
-const source = JSON.parse(await readFile(join(root, 'gaming/arcade/themes.json'), 'utf8'));
+const source = JSON.parse(await readFile(join(root, 'technology/gaming/arcade/themes.json'), 'utf8'));
 const license = await readFile(join(root, 'LICENSE'), 'utf8');
-const credits = await readFile(join(root, 'gaming/arcade/README.md'), 'utf8');
-const url = pathToFileURL(join(root, 'index.html')).href + '#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark';
+const credits = await readFile(join(root, 'technology/gaming/arcade/README.md'), 'utf8');
+const url = pathToFileURL(join(root, 'index.html')).href + '#collection=technology%2Fgaming%2Farcade&palette=arcade-midnight&mode=dark';
 const hash = data => createHash('sha256').update(data).digest('hex');
 
 function unzip(data) {
@@ -63,7 +63,7 @@ async function verify(page, target, include, label, appearance = 'both') {
   const promise = page.waitForEvent('download', { timeout: 10000 });
   await page.locator('#adapter-download').click();
   const download = await promise;
-  assert.equal(download.suggestedFilename(), 'gaming-arcade-arcade-midnight-' + target + (appearance === 'both' ? '' : '-' + appearance) + '.zip');
+  assert.equal(download.suggestedFilename(), 'arcade-midnight-' + target + (appearance === 'both' ? '' : '-' + appearance) + '.zip');
   const dest = join(out, label + '-' + target + '-' + appearance + '-' + include + '.zip');
   await download.saveAs(dest);
   const files = unzip(await readFile(dest));

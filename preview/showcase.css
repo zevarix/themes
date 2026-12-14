@@ -488,3 +488,8 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
 .adapter-dialog #adapter-status { margin-bottom: 0; }
 
 .adapter-dialog .adapter-option[hidden] { display: none; }
+
+/* Searchable classification stays separate from palette identity. */
+.palette-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.palette-tag { font: 11px var(--mono); padding: 4px 9px; border-radius: 12px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); cursor: pointer; }
+.palette-tag:hover { border-color: var(--line-2); color: var(--ink); }

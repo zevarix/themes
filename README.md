@@ -59,7 +59,7 @@ B, swap sides, roll the dice for two random palettes, and use **Copy link** to s
 **Favorite** keeps a local shortlist; the navigator's **Favorites** filter
 helps you return to it. No account is needed.
 
-**[Compare NES and Sonoran Dusk](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=compare&compareCollection=gaming%2Fconsoles%2Fnintendo&comparePalette=nessy)**
+**[Compare NES and Sonoran Dusk](https://themes.zevarix.com/#palette=sonoran-dusk&mode=light&view=compare&comparePalette=nessy)**
 
 Take the explorer with you: **Export → Standalone preview** saves one HTML file
 that opens offline. The repository's [generated `index.html`](index.html) is the
@@ -69,24 +69,21 @@ your personal favorites. [Comparison, favorites, and offline details](preview/RE
 
 ## Find your color
 
-**128 palettes. 256 light/dark combinations.** Five collections bring hardware,
-landscapes, materials, vintage audio, and developer terminals into the same familiar interface.
+**128 palettes. 256 light/dark combinations.** Three collections bring technology, nature and materials into the same familiar interface.
 
 | Explore a collection | Palettes | What you will find |
 | --- | ---: | --- |
-| **[Gaming](gaming/README.md)** | 104 | Consoles and handhelds in 39 manufacturer packs, plus Computers and Arcade. |
+| **[Technology](technology/README.md)** | 116 | Gaming, home computers, developer terminals and audio equipment. |
 | **[Nature](nature/README.md)** | 6 | Desert dusk, forest shade, tidal pools, alpine water, aurora, and autumn. |
 | **[Materials](materials/README.md)** | 6 | Walnut and maple, slate and travertine, brushed aluminum and aged copper. |
-| **[Retro](retro/README.md)** | 7 | Silver dials, glowing valves, cassette decks, portable players, tape reels, and studio consoles. |
-| **[Development](development/terminals/README.md)** | 5 | Terminal-inspired navy/cyan, phosphor, amber, graphite and violet palettes. |
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
-| **NES** | Shell grays and button red | [Light](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=gaming%2Fconsoles%2Fnintendo&palette=nessy&mode=dark&view=workspace) |
-| **Arcade Midnight** | Midnight navigation, slate and cyan | [Light](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=gaming%2Farcade&palette=arcade-midnight&mode=dark&view=workspace) |
-| **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=nature%2Flandscapes&palette=sonoran-dusk&mode=dark&view=workspace) |
-| **Aged Copper** | Warm copper and cool patina | [Light](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=materials%2Fmetals&palette=aged-copper&mode=dark&view=workspace) |
-| **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://themes.zevarix.com/#collection=retro%2Faudio&palette=silver-dial&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#collection=retro%2Faudio&palette=silver-dial&mode=dark&view=workspace) |
+| **NES** | Shell grays and button red | [Light](https://themes.zevarix.com/#palette=nessy&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=nessy&mode=dark&view=workspace) |
+| **Arcade Midnight** | Midnight navigation, slate and cyan | [Light](https://themes.zevarix.com/#palette=arcade-midnight&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=arcade-midnight&mode=dark&view=workspace) |
+| **Sonoran Dusk** | Terracotta, sage, and evening violet | [Light](https://themes.zevarix.com/#palette=sonoran-dusk&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=sonoran-dusk&mode=dark&view=workspace) |
+| **Aged Copper** | Warm copper and cool patina | [Light](https://themes.zevarix.com/#palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=aged-copper&mode=dark&view=workspace) |
+| **Silver Dial** | Brushed silver and illuminated tuning colors | [Light](https://themes.zevarix.com/#palette=silver-dial&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=silver-dial&mode=dark&view=workspace) |
 
 Each palette supplies 20 interface colors per mode and decorative pop colors.
 Each pack also provides shared error, warning, success, and information colors
@@ -94,7 +91,7 @@ for consistent status meanings within each mode.
 
 **[Browse every collection and palette](https://themes.zevarix.com/browse/)** ·
 [Repository directory](COLLECTIONS.md) ·
-[Gaming system index](gaming/SYSTEMS.md) ·
+[Gaming system index](technology/SYSTEMS.md) ·
 [Make a theme](docs/THEME_GUIDE.md)
 
 <details>
@@ -107,10 +104,10 @@ Every pack has its own swatch sheet. Find the others in the
 
 </details>
 
-Follow **Gaming → Consoles → Nintendo → GameCube**,
-**Nature → Landscapes → Sonoran Dusk**, or **Retro → Audio → Silver Dial**.
+Follow **Technology → Gaming → Consoles & handhelds → Nintendo → GameCube**,
+**Nature → Landscapes → Sonoran Dusk**, or **Technology → Audio equipment → Silver Dial**.
 The [catalog](collections.json) supports more branches and entirely new
-collections. Bring a different source of inspiration.
+collections. Search tags such as terminal, retro or gaming without duplicating palettes. See the [v2 migration guide](docs/MIGRATION_V2.md).
 
 ## Use a palette
 
