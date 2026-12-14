@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Add five original developer-terminal colorations in Development → Terminals, with complete light and dark interface roles and decorative swatches.
+
 - Transfer experiments into the Workbench as a validated editable palette, with protected draft review and offline JSON; explore all contrast combinations in the current valid draft preview.
 
 - Experiment with reversible interface-role overrides from contrast pairs, inspect original and experimental specimens, and evaluate all affected contrast combinations without editing the catalog.

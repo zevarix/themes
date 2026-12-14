@@ -69,8 +69,8 @@ your personal favorites. [Comparison, favorites, and offline details](preview/RE
 
 ## Find your color
 
-**123 palettes. 246 light/dark combinations.** Four collections bring hardware,
-landscapes, materials, and vintage audio into the same familiar interface.
+**128 palettes. 256 light/dark combinations.** Five collections bring hardware,
+landscapes, materials, vintage audio, and developer terminals into the same familiar interface.
 
 | Explore a collection | Palettes | What you will find |
 | --- | ---: | --- |
@@ -78,6 +78,7 @@ landscapes, materials, and vintage audio into the same familiar interface.
 | **[Nature](nature/README.md)** | 6 | Desert dusk, forest shade, tidal pools, alpine water, aurora, and autumn. |
 | **[Materials](materials/README.md)** | 6 | Walnut and maple, slate and travertine, brushed aluminum and aged copper. |
 | **[Retro](retro/README.md)** | 7 | Silver dials, glowing valves, cassette decks, portable players, tape reels, and studio consoles. |
+| **[Development](development/terminals/README.md)** | 5 | Terminal-inspired navy/cyan, phosphor, amber, graphite and violet palettes. |
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |

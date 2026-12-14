@@ -311,6 +311,19 @@
           "source": "retro/audio/themes.json"
         }
       ]
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "description": "Original palettes for developer tools, command-line interfaces and technical documentation.",
+      "children": [
+        {
+          "id": "terminals",
+          "name": "Terminals",
+          "description": "Five original terminal-inspired colorations with complete light and dark interface colors.",
+          "source": "development/terminals/themes.json"
+        }
+      ]
     }
   ]
 }

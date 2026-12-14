@@ -1,6 +1,6 @@
 # Find a palette
 
-**123 palettes · 246 light/dark combinations · 46 packs.**
+**128 palettes · 256 light/dark combinations · 47 packs.**
 
 Every pack supplies plain-hex JSON, ready-to-use CSS, a visual swatch sheet, and
 a usage guide. Browse the [live explorer](https://themes.zevarix.com/) to
@@ -12,6 +12,7 @@ compare the same interface in each palette and mode.
 | **Nature** | 6 | 1 | [Landscape palettes](nature/README.md) |
 | **Materials** | 6 | 3 | [Wood, stone, and metals](materials/README.md) |
 | **Retro** | 7 | 1 | [Vintage audio palettes](retro/README.md) |
+| **Development** | 5 | 1 | [Terminal palettes](development/terminals/README.md) |
 
 ## Gaming
 
@@ -59,6 +60,20 @@ manufacturer packs, including Nintendo, Sega, Sony, Atari, Microsoft, and NEC.
 | Studio Slate | `studio-slate` | Slate with orange and blue indicators. |
 | Mixing Room | `mixing-room` | Cool gray work surfaces with warm copper controls. |
 
+## Development
+
+**[Terminals](development/terminals/README.md)** ·
+[Preview](development/terminals/preview.svg) · [CSS](development/terminals/themes.css) ·
+[JSON](development/terminals/themes.json)
+
+| Palette | ID | Color direction |
+| --- | --- | --- |
+| Command Blue | command-blue | Navy and cyan. |
+| Phosphor | phosphor | Forest and glowing green. |
+| Amber Screen | amber-screen | Amber and warm cream. |
+| Graphite Prompt | graphite-prompt | Charcoal and silver. |
+| Violet Shell | violet-shell | Indigo and lavender. |
+
 ## Use or contribute
 
 Choose one pack stylesheet and select its palette ID with `data-coloration` on
@@ -66,6 +81,6 @@ the document root. Each pack README lists its defaults and examples. For a new
 collection, start with the [theme guide](docs/THEME_GUIDE.md) and
 [contribution walkthrough](CONTRIBUTING.md).
 
-Imported gaming hardware palette work is by **Wren**. Arcade Midnight is an original Zevarix Themes palette developed with ChatGPT for Arcade Builders. Nature, Materials, and Retro Audio are
+Imported gaming hardware palette work is by **Wren**. Arcade Midnight is an original Zevarix Themes palette developed with ChatGPT for Arcade Builders. Nature, Materials, Retro Audio, and Development Terminals are
 original Zevarix Themes palettes developed with **ChatGPT**. Theme data, code,
 and original documentation use the [MIT License](LICENSE).
