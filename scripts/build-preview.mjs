@@ -88,12 +88,16 @@ export async function readCatalog(rootDirectory = root) {
 }
 
 export async function renderPreview(rootDirectory, catalog) {
-  const [template, styles, modeControl, selectControl, explorerState, script, validation, themeCss, designTokens, license] = await Promise.all([
+  const [template, styles, modeControl, selectControl, explorerState, workbenchState, script, validation, themeCss, designTokens, license] = await Promise.all([
     readFile(resolve(rootDirectory, 'preview/index.html'), 'utf8'),
     readFile(resolve(rootDirectory, 'preview/showcase.css'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/mode-control.css'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/select-control.css'), 'utf8'),
     readFile(resolve(rootDirectory, 'preview/explorer-state.js'), 'utf8'),
+    readFile(resolve(rootDirectory, 'workbench/state.js'), 'utf8').catch(error => {
+      if (error.code === 'ENOENT') return '';
+      throw error;
+    }),
     readFile(resolve(rootDirectory, 'preview/showcase.js'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/theme-validation.js'), 'utf8'),
     readFile(resolve(rootDirectory, 'shared/theme-css.js'), 'utf8'),
@@ -107,7 +111,7 @@ export async function renderPreview(rootDirectory, catalog) {
   let html = replaceMarker(template, '/*__SHOWCASE_CSS__*/', replaceMarker(styles, '/*__MODE_CONTROL_CSS__*/', modeControl) + '\n\n' + selectControl);
   html = replaceMarker(html, '__THEME_CATALOG_JSON__', embeddedJson(catalog));
   html = replaceMarker(html, '__THEME_LICENSE_JSON__', embeddedJson(license));
-  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', `${validation}\n\n${themeCss}\n\n${designTokens}\n\n${explorerState}\n\n${script}`);
+  html = replaceMarker(html, '/*__SHOWCASE_JS__*/', `${validation}\n\n${themeCss}\n\n${designTokens}\n\n${explorerState}\n\n${workbenchState}\n\n${script}`);
   return html;
 }
 

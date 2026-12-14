@@ -312,6 +312,53 @@ main:focus { outline: none; }
 .contrast-result.needs-work { background: #f1e3d0; color: #77501d; }
 .contrast-large { display: block; margin-top: 5px; color: var(--muted); font-size: 8px; line-height: 1.5; }
 .contrast-caveat { margin-top: 13px; color: var(--muted); font-size: 10px; }
+.draft-combinations { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; min-width: 0; }
+.draft-combination-heading, .draft-pair-preview-heading, .draft-combination-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.draft-combination-heading h3 { font-size: 19px; }
+.draft-combinations .button { min-height: 36px; padding: 7px 10px; font-size: 11px; gap: 6px; }
+.draft-combination-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 15px 0; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
+.draft-combination-stats > div { padding: 12px 8px; min-width: 0; }
+.draft-combination-stats > div + div { border-left: 1px solid var(--line); }
+.draft-combination-stats strong { display: block; font: 600 21px/1.4 var(--mono); }
+.draft-combination-stats span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.draft-combination-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.draft-combination-search-field { grid-column: 1/-1; }
+.draft-combination-filters .field { min-width: 0; }
+.draft-combination-options { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 12px; margin: 12px 0; font-size: 11px; }
+.draft-combination-options label { display: inline-flex; align-items: center; gap: 6px; }
+.draft-combination-options input { accent-color: var(--ink); }
+.draft-pair-preview { border: 1px solid var(--line); border-radius: 7px; padding: 10px; margin: 12px 0; font-size: 12px; }
+.draft-pair-specimen { border: 1px solid var(--line); border-radius: 5px; padding: 16px; margin-top: 10px; }
+.draft-pair-specimen strong { font-size: 30px; display: block; }
+.draft-pair-specimen span { display: block; font-size: 13px; margin-top: 5px; }
+.draft-combination-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; margin-top: 10px; }
+.draft-combination-table th { font-size: 10px; color: var(--muted); text-align: left; padding: 8px 4px; border-block: 1px solid var(--line); }
+.draft-combination-table th:first-child { width: 48px; }
+.draft-combination-table th:nth-child(3) { width: 64px; }
+.draft-combination-table th:last-child { width: 45px; }
+.draft-combination-table td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; font-size: 11px; }
+.draft-combination-table td:last-child { padding-right: 0; }
+.draft-combination-table .button { min-height: 32px; width: 40px; padding: 5px 4px; }
+.draft-combination-sample { display: grid; place-items: center; min-height: 38px; width: 40px; border: 1px solid var(--line); border-radius: 4px; font-size: 20px; font-weight: 600; }
+.draft-combination-token { display: block; line-height: 1.5; }
+.draft-combination-token + .draft-combination-token { margin-top: 6px; }
+.draft-combination-token code { font-size: 10px; font-weight: 600; overflow-wrap: anywhere; }
+.draft-combination-token small { display: block; font: 9px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.draft-combination-ratio strong { display: block; font: 600 11px/1.5 var(--mono); }
+.draft-combination-ratio small { display: block; font-size: 9px; color: var(--muted); }
+.draft-combination-pagination { margin-top: 12px; }
+.draft-combination-pagination > div { display: flex; gap: 6px; }
+@media (max-width: 440px) {
+  .draft-combination-filters { grid-template-columns: 1fr; }
+  .draft-combination-stats strong { font-size: 17px; }
+  .draft-combination-table th:first-child { width: 42px; }
+  .draft-combination-table th:nth-child(3) { width: 58px; }
+  .draft-combination-table th:last-child { width: 42px; }
+  .draft-combination-sample { width: 34px; }
+}
+@media (forced-colors: active) {
+  .draft-combination-sample, .draft-pair-specimen { forced-color-adjust: none; }
+}
 .credits-section { padding-bottom: 10px; }
 .credits-section .section-heading > .icon { width: 16px; height: 16px; margin-bottom: 5px; color: var(--muted); }
 .original-credit { margin-top: 16px; font-size: 12px; font-weight: 600; }
@@ -718,6 +765,31 @@ select:where(:not([multiple]):not([size]), :not([multiple])[size="1"]) {
           <p class="contrast-intro">Normal text needs <strong>4.5:1</strong> for WCAG AA; large text needs <strong>3:1</strong>. Results use your current valid colors in both modes. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">About contrast</a></p>
           <div class="contrast-table-wrap"><table class="contrast-table"><caption class="sr-only">Text and background contrast ratios in light and dark mode</caption><thead><tr><th scope="col">Text / background</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody id="contrast-rows"></tbody></table></div>
           <p class="contrast-caveat">These pairs are a starting point for checking your design. Contrast results are advisory and do not block a valid theme download.</p>
+          <section class="draft-combinations" aria-labelledby="draft-combination-title">
+            <div class="draft-combination-heading"><div><h3 id="draft-combination-title">Explore combinations</h3><p class="field-help" id="draft-combination-context"></p></div><button type="button" class="button secondary-button" id="draft-combination-export">Export CSV</button></div>
+            <p class="field-help">Calculated from the current valid preview colors. Changing the preview mode changes this table; unfinished fields use their last valid values. Trying a pair does not edit the draft.</p>
+            <div class="draft-combination-stats" aria-label="Contrast counts for current appearance">
+              <div><strong id="draft-combination-aa"></strong><span>AA text · 4.5:1</span></div>
+              <div><strong id="draft-combination-aaa"></strong><span>AAA text · 7:1</span></div>
+              <div><strong id="draft-combination-large"></strong><span>At least 3:1</span></div>
+            </div>
+            <div class="draft-combination-filters">
+              <div class="field draft-combination-search-field"><label for="draft-combination-search">Find colors</label><input id="draft-combination-search" type="text" placeholder="Token, hex or pop name…" autocomplete="off"></div>
+              <div class="field"><label for="draft-combination-standard">Minimum contrast</label><select id="draft-combination-standard"><option value="aa">AA normal text (4.5:1)</option><option value="aaa">AAA normal text (7:1)</option><option value="large">AA large text (3:1)</option><option value="all">All combinations</option></select></div>
+              <div class="field"><label for="draft-combination-sort">Sort by</label><select id="draft-combination-sort"><option value="highest">Highest contrast</option><option value="lowest">Lowest contrast</option><option value="name">Token name</option></select></div>
+            </div>
+            <div class="draft-combination-options"><label><input type="checkbox" id="draft-combination-pop">Pop colors only</label><label><input type="checkbox" id="draft-combination-reverse">Reverse colors</label><button type="button" class="button secondary-button" id="draft-combination-reset">Reset filters</button></div>
+            <div class="draft-pair-preview" id="draft-pair-preview" hidden>
+              <div class="draft-pair-preview-heading"><strong id="draft-pair-title" tabindex="-1">Selected pair</strong><button type="button" class="button secondary-button" id="draft-pair-clear">Clear</button></div>
+              <div id="draft-pair-specimen" class="draft-pair-specimen" aria-hidden="true"><strong>Aa</strong><span>The quick brown fox jumps over the lazy dog.</span></div>
+              <p class="field-help" id="draft-pair-description"></p>
+            </div>
+            <p id="draft-combination-status" class="field-help" role="status" aria-live="polite" aria-atomic="true"></p>
+            <table class="draft-combination-table" aria-label="Current draft contrast pairs"><thead><tr><th scope="col">Preview</th><th scope="col">Text / background</th><th scope="col">Ratio</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody id="draft-combination-rows"></tbody></table>
+            <p class="field-help" id="draft-combination-empty" hidden>No pairs match. Try another search or minimum contrast.</p>
+            <div class="draft-combination-pagination"><span id="draft-combination-page" class="field-help"></span><div><button type="button" class="button secondary-button" id="draft-combination-prev" aria-label="Previous contrast results page">Previous</button><button type="button" class="button secondary-button" id="draft-combination-next" aria-label="Next contrast results page">Next</button></div></div>
+            <p class="contrast-caveat">Every distinct token pair is counted once. Ratios use unrounded thresholds. CSV includes all filtered rows, marked as draft preview data, not a palette export.</p>
+          </section>
         </section>
 
         <section class="credits-section" aria-labelledby="credits-title">
@@ -1298,7 +1370,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       .sort((a, b) => (sort === "name" ? 0 : sort === "lowest" ? a.ratio - b.ratio : b.ratio - a.ratio) || byName(a, b));
   }
 
-  function contrastCombinationsCsv(pairs, { collection, palette, mode, variant = "original" }) {
+  function contrastCombinationsCsv(pairs, { collection, palette, mode, variant = "original", draftId = "" }) {
     // Context uses validated collection paths, palette IDs and mode; color
     // fields use validated token names and hex values. Protect any text cell
     // against spreadsheet formula interpretation as an additional precaution.
@@ -1317,6 +1389,9 @@ SOFTWARE.`.replace(/\s+/g, " ");
     if (variant === "experiment") {
       header.push("variant", "original_contrast_ratio", "aa_change");
       rows.forEach((row, i) => row.push("experiment", pairs[i].originalRatio, pairs[i].aaChange));
+    } else if (variant === "draft") {
+      header.push("variant", "draft_id");
+      rows.forEach(row => row.push("draft_preview", draftId));
     }
     return [header, ...rows].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
   }
@@ -1538,6 +1613,32 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return palette;
   }
 
+  function createExperimentDraft(entry, overridesByMode, Explorer) {
+    if (!isRecord(overridesByMode) || Object.keys(overridesByMode).some(mode => !modes.includes(mode)) ||
+        typeof Explorer?.experimentTokens !== "function") {
+      throw new Error("Invalid experiment transfer.");
+    }
+    const draft = createDraft(entry);
+    const notes = [];
+    for (const mode of modes) {
+      const overrides = overridesByMode[mode] ?? [];
+      const tokens = Explorer.experimentTokens(entry, mode, overrides);
+      for (const item of overrides) {
+        // experimentTokens verifies the destination, literal hex and source
+        // identity. A historical experimental source can have changed since
+        // capture; keep its literal value and provenance, not a live alias.
+        draft[mode][item.target] = tokens[item.target];
+        notes.push(mode + " --" + item.target + ": " + entry.palette[mode][item.target] + " → " +
+          item.hex + " (from --" + item.source + ", " + item.variant + ")");
+      }
+    }
+    if (!notes.length) throw new Error("Apply an experiment before transferring it.");
+    draft.adaptation = "Transferred from a Zevarix Themes palette experiment.\n" + notes.join("\n");
+    const errors = validateDraft(draft, entry);
+    if (errors.length) throw new ValidationError(errors);
+    return draft;
+  }
+
   function candidatePack(draft, entry) {
     const pack = clone(entry.pack);
     pack.name = `${draft.id}-colorations`;
@@ -1721,6 +1822,15 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return { draft, entry, warnings: hasSignature ? [] : ["This older export has no source signature. Its original source revision cannot be fully verified."] };
   }
 
+  // The explicit handoff uses the same validated single-palette JSON.
+  // A handoff must include a current source fingerprint; legacy files may
+  // still be opened through the ordinary file-import workflow.
+  function importExperiment(text, entries, licenseText) {
+    const candidate = importPack(text, entries, licenseText);
+    if (candidate.warnings.length) importError("workbench.source.signature", "Experiment transfer requires a current source signature.");
+    return candidate;
+  }
+
   function previewEntry(draft, entry) {
     const palette = clone(entry.palette);
     if (typeof draft?.label === "string" && draft.label.trim()) palette.label = draft.label;
@@ -1786,7 +1896,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     } catch { return { status: "unavailable", message: "The browser blocked clearing the saved local draft." }; }
   }
 
-  return Object.freeze({ version, storageKey, limits, createHistory, indexCatalog, createDraft, validateDraft, buildPack, importPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
+  return Object.freeze({ version, storageKey, limits, createHistory, indexCatalog, createDraft, createExperimentDraft, validateDraft, buildPack, importPack, importExperiment, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
 });
 
 
@@ -1895,6 +2005,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
     let cssGeneration = 0;
     let copyingCss = false;
     let appliedTokens = new Set();
+    const combinationPageSize = 20;
+    let combinationPage = 1;
+    let combinationCache = null;
+    let matchingCombinations = [];
+    let selectedCombination = null;
 
     function announce(message) { text($("action-status"), message); }
     function isDirty() { return JSON.stringify(draft) !== pristineSnapshot; }
@@ -2059,11 +2174,12 @@ SOFTWARE.`.replace(/\s+/g, " ");
       $("css-text").value = "";
     }
 
-    function openImportedPalette(candidate, approvedSave) {
+    function openImportedPalette(candidate, approvedSave, transferred = false) {
+      selectedCombination = null;
       entry = candidate.entry;
       draft = candidate.draft;
       pristineSnapshot = JSON.stringify(State.createDraft(entry));
-      exportedSnapshot = JSON.stringify(draft); // The opened JSON already backs up this exact palette.
+      exportedSnapshot = transferred ? null : JSON.stringify(draft); // A portable JSON file backs up the import; a direct link does not.
       recovered = false;
       showErrorSummary = false;
       downloadPrepared = false;
@@ -2076,8 +2192,40 @@ SOFTWARE.`.replace(/\s+/g, " ");
       updateHash();
       persistDraft();
       renderDraftHeading();
-      importStatus(`Opened ${draft.label}. Both modes, signature colors, and adaptation notes are ready to edit.`);
+      importStatus(transferred ? `Experiment transferred into ${draft.label}. Download JSON to keep a portable copy.` : `Opened ${draft.label}. Both modes, signature colors, and adaptation notes are ready to edit.`);
       announce(`Opened ${draft.label}. Your imported palette is ready to edit.`);
+    }
+
+    function reviewExperimentTransfer(parameters) {
+      if (!parameters.has("experiment")) return;
+      // Remove transfer data before review or saving. Do not use the fragment
+      // as draft storage, and never accept a second ambiguous payload.
+      const payloads = parameters.getAll("experiment");
+      const tooLarge = location.hash.length > 32769;
+      updateHash();
+      try {
+        if (tooLarge || payloads.length !== 1) throw new Error("The experiment link is too large or ambiguous. Use its downloaded JSON instead.");
+        const candidate = State.importExperiment(payloads[0], entries, license);
+        const changes = Validation.modes.map(currentMode =>
+          Object.keys(candidate.entry.palette[currentMode]).filter(token =>
+            candidate.draft[currentMode][token] !== candidate.entry.palette[currentMode][token]).length);
+        importStatus("Experiment ready for review. Nothing has been replaced.");
+        const requestedMode = parameters.get("mode");
+        const opened = requestConfirmation("Continue with this experiment?", "Opening this experiment creates an editable copy, replacing your current editor and any saved draft on this device. Choose Keep editing and download anything you want to keep first. Both modes transfer; a fresh undo history starts.", "Open experiment", approvedSave => {
+          if (Validation.modes.includes(requestedMode)) mode = requestedMode;
+          openImportedPalette(candidate, approvedSave, true);
+        }, {
+          details: [["Palette", candidate.draft.label], ["ID", candidate.draft.id],
+            ["Based on", candidate.entry.palette.label + " · " + candidate.entry.collection.path],
+            ["Overrides", changes[0] + " light · " + changes[1] + " dark"]],
+          trigger: $("open-palette"),
+          onCancel: () => importStatus("Transfer cancelled. Your current editor and saved draft have been kept. Return to the Experiment tab to try again."),
+        });
+        if (!opened) importStatus("Finish the current confirmation, then transfer again. Your editor has been kept.");
+      } catch (error) {
+        const detail = error.errors?.[0]?.message || error.message;
+        importStatus("Could not transfer this experiment. " + detail + " Your current editor and saved draft have been kept.", "error");
+      }
     }
 
     $("open-palette").addEventListener("click", () => $("palette-file").click());
@@ -2349,7 +2497,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
           const normal = ratio >= 4.5;
           if (normal) passed += 1;
           const cell = element("td");
-          const score = element("strong", "contrast-ratio", `${ratio.toFixed(2)}:1`);
+          const score = element("strong", "contrast-ratio", draftRatio(ratio));
           const result = element("span", `contrast-result${normal ? "" : " needs-work"}`, normal ? "AA normal" : "Below 4.5:1");
           result.setAttribute("aria-label", normal ? "Normal text meets 4.5 to 1" : "Normal text below 4.5 to 1");
           cell.append(score, result, element("small", "contrast-large", ratio >= 3 ? "Large: meets 3:1" : "Large: below 3:1"));
@@ -2358,7 +2506,147 @@ SOFTWARE.`.replace(/\s+/g, " ");
         $("contrast-rows").append(row);
       }
       text($("contrast-count"), `${passed} / ${Explorer.contrastPairs.length * 2} meet AA`);
+      renderDraftCombinations(preview);
     }
+
+    function draftRatio(ratio) {
+      return (Math.floor(ratio * 100) / 100).toFixed(2) + ":1";
+    }
+
+    function draftStandard(ratio) {
+      return ratio >= 7 ? "AAA text" : ratio >= 4.5 ? "AA text" : ratio >= 3 ? "AA large" : "Below 3:1";
+    }
+
+    function renderDraftPair(tokens) {
+      const pair = selectedCombination;
+      if (!pair || pair.scope !== entry.key + ":" + mode ||
+          !Object.hasOwn(tokens, pair.foreground) || !Object.hasOwn(tokens, pair.background)) {
+        selectedCombination = null;
+        $("draft-pair-preview").hidden = true;
+        return;
+      }
+      const fg = tokens[pair.foreground], bg = tokens[pair.background];
+      const specimen = $("draft-pair-specimen");
+      specimen.style.color = fg;
+      specimen.style.backgroundColor = bg;
+      const ratio = Explorer.contrastRatio(fg, bg);
+      text($("draft-pair-description"), "--" + pair.foreground + " (" + fg + ") on --" + pair.background +
+        " (" + bg + ") · " + draftRatio(ratio) + " · " + draftStandard(ratio));
+      $("draft-pair-preview").hidden = false;
+    }
+
+    function draftToken(name, hex, label, role) {
+      const node = element("span", "draft-combination-token");
+      const code = element("code", "", "--" + name);
+      code.setAttribute("aria-label", role + ": " + name);
+      node.append(code, element("small", "", hex + (label ? " · " + label : "")));
+      return node;
+    }
+
+    function renderDraftCombinations(preview = previewEntry(), resetPage = false) {
+      const tokens = Explorer.paletteTokens(preview, mode);
+      const scope = entry.key + ":" + mode;
+      const key = JSON.stringify([scope, tokens, preview.palette.pop.map(swatch => swatch.label)]);
+      if (resetPage || combinationCache?.key !== key) combinationPage = 1;
+      if (combinationCache?.key !== key) {
+        const pairs = Explorer.contrastCombinations(tokens, mode === "dark");
+        const labels = Object.create(null);
+        preview.palette.pop.forEach((swatch, i) => { labels["pop-" + (i + 1)] = swatch.label; });
+        combinationCache = { key, pairs, labels, counts: Explorer.contrastCounts(pairs) };
+      }
+      const { pairs, labels, counts } = combinationCache;
+      text($("draft-combination-context"), preview.palette.label + " · " + modeName(mode) + " · " + counts.total + " unique token pairs");
+      for (const standard of ["aa", "aaa", "large"]) text($("draft-combination-" + standard), String(counts[standard]));
+      matchingCombinations = Explorer.filterContrastCombinations(pairs, {
+        standard: $("draft-combination-standard").value || "aa",
+        query: $("draft-combination-search").value, popOnly: $("draft-combination-pop").checked,
+        sort: $("draft-combination-sort").value || "highest", reverse: $("draft-combination-reverse").checked, labels,
+      });
+      const total = matchingCombinations.length;
+      const pages = Math.max(1, Math.ceil(total / combinationPageSize));
+      combinationPage = Math.max(1, Math.min(combinationPage, pages));
+      const start = (combinationPage - 1) * combinationPageSize;
+      const end = Math.min(start + combinationPageSize, total);
+      text($("draft-combination-status"), total + " of " + counts.total + " pairs match · " + (total ? "Showing " + (start + 1) + "–" + end : "No results"));
+      text($("draft-combination-page"), "Page " + combinationPage + " of " + pages);
+      $("draft-combination-prev").disabled = combinationPage === 1;
+      $("draft-combination-next").disabled = combinationPage === pages;
+      $("draft-combination-export").disabled = total === 0;
+      $("draft-combination-empty").hidden = total > 0;
+      const rows = $("draft-combination-rows");
+      rows.replaceChildren();
+      for (const pair of matchingCombinations.slice(start, end)) {
+        const row = element("tr");
+        row.dataset.foreground = pair.foreground;
+        row.dataset.background = pair.background;
+        const specimen = element("span", "draft-combination-sample", "Aa");
+        specimen.setAttribute("aria-hidden", "true");
+        specimen.style.color = pair.foregroundHex;
+        specimen.style.backgroundColor = pair.backgroundHex;
+        const sampleCell = element("td");
+        sampleCell.append(specimen);
+        const tokenCell = element("td");
+        tokenCell.append(draftToken(pair.foreground, pair.foregroundHex, labels[pair.foreground], "Text"),
+          draftToken(pair.background, pair.backgroundHex, labels[pair.background], "Background"));
+        const ratioCell = element("td", "draft-combination-ratio");
+        ratioCell.append(element("strong", "", draftRatio(pair.ratio)), element("small", "", draftStandard(pair.ratio)));
+        const actionCell = element("td");
+        const button = element("button", "button secondary-button", "Try");
+        button.type = "button";
+        button.setAttribute("aria-label", "Try " + pair.foreground + " on " + pair.background);
+        button.addEventListener("click", () => {
+          selectedCombination = { scope, foreground: pair.foreground, background: pair.background };
+          renderDraftPair(Explorer.paletteTokens(previewEntry(), mode));
+          $("draft-pair-title").focus({ preventScroll: true });
+          $("draft-pair-preview").scrollIntoView({ block: "start" });
+        });
+        actionCell.append(button);
+        row.append(sampleCell, tokenCell, ratioCell, actionCell);
+        rows.append(row);
+      }
+      renderDraftPair(tokens);
+    }
+
+    function resetDraftCombinationFilters() {
+      $("draft-combination-search").value = "";
+      $("draft-combination-standard").value = "aa";
+      $("draft-combination-sort").value = "highest";
+      $("draft-combination-pop").checked = false;
+      $("draft-combination-reverse").checked = false;
+    }
+    $("draft-combination-search").addEventListener("input", () => renderDraftCombinations(previewEntry(), true));
+    for (const id of ["draft-combination-standard", "draft-combination-sort", "draft-combination-pop", "draft-combination-reverse"]) {
+      $(id).addEventListener("change", () => renderDraftCombinations(previewEntry(), true));
+    }
+    $("draft-combination-reset").addEventListener("click", () => {
+      resetDraftCombinationFilters();
+      renderDraftCombinations(previewEntry(), true);
+    });
+    $("draft-combination-prev").addEventListener("click", () => {
+      combinationPage--;
+      renderDraftCombinations();
+      if ($("draft-combination-prev").disabled) $("draft-combination-next").focus();
+    });
+    $("draft-combination-next").addEventListener("click", () => {
+      combinationPage++;
+      renderDraftCombinations();
+      if ($("draft-combination-next").disabled) $("draft-combination-prev").focus();
+    });
+    $("draft-pair-clear").addEventListener("click", () => {
+      selectedCombination = null;
+      $("draft-pair-preview").hidden = true;
+      $("draft-combination-search").focus();
+    });
+    $("draft-combination-export").addEventListener("click", () => {
+      if (!matchingCombinations.length) return;
+      const csv = Explorer.contrastCombinationsCsv(matchingCombinations, {
+        collection: entry.collection.path, palette: entry.palette.id, mode, variant: "draft", draftId: draft.id,
+      });
+      const id = Validation.idPattern.test(draft.id) ? draft.id : entry.palette.id + "-draft";
+      downloadFile(csv, id + "-" + mode + "-draft-contrast.csv", "text/csv;charset=utf-8");
+      announce("Exported " + matchingCombinations.length + " draft preview contrast pairs.");
+    });
+    resetDraftCombinationFilters();
 
     function friendlyError(error) {
       if (/^(light|dark)\./.test(error.path) || /^pop\[\d+\]\.hex$/.test(error.path)) return "Enter a hex color such as #abc or #aabbcc.";
@@ -2457,6 +2745,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
 
     function startDraft(nextEntry, reset = false, approvedSave = null) {
       cancelImportRead();
+      selectedCombination = null;
       const samePalette = nextEntry.key === entry.key;
       entry = nextEntry;
       draft = State.createDraft(entry);
@@ -2738,6 +3027,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
     });
 
     window.addEventListener("hashchange", () => {
+      const parameters = new URLSearchParams(location.hash.replace(/^#/, ""));
+      if (parameters.has("experiment")) {
+        reviewExperimentTransfer(parameters);
+        return;
+      }
       const selected = readHash();
       if (selected.key) {
         selectStartingPoint(selected.key);
@@ -2805,6 +3099,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     $("open-palette").disabled = false;
     $("workbench").hidden = false;
     $("loading-status").hidden = true;
+    reviewExperimentTransfer(new URLSearchParams(location.hash.replace(/^#/, "")));
   }
 
   try { initialize(); }

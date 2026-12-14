@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Transfer experiments into the Workbench as a validated editable palette, with protected draft review and offline JSON; explore all contrast combinations in the current valid draft preview.
+
 - Experiment with reversible interface-role overrides from contrast pairs, inspect original and experimental specimens, and evaluate all affected contrast combinations without editing the catalog.
 
 - Normalize native single-select heights and indicators across browsers in the explorer, Workbench and starter examples using one reusable stylesheet.

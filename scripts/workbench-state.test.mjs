@@ -535,3 +535,44 @@ test('history retains the most recent 50 completed edits across undo, redo, and 
   for (let revision = 6; revision <= 55; revision++) assert.deepEqual(history.redo(), { revision });
   assert.equal(history.redo(), null);
 });
+
+
+test('experiment transfer produces a normal fingerprinted palette export, for both modes', async () => {
+  const context = vm.createContext({ URLSearchParams });
+  vm.runInContext(await readFile(join(root, 'preview/explorer-state.js'), 'utf8'), context);
+  const explorer = context.ThemeExplorerState;
+  const current = entries.get('palette:gaming/consoles/nintendo:nessy');
+  const original = structuredClone(current);
+  const light = explorer.applyExperimentOverrides(current, 'light', [], [
+    { target: 'ink', source: 'pop-1', hex: current.palette.pop[0].hex },
+  ]);
+  const dark = explorer.applyExperimentOverrides(current, 'dark', [], [
+    { target: 'on-ink', source: 'side-strong', hex: current.palette.dark['side-strong'] },
+    { target: 'ink', source: 'pop-1', hex: current.palette.pop[0].hex },
+  ]);
+  const draft = state.createExperimentDraft(current, { light, dark }, explorer);
+  const pack = state.buildPack(draft, current, license);
+  assert.deepEqual(pack.semantic, current.pack.semantic);
+  assert.deepEqual(pack.colorations[0].pop, current.palette.pop);
+  assert.equal(pack.colorations[0].light.ink, current.palette.pop[0].hex);
+  assert.equal(pack.colorations[0].dark.ink, current.palette.pop[0].hex);
+  assert.equal(pack.colorations[0].dark['on-ink'], current.palette.dark['side-strong']);
+  assert.match(draft.adaptation, /light --ink: .*from --pop-1, original/);
+  assert.match(draft.adaptation, /dark --on-ink: .*from --side-strong/);
+  const imported = state.importExperiment(JSON.stringify(pack), entries, license);
+  assert.deepEqual(state.buildPack(imported.draft, imported.entry, license), pack);
+  assert.deepEqual(state.importPack(JSON.stringify(pack), entries, license).draft, imported.draft);
+  assert.deepEqual(current, original);
+  const stale = structuredClone(current);
+  stale.palette.light.ink = '#abc';
+  assert.throws(() => state.importExperiment(JSON.stringify(pack), new Map([[current.key, stale]]), license), /changed since/);
+  const legacy = structuredClone(pack);
+  delete legacy.workbench.source.signature;
+  assert.throws(() => state.importExperiment(JSON.stringify(legacy), entries, license), /requires a current source signature/);
+  const invalid = structuredClone(pack);
+  invalid.semantic.light.red = '#abc';
+  assert.throws(() => state.importExperiment(JSON.stringify(invalid), entries, license), /semantic.*does not match/);
+  assert.throws(() => state.createExperimentDraft(current, { light: [] }, explorer), /Apply an experiment/);
+  assert.throws(() => state.createExperimentDraft(current, { light: [{ target: 'red', source: 'ink', hex: '#fff', variant: 'original' }] }, explorer));
+  assert.throws(() => state.createExperimentDraft(current, { light: [{ target: 'ink', source: 'missing', hex: '#fff', variant: 'original' }] }, explorer));
+});

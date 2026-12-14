@@ -326,7 +326,7 @@
       .sort((a, b) => (sort === "name" ? 0 : sort === "lowest" ? a.ratio - b.ratio : b.ratio - a.ratio) || byName(a, b));
   }
 
-  function contrastCombinationsCsv(pairs, { collection, palette, mode, variant = "original" }) {
+  function contrastCombinationsCsv(pairs, { collection, palette, mode, variant = "original", draftId = "" }) {
     // Context uses validated collection paths, palette IDs and mode; color
     // fields use validated token names and hex values. Protect any text cell
     // against spreadsheet formula interpretation as an additional precaution.
@@ -345,6 +345,9 @@
     if (variant === "experiment") {
       header.push("variant", "original_contrast_ratio", "aa_change");
       rows.forEach((row, i) => row.push("experiment", pairs[i].originalRatio, pairs[i].aaChange));
+    } else if (variant === "draft") {
+      header.push("variant", "draft_id");
+      rows.forEach(row => row.push("draft_preview", draftId));
     }
     return [header, ...rows].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
   }

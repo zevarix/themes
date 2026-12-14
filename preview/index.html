@@ -263,6 +263,11 @@
             <div class="experiment-apply-row"><button type="button" class="button button-primary" id="experiment-apply"><svg class="icon" aria-hidden="true"><use href="#icon-experiment"/></svg>Apply to experiment</button><button type="button" class="button button-secondary" id="experiment-jump-preview">View result<svg class="icon combination-jump-icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button><p id="experiment-status" role="status" aria-live="polite" aria-atomic="true" class="subtle-note"></p></div>
             <div class="experiment-changes" id="experiment-changes" hidden><div class="card-heading"><h3>Current overrides</h3><span id="experiment-change-count" class="muted"></span></div><div id="experiment-override-list"></div></div>
           </section>
+          <section class="specimen-card experiment-transfer" aria-labelledby="experiment-transfer-title">
+            <div><h2 id="experiment-transfer-title">Make it yours</h2><p id="experiment-transfer-summary" class="subtle-note"></p><p class="subtle-note">Continue in Workbench to edit and export your own palette. Both appearances transfer together. Any existing saved draft requires your confirmation.</p></div>
+            <div class="experiment-inline-actions"><button type="button" class="button button-primary" id="experiment-send-workbench" disabled>Continue in Workbench<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button><button type="button" class="button button-secondary" id="experiment-download-draft" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download draft JSON</button></div>
+            <p id="experiment-transfer-status" role="status" aria-live="polite" class="subtle-note"></p>
+          </section>
           <section class="specimen-card experiment-impact" aria-labelledby="experiment-impact-title">
             <div class="experiment-heading"><div><h2 id="experiment-impact-title">Contrast impact</h2><p class="subtle-note" id="experiment-impact-summary"></p></div><button type="button" class="button button-secondary" id="experiment-explore-impact" disabled>Explore changed pairs<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
             <div class="experiment-impact-grid" id="experiment-thresholds"></div>

@@ -74,6 +74,7 @@ for (const name of ['webkit', 'chromium', 'firefox']) {
         await page.goto(url('workbench/index.html') + theme(mode));
         await page.waitForFunction(() => !document.getElementById('workbench').hidden);
         await dimensions(page, ['#collection-select', '#palette-select', '#draft-label', '#draft-id'], 44);
+        await dimensions(page, ['#draft-combination-search', '#draft-combination-standard', '#draft-combination-sort'], 44);
         await capture(page, '.starting-controls', name + '-' + width + '-' + mode + '-workbench');
 
         await page.goto(url('starter/index.html'));

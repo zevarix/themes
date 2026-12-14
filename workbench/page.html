@@ -206,6 +206,31 @@
           <p class="contrast-intro">Normal text needs <strong>4.5:1</strong> for WCAG AA; large text needs <strong>3:1</strong>. Results use your current valid colors in both modes. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">About contrast</a></p>
           <div class="contrast-table-wrap"><table class="contrast-table"><caption class="sr-only">Text and background contrast ratios in light and dark mode</caption><thead><tr><th scope="col">Text / background</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody id="contrast-rows"></tbody></table></div>
           <p class="contrast-caveat">These pairs are a starting point for checking your design. Contrast results are advisory and do not block a valid theme download.</p>
+          <section class="draft-combinations" aria-labelledby="draft-combination-title">
+            <div class="draft-combination-heading"><div><h3 id="draft-combination-title">Explore combinations</h3><p class="field-help" id="draft-combination-context"></p></div><button type="button" class="button secondary-button" id="draft-combination-export">Export CSV</button></div>
+            <p class="field-help">Calculated from the current valid preview colors. Changing the preview mode changes this table; unfinished fields use their last valid values. Trying a pair does not edit the draft.</p>
+            <div class="draft-combination-stats" aria-label="Contrast counts for current appearance">
+              <div><strong id="draft-combination-aa"></strong><span>AA text · 4.5:1</span></div>
+              <div><strong id="draft-combination-aaa"></strong><span>AAA text · 7:1</span></div>
+              <div><strong id="draft-combination-large"></strong><span>At least 3:1</span></div>
+            </div>
+            <div class="draft-combination-filters">
+              <div class="field draft-combination-search-field"><label for="draft-combination-search">Find colors</label><input id="draft-combination-search" type="text" placeholder="Token, hex or pop name…" autocomplete="off"></div>
+              <div class="field"><label for="draft-combination-standard">Minimum contrast</label><select id="draft-combination-standard"><option value="aa">AA normal text (4.5:1)</option><option value="aaa">AAA normal text (7:1)</option><option value="large">AA large text (3:1)</option><option value="all">All combinations</option></select></div>
+              <div class="field"><label for="draft-combination-sort">Sort by</label><select id="draft-combination-sort"><option value="highest">Highest contrast</option><option value="lowest">Lowest contrast</option><option value="name">Token name</option></select></div>
+            </div>
+            <div class="draft-combination-options"><label><input type="checkbox" id="draft-combination-pop">Pop colors only</label><label><input type="checkbox" id="draft-combination-reverse">Reverse colors</label><button type="button" class="button secondary-button" id="draft-combination-reset">Reset filters</button></div>
+            <div class="draft-pair-preview" id="draft-pair-preview" hidden>
+              <div class="draft-pair-preview-heading"><strong id="draft-pair-title" tabindex="-1">Selected pair</strong><button type="button" class="button secondary-button" id="draft-pair-clear">Clear</button></div>
+              <div id="draft-pair-specimen" class="draft-pair-specimen" aria-hidden="true"><strong>Aa</strong><span>The quick brown fox jumps over the lazy dog.</span></div>
+              <p class="field-help" id="draft-pair-description"></p>
+            </div>
+            <p id="draft-combination-status" class="field-help" role="status" aria-live="polite" aria-atomic="true"></p>
+            <table class="draft-combination-table" aria-label="Current draft contrast pairs"><thead><tr><th scope="col">Preview</th><th scope="col">Text / background</th><th scope="col">Ratio</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody id="draft-combination-rows"></tbody></table>
+            <p class="field-help" id="draft-combination-empty" hidden>No pairs match. Try another search or minimum contrast.</p>
+            <div class="draft-combination-pagination"><span id="draft-combination-page" class="field-help"></span><div><button type="button" class="button secondary-button" id="draft-combination-prev" aria-label="Previous contrast results page">Previous</button><button type="button" class="button secondary-button" id="draft-combination-next" aria-label="Next contrast results page">Next</button></div></div>
+            <p class="contrast-caveat">Every distinct token pair is counted once. Ratios use unrounded thresholds. CSV includes all filtered rows, marked as draft preview data, not a palette export.</p>
+          </section>
         </section>
 
         <section class="credits-section" aria-labelledby="credits-title">

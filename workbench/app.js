@@ -103,6 +103,11 @@
     let cssGeneration = 0;
     let copyingCss = false;
     let appliedTokens = new Set();
+    const combinationPageSize = 20;
+    let combinationPage = 1;
+    let combinationCache = null;
+    let matchingCombinations = [];
+    let selectedCombination = null;
 
     function announce(message) { text($("action-status"), message); }
     function isDirty() { return JSON.stringify(draft) !== pristineSnapshot; }
@@ -267,11 +272,12 @@
       $("css-text").value = "";
     }
 
-    function openImportedPalette(candidate, approvedSave) {
+    function openImportedPalette(candidate, approvedSave, transferred = false) {
+      selectedCombination = null;
       entry = candidate.entry;
       draft = candidate.draft;
       pristineSnapshot = JSON.stringify(State.createDraft(entry));
-      exportedSnapshot = JSON.stringify(draft); // The opened JSON already backs up this exact palette.
+      exportedSnapshot = transferred ? null : JSON.stringify(draft); // A portable JSON file backs up the import; a direct link does not.
       recovered = false;
       showErrorSummary = false;
       downloadPrepared = false;
@@ -284,8 +290,40 @@
       updateHash();
       persistDraft();
       renderDraftHeading();
-      importStatus(`Opened ${draft.label}. Both modes, signature colors, and adaptation notes are ready to edit.`);
+      importStatus(transferred ? `Experiment transferred into ${draft.label}. Download JSON to keep a portable copy.` : `Opened ${draft.label}. Both modes, signature colors, and adaptation notes are ready to edit.`);
       announce(`Opened ${draft.label}. Your imported palette is ready to edit.`);
+    }
+
+    function reviewExperimentTransfer(parameters) {
+      if (!parameters.has("experiment")) return;
+      // Remove transfer data before review or saving. Do not use the fragment
+      // as draft storage, and never accept a second ambiguous payload.
+      const payloads = parameters.getAll("experiment");
+      const tooLarge = location.hash.length > 32769;
+      updateHash();
+      try {
+        if (tooLarge || payloads.length !== 1) throw new Error("The experiment link is too large or ambiguous. Use its downloaded JSON instead.");
+        const candidate = State.importExperiment(payloads[0], entries, license);
+        const changes = Validation.modes.map(currentMode =>
+          Object.keys(candidate.entry.palette[currentMode]).filter(token =>
+            candidate.draft[currentMode][token] !== candidate.entry.palette[currentMode][token]).length);
+        importStatus("Experiment ready for review. Nothing has been replaced.");
+        const requestedMode = parameters.get("mode");
+        const opened = requestConfirmation("Continue with this experiment?", "Opening this experiment creates an editable copy, replacing your current editor and any saved draft on this device. Choose Keep editing and download anything you want to keep first. Both modes transfer; a fresh undo history starts.", "Open experiment", approvedSave => {
+          if (Validation.modes.includes(requestedMode)) mode = requestedMode;
+          openImportedPalette(candidate, approvedSave, true);
+        }, {
+          details: [["Palette", candidate.draft.label], ["ID", candidate.draft.id],
+            ["Based on", candidate.entry.palette.label + " · " + candidate.entry.collection.path],
+            ["Overrides", changes[0] + " light · " + changes[1] + " dark"]],
+          trigger: $("open-palette"),
+          onCancel: () => importStatus("Transfer cancelled. Your current editor and saved draft have been kept. Return to the Experiment tab to try again."),
+        });
+        if (!opened) importStatus("Finish the current confirmation, then transfer again. Your editor has been kept.");
+      } catch (error) {
+        const detail = error.errors?.[0]?.message || error.message;
+        importStatus("Could not transfer this experiment. " + detail + " Your current editor and saved draft have been kept.", "error");
+      }
     }
 
     $("open-palette").addEventListener("click", () => $("palette-file").click());
@@ -557,7 +595,7 @@
           const normal = ratio >= 4.5;
           if (normal) passed += 1;
           const cell = element("td");
-          const score = element("strong", "contrast-ratio", `${ratio.toFixed(2)}:1`);
+          const score = element("strong", "contrast-ratio", draftRatio(ratio));
           const result = element("span", `contrast-result${normal ? "" : " needs-work"}`, normal ? "AA normal" : "Below 4.5:1");
           result.setAttribute("aria-label", normal ? "Normal text meets 4.5 to 1" : "Normal text below 4.5 to 1");
           cell.append(score, result, element("small", "contrast-large", ratio >= 3 ? "Large: meets 3:1" : "Large: below 3:1"));
@@ -566,7 +604,147 @@
         $("contrast-rows").append(row);
       }
       text($("contrast-count"), `${passed} / ${Explorer.contrastPairs.length * 2} meet AA`);
+      renderDraftCombinations(preview);
     }
+
+    function draftRatio(ratio) {
+      return (Math.floor(ratio * 100) / 100).toFixed(2) + ":1";
+    }
+
+    function draftStandard(ratio) {
+      return ratio >= 7 ? "AAA text" : ratio >= 4.5 ? "AA text" : ratio >= 3 ? "AA large" : "Below 3:1";
+    }
+
+    function renderDraftPair(tokens) {
+      const pair = selectedCombination;
+      if (!pair || pair.scope !== entry.key + ":" + mode ||
+          !Object.hasOwn(tokens, pair.foreground) || !Object.hasOwn(tokens, pair.background)) {
+        selectedCombination = null;
+        $("draft-pair-preview").hidden = true;
+        return;
+      }
+      const fg = tokens[pair.foreground], bg = tokens[pair.background];
+      const specimen = $("draft-pair-specimen");
+      specimen.style.color = fg;
+      specimen.style.backgroundColor = bg;
+      const ratio = Explorer.contrastRatio(fg, bg);
+      text($("draft-pair-description"), "--" + pair.foreground + " (" + fg + ") on --" + pair.background +
+        " (" + bg + ") · " + draftRatio(ratio) + " · " + draftStandard(ratio));
+      $("draft-pair-preview").hidden = false;
+    }
+
+    function draftToken(name, hex, label, role) {
+      const node = element("span", "draft-combination-token");
+      const code = element("code", "", "--" + name);
+      code.setAttribute("aria-label", role + ": " + name);
+      node.append(code, element("small", "", hex + (label ? " · " + label : "")));
+      return node;
+    }
+
+    function renderDraftCombinations(preview = previewEntry(), resetPage = false) {
+      const tokens = Explorer.paletteTokens(preview, mode);
+      const scope = entry.key + ":" + mode;
+      const key = JSON.stringify([scope, tokens, preview.palette.pop.map(swatch => swatch.label)]);
+      if (resetPage || combinationCache?.key !== key) combinationPage = 1;
+      if (combinationCache?.key !== key) {
+        const pairs = Explorer.contrastCombinations(tokens, mode === "dark");
+        const labels = Object.create(null);
+        preview.palette.pop.forEach((swatch, i) => { labels["pop-" + (i + 1)] = swatch.label; });
+        combinationCache = { key, pairs, labels, counts: Explorer.contrastCounts(pairs) };
+      }
+      const { pairs, labels, counts } = combinationCache;
+      text($("draft-combination-context"), preview.palette.label + " · " + modeName(mode) + " · " + counts.total + " unique token pairs");
+      for (const standard of ["aa", "aaa", "large"]) text($("draft-combination-" + standard), String(counts[standard]));
+      matchingCombinations = Explorer.filterContrastCombinations(pairs, {
+        standard: $("draft-combination-standard").value || "aa",
+        query: $("draft-combination-search").value, popOnly: $("draft-combination-pop").checked,
+        sort: $("draft-combination-sort").value || "highest", reverse: $("draft-combination-reverse").checked, labels,
+      });
+      const total = matchingCombinations.length;
+      const pages = Math.max(1, Math.ceil(total / combinationPageSize));
+      combinationPage = Math.max(1, Math.min(combinationPage, pages));
+      const start = (combinationPage - 1) * combinationPageSize;
+      const end = Math.min(start + combinationPageSize, total);
+      text($("draft-combination-status"), total + " of " + counts.total + " pairs match · " + (total ? "Showing " + (start + 1) + "–" + end : "No results"));
+      text($("draft-combination-page"), "Page " + combinationPage + " of " + pages);
+      $("draft-combination-prev").disabled = combinationPage === 1;
+      $("draft-combination-next").disabled = combinationPage === pages;
+      $("draft-combination-export").disabled = total === 0;
+      $("draft-combination-empty").hidden = total > 0;
+      const rows = $("draft-combination-rows");
+      rows.replaceChildren();
+      for (const pair of matchingCombinations.slice(start, end)) {
+        const row = element("tr");
+        row.dataset.foreground = pair.foreground;
+        row.dataset.background = pair.background;
+        const specimen = element("span", "draft-combination-sample", "Aa");
+        specimen.setAttribute("aria-hidden", "true");
+        specimen.style.color = pair.foregroundHex;
+        specimen.style.backgroundColor = pair.backgroundHex;
+        const sampleCell = element("td");
+        sampleCell.append(specimen);
+        const tokenCell = element("td");
+        tokenCell.append(draftToken(pair.foreground, pair.foregroundHex, labels[pair.foreground], "Text"),
+          draftToken(pair.background, pair.backgroundHex, labels[pair.background], "Background"));
+        const ratioCell = element("td", "draft-combination-ratio");
+        ratioCell.append(element("strong", "", draftRatio(pair.ratio)), element("small", "", draftStandard(pair.ratio)));
+        const actionCell = element("td");
+        const button = element("button", "button secondary-button", "Try");
+        button.type = "button";
+        button.setAttribute("aria-label", "Try " + pair.foreground + " on " + pair.background);
+        button.addEventListener("click", () => {
+          selectedCombination = { scope, foreground: pair.foreground, background: pair.background };
+          renderDraftPair(Explorer.paletteTokens(previewEntry(), mode));
+          $("draft-pair-title").focus({ preventScroll: true });
+          $("draft-pair-preview").scrollIntoView({ block: "start" });
+        });
+        actionCell.append(button);
+        row.append(sampleCell, tokenCell, ratioCell, actionCell);
+        rows.append(row);
+      }
+      renderDraftPair(tokens);
+    }
+
+    function resetDraftCombinationFilters() {
+      $("draft-combination-search").value = "";
+      $("draft-combination-standard").value = "aa";
+      $("draft-combination-sort").value = "highest";
+      $("draft-combination-pop").checked = false;
+      $("draft-combination-reverse").checked = false;
+    }
+    $("draft-combination-search").addEventListener("input", () => renderDraftCombinations(previewEntry(), true));
+    for (const id of ["draft-combination-standard", "draft-combination-sort", "draft-combination-pop", "draft-combination-reverse"]) {
+      $(id).addEventListener("change", () => renderDraftCombinations(previewEntry(), true));
+    }
+    $("draft-combination-reset").addEventListener("click", () => {
+      resetDraftCombinationFilters();
+      renderDraftCombinations(previewEntry(), true);
+    });
+    $("draft-combination-prev").addEventListener("click", () => {
+      combinationPage--;
+      renderDraftCombinations();
+      if ($("draft-combination-prev").disabled) $("draft-combination-next").focus();
+    });
+    $("draft-combination-next").addEventListener("click", () => {
+      combinationPage++;
+      renderDraftCombinations();
+      if ($("draft-combination-next").disabled) $("draft-combination-prev").focus();
+    });
+    $("draft-pair-clear").addEventListener("click", () => {
+      selectedCombination = null;
+      $("draft-pair-preview").hidden = true;
+      $("draft-combination-search").focus();
+    });
+    $("draft-combination-export").addEventListener("click", () => {
+      if (!matchingCombinations.length) return;
+      const csv = Explorer.contrastCombinationsCsv(matchingCombinations, {
+        collection: entry.collection.path, palette: entry.palette.id, mode, variant: "draft", draftId: draft.id,
+      });
+      const id = Validation.idPattern.test(draft.id) ? draft.id : entry.palette.id + "-draft";
+      downloadFile(csv, id + "-" + mode + "-draft-contrast.csv", "text/csv;charset=utf-8");
+      announce("Exported " + matchingCombinations.length + " draft preview contrast pairs.");
+    });
+    resetDraftCombinationFilters();
 
     function friendlyError(error) {
       if (/^(light|dark)\./.test(error.path) || /^pop\[\d+\]\.hex$/.test(error.path)) return "Enter a hex color such as #abc or #aabbcc.";
@@ -665,6 +843,7 @@
 
     function startDraft(nextEntry, reset = false, approvedSave = null) {
       cancelImportRead();
+      selectedCombination = null;
       const samePalette = nextEntry.key === entry.key;
       entry = nextEntry;
       draft = State.createDraft(entry);
@@ -946,6 +1125,11 @@
     });
 
     window.addEventListener("hashchange", () => {
+      const parameters = new URLSearchParams(location.hash.replace(/^#/, ""));
+      if (parameters.has("experiment")) {
+        reviewExperimentTransfer(parameters);
+        return;
+      }
       const selected = readHash();
       if (selected.key) {
         selectStartingPoint(selected.key);
@@ -1013,6 +1197,7 @@
     $("open-palette").disabled = false;
     $("workbench").hidden = false;
     $("loading-status").hidden = true;
+    reviewExperimentTransfer(new URLSearchParams(location.hash.replace(/^#/, "")));
   }
 
   try { initialize(); }

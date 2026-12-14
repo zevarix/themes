@@ -205,6 +205,32 @@
     return palette;
   }
 
+  function createExperimentDraft(entry, overridesByMode, Explorer) {
+    if (!isRecord(overridesByMode) || Object.keys(overridesByMode).some(mode => !modes.includes(mode)) ||
+        typeof Explorer?.experimentTokens !== "function") {
+      throw new Error("Invalid experiment transfer.");
+    }
+    const draft = createDraft(entry);
+    const notes = [];
+    for (const mode of modes) {
+      const overrides = overridesByMode[mode] ?? [];
+      const tokens = Explorer.experimentTokens(entry, mode, overrides);
+      for (const item of overrides) {
+        // experimentTokens verifies the destination, literal hex and source
+        // identity. A historical experimental source can have changed since
+        // capture; keep its literal value and provenance, not a live alias.
+        draft[mode][item.target] = tokens[item.target];
+        notes.push(mode + " --" + item.target + ": " + entry.palette[mode][item.target] + " → " +
+          item.hex + " (from --" + item.source + ", " + item.variant + ")");
+      }
+    }
+    if (!notes.length) throw new Error("Apply an experiment before transferring it.");
+    draft.adaptation = "Transferred from a Zevarix Themes palette experiment.\n" + notes.join("\n");
+    const errors = validateDraft(draft, entry);
+    if (errors.length) throw new ValidationError(errors);
+    return draft;
+  }
+
   function candidatePack(draft, entry) {
     const pack = clone(entry.pack);
     pack.name = `${draft.id}-colorations`;
@@ -388,6 +414,15 @@
     return { draft, entry, warnings: hasSignature ? [] : ["This older export has no source signature. Its original source revision cannot be fully verified."] };
   }
 
+  // The explicit handoff uses the same validated single-palette JSON.
+  // A handoff must include a current source fingerprint; legacy files may
+  // still be opened through the ordinary file-import workflow.
+  function importExperiment(text, entries, licenseText) {
+    const candidate = importPack(text, entries, licenseText);
+    if (candidate.warnings.length) importError("workbench.source.signature", "Experiment transfer requires a current source signature.");
+    return candidate;
+  }
+
   function previewEntry(draft, entry) {
     const palette = clone(entry.palette);
     if (typeof draft?.label === "string" && draft.label.trim()) palette.label = draft.label;
@@ -453,5 +488,5 @@
     } catch { return { status: "unavailable", message: "The browser blocked clearing the saved local draft." }; }
   }
 
-  return Object.freeze({ version, storageKey, limits, createHistory, indexCatalog, createDraft, validateDraft, buildPack, importPack, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
+  return Object.freeze({ version, storageKey, limits, createHistory, indexCatalog, createDraft, createExperimentDraft, validateDraft, buildPack, importPack, importExperiment, previewEntry, loadDraft, saveDraft, clearDraft, sourceLinks });
 });
