@@ -77,6 +77,23 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 label { line-height: 1.45; }
 select { cursor: pointer; padding-right: 30px; }
 .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dice-icon { transform-origin: center; transform-box: fill-box; --dice-diagonal: 1; --dice-opposite: 1; --dice-center: 1; --dice-middle: 0; }
+.dice-icon[data-dice-face="1"] { --dice-diagonal: 0; --dice-opposite: 0; }
+.dice-icon[data-dice-face="2"] { --dice-opposite: 0; --dice-center: 0; }
+.dice-icon[data-dice-face="3"] { --dice-opposite: 0; }
+.dice-icon[data-dice-face="4"] { --dice-center: 0; }
+.dice-icon[data-dice-face="6"] { --dice-center: 0; --dice-middle: 1; }
+[data-dice-button][data-rolling] { cursor: progress; }
+[data-dice-button][data-rolling] .dice-icon { animation: dice-tumble 560ms ease-in-out both; }
+@keyframes dice-tumble {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  13% { transform: translateY(-3px) rotate(-32deg) scale(1.08); }
+  27% { transform: translateY(1px) rotate(42deg); }
+  43% { transform: translateY(-4px) rotate(-48deg) scale(1.08); }
+  60% { transform: translateY(0) rotate(30deg); }
+  76% { transform: translateY(-2px) rotate(-17deg); }
+  89% { transform: translateY(0) rotate(8deg); }
+}
 .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 12px 18px; background: var(--ink); color: var(--on-ink); border-radius: 6px; transform: translateY(-180%); }
@@ -494,6 +511,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="m8 3 8 0-1 6 4 4v2H5v-2l4-4ZM12 15v7"/></symbol>
     <symbol id="icon-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></symbol>
     <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><g style="opacity:var(--dice-diagonal,1)"><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="16" r="1.4"/></g><g style="opacity:var(--dice-opposite,1)"><circle cx="16" cy="8" r="1.4"/><circle cx="8" cy="16" r="1.4"/></g><circle cx="12" cy="12" r="1.4" style="opacity:var(--dice-center,1)"/><g style="opacity:var(--dice-middle,0)"><circle cx="8" cy="12" r="1.4"/><circle cx="16" cy="12" r="1.4"/></g></g></symbol>
   </svg>
   <a class="skip-link" href="#main-content">Skip to preview</a>
   <div class="app-layout">
@@ -603,7 +621,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
           <div class="section-caption"><p>Check specific text and background pairs without changing the palette.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="text-link">About contrast<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
           <section class="contrast-intro specimen-card"><div><h2>Color pair checks</h2><p>Normal text needs at least <strong>4.5:1</strong> for WCAG AA contrast; large text needs <strong>3:1</strong>. These results cover the displayed colors, not a complete accessibility audit.</p></div><div class="contrast-summary"><strong id="contrast-passed"></strong><span>sample pairs meet 4.5:1</span></div></section>
           <div id="contrast-pairs" class="contrast-grid"></div>
-          <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><svg class="icon" aria-hidden="true"><use href="#icon-contrast"/></svg></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
+          <section class="custom-contrast specimen-card"><div class="card-heading"><h2>Try another pair</h2><button type="button" class="icon-button outlined" id="random-contrast" data-dice-button title="Randomize color pair" aria-label="Randomize color pair"><svg class="icon dice-icon" data-dice-face="5" aria-hidden="true"><use href="#icon-dice"/></svg></button></div><div class="form-grid"><div class="field"><label for="contrast-foreground">Text color</label><select id="contrast-foreground"></select></div><div class="field"><label for="contrast-background">Background</label><select id="contrast-background"></select></div></div><div id="custom-contrast-sample" class="custom-contrast-sample"><span>Aa</span><p>The quick brown fox jumps over the lazy dog.</p></div><div id="custom-contrast-result" class="custom-contrast-result"></div></section>
         </section>
         <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
           <div class="section-caption comparison-caption"><p>One interface, two appearances. Compare light and dark of one palette, or keep A pinned while you explore B.</p><span class="sample-tag" id="comparison-mode">A · Light / B · Dark</span></div>
@@ -612,7 +630,7 @@ dialog:modal, dialog:modal::backdrop { overscroll-behavior: contain; }dialog:mod
             <svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg><h2>Find your favorite side by side.</h2><p>Compare the current palette in light and dark, or choose another palette for either side. Both previews use the same components and color-pair checks.</p><button type="button" class="button button-primary" id="start-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Compare light and dark</button>
           </div>
           <div id="comparison-content" hidden>
-            <div class="comparison-toolbar"><p>Choose a palette and appearance for each side, or browse the collection tree to change B. The sidebar mode controls the explorer itself.</p><div class="comparison-actions"><button type="button" class="button button-secondary" id="swap-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>Swap A &amp; B</button><button type="button" class="button button-secondary" id="copy-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy comparison link</button><button type="button" class="button button-quiet" id="clear-comparison">Reset comparison</button></div></div>
+            <div class="comparison-toolbar"><p>Choose a palette and appearance for each side, or browse the collection tree to change B. The sidebar mode controls the explorer itself.</p><div class="comparison-actions"><button type="button" class="button button-secondary" id="random-comparison" data-dice-button title="Randomize both palettes, keeping their appearances"><svg class="icon dice-icon" data-dice-face="5" aria-hidden="true"><use href="#icon-dice"/></svg>Random comparison</button><button type="button" class="button button-secondary" id="swap-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>Swap A &amp; B</button><button type="button" class="button button-secondary" id="copy-comparison"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy comparison link</button><button type="button" class="button button-quiet" id="clear-comparison">Reset comparison</button></div></div>
             <div class="comparison-grid">
               <article class="comparison-panel" aria-labelledby="comparison-a-title">
                 <header class="comparison-header"><div class="comparison-heading"><span class="comparison-letter" aria-hidden="true">A</span><div><p class="small-label">Pinned palette</p><h2 id="comparison-a-title"></h2></div><button type="button" class="icon-button outlined favorite-button" id="favorite-comparison-a" aria-label="Save palette A as a favorite" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button></div><p class="comparison-trail" id="comparison-a-trail"></p><label class="sr-only" for="comparison-a-select">Palette A, pinned</label><select id="comparison-a-select"></select><div class="mode-control comparison-mode-control" id="comparison-a-mode" role="group" aria-label="Palette A appearance"><button type="button" data-mode="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>Dark</button></div></header>
@@ -1141,6 +1159,41 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return params;
   }
 
+  // Every face appears once during the tumble; the settled face is an
+  // independent random draw. This cosmetic roll never selects the palette.
+  function diceRollFaces(currentFace, random = Math.random) {
+    const faces = [1, 2, 3, 4, 5, 6];
+    for (let i = faces.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [faces[i], faces[j]] = [faces[j], faces[i]];
+    }
+    if (faces[0] === currentFace) [faces[0], faces[1]] = [faces[1], faces[0]];
+    return [...faces, 1 + Math.floor(random() * 6)];
+  }
+
+  // Choose uniformly from the available ordered pairs. Enumeration avoids
+  // retry loops when a catalog is small or many tokens share a color.
+  function randomDistinctPair(keys, previous, random = Math.random, allowed = () => true) {
+    const candidates = [];
+    for (const a of keys) {
+      for (const b of keys) {
+        if (a === b || (a === previous[0] && b === previous[1]) || !allowed(a, b)) continue;
+        candidates.push([a, b]);
+      }
+    }
+    return candidates.length ? candidates[Math.floor(random() * candidates.length)] : null;
+  }
+
+  function randomContrastPair(tokens, previous, random = Math.random) {
+    const hex = (name) => {
+      const value = tokens[name]?.toLowerCase();
+      return value?.length === 4 ? "#" + [...value.slice(1)].map((digit) => digit + digit).join("") : value;
+    };
+    const [oldForeground, oldBackground] = previous.map(hex);
+    return randomDistinctPair(Object.keys(tokens), previous, random, (a, b) =>
+      hex(a) !== hex(b) && !(hex(a) === oldForeground && hex(b) === oldBackground));
+  }
+
   function normalizeFavorites(value, palettes) {
     if (!Array.isArray(value)) return [];
     return [...new Set(value.filter((key) => validKey(key, palettes)))];
@@ -1207,7 +1260,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   globalThis.ThemeExplorerState = Object.freeze({
-    views, defaultComparison, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
+    views, defaultComparison, resolveSelection, selectionParameters, diceRollFaces, randomDistinctPair, randomContrastPair,
+    normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
   });
 })();
@@ -1222,6 +1276,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   const storageKey = "zevarix-themes-preview:v1";
   const {
     views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
+    diceRollFaces, randomDistinctPair, randomContrastPair,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
   } = ThemeExplorerState;
@@ -1298,6 +1353,65 @@ SOFTWARE.`.replace(/\s+/g, " ");
   let toastTimeout;
   let typeAhead = "";
   let lastTypeTime = 0;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeDiceRoll = null;
+
+  function resetDiceRoll(roll, face) {
+    for (const timer of roll.timers) clearTimeout(timer);
+    roll.icon.dataset.diceFace = String(face);
+    delete roll.button.dataset.rolling;
+    roll.button.removeAttribute("aria-busy");
+    roll.button.removeAttribute("aria-disabled");
+    activeDiceRoll = null;
+  }
+
+  function cancelDiceRoll(view) {
+    if (activeDiceRoll && (!view || activeDiceRoll.view === view)) {
+      resetDiceRoll(activeDiceRoll, activeDiceRoll.initialFace);
+    }
+  }
+
+  function bindDiceRoll(id, view, action) {
+    const button = $(id);
+    const icon = button.querySelector(".dice-icon");
+    // Runtime state must not survive a copied standalone HTML snapshot.
+    delete button.dataset.rolling;
+    button.removeAttribute("aria-busy");
+    button.removeAttribute("aria-disabled");
+    button.addEventListener("click", () => {
+      if (activeDiceRoll) return;
+      const initialFace = Number(icon.dataset.diceFace) || 5;
+      const faces = diceRollFaces(initialFace);
+      if (reduceMotion.matches) {
+        icon.dataset.diceFace = String(faces.at(-1));
+        action();
+        return;
+      }
+      const roll = { button, icon, view, initialFace, timers: [] };
+      activeDiceRoll = roll;
+      button.dataset.rolling = "";
+      button.setAttribute("aria-busy", "true");
+      // Keep the focused button in the keyboard order while ignoring repeat
+      // activations. Other controls can supersede a pending selection.
+      button.setAttribute("aria-disabled", "true");
+      icon.dataset.diceFace = String(faces[0]);
+      for (const [index, delay] of [70, 140, 230, 330, 440].entries()) {
+        roll.timers.push(setTimeout(() => {
+          if (activeDiceRoll === roll) icon.dataset.diceFace = String(faces[index + 1]);
+        }, delay));
+      }
+      roll.timers.push(setTimeout(() => {
+        if (activeDiceRoll !== roll) return;
+        resetDiceRoll(roll, faces.at(-1));
+        action();
+      }, 560));
+    });
+  }
+
+  reduceMotion.addEventListener("change", (event) => {
+    if (event.matches) cancelDiceRoll();
+  });
 
   function selectedEntry() { return palettes.get(state.key); }
 
@@ -1543,6 +1657,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   function applyPalette(updateUrl = true) {
+    cancelDiceRoll();
     const entry = selectedEntry();
     currentTokens = paletteTokens(entry, state.mode);
     // Exported documents may already contain another palette's inline tokens.
@@ -1590,6 +1705,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
 
   function selectView(view, updateUrl = true) {
     if (!views.includes(view)) return;
+    if (state.view !== view) cancelDiceRoll();
     state.view = view;
     if (view === "compare" && !state.compareKey && !state.invalidComparison) {
       Object.assign(state, defaultComparison(state.key));
@@ -1711,6 +1827,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   function renderCustomContrast() {
+    cancelDiceRoll("contrast");
     const foreground = currentTokens[$("contrast-foreground").value];
     const background = currentTokens[$("contrast-background").value];
     const ratio = contrastRatio(foreground, background);
@@ -1720,6 +1837,18 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
   $("contrast-foreground").addEventListener("change", renderCustomContrast);
   $("contrast-background").addEventListener("change", renderCustomContrast);
+  bindDiceRoll("random-contrast", "contrast", () => {
+    const foreground = $("contrast-foreground");
+    const background = $("contrast-background");
+    const pair = randomContrastPair(currentTokens, [foreground.value, background.value]);
+    if (!pair) {
+      notify("No other distinct color pair is available.");
+      return;
+    }
+    [foreground.value, background.value] = pair;
+    renderCustomContrast();
+    notify("Random pair: " + pair[0] + " on " + pair[1] + ".");
+  });
 
   function updateDocumentTitle() {
     const pinned = palettes.get(state.compareKey);
@@ -1779,6 +1908,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
   }
 
   function renderComparison() {
+    cancelDiceRoll("compare");
     const pinned = palettes.get(state.compareKey);
     $("comparison-empty").hidden = Boolean(pinned);
     $("comparison-content").hidden = !pinned;
@@ -1858,6 +1988,25 @@ SOFTWARE.`.replace(/\s+/g, " ");
     expandAncestors(state.key);
     renderTree(state.key);
     applyPalette();
+  });
+  bindDiceRoll("random-comparison", "compare", () => {
+    const pair = randomDistinctPair([...palettes.keys()], [state.compareKey, state.key]);
+    if (!pair) {
+      notify("No other distinct palette comparison is available.");
+      return;
+    }
+    [state.compareKey, state.key] = pair;
+    state.invalidComparison = false;
+    // The dice explores the full catalog. Reveal the new B in the navigator
+    // without changing the user's saved favorites or either appearance.
+    state.favoritesOnly = false;
+    state.treeQuery = "";
+    $("palette-search").value = "";
+    comparisonNotice();
+    expandAncestors(state.key);
+    renderTree(state.key);
+    applyPalette();
+    comparisonNotice("Comparing " + palettes.get(state.compareKey).palette.label + " and " + selectedEntry().palette.label + ".");
   });
   $("swap-comparison").addEventListener("click", () => {
     if (!palettes.has(state.compareKey)) return;
@@ -2063,6 +2212,14 @@ SOFTWARE.`.replace(/\s+/g, " ");
     snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
     snapshot.querySelector("#toast").classList.remove("is-visible");
     snapshot.querySelector("#toast").textContent = "";
+    for (const button of snapshot.querySelectorAll("[data-dice-button]")) {
+      if (activeDiceRoll?.button.id === button.id) {
+        button.querySelector(".dice-icon").dataset.diceFace = String(activeDiceRoll.initialFace);
+      }
+      delete button.dataset.rolling;
+      button.removeAttribute("aria-busy");
+      button.removeAttribute("aria-disabled");
+    }
     // A shared document carries its comparison, never the sender's personal shortlist.
     snapshot.querySelector("#collection-tree").replaceChildren();
     snapshot.querySelector("#palette-count").textContent = "";

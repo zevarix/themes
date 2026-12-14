@@ -7,6 +7,7 @@
   const storageKey = "zevarix-themes-preview:v1";
   const {
     views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
+    diceRollFaces, randomDistinctPair, randomContrastPair,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
   } = ThemeExplorerState;
@@ -83,6 +84,65 @@
   let toastTimeout;
   let typeAhead = "";
   let lastTypeTime = 0;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeDiceRoll = null;
+
+  function resetDiceRoll(roll, face) {
+    for (const timer of roll.timers) clearTimeout(timer);
+    roll.icon.dataset.diceFace = String(face);
+    delete roll.button.dataset.rolling;
+    roll.button.removeAttribute("aria-busy");
+    roll.button.removeAttribute("aria-disabled");
+    activeDiceRoll = null;
+  }
+
+  function cancelDiceRoll(view) {
+    if (activeDiceRoll && (!view || activeDiceRoll.view === view)) {
+      resetDiceRoll(activeDiceRoll, activeDiceRoll.initialFace);
+    }
+  }
+
+  function bindDiceRoll(id, view, action) {
+    const button = $(id);
+    const icon = button.querySelector(".dice-icon");
+    // Runtime state must not survive a copied standalone HTML snapshot.
+    delete button.dataset.rolling;
+    button.removeAttribute("aria-busy");
+    button.removeAttribute("aria-disabled");
+    button.addEventListener("click", () => {
+      if (activeDiceRoll) return;
+      const initialFace = Number(icon.dataset.diceFace) || 5;
+      const faces = diceRollFaces(initialFace);
+      if (reduceMotion.matches) {
+        icon.dataset.diceFace = String(faces.at(-1));
+        action();
+        return;
+      }
+      const roll = { button, icon, view, initialFace, timers: [] };
+      activeDiceRoll = roll;
+      button.dataset.rolling = "";
+      button.setAttribute("aria-busy", "true");
+      // Keep the focused button in the keyboard order while ignoring repeat
+      // activations. Other controls can supersede a pending selection.
+      button.setAttribute("aria-disabled", "true");
+      icon.dataset.diceFace = String(faces[0]);
+      for (const [index, delay] of [70, 140, 230, 330, 440].entries()) {
+        roll.timers.push(setTimeout(() => {
+          if (activeDiceRoll === roll) icon.dataset.diceFace = String(faces[index + 1]);
+        }, delay));
+      }
+      roll.timers.push(setTimeout(() => {
+        if (activeDiceRoll !== roll) return;
+        resetDiceRoll(roll, faces.at(-1));
+        action();
+      }, 560));
+    });
+  }
+
+  reduceMotion.addEventListener("change", (event) => {
+    if (event.matches) cancelDiceRoll();
+  });
 
   function selectedEntry() { return palettes.get(state.key); }
 
@@ -328,6 +388,7 @@
   }
 
   function applyPalette(updateUrl = true) {
+    cancelDiceRoll();
     const entry = selectedEntry();
     currentTokens = paletteTokens(entry, state.mode);
     // Exported documents may already contain another palette's inline tokens.
@@ -375,6 +436,7 @@
 
   function selectView(view, updateUrl = true) {
     if (!views.includes(view)) return;
+    if (state.view !== view) cancelDiceRoll();
     state.view = view;
     if (view === "compare" && !state.compareKey && !state.invalidComparison) {
       Object.assign(state, defaultComparison(state.key));
@@ -496,6 +558,7 @@
   }
 
   function renderCustomContrast() {
+    cancelDiceRoll("contrast");
     const foreground = currentTokens[$("contrast-foreground").value];
     const background = currentTokens[$("contrast-background").value];
     const ratio = contrastRatio(foreground, background);
@@ -505,6 +568,18 @@
   }
   $("contrast-foreground").addEventListener("change", renderCustomContrast);
   $("contrast-background").addEventListener("change", renderCustomContrast);
+  bindDiceRoll("random-contrast", "contrast", () => {
+    const foreground = $("contrast-foreground");
+    const background = $("contrast-background");
+    const pair = randomContrastPair(currentTokens, [foreground.value, background.value]);
+    if (!pair) {
+      notify("No other distinct color pair is available.");
+      return;
+    }
+    [foreground.value, background.value] = pair;
+    renderCustomContrast();
+    notify("Random pair: " + pair[0] + " on " + pair[1] + ".");
+  });
 
   function updateDocumentTitle() {
     const pinned = palettes.get(state.compareKey);
@@ -564,6 +639,7 @@
   }
 
   function renderComparison() {
+    cancelDiceRoll("compare");
     const pinned = palettes.get(state.compareKey);
     $("comparison-empty").hidden = Boolean(pinned);
     $("comparison-content").hidden = !pinned;
@@ -643,6 +719,25 @@
     expandAncestors(state.key);
     renderTree(state.key);
     applyPalette();
+  });
+  bindDiceRoll("random-comparison", "compare", () => {
+    const pair = randomDistinctPair([...palettes.keys()], [state.compareKey, state.key]);
+    if (!pair) {
+      notify("No other distinct palette comparison is available.");
+      return;
+    }
+    [state.compareKey, state.key] = pair;
+    state.invalidComparison = false;
+    // The dice explores the full catalog. Reveal the new B in the navigator
+    // without changing the user's saved favorites or either appearance.
+    state.favoritesOnly = false;
+    state.treeQuery = "";
+    $("palette-search").value = "";
+    comparisonNotice();
+    expandAncestors(state.key);
+    renderTree(state.key);
+    applyPalette();
+    comparisonNotice("Comparing " + palettes.get(state.compareKey).palette.label + " and " + selectedEntry().palette.label + ".");
   });
   $("swap-comparison").addEventListener("click", () => {
     if (!palettes.has(state.compareKey)) return;
@@ -848,6 +943,14 @@
     snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
     snapshot.querySelector("#toast").classList.remove("is-visible");
     snapshot.querySelector("#toast").textContent = "";
+    for (const button of snapshot.querySelectorAll("[data-dice-button]")) {
+      if (activeDiceRoll?.button.id === button.id) {
+        button.querySelector(".dice-icon").dataset.diceFace = String(activeDiceRoll.initialFace);
+      }
+      delete button.dataset.rolling;
+      button.removeAttribute("aria-busy");
+      button.removeAttribute("aria-disabled");
+    }
     // A shared document carries its comparison, never the sender's personal shortlist.
     snapshot.querySelector("#collection-tree").replaceChildren();
     snapshot.querySelector("#palette-count").textContent = "";

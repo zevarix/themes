@@ -49,12 +49,12 @@ dark, and keep the same sample content as you compare.
 | **Live preview** | A sample workspace with projects, filters, forms, and dialogs. |
 | **Components** | Buttons, inputs, navigation, and other interface states together. |
 | **Colors & code** | Exact color values, token roles, and CSS or JSON exports. |
-| **Contrast** | Common foreground/background pairs and a custom token comparison. |
+| **Contrast** | Common foreground/background pairs and a custom token comparison with a dice button for random colors. |
 | **Compare** | See the current palette in light and dark, or choose two palettes with independent appearances and matching components and color-pair checks. |
 
 Open **Compare** to start with the current palette in light and dark.
 Choose each side's palette and appearance independently, pin A while browsing
-B, swap sides, and use **Copy link** to share the exact pair.
+B, swap sides, roll the dice for two random palettes, and use **Copy link** to share the exact pair.
 **Favorite** keeps a local shortlist; the navigator's **Favorites** filter
 helps you return to it. No account is needed.
 
