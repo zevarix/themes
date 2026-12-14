@@ -16,7 +16,7 @@ node scripts/export-adapter.mjs --collection gaming/arcade --palette arcade-midn
 Choose an existing collection path and palette ID from the catalog, a supported
 target, and a new directory outside the checkout. The exporter will not overwrite
 an existing destination. Both light and dark modes are included. Use
-`--no-mode-control` to omit the optional shared mode-control stylesheet.
+`--no-mode-control` to omit the optional shared mode-control assets.
 
 The result contains theme.css, a target-specific config or build-input snippet
 where applicable, a setup guide, the MIT license, original collection credits,
@@ -44,6 +44,24 @@ The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, and compiled Bootstrap 5.3.9 in Chromium.
 This is limited qualification, not an exhaustive platform-component or
 cross-browser support guarantee.
+
+## Zensical appearance control
+
+For the qualified Zensical 0.1.6 two-scheme configuration, the default export
+includes the shared sliding mode-control stylesheet and a small Zensical bridge.
+The configuration fragment uses native media-query defaults: system preference
+on first visit, then the platform's saved Light/Dark choice. No third Auto
+option or independent storage key is introduced.
+
+Copy the included CSS files to docs/stylesheets and the bridge script to
+docs/javascripts. Merge the exported palette, extra_css and extra_javascript
+entries into the existing configuration. The bridge subscribes to Zensical's
+document lifecycle and delegates mode changes to the native palette inputs.
+Only the qualified two-scheme native control is enhanced; unsupported markup
+or unavailable script retains the original controls. Use --no-mode-control
+for the native control alone. See the upstream
+[color configuration](https://zensical.org/docs/setup/colors/) and
+[JavaScript customization](https://zensical.org/docs/customization/).
 
 The export command is the first consumer-facing interface. A browser export UI
 can reuse the same dependency-free shared renderer after coordination with the

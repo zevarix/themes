@@ -85,7 +85,7 @@
   };
   const maps = { zensical, starlight, bootstrap, tailwind: {} };
 
-  function renderAdapter(pack, paletteId, target) {
+  function renderAdapter(pack, paletteId, target, { modeControl = false } = {}) {
     validation.assertPack(pack, "adapter export");
     if (!Object.hasOwn(targets, target)) throw new Error("Unknown adapter target: " + target);
     const palette = pack.colorations.find(item => item.id === paletteId);
@@ -146,11 +146,12 @@
       files["zensical-config.yml"] = [
         "# Merge these keys into mkdocs.yml; do not replace the site configuration.",
         "theme:", "  name: material", "  variant: modern", "  font: false", "  palette:",
-        "    - scheme: default", "      primary: custom", "      accent: custom",
+        "    - scheme: default", '      media: "(prefers-color-scheme: light)"', "      primary: custom", "      accent: custom",
         "      toggle:", "        icon: material/weather-night", "        name: Switch to dark mode",
-        "    - scheme: slate", "      primary: custom", "      accent: custom",
+        "    - scheme: slate", '      media: "(prefers-color-scheme: dark)"', "      primary: custom", "      accent: custom",
         "      toggle:", "        icon: material/weather-sunny", "        name: Switch to light mode",
-        "extra_css:", "  - stylesheets/theme.css", "",
+        "extra_css:", "  - stylesheets/theme.css",
+        ...(modeControl ? ["  - stylesheets/mode-control.css", "  - stylesheets/zensical-mode-control.css", "extra_javascript:", "  - javascripts/zensical-mode-control.js"] : []), "",
       ].join("\n");
     }
     return Object.freeze(files);

@@ -32,7 +32,7 @@ async function committedBytes(sourceCommit, path) {
 
 function guide(target) {
   return {
-    zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate appearance control; it owns the mode and persistence. If using the shared two-button control, connect it to the native palette mechanism and qualify it separately.',
+    zensical: 'Copy theme.css to docs/stylesheets/theme.css. Merge zensical-config.yml into your existing mkdocs.yml. Keep the native default/slate mode entries and their media queries (system preference on first visit). When included, copy mode-control.css and zensical-mode-control.css to docs/stylesheets/ and zensical-mode-control.js to docs/javascripts/, then merge the matching extra_css and extra_javascript entries. The optional two-state bridge uses native palette inputs; Zensical still owns mode persistence.',
     starlight: 'Copy theme.css into your source styles directory and append its path to Starlight customCss in astro.config.mjs. Keep Starlight’s data-theme and native mode behavior. The adapter assumes light and dark root attributes.',
     tailwind: 'Load theme.css as a normal stylesheet. Import tailwind.css after @import "tailwindcss" in the Tailwind build input. The generated aliases use @theme inline. Set data-theme="light" or "dark" on html.',
     bootstrap: 'Load theme.css after the compiled Bootstrap 5.3 stylesheet. Set data-bs-theme="light" or "dark" on html. This covers global roles, primary buttons, cards, form controls/selects, tables, alerts and navigation; other component-specific or Sass-derived values remain Bootstrap defaults. Do not assume full Bootstrap theme coverage.',
@@ -58,7 +58,7 @@ export async function exportAdapter({ collection, palette, target, output, modeC
   const sourceBytes = await committedBytes(sourceCommit, node.source);
   const license = await committedBytes(sourceCommit, 'LICENSE');
   const credits = await committedBytes(sourceCommit, creditPath);
-  const files = new Map(Object.entries(adapters.renderAdapter(node.pack, palette, target)));
+  const files = new Map(Object.entries(adapters.renderAdapter(node.pack, palette, target, { modeControl })));
   files.set('LICENSE', license);
   files.set('SOURCE-CREDITS.md', credits);
   files.set('CREDITS.md', [
@@ -69,13 +69,24 @@ export async function exportAdapter({ collection, palette, target, output, modeC
     '', 'MIT licensed. Keep LICENSE and the original collection credits with redistributed files.',
     'Names describe independent inspiration, not official manufacturer endorsement.', '',
   ].join('\n'));
-  if (modeControl) files.set('mode-control.css', await committedBytes(sourceCommit, 'shared/mode-control.css'));
+  if (modeControl) {
+    files.set('mode-control.css', await committedBytes(sourceCommit, 'shared/mode-control.css'));
+    if (target === 'zensical') {
+      for (const name of ['zensical-mode-control.css', 'zensical-mode-control.js']) {
+        files.set(name, await committedBytes(sourceCommit, 'shared/' + name));
+      }
+    }
+  }
   files.set('README.md', [
     '# ' + adapters.targets[target].label + ' palette export', '',
     'Selected palette: ' + selected.label + ' (' + collection + '/' + palette + ').',
     'Target compatibility: ' + adapters.targets[target].version + '. Both modes included.', '',
     guide(target), '',
-    modeControl ? 'Optional mode-control.css styles a labeled group of two native buttons, Light then Dark, with data-mode and aria-pressed. Host code owns initialization, switching and storage. It is not a universal mode-switching script.' : 'Shared mode control stylesheet not included.',
+    modeControl
+      ? target === 'zensical'
+        ? 'Optional Zensical mode bridge uses the shared sliding Light/Dark control and native palette state. System preference is used initially; native saved choices remain authoritative. Unsupported palette markup retains the native control.'
+        : 'Optional mode-control.css styles a labeled group of two native buttons, Light then Dark, with data-mode and aria-pressed. Host code owns initialization, switching and storage. It is not a universal mode-switching script.'
+      : 'Shared mode control assets not included.',
     '', 'Review actual foreground/background pairs, focus states and disabled controls in your application. This export is not an accessibility certification. Preserve LICENSE, CREDITS.md, SOURCE-CREDITS.md and manifest.json. No runtime fetch or CDN is required by these adapter files.', '',
   ].join('\n'));
   const records = [...files].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([path, value]) => {
