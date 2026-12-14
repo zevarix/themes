@@ -63,3 +63,18 @@ test('target-specific artifacts use native mode hooks and explicit component sco
   assert.match(bs, /--bs-btn-hover-bg: var\(--ink-hover\)/);
   assert.match(bs, /\.alert-danger \{/);
 });
+
+test('Zensical optional bridge configuration preserves native system initial defaults', () => {
+  const pack = nodes[0].pack;
+  const native = adapters.renderAdapter(pack, pack.defaultColoration, 'zensical');
+  const enhanced = adapters.renderAdapter(pack, pack.defaultColoration, 'zensical', { modeControl: true });
+  assert.equal(native['theme.css'], enhanced['theme.css']);
+  for (const result of [native, enhanced]) {
+    assert.match(result['zensical-config.yml'], /scheme: default\n      media: "\(prefers-color-scheme: light\)"/);
+    assert.match(result['zensical-config.yml'], /scheme: slate\n      media: "\(prefers-color-scheme: dark\)"/);
+  }
+  assert.doesNotMatch(native['zensical-config.yml'], /zensical-mode-control|extra_javascript/);
+  assert.match(enhanced['zensical-config.yml'], /stylesheets\/mode-control.css/);
+  assert.match(enhanced['zensical-config.yml'], /stylesheets\/zensical-mode-control.css/);
+  assert.match(enhanced['zensical-config.yml'], /javascripts\/zensical-mode-control.js/);
+});
