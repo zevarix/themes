@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const storageKey = "zevarix-themes-preview:v1";
   const {
-    views, resolveSelection, selectionParameters: parametersForSelection,
+    views, defaultComparison, resolveSelection, selectionParameters: parametersForSelection,
     loadFavorites, saveFavorites, paletteTokens, catalogTokenNames,
     scopedPaletteTokens, contrastPairs, contrastRatio,
   } = ThemeExplorerState;
@@ -100,7 +100,7 @@
 
   function rememberSelection(updateUrl = true) {
     try {
-      storage?.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, expanded: [...state.expanded] }));
+      storage?.setItem(storageKey, JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, compareModeA: state.compareModeA, compareModeB: state.compareModeB, expanded: [...state.expanded] }));
     } catch { /* The explorer also works with storage disabled. */ }
     if (updateUrl) {
       try { history.replaceState(null, "", `#${selectionParameters()}`); } catch { /* Some file viewers restrict history. */ }
@@ -350,7 +350,7 @@
       $("breadcrumbs").append(element("span", "", name));
     });
     for (const item of $("collection-tree").querySelectorAll('[aria-selected]')) item.setAttribute("aria-selected", String(item.dataset.key === state.key));
-    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    for (const button of document.querySelectorAll(".sidebar-bottom [data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
     $("hero-swatches").replaceChildren();
     entry.palette.pop.forEach((color) => {
       const swatch = element("button", "hero-swatch");
@@ -368,7 +368,7 @@
     rememberSelection(updateUrl);
   }
 
-  for (const button of document.querySelectorAll("[data-mode]")) button.addEventListener("click", () => {
+  for (const button of document.querySelectorAll(".sidebar-bottom [data-mode]")) button.addEventListener("click", () => {
     state.mode = button.dataset.mode;
     applyPalette();
   });
@@ -376,6 +376,11 @@
   function selectView(view, updateUrl = true) {
     if (!views.includes(view)) return;
     state.view = view;
+    if (view === "compare" && !state.compareKey && !state.invalidComparison) {
+      Object.assign(state, defaultComparison(state.key));
+      renderComparison();
+      renderFavoriteControls();
+    }
     for (const button of document.querySelectorAll('[role="tab"]')) {
       const selected = button.dataset.view === view;
       button.setAttribute("aria-selected", String(selected));
@@ -504,7 +509,7 @@
   function updateDocumentTitle() {
     const pinned = palettes.get(state.compareKey);
     document.title = state.view === "compare" && pinned
-      ? `${pinned.palette.label} + ${selectedEntry().palette.label} · Compare · Zevarix Themes`
+      ? `${pinned.palette.label} (${state.compareModeA}) + ${selectedEntry().palette.label} (${state.compareModeB}) · Compare · Zevarix Themes`
       : `${selectedEntry().palette.label} · Zevarix Themes`;
   }
 
@@ -527,6 +532,14 @@
       for (const node of scope.querySelectorAll("[id]")) node.id = `${slot}-${node.id}`;
       for (const label of scope.querySelectorAll("label[for]")) label.htmlFor = `${slot}-${label.htmlFor}`;
       const select = $(`comparison-${slot}-select`);
+      const modeKey = slot === "a" ? "compareModeA" : "compareModeB";
+      for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
+        button.addEventListener("click", () => {
+          state[modeKey] = button.dataset.mode;
+          renderComparison();
+          rememberSelection();
+        });
+      }
       select.replaceChildren();
       const groups = new Map();
       for (const entry of palettes.values()) {
@@ -554,20 +567,26 @@
     const pinned = palettes.get(state.compareKey);
     $("comparison-empty").hidden = Boolean(pinned);
     $("comparison-content").hidden = !pinned;
-    $("comparison-mode").textContent = `${state.mode === "dark" ? "Dark" : "Light"} mode · both palettes`;
+    const modeLabel = (mode) => mode === "dark" ? "Dark" : "Light";
+    $("comparison-mode").textContent = pinned
+      ? `A · ${modeLabel(state.compareModeA)} / B · ${modeLabel(state.compareModeB)}`
+      : "Compare appearances";
     updateDocumentTitle();
     if (!pinned) return;
-    $("swap-comparison").disabled = state.compareKey === state.key;
-    for (const [slot, entry] of [["a", pinned], ["b", selectedEntry()]]) {
+    $("swap-comparison").disabled = state.compareKey === state.key && state.compareModeA === state.compareModeB;
+    for (const [slot, entry, mode] of [["a", pinned, state.compareModeA], ["b", selectedEntry(), state.compareModeB]]) {
       $(`comparison-${slot}-title`).textContent = entry.palette.label;
       $(`comparison-${slot}-trail`).textContent = entry.trail.join(" / ");
       $(`comparison-${slot}-select`).value = entry.key;
+      for (const button of $(`comparison-${slot}-mode`).querySelectorAll("[data-mode]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+      }
       const scope = $(`comparison-${slot}-sample`);
-      const tokens = paletteTokens(entry, state.mode);
+      const tokens = paletteTokens(entry, mode);
       // Missing optional colors must not inherit the other palette from :root.
-      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, state.mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
-      scope.style.colorScheme = state.mode;
-      scope.dataset.theme = state.mode;
+      for (const [name, value] of Object.entries(scopedPaletteTokens(entry, mode, tokenNames))) scope.style.setProperty(`--${name}`, value);
+      scope.style.colorScheme = mode;
+      scope.dataset.theme = mode;
       const swatches = scope.querySelector(".comparison-pops");
       swatches.replaceChildren();
       for (const color of entry.palette.pop) {
@@ -598,12 +617,11 @@
   }
 
   function pinCurrentPalette() {
-    state.compareKey = state.key;
-    state.invalidComparison = false;
+    Object.assign(state, defaultComparison(state.key));
     renderComparison();
     renderFavoriteControls();
     selectView("compare");
-    comparisonNotice(`${selectedEntry().palette.label} is pinned as A. Choose another palette for B.`);
+    comparisonNotice(`${selectedEntry().palette.label} is pinned as A. Compare light and dark, or choose another palette for B.`);
     $("comparison-b-select").focus();
   }
   $("pin-comparison").addEventListener("click", pinCurrentPalette);
@@ -629,20 +647,19 @@
   $("swap-comparison").addEventListener("click", () => {
     if (!palettes.has(state.compareKey)) return;
     [state.key, state.compareKey] = [state.compareKey, state.key];
+    [state.compareModeA, state.compareModeB] = [state.compareModeB, state.compareModeA];
     comparisonNotice();
     expandAncestors(state.key);
     renderTree(state.key);
     applyPalette();
-    notify("Palettes A and B swapped.");
+    notify("Comparison sides swapped.");
   });
   $("clear-comparison").addEventListener("click", () => {
-    state.compareKey = null;
-    state.invalidComparison = false;
-    comparisonNotice();
+    Object.assign(state, defaultComparison(state.key));
+    comparisonNotice("Comparison reset to the current palette in light and dark.");
     renderComparison();
     renderFavoriteControls();
     rememberSelection();
-    $("start-comparison").focus();
   });
 
   const projects = [
@@ -826,7 +843,7 @@
 
   function standaloneDocument() {
     const snapshot = root.cloneNode(true);
-    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey });
+    snapshot.dataset.previewPreset = JSON.stringify({ key: state.key, mode: state.mode, view: state.view, compareKey: state.compareKey, compareModeA: state.compareModeA, compareModeB: state.compareModeB });
     snapshot.querySelector("#sidebar-host").append(snapshot.querySelector("#sidebar"));
     snapshot.querySelectorAll("dialog[open], details.export-menu[open]").forEach((node) => node.removeAttribute("open"));
     snapshot.querySelector("#toast").classList.remove("is-visible");
@@ -862,7 +879,7 @@
   }));
   $("copy-css").addEventListener("click", () => copyText(selectedCss(), "Palette CSS copied, including light and dark modes."));
   function copySelectionLink() {
-    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, mode and view.`);
+    return copyText(`https://themes.zevarix.com/#${selectionParameters()}`, `Link copied with ${state.compareKey ? "both palettes" : "this palette"}, appearance and view.`);
   }
   $("copy-link").addEventListener("click", copySelectionLink);
   $("copy-comparison").addEventListener("click", copySelectionLink);

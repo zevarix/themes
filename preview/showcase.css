@@ -266,6 +266,7 @@ progress::-moz-progress-bar { background: var(--ink); }
 .comparison-letter { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 42px; border-radius: 6px; background: var(--panel); color: var(--ink); font: 18px var(--mono); }
 .comparison-trail { color: var(--ink-2); font-size: 11px; margin: 14px 0 11px; overflow-wrap: anywhere; }
 .comparison-header select { font-size: 12px; min-width: 0; }
+.comparison-mode-control { margin-top: 12px; max-width: 240px; }
 .comparison-scope { --accent: var(--ink); --accent-hover: var(--ink-hover); --accent-soft: var(--panel); background: var(--ground); color: var(--ink); border-top: 1px solid var(--line-2); }
 @supports (color: color-mix(in srgb, black, white)) {
   .comparison-scope { --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card)); }

@@ -28,7 +28,13 @@ indexCollections(catalog.collections);
 const sony = 'palette:gaming/consoles/sony:psx';
 const landscape = 'palette:nature/landscapes:sonoran-dusk';
 const audio = 'palette:retro/audio:silver-dial';
-const resolveSelection = (options = {}) => plain(explorer.resolveSelection({ palettes, defaultKey: sony, ...options }));
+const resolveFullSelection = (options = {}) => plain(explorer.resolveSelection({ palettes, defaultKey: sony, ...options }));
+const resolveSelection = (options = {}) => {
+  const { compareModeA, compareModeB, ...selection } = resolveFullSelection(options);
+  assert.ok(['light', 'dark'].includes(compareModeA));
+  assert.ok(['light', 'dark'].includes(compareModeB));
+  return selection;
+};
 
 test('classic-script API includes the comparison view and defaults to a current palette', () => {
   assert.deepEqual(Array.from(explorer.views), ['workspace', 'components', 'tokens', 'contrast', 'compare']);
@@ -319,4 +325,47 @@ test('contrast retains known endpoints, short-hex equivalence, symmetry, and unr
   assert.ok(Math.abs(justBelowLarge - 2.9992302043476107) < 1e-12);
   assert.equal(justBelowLarge.toFixed(2), '3.00');
   assert.ok(justBelowLarge < 3);
+});
+
+test('new comparisons start with the same palette in light and dark', () => {
+  assert.deepEqual(plain(explorer.defaultComparison(sony)), {
+    compareKey: sony, compareModeA: 'light', compareModeB: 'dark', invalidComparison: false,
+  });
+  const single = resolveFullSelection({ hash: '#collection=gaming%2Fconsoles%2Fsony&palette=psx&mode=dark&view=compare' });
+  assert.equal(single.compareKey, null);
+  assert.equal(single.compareModeA, 'light');
+  assert.equal(single.compareModeB, 'dark');
+  const same = resolveFullSelection({ saved: { key: sony, compareKey: sony, mode: 'dark', view: 'compare' } });
+  assert.equal(same.compareModeA, 'light');
+  assert.equal(same.compareModeB, 'dark');
+});
+
+test('explicit independent appearance modes round-trip through links and offline presets', () => {
+  for (const a of ['light', 'dark']) for (const b of ['light', 'dark']) {
+    for (const compareKey of [sony, landscape]) {
+      const state = { key: sony, compareKey, mode: 'dark', view: 'compare', compareModeA: a, compareModeB: b };
+      const params = explorer.selectionParameters(state, palettes);
+      assert.equal(params.get('compareModeA'), a);
+      assert.equal(params.get('compareModeB'), b);
+      assert.deepEqual(resolveFullSelection({ hash: params, saved: { key: audio, compareKey: audio, compareModeA: b, compareModeB: a } }), {
+        ...state, invalidComparison: false,
+      });
+      assert.deepEqual(resolveFullSelection({ preset: state }), { ...state, invalidComparison: false });
+    }
+  }
+});
+
+test('legacy distinct-palette links retain shared appearance; invalid side modes fall back safely', () => {
+  const base = '#collection=gaming%2Fconsoles%2Fsony&palette=psx&view=compare&mode=dark&compareCollection=nature%2Flandscapes&comparePalette=sonoran-dusk';
+  const legacy = resolveFullSelection({ hash: base, saved: { compareModeA: 'light', compareModeB: 'light' } });
+  assert.equal(legacy.compareModeA, 'dark');
+  assert.equal(legacy.compareModeB, 'dark');
+  const partial = resolveFullSelection({ hash: base + '&compareModeA=light&compareModeB=invalid' });
+  assert.equal(partial.compareModeA, 'light');
+  assert.equal(partial.compareModeB, 'dark');
+  const invalid = resolveFullSelection({ hash: base.replace('comparePalette=sonoran-dusk', 'comparePalette=removed') + '&compareModeA=dark' });
+  assert.equal(invalid.invalidComparison, true);
+  assert.equal(invalid.compareKey, null);
+  assert.equal(invalid.compareModeA, 'light');
+  assert.equal(invalid.compareModeB, 'dark');
 });

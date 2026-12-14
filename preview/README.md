@@ -61,20 +61,25 @@ so subsequent Pages deployments include the update.
 
 ## Compare palettes and keep a shortlist
 
-Select a palette and choose **Use as A** to keep it pinned. The **Compare** tab
-shows A beside the currently browsed palette, B. Choose B in the collection tree
-or use the labeled A/B selectors. **Swap** exchanges the two; clearing A returns
-to the comparison's starting prompt. The shared light/dark control applies to
-both panels, and the panels stack on narrow screens.
+Open **Compare** to start with the current palette in Light (A) and Dark (B).
+Choose each side's palette and appearance independently. **Use as A** pins the
+current palette and starts a light/dark pair; choose B in the collection tree
+or use the labeled A/B selectors. **Swap** exchanges the palette and appearance
+together. **Reset comparison** restores the current B palette in light and dark.
+The sidebar light/dark control affects the explorer, not the two specimens.
+Existing explicit comparison selections persist, and the panels stack on narrow
+screens.
 
 Both panels use the same component examples and ten color-pair checks as the
 explorer. Their colors are scoped separately, including status colors and
 optional tokens. The checks describe individual foreground/background pairs;
 they are not a certification of an entire palette or application.
 
-**Copy link** includes both palette identities, mode, and the current view.
-The ordinary `collection` and `palette` parameters still identify B.
-`compareCollection` and `comparePalette` identify A when one is pinned.
+**Copy link** includes both palette identities, independent appearances, the
+explorer's mode, and the current view. The ordinary `collection` and `palette`
+parameters still identify B. `compareCollection` and `comparePalette` identify A.
+`compareModeA` and `compareModeB` record the individual appearances. Legacy
+links between distinct palettes retain their original shared mode.
 An unavailable comparison palette is cleared rather than replaced by an
 unrelated saved selection. CSS, palette JSON, and collection JSON exports
 continue to export the currently browsed palette or its pack.
@@ -95,7 +100,7 @@ the shortlist remains usable for the current visit and the explorer explains
 that it cannot save it for later. Clearing site data removes stored favorites.
 
 **Export → Standalone preview** embeds the full catalog and the selected A/B
-pair, mode, and view. It does not embed your favorites list or the Favorites
+pair, both appearances, explorer mode, and view. It does not embed your favorites list or the Favorites
 filter. Opening the file rebuilds those controls from that browser's storage;
 local-file storage availability and sharing vary between browsers. Clipboard
 restrictions are handled by the existing copy-text dialog.

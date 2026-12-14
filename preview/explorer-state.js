@@ -23,6 +23,10 @@
     return collection && palette ? `palette:${collection}:${palette}` : null;
   }
 
+  function defaultComparison(key) {
+    return { compareKey: key, compareModeA: "light", compareModeB: "dark", invalidComparison: false };
+  }
+
   function resolveSelection({ hash, preset = {}, saved = {}, palettes, defaultKey } = {}) {
     preset = preferences(preset);
     saved = preferences(saved);
@@ -54,7 +58,19 @@
         else invalidComparison = true;
       }
     }
-    return { key, mode, view, compareKey, invalidComparison };
+    // Old two-palette links and saved pairs used one shared mode. Keep those
+    // comparisons recognizable; the same-palette starting pair now contrasts
+    // light and dark. Explicit side modes always win. URL selections never
+    // inherit the recipient's saved comparison modes.
+    const comparisonSource = hasUrlComparison
+      ? { compareModeA: params.get("compareModeA"), compareModeB: params.get("compareModeB") }
+      : hasUrlSelection ? {} : Object.hasOwn(preset, "compareKey") ? preset : saved;
+    const legacyMode = compareKey && compareKey !== key ? mode : null;
+    const compareModeA = compareKey && modes.includes(comparisonSource.compareModeA)
+      ? comparisonSource.compareModeA : legacyMode || "light";
+    const compareModeB = compareKey && modes.includes(comparisonSource.compareModeB)
+      ? comparisonSource.compareModeB : legacyMode || "dark";
+    return { key, mode, view, compareKey, compareModeA, compareModeB, invalidComparison };
   }
 
   function selectionParameters(state, palettes) {
@@ -70,6 +86,8 @@
       const comparison = palettes.get(state.compareKey);
       params.set("compareCollection", comparison.collection.path);
       params.set("comparePalette", comparison.palette.id);
+      if (modes.includes(state.compareModeA)) params.set("compareModeA", state.compareModeA);
+      if (modes.includes(state.compareModeB)) params.set("compareModeB", state.compareModeB);
     }
     return params;
   }
@@ -140,7 +158,7 @@
   }
 
   globalThis.ThemeExplorerState = Object.freeze({
-    views, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
+    views, defaultComparison, resolveSelection, selectionParameters, normalizeFavorites, loadFavorites, saveFavorites,
     paletteTokens, catalogTokenNames, scopedPaletteTokens, contrastPairs, contrastRatio,
   });
 })();
