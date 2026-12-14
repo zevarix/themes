@@ -320,9 +320,12 @@
         <option value="zensical">Zensical</option><option value="starlight">Astro + Starlight</option><option value="tailwind">Tailwind CSS</option><option value="bootstrap">Bootstrap</option>
       </select></div>
       <p id="adapter-compatibility" class="subtle-note"></p>
-      <div class="adapter-option"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
+      <div class="field"><label for="adapter-appearance">Appearance</label><select id="adapter-appearance">
+        <option value="both">Light and dark</option><option value="light">Light only</option><option value="dark">Dark only</option>
+      </select></div>
+      <div class="adapter-option" id="adapter-control-row"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
       <div class="adapter-files"><h3>Included files</h3><ul id="adapter-files"></ul></div>
-      <p class="subtle-note">Both appearances are included. Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
+      <p class="subtle-note">Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
       <p id="adapter-status" role="status" aria-live="polite"></p>
       <div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div>
     </form>

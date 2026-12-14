@@ -10,11 +10,15 @@ it does not add another palette format.
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
 Choose Zensical, Astro + Starlight, Tailwind CSS or Bootstrap, and optionally
 include the shared appearance assets. The file list and platform version are
-shown before downloading. Both appearances are included.
+shown before downloading. Choose **Light and dark**, **Light only**, or
+**Dark only**. Both appearances remain the default. Fixed exports omit the
+appearance control and include the matching native platform setup.
 
 The archive contains the platform files, original embedded collection snapshot
 (source.json), integration instructions, MIT license, collection credits and a
 SHA-256 manifest. Temporary experiments and saved preferences are not included.
+A fixed export's manifest lists only the emitted appearance; source.json still
+preserves the complete original collection for attribution and future editing.
 The browser export identifies its embedded snapshot by its content hash; it
 does not claim to know the Git revision containing the HTML. Use the reviewed
 checkout command below when a precise committed source revision is required.
@@ -33,7 +37,8 @@ node scripts/export-adapter.mjs --collection gaming/arcade --palette arcade-midn
 
 Choose an existing collection path and palette ID from the catalog, a supported
 target, and a new directory outside the checkout. The exporter will not overwrite
-an existing destination. Both light and dark modes are included. Use
+an existing destination. Both light and dark modes are included by default. Use
+`--appearance light` or `--appearance dark` for a fixed appearance. Use
 `--no-mode-control` to omit the optional shared mode-control assets.
 
 The result contains theme.css, a target-specific config or build-input snippet
@@ -62,6 +67,24 @@ The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, and compiled Bootstrap 5.3.9 in Chromium.
 This is limited qualification, not an exhaustive platform-component or
 cross-browser support guarantee.
+
+## Fixed appearance integration
+
+For Light-only or Dark-only exports, apply the provided platform setup and
+remove old mode-switching controls. The CSS emits only the selected appearance
+and includes fixed-mode role mappings even if an old root mode attribute is
+present. Framework-native mode behavior is controlled by the host configuration,
+not by the CSS alone.
+
+- Zensical: replace its palette configuration with the supplied single native
+  scheme and remove previous bridge scripts and styles.
+- Starlight: use the included FixedThemeProvider.astro and FixedThemeSelect.astro
+  components as ThemeProvider and ThemeSelect overrides.
+- Tailwind / Bootstrap: set the corresponding root mode attribute and remove
+  old mode-switching logic. Do not introduce nested opposite-mode scopes.
+
+The original source snapshot still includes both appearances. This is not a
+single-mode source format or a complete accessibility certification.
 
 ## Zensical appearance control
 

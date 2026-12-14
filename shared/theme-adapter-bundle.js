@@ -72,8 +72,10 @@
   }
 
   async function createBrowserExport({ pack, paletteId, target, collection, source, licenseText, creditsText,
-    controlAssets, modeControl = true }) {
-    const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl }) };
+    controlAssets, modeControl = true, appearance = 'both' }) {
+    const modes = adapters.appearanceModes(appearance);
+    modeControl = modeControl && appearance === 'both';
+    const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl, appearance }) };
     const palette = pack.colorations.find(item => item.id === paletteId);
     if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
         !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/[a-z0-9-]+\.json$/.test(source)) {
@@ -108,8 +110,8 @@
     files["README.md"] = [
       "# " + adapters.targets[target].label + " palette export", "",
       "Selected original palette: " + palette.label + " (" + collection + "/" + paletteId + ").",
-      "Target compatibility: " + adapters.targets[target].version + ". Both appearances included.",
-      "", adapters.integrationGuide(target), "",
+      "Target compatibility: " + adapters.targets[target].version + (appearance === "both" ? ". Both appearances included." : ". Fixed " + appearance + " appearance."),
+      "", adapters.integrationGuide(target, appearance), "",
       modeControl ? "Shared appearance assets included. Follow the native platform integration instructions. The host owns appearance state; no universal mode-switching script is installed." : "Shared appearance assets omitted.",
       "", "source.json preserves the embedded original collection; temporary experiments and saved preferences are not included.",
       "This browser snapshot has no claimed Git revision. For an exact committed-source export, use scripts/export-adapter.mjs in a clean reviewed checkout.",
@@ -123,7 +125,7 @@
       schemaVersion: 1, provenance: "embedded-catalog-snapshot", sourceCommit: null,
       sourceEncoding: "normalized-json", repository, source, collection, palette: paletteId,
       sourceSha256: await sha256(files["source.json"]), target, targetVersion: adapters.targets[target].version,
-      modes: ["light", "dark"], files: records,
+      modes, files: records,
     };
     files["manifest.json"] = json(manifest);
     return { archive: createZip(files), manifest };

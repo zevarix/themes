@@ -78,3 +78,32 @@ test('Zensical optional bridge configuration preserves native system initial def
   assert.match(enhanced['zensical-config.yml'], /stylesheets\/zensical-mode-control.css/);
   assert.match(enhanced['zensical-config.yml'], /javascripts\/zensical-mode-control.js/);
 });
+
+test('fixed exports contain only the chosen mode values and omit switching configuration', () => {
+  const selectors = {
+    zensical: 'body[data-md-color-scheme]',
+    starlight: ':root, :root[data-theme]',
+    tailwind: ':root, :root[data-theme]',
+    bootstrap: ':root, :root[data-bs-theme]',
+  };
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    for (const target of Object.keys(adapters.targets)) for (const appearance of ['light', 'dark']) {
+      const result = adapters.renderAdapter(node.pack, palette.id, target, { appearance, modeControl: true });
+      const actual = properties(result['theme.css'], selectors[target]);
+      for (const [key, value] of Object.entries({ ...node.pack.semantic[appearance], ...palette[appearance] })) {
+        assert.equal(actual[key], value);
+      }
+      assert.equal([...result['theme.css'].matchAll(/color-scheme: (light|dark);/g)].map(x => x[1]).join(','), appearance);
+      assert.deepEqual(result, adapters.renderAdapter(node.pack, palette.id, target, { appearance, modeControl: false }));
+      if (target === 'zensical') {
+        assert.match(result['zensical-config.yml'], new RegExp('scheme: ' + (appearance === 'light' ? 'default' : 'slate')));
+        assert.doesNotMatch(result['zensical-config.yml'], /toggle:|media:|mode-control|extra_javascript/);
+      }
+      if (target === 'starlight') {
+        assert.match(result['FixedThemeProvider.astro'], new RegExp('dataset.theme = "' + appearance + '"'));
+        assert.match(result['FixedThemeSelect.astro'], /no mode selector/);
+      }
+    }
+  }
+  assert.throws(() => adapters.renderAdapter(nodes[0].pack, nodes[0].pack.defaultColoration, 'zensical', { appearance: 'auto' }), /Unknown export appearance/);
+});

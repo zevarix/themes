@@ -1501,13 +1501,17 @@
   const adapterInputs = JSON.parse($("theme-adapter-inputs").textContent);
   function updateAdapterDialog() {
     const target = $("adapter-target").value;
-    const modeControl = $("adapter-control").checked;
+    const appearance = $("adapter-appearance").value;
+    $("adapter-control").disabled = appearance !== "both";
+    $("adapter-control-row").hidden = appearance !== "both";
+    const modeControl = appearance === "both" && $("adapter-control").checked;
     const platform = ThemeAdapters.targets[target];
     $("adapter-compatibility").textContent = "Target version " + platform.version + ". " +
       (target === "bootstrap" ? "Common components only; additional Bootstrap styling may be needed." :
        target === "zensical" ? "Native palette configuration with an optional shared sliding selector." :
-       "Both appearances, using the platform's existing mode hooks.");
-    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl }));
+       "Uses the platform's existing mode hooks.") +
+      (appearance === "both" ? " Both appearances." : " Fixed " + appearance + " appearance; no mode switch.");
+    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl, appearance }));
     names.push("source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json");
     if (modeControl) {
       names.push("mode-control.css");
@@ -1522,6 +1526,8 @@
     $("adapter-control").disabled = false;
     $("export-menu").open = false;
     $("adapter-target").value = "zensical";
+    $("adapter-appearance").disabled = false;
+    $("adapter-appearance").value = "both";
     $("adapter-control").checked = true;
     $("adapter-status").textContent = "";
     $("adapter-download").disabled = false;
@@ -1531,9 +1537,11 @@
   }
   $("adapter-target").addEventListener("change", updateAdapterDialog);
   $("adapter-control").addEventListener("change", updateAdapterDialog);
+  $("adapter-appearance").addEventListener("change", updateAdapterDialog);
   $("adapter-dialog").addEventListener("close", () => {
     adapterAttempt++;
     $("adapter-target").disabled = false;
+    $("adapter-appearance").disabled = false;
     $("adapter-control").disabled = false;
     $("adapter-download").disabled = false;
     $("adapter-status").textContent = "";
@@ -1545,8 +1553,10 @@
     const attempt = ++adapterAttempt;
     const entry = adapterEntry;
     const target = $("adapter-target").value;
-    const modeControl = $("adapter-control").checked;
+    const appearance = $("adapter-appearance").value;
+    const modeControl = appearance === "both" && $("adapter-control").checked;
     $("adapter-download").disabled = true;
+    $("adapter-appearance").disabled = true;
     $("adapter-target").disabled = true;
     $("adapter-control").disabled = true;
     $("adapter-status").textContent = "Preparing verified export…";
@@ -1555,10 +1565,10 @@
         pack: entry.pack, paletteId: entry.palette.id, target,
         collection: entry.collection.path, source: entry.collection.source, licenseText,
         creditsText: adapterInputs.credits[entry.collection.path],
-        controlAssets: adapterInputs.controlAssets, modeControl,
+        controlAssets: adapterInputs.controlAssets, modeControl, appearance,
       });
       if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
-      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + ".zip", "application/zip");
+      download(archive, entry.collection.path.replaceAll("/", "-") + "-" + entry.palette.id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip", "application/zip");
       $("adapter-dialog").close();
       notify("Downloaded " + ThemeAdapters.targets[target].label + " adapter.");
     } catch (error) {
@@ -1567,7 +1577,8 @@
       if (attempt === adapterAttempt) {
         $("adapter-download").disabled = false;
         $("adapter-target").disabled = false;
-        $("adapter-control").disabled = false;
+        $("adapter-appearance").disabled = false;
+        $("adapter-control").disabled = $("adapter-appearance").value !== "both";
       }
     }
   });

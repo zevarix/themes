@@ -213,8 +213,9 @@ into dark mode. The selected palette does not require a `data-coloration`
 attribute.
 
 **Export → Platform adapter · ZIP** provides Zensical, Astro + Starlight,
-Tailwind CSS and Bootstrap exports of the original selected palette. Both
-appearances, platform integration files, optional shared appearance assets,
+Tailwind CSS and Bootstrap exports of the original selected palette. Choose
+both appearances or a fixed Light-only/Dark-only export. Platform integration
+files, optional shared appearance assets (both-mode exports only),
 source snapshot, original credits and checksums are included. The same action
 works in the downloaded standalone preview. See the [platform adapter
 guide](../docs/ADAPTERS.md) for setup instructions and provenance details.
