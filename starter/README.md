@@ -26,6 +26,7 @@ JavaScript to connect your own data.
 | `app.js` | Palette/mode controls and sample note interactions. |
 | `themes.css` | Generated color tokens for the two palettes and their modes. |
 | `themes.js` | Generated palette metadata used by the controls. |
+| `select-control.css` | Generated shared cross-browser single-select styling; keep alongside the starter. |
 | `LICENSE`, `CREDITS.md` | Notices to retain with redistributed files. |
 
 Release downloads also include `release-manifest.json` with the exact version

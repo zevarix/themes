@@ -196,3 +196,16 @@ applying its chosen palette. The CSS does not read storage or add a third
 mode. Override the documented `--mode-control-*` properties in the stylesheet
 when the control sits on a surface with different token roles; otherwise the
 existing sidebar tokens supply its colors.
+
+## Reuse single-select sizing
+
+Copy or load [`shared/select-control.css`](../shared/select-control.css) after
+your application styles to prevent native closed-dropdown sizing differences,
+especially in Safari/WebKit. Keep ordinary HTML `select` markup, label and focus
+behavior. Set `--select-control-height` to the intended height of neighboring
+single-line fields; the host still supplies the font, color, border, and
+background. The indicator uses the control's text color, and forced-colors
+mode restores the native indicator. Multiple-selection listboxes are untouched.
+
+The explorer and Workbench embed this stylesheet; the two starter examples
+load its generated copy from the starter directory.

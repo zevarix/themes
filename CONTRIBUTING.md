@@ -134,7 +134,8 @@ file editor.
 5. Open the root `index.html` in your browser. It works directly from disk.
    Review your palette in light and dark mode, or exercise the interface behavior
    you changed. The [theme guide](docs/THEME_GUIDE.md#review-a-theme-in-use) gives
-   a short visual review checklist.
+   a short visual review checklist. For form-control styling changes, also run
+   the [cross-browser control sizing check](preview/README.md#check-form-control-sizing).
 6. Review `git diff`, then commit the source changes and their generated files.
    Push your branch and open a pull request against `zevarix/themes:main`.
 

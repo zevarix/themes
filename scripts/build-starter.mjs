@@ -92,6 +92,7 @@ export async function createStarterOutputs(rootDirectory, catalog) {
   ].join('\n');
   return [
     { path: 'starter/themes.css', content: renderStarterCss(themes) },
+    { path: 'starter/select-control.css', content: await readFile(resolve(rootDirectory, 'shared/select-control.css'), 'utf8') },
     { path: 'starter/themes.js', content: `// Generated metadata; colors are applied by themes.css.\nwindow.ZEVARIX_STARTER_THEMES = ${safeJson(metadata)};\n` },
     { path: 'starter/LICENSE', content: await readFile(resolve(rootDirectory, 'LICENSE'), 'utf8') },
     { path: 'starter/CREDITS.md', content: credits },

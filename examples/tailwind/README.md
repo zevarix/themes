@@ -54,6 +54,7 @@ The example reads the existing generated starter files directly:
 ```html
 <link rel="stylesheet" href="../../starter/themes.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../starter/select-control.css">
 <script src="../../starter/themes.js" defer></script>
 <script src="app.js" defer></script>
 ```
@@ -61,7 +62,9 @@ The example reads the existing generated starter files directly:
 [`starter/themes.css`](../../starter/themes.css) supplies all palette values and
 light/dark selectors. [`starter/themes.js`](../../starter/themes.js) supplies
 every option, palette identity, label, inspiration, decorative swatch label, and
-credit shown by the controls. There is no second palette list in this example.
+credit shown by the controls. The shared select stylesheet keeps the closed
+dropdowns aligned with other fields across browsers. There is no second
+palette list in this example.
 
 Both starter files are generated from canonical collection `themes.json` files
 by [`scripts/build-starter.mjs`](../../scripts/build-starter.mjs), through the

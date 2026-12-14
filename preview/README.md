@@ -21,6 +21,7 @@ files and catalog structure.
 | [showcase.css](showcase.css) | Preview layout and component styles. |
 | [showcase.js](showcase.js) | Tree navigation, theme selection, and sample interactions. |
 | [Shared validation](../shared/theme-validation.js) | Pack validation shared by the repository build and browser workbench. |
+| [Shared select control](../shared/select-control.css) | Native select sizing and themed indicator across WebKit, Chromium and Firefox. |
 | [Shared CSS renderer](../shared/theme-css.js) | Consistent palette aliases and optional-token resets in collection, explorer, and workbench CSS. |
 | [Theme workbench](../docs/WORKBENCH.md) | Browser color editing, local drafts, and contribution-ready JSON. |
 | [explorer-state.js](explorer-state.js) | Selection URLs, local favorites, isolated palette tokens, and shared contrast calculations. |
@@ -58,6 +59,30 @@ It opens directly in a browser without a server or network access. GitHub Pages
 publishes the same file from the root of `main`; the root `.nojekyll` file keeps
 it as ordinary static content. Commit the generated page with its source changes
 so subsequent Pages deployments include the update.
+
+## Check form-control sizing
+
+The shared [single-select stylesheet](../shared/select-control.css) normalizes
+the closed control's height without replacing its native HTML select behavior.
+The explorer and Workbench embed it; both starter examples load the generated
+copy. Set the host's `--select-control-height` to the neighboring text field's
+height. Do not rely on padding and min-height alone: native WebKit selects
+can render differently from Chromium and Firefox.
+
+For changes to form-control styling, run the real-browser regression check
+from a built checkout using an existing Playwright installation with WebKit,
+Chromium and Firefox browsers and their platform dependencies:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/check-form-controls.mjs
+```
+
+If Playwright is already available through normal Node module resolution, omit
+the environment variable. Set `FORM_CONTROL_SCREENSHOTS` to a local directory
+to capture the controls. The check opens the actual generated pages from disk,
+measures the fields in all three engines at desktop and mobile sizes, exercises
+the native selects and verifies the forced-colors fallback. It is a separate
+maintainer browser check, not a runtime dependency of the theme library.
 
 ## Explore contrast combinations
 

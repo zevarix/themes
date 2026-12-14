@@ -44,7 +44,7 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea {
 input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: .8; }
 input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
 label { line-height: 1.45; }
-select { cursor: pointer; padding-right: 30px; }
+select { cursor: pointer; --select-control-height: 39px; }
 .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .dice-icon { transform-origin: center; transform-box: fill-box; --dice-diagonal: 1; --dice-opposite: 1; --dice-center: 1; --dice-middle: 0; }
 .dice-icon[data-dice-face="1"] { --dice-diagonal: 0; --dice-opposite: 0; }

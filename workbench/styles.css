@@ -32,7 +32,7 @@ input, select, textarea { min-width: 0; }
 input[type="text"], select, textarea { width: 100%; border: 1px solid #cfc6b6; background: var(--paper); color: var(--ink); padding: 11px 12px; font-size: 13px; line-height: 1.5; }
 input[type="text"], select { min-height: 44px; }
 textarea { display: block; resize: vertical; }
-select { padding-right: 28px; }
+select { --select-control-height: 44px; }
 input::placeholder, textarea::placeholder { color: #7a7266; opacity: 1; }
 input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
 code { font-family: var(--mono); }

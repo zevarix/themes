@@ -14,7 +14,7 @@ import { buildRelease, createZip, releaseCatalog } from './build-release.mjs';
 const run = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const version = '1.1.0';
-const starter = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'LICENSE', 'CREDITS.md', 'README.md'];
+const starter = ['index.html', 'styles.css', 'app.js', 'themes.css', 'themes.js', 'select-control.css', 'LICENSE', 'CREDITS.md', 'README.md'];
 
 async function git(directory, ...args) {
   return (await run('git', ['-C', directory, ...args], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })).stdout.trim();
@@ -218,7 +218,7 @@ test('release archives are reproducible, complete, version-pinned, and exclude u
 
   const tailwind = `${prefix}/examples/tailwind`;
   const example = verifyPageLinks(`${tailwind}/index.html`, full);
-  for (const [kind, url] of [['href', '../../starter/themes.css'], ['href', 'styles.css'],
+  for (const [kind, url] of [['href', '../../starter/themes.css'], ['href', 'styles.css'], ['href', '../../starter/select-control.css'],
     ['src', '../../starter/themes.js'], ['src', 'app.js'], ['href', '../../index.html']]) {
     assert.ok(example.includes(`${kind}="${url}"`), `Tailwind example uses ${url}`);
   }

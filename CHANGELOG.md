@@ -7,6 +7,8 @@ archives and their exact source revisions.
 
 ## Unreleased
 
+- Normalize native single-select heights and indicators across browsers in the explorer, Workbench and starter examples using one reusable stylesheet.
+
 - Explore every contrast token pair in the selected appearance, with threshold/search/pop filters, orientation, sorting, pagination, custom preview, token CSS copy and CSV export.
 
 - Add a shared animated six-face dice icon to explore random contrast token pairs and random palette comparisons without changing appearance settings or theme data; respect reduced motion.
