@@ -368,7 +368,7 @@
     {
       "id": "materials",
       "name": "Materials",
-      "description": "Colorations inspired by the character of wood, stone, and metal finishes.",
+      "description": "Colorations inspired by wood, stone, metal, and archival paper finishes.",
       "children": [
         {
           "id": "wood",
@@ -382,7 +382,7 @@
         {
           "id": "stone",
           "name": "Stone",
-          "description": "Cool slate and warm travertine translated into interface colors.",
+          "description": "Cool slate, warm travertine, volcanic basalt, and mineral porcelain translated into interface colors.",
           "source": "materials/stone/themes.json",
           "tags": [
             "stone"
@@ -391,10 +391,21 @@
         {
           "id": "metals",
           "name": "Metals",
-          "description": "Brushed aluminum and aged copper translated into interface colors.",
+          "description": "Brushed aluminum, aged copper, and anodized titanium translated into interface colors.",
           "source": "materials/metals/themes.json",
           "tags": [
             "metals"
+          ]
+        },
+        {
+          "id": "paper",
+          "name": "Paper & print",
+          "description": "Drafting vellum, cotton letterpress stock, mineral folio plates, and archival studio paper.",
+          "source": "materials/paper/themes.json",
+          "tags": [
+            "paper",
+            "print",
+            "editorial"
           ]
         }
       ],

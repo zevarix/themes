@@ -1,14 +1,16 @@
 # Stone
 
-**Two original palettes · Four light/dark combinations**
+**Four original palettes · Eight light/dark combinations**
 
-Mineral blue and warm limestone offer two different kinds of calm. Slate is
-crisp and cool; Travertine brings sand, cream, and a quiet olive vein. Find this
-pack under **Materials → Stone** in the explorer.
+Mineral blue, warm limestone, volcanic basalt, and Nordic porcelain offer four
+distinct mineral finishes. Slate is crisp and cool; Travertine brings sand,
+cream, and a quiet olive vein; Basalt & Terracotta pairs sunlit caliche stone
+with kiln clay and dark basalt; Glacier & Cobalt frames deep cobalt ink in
+porcelain mist. Find this pack under **Materials → Stone** in the explorer.
 
 **[Try Slate](https://themes.zevarix.com/#palette=slate&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
 
-[![Stone palettes: Slate and Travertine, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
+[![Stone palettes: Slate, Travertine, Basalt & Terracotta, and Glacier & Cobalt, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
 
 ## Choose a palette
 
@@ -16,6 +18,8 @@ pack under **Materials → Stone** in the explorer.
 | --- | --- | --- | --- |
 | Slate | `slate` | Pale blue-gray surfaces, deep blue navigation, and mineral violet accents; cool layered shadows in dark mode. | [Light](https://themes.zevarix.com/#palette=slate&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=slate&mode=dark&view=workspace) |
 | Travertine | `travertine` | Sandy cream surfaces and light olive navigation; warm limestone lettering against earthy dark surfaces. | [Light](https://themes.zevarix.com/#palette=travertine&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=travertine&mode=dark&view=workspace) |
+| Basalt & Terracotta | `basalt-terracotta` | Sunlit caliche limestone surfaces, deep volcanic basalt ink, and kiln terracotta details; warm charred obsidian in dark mode. | [Light](https://themes.zevarix.com/#palette=basalt-terracotta&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=basalt-terracotta&mode=dark&view=workspace) |
+| Glacier & Cobalt | `glacier-cobalt` | Mineral porcelain surfaces, brushed frost panels, and architectural cobalt ink; midnight polar slate in dark mode. | [Light](https://themes.zevarix.com/#palette=glacier-cobalt&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=glacier-cobalt&mode=dark&view=workspace) |
 
 Slate's decorative swatches suggest cleft blue, iron shadow, silver bloom, and
 mineral violet. Travertine brings pore cream, limestone white, ochre grain,
@@ -73,6 +77,8 @@ Lowest ratio among the explorer's ten built-in text pairs in each mode:
 | --- | --- | --- |
 | Slate | 5.92:1 | 7.84:1 |
 | Travertine | 5.92:1 | 6.97:1 |
+| Basalt & Terracotta | 5.92:1 | 7.35:1 |
+| Glacier & Cobalt | 5.92:1 | 7.84:1 |
 
 Across this pack, the additional solid-text checks have a lowest ratio of
 **4.83:1**, and the preview's 80%-opacity placeholders have a lowest ratio of

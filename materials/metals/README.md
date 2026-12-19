@@ -1,14 +1,16 @@
 # Metals
 
-**Two original palettes · Four light/dark combinations**
+**Three original palettes · Six light/dark combinations**
 
-Satin silver and weathered copper meet in a pair of contrasting finishes.
-Brushed Aluminum feels clear and precise; Aged Copper balances warm blush with
-green patina. Find this pack under **Materials → Metals** in the explorer.
+Satin silver, weathered copper, and anodized titanium meet in three contrasting
+metal finishes. Brushed Aluminum feels clear and precise; Aged Copper balances
+warm blush with green patina; Titanium Caliper pairs cool bead-blasted titanium
+with a matte spruce-slate instrument rail and brass ticks. Find this pack under
+**Materials → Metals** in the explorer.
 
 **[Try Brushed Aluminum](https://themes.zevarix.com/#palette=brushed-aluminum&mode=light&view=workspace)** · [Materials](../README.md) · [All themes](../../README.md)
 
-[![Metal palettes: Brushed Aluminum and Aged Copper, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
+[![Metal palettes: Brushed Aluminum, Aged Copper, and Titanium Caliper, with light and dark interface colors and four decorative swatches each](preview.svg)](preview.svg)
 
 ## Choose a palette
 
@@ -16,6 +18,7 @@ green patina. Find this pack under **Materials → Metals** in the explorer.
 | --- | --- | --- | --- |
 | Brushed Aluminum | `brushed-aluminum` | Satin silver surfaces, light blue navigation, and graphite lettering; clean blue shadows in dark mode. | [Light](https://themes.zevarix.com/#palette=brushed-aluminum&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=brushed-aluminum&mode=dark&view=workspace) |
 | Aged Copper | `aged-copper` | Copper blush surfaces and deep verdigris navigation; green oxide shadows with pale patina lettering in dark mode. | [Light](https://themes.zevarix.com/#palette=aged-copper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=aged-copper&mode=dark&view=workspace) |
+| Titanium Caliper | `titanium-caliper` | Cool mineral-titanium surfaces, matte spruce-slate instrument rail, and vernier brass accents; dark optical bench chassis in dark mode. | [Light](https://themes.zevarix.com/#palette=titanium-caliper&mode=light&view=workspace) · [Dark](https://themes.zevarix.com/#palette=titanium-caliper&mode=dark&view=workspace) |
 
 Brushed Aluminum's decorative swatches suggest satin metal, a burnished edge,
 a cold reflection, and a graphite fastener. Aged Copper moves through bare
@@ -74,6 +77,7 @@ Lowest ratio among the explorer's ten built-in text pairs in each mode:
 | --- | --- | --- |
 | Brushed Aluminum | 5.92:1 | 7.84:1 |
 | Aged Copper | 5.92:1 | 7.30:1 |
+| Titanium Caliper | 5.92:1 | 7.84:1 |
 
 Across this pack, the additional solid-text checks have a lowest ratio of
 **4.89:1**, and the preview's 80%-opacity placeholders have a lowest ratio of

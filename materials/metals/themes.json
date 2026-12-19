@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "name": "materials-metals-colorations",
-  "description": "Original metal-inspired colorations: cool Brushed Aluminum and verdigris Aged Copper, each with light and dark interface modes.",
+  "description": "Original metal-inspired colorations: cool Brushed Aluminum, verdigris Aged Copper, and anodized Titanium Caliper, each with light and dark interface modes.",
   "defaultColoration": "brushed-aluminum",
   "defaultTheme": "light",
   "semantic": {
@@ -168,6 +168,74 @@
         {
           "label": "Deep oxidation",
           "hex": "#254f43"
+        }
+      ]
+    },
+    {
+      "id": "titanium-caliper",
+      "label": "Titanium Caliper",
+      "inspiration": "Anodized bead-blasted titanium, optical bench vernier scales, dark spruce-slate bezels, and calibrated brass ticks.",
+      "source": "Cool mineral-titanium surfaces and a matte anodized instrument rail in light mode, transitioning to a dark optical bench chassis with calibrated brass accents in dark mode.",
+      "light": {
+        "ground": "#ecefed",
+        "card": "#f9fbfa",
+        "panel": "#dfe5e1",
+        "ink": "#1c332b",
+        "ink-2": "#2f483f",
+        "ink-3": "#435c53",
+        "line": "#bec9c3",
+        "line-2": "#697d74",
+        "sidebar": "#1b2623",
+        "sidebar-2": "#283834",
+        "sidebar-text": "#d7e5df",
+        "side-ink": "#eaf3ef",
+        "side-strong": "#f7fbf9",
+        "side-dim": "#aac2b8",
+        "side-line": "#58736a",
+        "track": "#ced7d2",
+        "on-ink": "#f6fbf8",
+        "ink-hover": "#2b4d41",
+        "switch-off-bg": "#667a71",
+        "detail": "#8c7335"
+      },
+      "dark": {
+        "ground": "#131817",
+        "card": "#1b2321",
+        "panel": "#24302d",
+        "ink": "#edf4f1",
+        "ink-2": "#cad9d3",
+        "ink-3": "#a6bcb3",
+        "line": "#374b45",
+        "line-2": "#729085",
+        "sidebar": "#0d1211",
+        "sidebar-2": "#1c2825",
+        "sidebar-text": "#c8ddd5",
+        "side-ink": "#e2f1eb",
+        "side-strong": "#f5fbf8",
+        "side-dim": "#a2bfb5",
+        "side-line": "#4e6d63",
+        "track": "#2b3a35",
+        "on-ink": "#10211c",
+        "ink-hover": "#cbe0d7",
+        "switch-off-bg": "#728f84",
+        "detail": "#c9ad63"
+      },
+      "pop": [
+        {
+          "label": "Vernier brass",
+          "hex": "#b89b4e"
+        },
+        {
+          "label": "Anodized sage",
+          "hex": "#4e7a69"
+        },
+        {
+          "label": "Bead-blasted titanium",
+          "hex": "#9aa8a3"
+        },
+        {
+          "label": "Optical amber",
+          "hex": "#c77d38"
         }
       ]
     }

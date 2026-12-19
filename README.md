@@ -69,7 +69,7 @@ your personal favorites. [Comparison, favorites, and offline details](preview/RE
 
 ## Find your color
 
-**128 palettes. 256 light/dark combinations.** Three collections bring technology, nature and materials into the same familiar interface.
+**135 palettes. 270 light/dark combinations.** Three collections bring technology, nature and materials into the same familiar interface.
 
 | Explore a collection | Palettes | What you will find |
 | --- | ---: | --- |

@@ -6,8 +6,8 @@
   "repository": "https://github.com/zevarix/themes",
   "license": "MIT",
   "licenseUrl": "https://themes.zevarix.com/LICENSE",
-  "paletteCount": 128,
-  "packCount": 47,
+  "paletteCount": 135,
+  "packCount": 48,
   "showcase": {
     "url": "https://themes.zevarix.com/showcase/",
     "metadataUrl": "https://themes.zevarix.com/showcase/data.json",
@@ -3050,7 +3050,7 @@
       "tags": [
         "material"
       ],
-      "description": "Colorations inspired by the character of wood, stone, and metal finishes.",
+      "description": "Colorations inspired by wood, stone, metal, and archival paper finishes.",
       "url": "https://themes.zevarix.com/browse/materials/",
       "children": [
         {
@@ -3112,7 +3112,7 @@
             "material",
             "stone"
           ],
-          "description": "Cool slate and warm travertine translated into interface colors.",
+          "description": "Cool slate, warm travertine, volcanic basalt, and mineral porcelain translated into interface colors.",
           "url": "https://themes.zevarix.com/browse/materials/stone/",
           "assets": {
             "json": "https://themes.zevarix.com/materials/stone/themes.json",
@@ -3152,6 +3152,36 @@
                 "dark": "https://themes.zevarix.com/#palette=travertine&mode=dark&view=workspace"
               },
               "edit": "https://themes.zevarix.com/workbench/#palette=travertine&mode=light"
+            },
+            {
+              "id": "basalt-terracotta",
+              "name": "Basalt & Terracotta",
+              "tags": [
+                "material",
+                "stone"
+              ],
+              "description": "Kiln-fired desert terracotta, pale caliche limestone, and dark volcanic basalt",
+              "url": "https://themes.zevarix.com/browse/materials/stone/#palette-basalt-terracotta",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=basalt-terracotta&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=basalt-terracotta&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=basalt-terracotta&mode=light"
+            },
+            {
+              "id": "glacier-cobalt",
+              "name": "Glacier & Cobalt",
+              "tags": [
+                "material",
+                "stone"
+              ],
+              "description": "Mineral porcelain, Nordic glacial mist, and architectural cobalt drafting ink",
+              "url": "https://themes.zevarix.com/browse/materials/stone/#palette-glacier-cobalt",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=glacier-cobalt&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=glacier-cobalt&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=glacier-cobalt&mode=light"
             }
           ]
         },
@@ -3163,7 +3193,7 @@
             "material",
             "metals"
           ],
-          "description": "Brushed aluminum and aged copper translated into interface colors.",
+          "description": "Brushed aluminum, aged copper, and anodized titanium translated into interface colors.",
           "url": "https://themes.zevarix.com/browse/materials/metals/",
           "assets": {
             "json": "https://themes.zevarix.com/materials/metals/themes.json",
@@ -3203,6 +3233,112 @@
                 "dark": "https://themes.zevarix.com/#palette=aged-copper&mode=dark&view=workspace"
               },
               "edit": "https://themes.zevarix.com/workbench/#palette=aged-copper&mode=light"
+            },
+            {
+              "id": "titanium-caliper",
+              "name": "Titanium Caliper",
+              "tags": [
+                "material",
+                "metals"
+              ],
+              "description": "Anodized bead-blasted titanium, optical bench vernier scales, dark spruce-slate bezels, and calibrated brass ticks.",
+              "url": "https://themes.zevarix.com/browse/materials/metals/#palette-titanium-caliper",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=titanium-caliper&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=titanium-caliper&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=titanium-caliper&mode=light"
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "path": "materials/paper",
+          "name": "Paper & print",
+          "tags": [
+            "material",
+            "paper",
+            "print",
+            "editorial"
+          ],
+          "description": "Drafting vellum, cotton letterpress stock, mineral folio plates, and archival studio paper.",
+          "url": "https://themes.zevarix.com/browse/materials/paper/",
+          "assets": {
+            "json": "https://themes.zevarix.com/materials/paper/themes.json",
+            "css": "https://themes.zevarix.com/materials/paper/themes.css",
+            "dtcg": "https://themes.zevarix.com/materials/paper/themes.tokens.json",
+            "preview": "https://themes.zevarix.com/materials/paper/preview.svg"
+          },
+          "defaultPalette": "drafting-vellum",
+          "defaultMode": "light",
+          "palettes": [
+            {
+              "id": "drafting-vellum",
+              "name": "Drafting Vellum",
+              "tags": [
+                "material",
+                "paper",
+                "print",
+                "editorial"
+              ],
+              "description": "Architectural drafting vellum, Prussian blueprint ink, graphite T-square rules, and machined brass dividers.",
+              "url": "https://themes.zevarix.com/browse/materials/paper/#palette-drafting-vellum",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=drafting-vellum&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=drafting-vellum&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=drafting-vellum&mode=light"
+            },
+            {
+              "id": "letterpress-linen",
+              "name": "Letterpress Linen",
+              "tags": [
+                "material",
+                "paper",
+                "print",
+                "editorial"
+              ],
+              "description": "Unbleached cotton rag stock, iron-gall espresso ink, and Venetian vermilion marginalia",
+              "url": "https://themes.zevarix.com/browse/materials/paper/#palette-letterpress-linen",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=letterpress-linen&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=letterpress-linen&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=letterpress-linen&mode=light"
+            },
+            {
+              "id": "verdigris-folio",
+              "name": "Verdigris Folio",
+              "tags": [
+                "material",
+                "paper",
+                "print",
+                "editorial"
+              ],
+              "description": "Cool mineral limestone paper, deep slate-teal ink, and oxidized verdigris technical plates",
+              "url": "https://themes.zevarix.com/browse/materials/paper/#palette-verdigris-folio",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=verdigris-folio&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=verdigris-folio&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=verdigris-folio&mode=light"
+            },
+            {
+              "id": "paper-studio",
+              "name": "Paper Studio",
+              "tags": [
+                "material",
+                "paper",
+                "print",
+                "editorial"
+              ],
+              "description": "Warm archival paper, graphite ink, and clean editorial structure.",
+              "url": "https://themes.zevarix.com/browse/materials/paper/#palette-paper-studio",
+              "preview": {
+                "light": "https://themes.zevarix.com/#palette=paper-studio&mode=light&view=workspace",
+                "dark": "https://themes.zevarix.com/#palette=paper-studio&mode=dark&view=workspace"
+              },
+              "edit": "https://themes.zevarix.com/workbench/#palette=paper-studio&mode=light"
             }
           ]
         }

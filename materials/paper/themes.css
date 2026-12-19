@@ -1,0 +1,292 @@
+/* Zevarix Themes: Materials / Paper & print
+   Palette values mirror themes.json. MIT licensed; see ../../LICENSE.
+   Apply data-theme and data-coloration directly to the root element. */
+
+/* Drafting Vellum light is the default. Shared semantic colors vary by mode only. */
+
+:root {
+  color-scheme: light;
+  --ground: #eef2f6;
+  --card: #fafcff;
+  --panel: #dfe6ee;
+  --ink: #17304d;
+  --ink-2: #2b4561;
+  --ink-3: #435970;
+  --line: #c2ccd8;
+  --line-2: #6b7b8d;
+  --sidebar: #16263a;
+  --sidebar-2: #213752;
+  --sidebar-text: #dce6f2;
+  --side-ink: #edf3fa;
+  --side-strong: #ffffff;
+  --side-dim: #aec4de;
+  --side-line: #577496;
+  --track: #d1dae4;
+  --on-ink: #f8fafd;
+  --ink-hover: #24476e;
+  --switch-off-bg: #647486;
+  --detail: #9a6b2f;
+  --red: #a92a25;
+  --red-dark: #87211d;
+  --red-soft: #fcebe8;
+  --amber: #7d5600;
+  --amber-bg: #fff3d6;
+  --amber-line: #b08028;
+  --green: #24633c;
+  --green-dark: #1a4f2c;
+  --green-bg: #e7f3e9;
+  --info: #225c9e;
+  --info-bg: #e8f0fc;
+  --info-line: #4e7faf;
+  --pop-1: #2a5c8f;
+  --pop-2: #b4833e;
+  --pop-3: #e6dfd0;
+  --pop-4: #a8443d;
+  --accent: var(--ink);
+  --accent-hover: var(--ink-hover);
+  --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #101822;
+  --card: #172331;
+  --panel: #203042;
+  --ink: #eef4fb;
+  --ink-2: #cddaea;
+  --ink-3: #a7bdd5;
+  --line: #32475e;
+  --line-2: #7490b0;
+  --sidebar: #0b121b;
+  --sidebar-2: #17273b;
+  --sidebar-text: #caddef;
+  --side-ink: #e4effa;
+  --side-strong: #f7fbff;
+  --side-dim: #a3bdd9;
+  --side-line: #4d6e91;
+  --track: #26394e;
+  --on-ink: #0f1e2e;
+  --ink-hover: #cde0f2;
+  --switch-off-bg: #728da8;
+  --detail: #d1a25c;
+  --red: #ffa59d;
+  --red-dark: #e97870;
+  --red-soft: #3b2025;
+  --amber: #edc56d;
+  --amber-bg: #352b15;
+  --amber-line: #9e7d38;
+  --green: #8dd4a4;
+  --green-dark: #67b780;
+  --green-bg: #182f24;
+  --info: #a7c8ff;
+  --info-bg: #1b2b45;
+  --info-line: #587fb7;
+}
+
+/* Drafting Vellum */
+
+:root[data-coloration="drafting-vellum"] {
+  --ground: #eef2f6;
+  --card: #fafcff;
+  --panel: #dfe6ee;
+  --ink: #17304d;
+  --ink-2: #2b4561;
+  --ink-3: #435970;
+  --line: #c2ccd8;
+  --line-2: #6b7b8d;
+  --sidebar: #16263a;
+  --sidebar-2: #213752;
+  --sidebar-text: #dce6f2;
+  --side-ink: #edf3fa;
+  --side-strong: #ffffff;
+  --side-dim: #aec4de;
+  --side-line: #577496;
+  --track: #d1dae4;
+  --on-ink: #f8fafd;
+  --ink-hover: #24476e;
+  --switch-off-bg: #647486;
+  --detail: #9a6b2f;
+  --pop-1: #2a5c8f;
+  --pop-2: #b4833e;
+  --pop-3: #e6dfd0;
+  --pop-4: #a8443d;
+}
+
+:root[data-theme="dark"][data-coloration="drafting-vellum"] {
+  --ground: #101822;
+  --card: #172331;
+  --panel: #203042;
+  --ink: #eef4fb;
+  --ink-2: #cddaea;
+  --ink-3: #a7bdd5;
+  --line: #32475e;
+  --line-2: #7490b0;
+  --sidebar: #0b121b;
+  --sidebar-2: #17273b;
+  --sidebar-text: #caddef;
+  --side-ink: #e4effa;
+  --side-strong: #f7fbff;
+  --side-dim: #a3bdd9;
+  --side-line: #4d6e91;
+  --track: #26394e;
+  --on-ink: #0f1e2e;
+  --ink-hover: #cde0f2;
+  --switch-off-bg: #728da8;
+  --detail: #d1a25c;
+}
+
+/* Letterpress Linen */
+
+:root[data-coloration="letterpress-linen"] {
+  --ground: #f6f2ea;
+  --card: #fdfbf7;
+  --panel: #ece5d8;
+  --ink: #1e1915;
+  --ink-2: #40362e;
+  --ink-3: #584c41;
+  --line: #d4cab9;
+  --line-2: #786b5b;
+  --sidebar: #251e19;
+  --sidebar-2: #382e26;
+  --sidebar-text: #e7dfd3;
+  --side-ink: #faf6ef;
+  --side-strong: #ffffff;
+  --side-dim: #cbbeb0;
+  --side-line: #8f8171;
+  --track: #ddd4c5;
+  --on-ink: #fdfbf7;
+  --ink-hover: #3c3128;
+  --switch-off-bg: #786b5b;
+  --detail: #963621;
+  --pop-1: #b3472d;
+  --pop-2: #b8893c;
+  --pop-3: #5a7a64;
+  --pop-4: #395875;
+}
+
+:root[data-theme="dark"][data-coloration="letterpress-linen"] {
+  --ground: #171412;
+  --card: #201c19;
+  --panel: #2b2521;
+  --ink: #f3ece1;
+  --ink-2: #d5cab9;
+  --ink-3: #b8ab99;
+  --line: #443b34;
+  --line-2: #8d7f70;
+  --sidebar: #120f0d;
+  --sidebar-2: #27211d;
+  --sidebar-text: #d7ccbc;
+  --side-ink: #f3ece1;
+  --side-strong: #fcf8f2;
+  --side-dim: #b9ac9a;
+  --side-line: #827466;
+  --track: #3d352e;
+  --on-ink: #1b1714;
+  --ink-hover: #e0d6c6;
+  --switch-off-bg: #847668;
+  --detail: #e68a6d;
+}
+
+/* Verdigris Folio */
+
+:root[data-coloration="verdigris-folio"] {
+  --ground: #edf1ef;
+  --card: #f8faf9;
+  --panel: #dfe7e4;
+  --ink: #132629;
+  --ink-2: #2b4246;
+  --ink-3: #40585c;
+  --line: #c2d0cc;
+  --line-2: #5a7377;
+  --sidebar: #132b2e;
+  --sidebar-2: #1f3f43;
+  --sidebar-text: #d7e6e3;
+  --side-ink: #eff7f5;
+  --side-strong: #ffffff;
+  --side-dim: #b9d0cb;
+  --side-line: #7a9a98;
+  --track: #cddad6;
+  --on-ink: #f8faf9;
+  --ink-hover: #234146;
+  --switch-off-bg: #5e777a;
+  --detail: #17635b;
+  --pop-1: #2e8b7d;
+  --pop-2: #3b6998;
+  --pop-3: #b58c3e;
+  --pop-4: #9e5c63;
+}
+
+:root[data-theme="dark"][data-coloration="verdigris-folio"] {
+  --ground: #10191b;
+  --card: #172427;
+  --panel: #203034;
+  --ink: #e7f1ef;
+  --ink-2: #c2d6d3;
+  --ink-3: #a4bdb9;
+  --line: #34494d;
+  --line-2: #78979b;
+  --sidebar: #0c1315;
+  --sidebar-2: #1c2d31;
+  --sidebar-text: #c4d7d4;
+  --side-ink: #ebf4f2;
+  --side-strong: #f7fbfa;
+  --side-dim: #a3bcb8;
+  --side-line: #6e8d91;
+  --track: #2d4145;
+  --on-ink: #101d1f;
+  --ink-hover: #cce1de;
+  --switch-off-bg: #6d898d;
+  --detail: #6ec9bc;
+}
+
+/* Paper Studio */
+
+:root[data-coloration="paper-studio"] {
+  --ground: #f5f4f0;
+  --card: #ffffff;
+  --panel: #ebe9e2;
+  --ink: #1c1e21;
+  --ink-2: #3e4247;
+  --ink-3: #565b63;
+  --line: #d4d1c9;
+  --line-2: #8d8a80;
+  --sidebar: #23262b;
+  --sidebar-2: #353a42;
+  --sidebar-text: #e4e7ec;
+  --side-ink: #f0f2f5;
+  --side-strong: #ffffff;
+  --side-dim: #bcc2cc;
+  --side-line: #707887;
+  --track: #d8d5cd;
+  --on-ink: #ffffff;
+  --ink-hover: #363b42;
+  --switch-off-bg: #80858e;
+  --detail: #5e6a78;
+  --pop-1: #4b6796;
+  --pop-2: #b08642;
+  --pop-3: #5f826a;
+  --pop-4: initial;
+}
+
+:root[data-theme="dark"][data-coloration="paper-studio"] {
+  --ground: #141619;
+  --card: #1d2025;
+  --panel: #262a30;
+  --ink: #f2f4f7;
+  --ink-2: #cfd5de;
+  --ink-3: #aeb6c2;
+  --line: #383e47;
+  --line-2: #6b7380;
+  --sidebar: #0f1114;
+  --sidebar-2: #21252b;
+  --sidebar-text: #dce1e8;
+  --side-ink: #eef1f6;
+  --side-strong: #ffffff;
+  --side-dim: #adb5c2;
+  --side-line: #5f6877;
+  --track: #30353e;
+  --on-ink: #141619;
+  --ink-hover: #d7dde6;
+  --switch-off-bg: #6c7482;
+  --detail: #8a98a8;
+}

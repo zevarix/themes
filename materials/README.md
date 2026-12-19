@@ -1,10 +1,11 @@
 # Materials
 
-**Six original palettes · Three packs · Twelve light/dark combinations**
+**Thirteen original palettes · Four packs · Twenty-six light/dark combinations**
 
-The warmth of wood, the quiet weight of stone, and the changing color of metal.
-Materials turns those familiar finishes into complete interface palettes, with
-considered light and dark modes and four decorative swatches for each design.
+The warmth of wood, the quiet weight of stone, the changing color of metal, and
+the tactile clarity of archival paper. Materials turns familiar finishes into
+complete interface palettes, with considered light and dark modes and four
+decorative swatches for each design.
 
 **[Explore Walnut](https://themes.zevarix.com/#palette=walnut&mode=light&view=workspace)** · [All themes](../README.md) · [Make a theme](../docs/THEME_GUIDE.md)
 
@@ -13,17 +14,19 @@ considered light and dark modes and four decorative swatches for each design.
 | Pack | Palettes | Character | Default |
 | --- | --- | --- | --- |
 | [Wood](wood/README.md) | Walnut · Maple | Heartwood and cream; pale grain and honey. | Walnut (`walnut`), light |
-| [Stone](stone/README.md) | Slate · Travertine | Blue mineral shadows; sand and quiet olive. | Slate (`slate`), light |
-| [Metals](metals/README.md) | Brushed Aluminum · Aged Copper | Satin silver and graphite; copper blush and verdigris. | Brushed Aluminum (`brushed-aluminum`), light |
+| [Stone](stone/README.md) | Slate · Travertine · Basalt & Terracotta · Glacier & Cobalt | Blue mineral shadows; sand and olive; volcanic clay; porcelain cobalt. | Slate (`slate`), light |
+| [Metals](metals/README.md) | Brushed Aluminum · Aged Copper · Titanium Caliper | Satin silver; copper and verdigris; anodized titanium and brass. | Brushed Aluminum (`brushed-aluminum`), light |
+| [Paper & print](paper/README.md) | Drafting Vellum · Letterpress Linen · Verdigris Folio · Paper Studio | Blueprint vellum; cotton letterpress; mineral folio; archival graphite. | Drafting Vellum (`drafting-vellum`), light |
 
 Find them in the explorer under **Materials → Wood**, **Materials → Stone**,
-and **Materials → Metals**. Each pack has its own stylesheet and defaults.
+**Materials → Metals**, and **Materials → Paper & print**. Each pack has its own stylesheet and defaults.
 
 | Pack | Preview | CSS | Source data |
 | --- | --- | --- | --- |
 | Wood | [Light and dark overview](wood/preview.svg) | [themes.css](wood/themes.css) | [themes.json](wood/themes.json) |
 | Stone | [Light and dark overview](stone/preview.svg) | [themes.css](stone/themes.css) | [themes.json](stone/themes.json) |
 | Metals | [Light and dark overview](metals/preview.svg) | [themes.css](metals/themes.css) | [themes.json](metals/themes.json) |
+| Paper & print | [Light and dark overview](paper/preview.svg) | [themes.css](paper/themes.css) | [themes.json](paper/themes.json) |
 
 ## Designed for use
 
