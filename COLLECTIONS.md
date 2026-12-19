@@ -1,6 +1,6 @@
 # Find a palette
 
-**128 palettes · 256 light/dark combinations · 47 packs.**
+**135 palettes · 270 light/dark combinations · 48 packs.**
 
 Every pack supplies plain-hex JSON, ready-to-use CSS, a visual swatch sheet, and
 a usage guide. Browse the [live explorer](https://themes.zevarix.com/) to
@@ -10,7 +10,7 @@ compare the same interface in each palette and mode.
 | --- | ---: | ---: | --- |
 | **Technology** | 116 | 43 | [Technology overview](technology/README.md) · [Hardware system index](technology/SYSTEMS.md) |
 | **Nature** | 6 | 1 | [Landscape palettes](nature/README.md) |
-| **Materials** | 6 | 3 | [Wood, stone, and metals](materials/README.md) |
+| **Materials** | 13 | 4 | [Wood, stone, metals, and paper](materials/README.md) |
 
 ## Technology
 
@@ -69,8 +69,9 @@ manufacturer packs, including Nintendo, Sega, Sony, Atari, Microsoft, and NEC.
 | Pack | Palettes and IDs | Files |
 | --- | --- | --- |
 | **[Wood](materials/wood/README.md)** | Walnut (`walnut`), Maple (`maple`) | [Preview](materials/wood/preview.svg) · [CSS](materials/wood/themes.css) · [JSON](materials/wood/themes.json) |
-| **[Stone](materials/stone/README.md)** | Slate (`slate`), Travertine (`travertine`) | [Preview](materials/stone/preview.svg) · [CSS](materials/stone/themes.css) · [JSON](materials/stone/themes.json) |
-| **[Metals](materials/metals/README.md)** | Brushed Aluminum (`brushed-aluminum`), Aged Copper (`aged-copper`) | [Preview](materials/metals/preview.svg) · [CSS](materials/metals/themes.css) · [JSON](materials/metals/themes.json) |
+| **[Stone](materials/stone/README.md)** | Slate (`slate`), Travertine (`travertine`), Basalt & Terracotta (`basalt-terracotta`), Glacier & Cobalt (`glacier-cobalt`) | [Preview](materials/stone/preview.svg) · [CSS](materials/stone/themes.css) · [JSON](materials/stone/themes.json) |
+| **[Metals](materials/metals/README.md)** | Brushed Aluminum (`brushed-aluminum`), Aged Copper (`aged-copper`), Titanium Caliper (`titanium-caliper`) | [Preview](materials/metals/preview.svg) · [CSS](materials/metals/themes.css) · [JSON](materials/metals/themes.json) |
+| **[Paper & print](materials/paper/README.md)** | Drafting Vellum (`drafting-vellum`), Letterpress Linen (`letterpress-linen`), Verdigris Folio (`verdigris-folio`), Paper Studio (`paper-studio`) | [Preview](materials/paper/preview.svg) · [CSS](materials/paper/themes.css) · [JSON](materials/paper/themes.json) |
 
 ## Use or contribute
 

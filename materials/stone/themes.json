@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "name": "materials-stone-colorations",
-  "description": "Original stone-inspired colorations: cool blue Slate and warm olive-veined Travertine, each with light and dark interface modes.",
+  "description": "Original stone-inspired colorations: cool blue Slate, warm olive-veined Travertine, volcanic Basalt & Terracotta, and mineral Glacier & Cobalt, each with light and dark interface modes.",
   "defaultColoration": "slate",
   "defaultTheme": "light",
   "semantic": {
@@ -168,6 +168,142 @@
         {
           "label": "Olive vein",
           "hex": "#7f8465"
+        }
+      ]
+    },
+    {
+      "id": "basalt-terracotta",
+      "label": "Basalt & Terracotta",
+      "inspiration": "Kiln-fired desert terracotta, pale caliche limestone, and dark volcanic basalt",
+      "source": "Warm sunlit desert stone and kiln clay meet deep volcanic basalt ink. In dark mode, charred obsidian surfaces warm under amber clay highlights without glare.",
+      "light": {
+        "ground": "#f2ece4",
+        "card": "#fdfaf5",
+        "panel": "#e5dcd0",
+        "ink": "#261d19",
+        "ink-2": "#4c3a32",
+        "ink-3": "#5a463c",
+        "line": "#cfc1b2",
+        "line-2": "#745f52",
+        "sidebar": "#291f1b",
+        "sidebar-2": "#3d2f29",
+        "sidebar-text": "#e7dbd0",
+        "side-ink": "#faf2ea",
+        "side-strong": "#fffaf4",
+        "side-dim": "#cfc0b3",
+        "side-line": "#947e70",
+        "track": "#d4c6b7",
+        "on-ink": "#fffaf4",
+        "ink-hover": "#443129",
+        "switch-off-bg": "#745f52",
+        "detail": "#983a1b"
+      },
+      "dark": {
+        "ground": "#171311",
+        "card": "#221c19",
+        "panel": "#2e2622",
+        "ink": "#f5ebe0",
+        "ink-2": "#d9c8b8",
+        "ink-3": "#bca896",
+        "line": "#473c36",
+        "line-2": "#927f72",
+        "sidebar": "#120e0d",
+        "sidebar-2": "#27201c",
+        "sidebar-text": "#dcd0c4",
+        "side-ink": "#f4ebe1",
+        "side-strong": "#fff9f2",
+        "side-dim": "#c4b2a1",
+        "side-line": "#857366",
+        "track": "#3e332d",
+        "on-ink": "#1c1512",
+        "ink-hover": "#e0d0c0",
+        "switch-off-bg": "#837165",
+        "detail": "#e88c66"
+      },
+      "pop": [
+        {
+          "label": "Kiln terracotta",
+          "hex": "#c85b35"
+        },
+        {
+          "label": "Ochre clay",
+          "hex": "#d49a4a"
+        },
+        {
+          "label": "Agave sage",
+          "hex": "#5e876e"
+        },
+        {
+          "label": "Canyon slate",
+          "hex": "#6a7991"
+        }
+      ]
+    },
+    {
+      "id": "glacier-cobalt",
+      "label": "Glacier & Cobalt",
+      "inspiration": "Mineral porcelain, Nordic glacial mist, and architectural cobalt drafting ink",
+      "source": "Cool mineral paper and brushed frost panels frame deep architectural cobalt ink. In dark mode, midnight polar slate settles behind clear ice typography and crisp cerulean accents.",
+      "light": {
+        "ground": "#e9eef5",
+        "card": "#f9fbfe",
+        "panel": "#dbe4f0",
+        "ink": "#12243d",
+        "ink-2": "#2c4362",
+        "ink-3": "#3b5270",
+        "line": "#bccae0",
+        "line-2": "#586f8c",
+        "sidebar": "#12233c",
+        "sidebar-2": "#203657",
+        "sidebar-text": "#d8e5f5",
+        "side-ink": "#eef5fd",
+        "side-strong": "#ffffff",
+        "side-dim": "#b8cde6",
+        "side-line": "#7895ba",
+        "track": "#c4d3e6",
+        "on-ink": "#f8fbff",
+        "ink-hover": "#244068",
+        "switch-off-bg": "#5b7391",
+        "detail": "#1f59a8"
+      },
+      "dark": {
+        "ground": "#0e1623",
+        "card": "#162234",
+        "panel": "#203047",
+        "ink": "#eaf2fc",
+        "ink-2": "#c2d5eb",
+        "ink-3": "#a5bedb",
+        "line": "#334966",
+        "line-2": "#7592b5",
+        "sidebar": "#09101a",
+        "sidebar-2": "#18273d",
+        "sidebar-text": "#cddff2",
+        "side-ink": "#edf5fe",
+        "side-strong": "#ffffff",
+        "side-dim": "#acc5e0",
+        "side-line": "#6c89ad",
+        "track": "#2d425e",
+        "on-ink": "#0f1d30",
+        "ink-hover": "#cbe0f7",
+        "switch-off-bg": "#6c86a8",
+        "detail": "#7cb5f7"
+      },
+      "pop": [
+        {
+          "label": "Cobalt blueprint",
+          "hex": "#2b6cb0"
+        },
+        {
+          "label": "Glacier cyan",
+          "hex": "#4aa3ba"
+        },
+        {
+          "label": "Amber brass",
+          "hex": "#d49b3e"
+        },
+        {
+          "label": "Nordic coral",
+          "hex": "#c96859"
         }
       ]
     }

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="390" viewBox="0 0 948 390" role="img" aria-labelledby="title description">
+<title id="title">Materials / Paper &amp; print — 4 colorations</title>
+<desc id="description">Each row shows light and dark ground, card, ink, detail and sidebar colors, then decorative pop colors. Exact hex values and labels are available in themes.json.</desc>
+<defs><clipPath id="heading-clip"><rect x="28" y="16" width="892" height="40"/></clipPath><clipPath id="label-clip"><rect x="28" y="146" width="224" height="244"/></clipPath></defs>
+<rect width="948" height="390" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="45" font-size="28" font-weight="700" fill="#19222d" clip-path="url(#heading-clip)">Materials / Paper &amp; print</text>
+<text x="28" y="73" font-size="14" fill="#546274">4 colorations · Light and dark · Exact palette values</text>
+<text x="28" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">COLORATION</text>
+<text x="270" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">LIGHT</text>
+<text x="462" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">DARK</text>
+<text x="672" y="116" font-size="12" font-weight="700" letter-spacing="1" fill="#546274">POP PALETTE</text>
+<text x="270" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="462" y="136" font-size="11" fill="#637184">Ground / card / ink / detail / sidebar</text>
+<text x="672" y="136" font-size="11" fill="#637184">Same colors in both modes</text>
+<g id="palette-drafting-vellum">
+<title>Drafting Vellum</title>
+<line x1="28" y1="193" x2="920" y2="193" stroke="#e3e8ed"/>
+<text x="28" y="168" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Drafting Vellum</text>
+<text x="28" y="184" font-size="11" fill="#637184" clip-path="url(#label-clip)">drafting-vellum</text>
+<rect x="270" y="156" width="28" height="28" rx="4" fill="#eef2f6" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, light ground: #eef2f6</title></rect>
+<rect x="304" y="156" width="28" height="28" rx="4" fill="#fafcff" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, light card: #fafcff</title></rect>
+<rect x="338" y="156" width="28" height="28" rx="4" fill="#17304d" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, light ink: #17304d</title></rect>
+<rect x="372" y="156" width="28" height="28" rx="4" fill="#9a6b2f" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, light detail: #9a6b2f</title></rect>
+<rect x="406" y="156" width="28" height="28" rx="4" fill="#16263a" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, light sidebar: #16263a</title></rect>
+<rect x="462" y="156" width="28" height="28" rx="4" fill="#101822" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, dark ground: #101822</title></rect>
+<rect x="496" y="156" width="28" height="28" rx="4" fill="#172331" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, dark card: #172331</title></rect>
+<rect x="530" y="156" width="28" height="28" rx="4" fill="#eef4fb" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, dark ink: #eef4fb</title></rect>
+<rect x="564" y="156" width="28" height="28" rx="4" fill="#d1a25c" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, dark detail: #d1a25c</title></rect>
+<rect x="598" y="156" width="28" height="28" rx="4" fill="#0b121b" stroke="#8995a3" stroke-opacity=".35"><title>Drafting Vellum, dark sidebar: #0b121b</title></rect>
+<rect x="672" y="156" width="56" height="28" rx="4" fill="#2a5c8f" stroke="#8995a3" stroke-opacity=".35"><title>Prussian cyanotype: #2a5c8f</title></rect>
+<rect x="734" y="156" width="56" height="28" rx="4" fill="#b4833e" stroke="#8995a3" stroke-opacity=".35"><title>Drafting brass: #b4833e</title></rect>
+<rect x="796" y="156" width="56" height="28" rx="4" fill="#e6dfd0" stroke="#8995a3" stroke-opacity=".35"><title>Vellum chalk: #e6dfd0</title></rect>
+<rect x="858" y="156" width="56" height="28" rx="4" fill="#a8443d" stroke="#8995a3" stroke-opacity=".35"><title>Blueprint crimson: #a8443d</title></rect>
+</g>
+<g id="palette-letterpress-linen">
+<title>Letterpress Linen</title>
+<line x1="28" y1="239" x2="920" y2="239" stroke="#e3e8ed"/>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Letterpress Linen</text>
+<text x="28" y="230" font-size="11" fill="#637184" clip-path="url(#label-clip)">letterpress-linen</text>
+<rect x="270" y="202" width="28" height="28" rx="4" fill="#f6f2ea" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, light ground: #f6f2ea</title></rect>
+<rect x="304" y="202" width="28" height="28" rx="4" fill="#fdfbf7" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, light card: #fdfbf7</title></rect>
+<rect x="338" y="202" width="28" height="28" rx="4" fill="#1e1915" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, light ink: #1e1915</title></rect>
+<rect x="372" y="202" width="28" height="28" rx="4" fill="#963621" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, light detail: #963621</title></rect>
+<rect x="406" y="202" width="28" height="28" rx="4" fill="#251e19" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, light sidebar: #251e19</title></rect>
+<rect x="462" y="202" width="28" height="28" rx="4" fill="#171412" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, dark ground: #171412</title></rect>
+<rect x="496" y="202" width="28" height="28" rx="4" fill="#201c19" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, dark card: #201c19</title></rect>
+<rect x="530" y="202" width="28" height="28" rx="4" fill="#f3ece1" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, dark ink: #f3ece1</title></rect>
+<rect x="564" y="202" width="28" height="28" rx="4" fill="#e68a6d" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, dark detail: #e68a6d</title></rect>
+<rect x="598" y="202" width="28" height="28" rx="4" fill="#120f0d" stroke="#8995a3" stroke-opacity=".35"><title>Letterpress Linen, dark sidebar: #120f0d</title></rect>
+<rect x="672" y="202" width="56" height="28" rx="4" fill="#b3472d" stroke="#8995a3" stroke-opacity=".35"><title>Venetian vermilion: #b3472d</title></rect>
+<rect x="734" y="202" width="56" height="28" rx="4" fill="#b8893c" stroke="#8995a3" stroke-opacity=".35"><title>Archive ochre: #b8893c</title></rect>
+<rect x="796" y="202" width="56" height="28" rx="4" fill="#5a7a64" stroke="#8995a3" stroke-opacity=".35"><title>Folio sage: #5a7a64</title></rect>
+<rect x="858" y="202" width="56" height="28" rx="4" fill="#395875" stroke="#8995a3" stroke-opacity=".35"><title>Prussian ink: #395875</title></rect>
+</g>
+<g id="palette-verdigris-folio">
+<title>Verdigris Folio</title>
+<line x1="28" y1="285" x2="920" y2="285" stroke="#e3e8ed"/>
+<text x="28" y="260" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Verdigris Folio</text>
+<text x="28" y="276" font-size="11" fill="#637184" clip-path="url(#label-clip)">verdigris-folio</text>
+<rect x="270" y="248" width="28" height="28" rx="4" fill="#edf1ef" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, light ground: #edf1ef</title></rect>
+<rect x="304" y="248" width="28" height="28" rx="4" fill="#f8faf9" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, light card: #f8faf9</title></rect>
+<rect x="338" y="248" width="28" height="28" rx="4" fill="#132629" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, light ink: #132629</title></rect>
+<rect x="372" y="248" width="28" height="28" rx="4" fill="#17635b" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, light detail: #17635b</title></rect>
+<rect x="406" y="248" width="28" height="28" rx="4" fill="#132b2e" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, light sidebar: #132b2e</title></rect>
+<rect x="462" y="248" width="28" height="28" rx="4" fill="#10191b" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, dark ground: #10191b</title></rect>
+<rect x="496" y="248" width="28" height="28" rx="4" fill="#172427" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, dark card: #172427</title></rect>
+<rect x="530" y="248" width="28" height="28" rx="4" fill="#e7f1ef" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, dark ink: #e7f1ef</title></rect>
+<rect x="564" y="248" width="28" height="28" rx="4" fill="#6ec9bc" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, dark detail: #6ec9bc</title></rect>
+<rect x="598" y="248" width="28" height="28" rx="4" fill="#0c1315" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris Folio, dark sidebar: #0c1315</title></rect>
+<rect x="672" y="248" width="56" height="28" rx="4" fill="#2e8b7d" stroke="#8995a3" stroke-opacity=".35"><title>Verdigris patina: #2e8b7d</title></rect>
+<rect x="734" y="248" width="56" height="28" rx="4" fill="#3b6998" stroke="#8995a3" stroke-opacity=".35"><title>Mineral cobalt: #3b6998</title></rect>
+<rect x="796" y="248" width="56" height="28" rx="4" fill="#b58c3e" stroke="#8995a3" stroke-opacity=".35"><title>Drafting brass: #b58c3e</title></rect>
+<rect x="858" y="248" width="56" height="28" rx="4" fill="#9e5c63" stroke="#8995a3" stroke-opacity=".35"><title>Limestone rose: #9e5c63</title></rect>
+</g>
+<g id="palette-paper-studio">
+<title>Paper Studio</title>
+<line x1="28" y1="331" x2="920" y2="331" stroke="#e3e8ed"/>
+<text x="28" y="306" font-size="16" font-weight="600" fill="#19222d" clip-path="url(#label-clip)">Paper Studio</text>
+<text x="28" y="322" font-size="11" fill="#637184" clip-path="url(#label-clip)">paper-studio</text>
+<rect x="270" y="294" width="28" height="28" rx="4" fill="#f5f4f0" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, light ground: #f5f4f0</title></rect>
+<rect x="304" y="294" width="28" height="28" rx="4" fill="#ffffff" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, light card: #ffffff</title></rect>
+<rect x="338" y="294" width="28" height="28" rx="4" fill="#1c1e21" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, light ink: #1c1e21</title></rect>
+<rect x="372" y="294" width="28" height="28" rx="4" fill="#5e6a78" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, light detail: #5e6a78</title></rect>
+<rect x="406" y="294" width="28" height="28" rx="4" fill="#23262b" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, light sidebar: #23262b</title></rect>
+<rect x="462" y="294" width="28" height="28" rx="4" fill="#141619" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, dark ground: #141619</title></rect>
+<rect x="496" y="294" width="28" height="28" rx="4" fill="#1d2025" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, dark card: #1d2025</title></rect>
+<rect x="530" y="294" width="28" height="28" rx="4" fill="#f2f4f7" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, dark ink: #f2f4f7</title></rect>
+<rect x="564" y="294" width="28" height="28" rx="4" fill="#8a98a8" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, dark detail: #8a98a8</title></rect>
+<rect x="598" y="294" width="28" height="28" rx="4" fill="#0f1114" stroke="#8995a3" stroke-opacity=".35"><title>Paper Studio, dark sidebar: #0f1114</title></rect>
+<rect x="672" y="294" width="56" height="28" rx="4" fill="#4b6796" stroke="#8995a3" stroke-opacity=".35"><title>Studio indigo: #4b6796</title></rect>
+<rect x="734" y="294" width="56" height="28" rx="4" fill="#b08642" stroke="#8995a3" stroke-opacity=".35"><title>Archival ochre: #b08642</title></rect>
+<rect x="796" y="294" width="56" height="28" rx="4" fill="#5f826a" stroke="#8995a3" stroke-opacity=".35"><title>Sage note: #5f826a</title></rect>
+</g>
+<text x="28" y="367" font-size="12" fill="#637184">ZEVARIX THEMES · Open color palettes · MIT License</text>
+</g>
+</svg>
