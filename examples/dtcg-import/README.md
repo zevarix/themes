@@ -1,7 +1,7 @@
 # Import the DTCG export with Style Dictionary
 
 This isolated example imports the generated Zevarix Themes **DTCG 2025.10**
-color documents into **Style Dictionary 5.8.0** and produces CSS custom
+color documents into **Style Dictionary 5.8.1** and produces CSS custom
 properties. The exact dependency version and its transitive dependencies are
 recorded in `package-lock.json`. The main repository build and the plain web
 starter do not depend on this package.
@@ -82,18 +82,15 @@ memory, so it does not overwrite any source or generated repository files.
 
 ## Maintaining dependencies
 
-The example temporarily overrides the Glob dependency beneath
-`@bundled-es-modules/glob` to **14.0.7** and its Minimatch dependency to
-**11.0.10**. These versions address the published
-[Glob](https://github.com/advisories/GHSA-qxr8-q827-836c) and
-[Minimatch](https://github.com/advisories/GHSA-c859-jr93-m5j4) advisories while
-keeping the tested Style Dictionary version. The override crosses the
-wrapper's declared Glob major range, so the build and all-pack consumer test
-must pass when updating it. This example uses the wrapper's Node entry point;
-it does not test or patch the wrapper's prebuilt browser bundle.
+Style Dictionary 5.8.1 updates its Glob wrapper to the 15.x series.
+The locked Node dependency graph selects Glob **15.0.9** and Minimatch
+**11.0.19** without the former cross-major override. These versions are
+outside the affected ranges of the published [Glob](https://github.com/advisories/GHSA-qxr8-q827-836c)
+and [Minimatch](https://github.com/advisories/GHSA-c859-jr93-m5j4) advisories.
+The example uses the wrapper's Node entry point; it does not test or patch
+its prebuilt browser bundle. Preserve that distinction when reviewing audits.
 
-Remove the override when Style Dictionary and its wrapper select patched
-dependencies without it. Regenerate the lockfile, then verify the replacement:
+After a dependency update, regenerate the lockfile and verify the replacement:
 
 ```sh
 npm --prefix examples/dtcg-import ci --ignore-scripts
@@ -114,8 +111,8 @@ resolver documents, or automatic mode discovery by a design tool.
 
 Style Dictionary's [official DTCG documentation](https://styledictionary.com/info/dtcg/)
 still identifies complete 2025.10 support as work in progress. Its
-[changelog](https://github.com/style-dictionary/style-dictionary/blob/v5.8.0/CHANGELOG.md#530)
-records structured color support from 5.3.0. This example pins and tests 5.8.0;
+[changelog](https://github.com/style-dictionary/style-dictionary/blob/v5.8.1/CHANGELOG.md#530)
+records structured color support from 5.3.0. This example pins and tests 5.8.1;
 other versions and consumer configurations need their own verification.
 See the [export specification and mapping](../../docs/DESIGN_TOKENS.md) for the
 source-to-token contract and credit metadata, and the upstream
