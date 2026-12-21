@@ -67,6 +67,8 @@ function record(palette, appearance, component, rolePair, ratio, threshold, note
 }
 
 async function auditPage(page, palette, appearance, label) {
+  // A previous navigation may leave the pointer over the primary action.
+  await page.mouse.move(0, 0);
   const metrics = await page.evaluate(() => {
     function effectiveBg(el) {
       let cur = el;
@@ -188,6 +190,10 @@ async function auditPage(page, palette, appearance, label) {
 
   // Hover state verification on primary & secondary buttons
   await page.locator('#btn-primary').hover();
+  await page.waitForFunction(bg => {
+    const button = document.querySelector('#btn-primary');
+    return button.matches(':hover') && getComputedStyle(button).backgroundColor !== bg;
+  }, metrics.btnPrimary.bg);
   const hoverPrimary = await page.locator('#btn-primary').evaluate(el => {
     const cs = getComputedStyle(el);
     return { bg: cs.backgroundColor, color: cs.color };

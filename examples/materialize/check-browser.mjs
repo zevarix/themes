@@ -64,6 +64,20 @@ function record(palette, appearance, component, rolePair, ratio, threshold, note
 }
 
 async function auditPage(page, palette, appearance, label, { runInteraction = false } = {}) {
+  await page.mouse.move(0, 0);
+  // Wait for palette transitions to finish before sampling resting colors.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter(animation => animation instanceof CSSTransition)
+    .map(animation => animation.finished.catch(() => {}))));
+  const skip = page.locator('.qual-skip');
+  await skip.focus();
+  const link = await skip.evaluate(el => {
+    const style = getComputedStyle(el);
+    return { fg: style.color, bg: style.backgroundColor, left: el.getBoundingClientRect().left };
+  });
+  assert.ok(link.left >= 0, label + ' focused skip link should be on screen');
+  record(palette, appearance, 'focused skip link', 'on-ink / ink', contrast(parseRgb(link.fg), parseRgb(link.bg)), 4.5);
+  await skip.evaluate(el => el.blur());
   const metrics = await page.evaluate(() => {
     function effectiveBg(el) {
       let cur = el;

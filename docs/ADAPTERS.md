@@ -197,13 +197,9 @@ USWDS compiles static color values in Sass and has no native runtime dark mode:
   `green`/`green-dark`/`green-bg`, `info`/`info-line`/`info-bg`), mapped across
   USWDS's 5-grade state scales (reusing the dark/default grade where USWDS has
   extra steps) and `accent-warm` / `accent-cool`. At runtime, `--usa-error-text`
-  and `--usa-success-text` pick the higher-contrast token on `card` for each
-  mode, and alert body text uses `ink` on status surfaces. A small subset of
-  palettes have palette-inherent `red`/`red-dark` error-text ratios between
-  4.22:1 and 4.49:1 against `card` or `ground` (for example, `arcade-midnight`
-  dark `#f0524f` on `card` `#1b2538` at 4.40:1, and `c64gs` light `#bc2322` on
-  `ground` `#ddd5c2` at 4.22:1); verify validation message contrast on your
-  selected palette.
+  uses the first of `red-dark` and `red` that meets 4.5:1 on both `ground` and
+  `card`, falling back to `ink`. Success text uses the higher-contrast green
+  on `card`. Alert body text uses `ink` on status surfaces.
 - **Disabled & emergency:** `disabled-lighter`=`track` and
   `disabled-dark`=`ink-2` match USWDS `u-disabled()`. Zevarix has no separate
   emergency role: Sass falls back to `red-dark`, while runtime
@@ -289,6 +285,9 @@ dark mode:
   `info-bg`, `panel`, `green-bg`, `amber-bg`, `red-soft`) with semantic borders,
   achieving >= 8.78:1 across all 135 palettes and avoiding dark-mode
   `red-dark`/`green-dark` text contrast drops on tinted surfaces.
+- **Semantic text:** Hollow warning and alert buttons and validation messages
+  fall back to `ink` when their semantic colors miss 4.5:1 on `ground` or `card`.
+  Keep the status explicit in the text.
 - **Reported unsupported/borderline pairings:** A small subset of palettes have
   palette-inherent semantic text contrast below 4.5:1 when used as foreground
   text directly on `ground` or `card` (for example, `c64gs` light `amber` on
@@ -389,10 +388,9 @@ selectors) and has no native runtime dark mode:
   borders (`info`, `green`, `amber`, `red`), avoiding low-contrast dark-mode
   semantic text. `.uk-button-danger` selects the highest-contrast pair from
   `red-dark`/`red` with `on-ink`/`ink` (falling back to `red-soft`/`ink` if
-  needed), achieving >= 4.91:1 across all 135 palettes in both modes. Two light
-  palettes (`c64gs` light at 4.22:1) have palette-inherent `--uk-danger-text`
-  ratios below 4.5:1 on `ground`; verify validation message contrast on your
-  selected palette.
+  needed), achieving >= 4.91:1 across all 135 palettes in both modes. The adapter
+  falls back to `ink` for `--uk-danger-text` when neither red meets 4.5:1 on
+  both `ground` and `card`.
 - **Unsupported components & limitations:** UIkit components outside the runtime
   list above (including accordion, breadcrumb, comment, countdown, description
   list, dotnav, drop/dropbar/dropdown, iconnav, lightbox, modal, notification,
@@ -442,16 +440,14 @@ and set `theme="light"` or `theme="dark"` on `<html>`:
   `--md-sys-color-outline`=`ink-2`, and `--md-sys-color-outline-variant`=`line`.
   Setting `--md-sys-color-surface-tint`=`card` prevents Materialize's 17% `.card`
   surface-tint `color-mix()` from muddying card surfaces across modes.
-- **Validation & semantic contrast:** `--md-sys-color-error` and `--mz-success`
-  pick the higher-contrast token (`red-dark` vs `red`, `green-dark` vs `green`)
-  against `ground` per mode, and `--md-sys-color-error-container` (`red-soft`)
+- **Validation & semantic contrast:** `--md-sys-color-error` prefers `red-dark`,
+  then `red`, and falls back to `ink` to maintain 4.5:1 on both `ground` and
+  `card`. `--mz-success` selects the higher-contrast green on `ground`.
+  The error container (`red-soft`)
   pairs with `--md-sys-color-on-error-container` (`ink`) so dark-mode error
   surfaces stay readable across all 135 palettes. Invalid filled fields apply a
   `red-soft` surface with `ink` text/labels and a `var(--md-sys-color-error)`
   border, while supporting/helper error text uses `var(--md-sys-color-error)`.
-  Note that a small subset of dark gaming palettes (such as `arcade-midnight`
-  dark) have palette-inherent `red` on `card` slightly below 4.5:1 (`4.40:1`,
-  vs `4.93:1` on `ground`); verify error helper text if placed inside `.card`.
 - **Hard-coded active, disabled, and focus fixes verified in 2.4.0:**
   - Uncompiled `a { color: colorFunc("light-blue", "darken-1"); }` in upstream
     `materialize.css` is overridden with `var(--ink)` / `var(--ink-hover)` and

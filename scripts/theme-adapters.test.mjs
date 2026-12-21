@@ -16,6 +16,13 @@ function properties(css, selector) {
   return Object.fromEntries([...css.slice(start, css.indexOf('}', start)).matchAll(/--([a-z\d-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
 }
 
+function assertReadableStatus(values, actual, candidates, palette, mode) {
+  const readable = role => ['ground', 'card'].every(surface =>
+    adapters.colors.contrastRatio(values[role], values[surface]) >= 4.5);
+  assert.equal(actual, candidates.find(readable) ?? 'ink', palette + ' ' + mode + ' status role');
+  assert.ok(readable(actual), palette + ' ' + mode + ' ' + actual + ' status contrast');
+}
+
 test('all registered targets declare complete frozen metadata and valid categories', () => {
   assert.ok(Object.isFrozen(adapters.categories));
   assert.ok(Object.isFrozen(adapters.targets));
@@ -176,7 +183,7 @@ test('uswds exports valid Sass settings and contrast-aware runtime CSS across al
       const vals = { ...node.pack.semantic[mode], ...palette[mode] };
       const errRole = props['usa-error-text'].slice(6, -1);
       const okRole = props['usa-success-text'].slice(6, -1);
-      assert.ok(['red', 'red-dark'].includes(errRole));
+      assertReadableStatus(vals, errRole, ['red-dark', 'red'], palette.id, mode);
       assert.ok(['green', 'green-dark'].includes(okRole));
       const emBg = props['usa-emergency-bg'].slice(6, -1);
       const emFg = props['usa-emergency-text'].slice(6, -1);
@@ -224,6 +231,8 @@ test('foundation exports valid Sass settings and contrast-aware runtime CSS acro
     for (const mode of ['light', 'dark']) {
       const props = properties(css, adapters.targets.foundation.selectors[mode]);
       const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      assertReadableStatus(vals, props['zf-alert-text'].slice(6, -1), ['red-dark', 'red'], palette.id, mode);
+      assertReadableStatus(vals, props['zf-warning-text'].slice(6, -1), ['amber'], palette.id, mode);
       for (const key of ['success', 'warning', 'alert']) {
         const bgRole = props['zf-' + key + '-bg'].slice(6, -1);
         const fgRole = props['zf-' + key + '-fg'].slice(6, -1);
@@ -281,7 +290,7 @@ test('uikit exports valid Sass variables, inverse styles, and contrast-aware run
       const vals = { ...node.pack.semantic[mode], ...palette[mode] };
       const errRole = props['uk-danger-text'].slice(6, -1);
       const okRole = props['uk-success-text'].slice(6, -1);
-      assert.ok(['red', 'red-dark'].includes(errRole));
+      assertReadableStatus(vals, errRole, ['red-dark', 'red'], palette.id, mode);
       assert.ok(['green', 'green-dark'].includes(okRole));
       const dBg = props['uk-danger-bg'].slice(6, -1);
       const dFg = props['uk-danger-fg'].slice(6, -1);
@@ -335,11 +344,11 @@ test('materialize exports Material 3 CSS variables and contrast-aware overrides 
       assert.equal(props['md-sys-color-error-container'], 'var(--red-soft)');
       assert.equal(props['md-sys-color-on-error-container'], 'var(--ink)');
       assert.equal(props['mw-disabled-color'], 'var(--ink-2)');
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
       const errRole = props['md-sys-color-error'].slice(6, -1);
       const okRole = props['mz-success'].slice(6, -1);
-      assert.ok(['red', 'red-dark'].includes(errRole));
+      assertReadableStatus(vals, errRole, ['red-dark', 'red'], palette.id, mode);
       assert.ok(['green', 'green-dark'].includes(okRole));
-      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
       assert.ok(adapters.colors.contrastRatio(vals[okRole], vals.ground) >= 4.5, palette.id + ' ' + mode + ' success contrast');
       assert.ok(adapters.colors.contrastRatio(vals.ink, vals['red-soft']) >= 4.5, palette.id + ' ' + mode + ' error-container contrast');
     }

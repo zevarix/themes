@@ -68,6 +68,12 @@
     const rMean = (r1 + r2) / 2, dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
     return Math.sqrt((2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db);
   };
+  const pickReadableText = (values, candidates, surfaces = ["ground", "card"]) => {
+    for (const role of candidates) {
+      if (surfaces.every(surface => contrastRatio(values[role], values[surface]) >= 4.5)) return role;
+    }
+    return "ink";
+  };
   const colors = Object.freeze({ expandHex, parseHex, hexToRgb, hexToHsl, relativeLuminance, contrastRatio, pickContrast, colorDistance });
 
   const block = (selector, lines) => selector + " {\n" + lines.map(line => "  " + line + ";").join("\n") + "\n}\n";
@@ -375,10 +381,7 @@
       "usa-detail": "detail",
     },
     modeDeclarations({ values }) {
-      const errorText = pickContrast(values.card, [
-        { role: "red-dark", hex: values["red-dark"] },
-        { role: "red", hex: values.red },
-      ]).role;
+      const errorText = pickReadableText(values, ["red-dark", "red"]);
       const successText = pickContrast(values.card, [
         { role: "green-dark", hex: values["green-dark"] },
         { role: "green", hex: values.green },
@@ -526,7 +529,7 @@
       warning: foundationSolidPair(values, ["amber"]),
       alert: foundationSolidPair(values, ["red-dark", "red"]),
       successText: pickContrast(values.ground, [{ role: "green-dark", hex: values["green-dark"] }, { role: "green", hex: values.green }]).role,
-      alertText: pickContrast(values.ground, [{ role: "red-dark", hex: values["red-dark"] }, { role: "red", hex: values.red }]).role,
+      alertText: pickReadableText(values, ["red-dark", "red"]),
     };
   }
 
@@ -569,7 +572,7 @@
         "--zf-alert-fg: var(--" + r.alert.fg + ")",
         "--zf-alert-hover: color-mix(in srgb, var(--" + r.alert.bg + ") 86%, var(--" + mix(r.alert.fg) + "))",
         "--zf-success-text: var(--" + r.successText + ")",
-        "--zf-warning-text: var(--amber)",
+        "--zf-warning-text: var(--" + pickReadableText(values, ["amber"]) + ")",
         "--zf-alert-text: var(--" + r.alertText + ")",
       ];
     },
@@ -756,10 +759,7 @@
       "uk-link": "ink", "uk-link-hover": "ink-hover", "uk-focus": "ink",
     },
     modeDeclarations({ values }) {
-      const dangerText = pickContrast(values.ground, [
-        { role: "red-dark", hex: values["red-dark"] },
-        { role: "red", hex: values.red },
-      ]).role;
+      const dangerText = pickReadableText(values, ["red-dark", "red"]);
       const successText = pickContrast(values.card, [
         { role: "green-dark", hex: values["green-dark"] },
         { role: "green", hex: values.green },
@@ -995,10 +995,7 @@
       "font-on-primary-color-medium": "side-ink",
     },
     modeDeclarations({ values }) {
-      const errorRole = pickContrast(values.ground, [
-        { role: "red-dark", hex: values["red-dark"] },
-        { role: "red", hex: values.red },
-      ]).role;
+      const errorRole = pickReadableText(values, ["red-dark", "red"]);
       const onErrorRole = pickContrast(values[errorRole], [
         { role: "on-ink", hex: values["on-ink"] },
         { role: "ink", hex: values.ink },
@@ -1120,23 +1117,17 @@
     "bulma-scheme-invert": "ink", "bulma-scheme-invert-bis": "ink-2", "bulma-scheme-invert-ter": "ink-2",
     "bulma-text-on-scheme": "ink",
   };
-  const bulmaPickReadable = (values, candidates, surfaces) => {
-    for (const role of candidates) {
-      if (surfaces.every(surface => contrastRatio(values[role], values[surface]) >= 4.5)) return role;
-    }
-    return "ink";
-  };
   const bulmaModeDeclarations = ({ mode, values }) => {
     const isLight = mode === "light";
     const g = hexToHsl(values.ground), c = hexToHsl(values.card), p = hexToHsl(values.panel);
     const ink = hexToHsl(values.ink), ink2 = hexToHsl(values["ink-2"]), ln = hexToHsl(values.line);
-    const linkRole = bulmaPickReadable(values, ["detail", "info", "ink"], ["ground", "card"]);
+    const linkRole = pickReadableText(values, ["detail", "info", "ink"], ["ground", "card"]);
     const dangerRole = isLight ? "red-dark" : "red";
     const successRole = isLight ? "green-dark" : "green";
-    const dangerText = bulmaPickReadable(values, [dangerRole, isLight ? "red" : "red-dark", "ink"], ["ground", "card", "panel"]);
-    const successText = bulmaPickReadable(values, [successRole, isLight ? "green" : "green-dark", "ink"], ["ground", "card"]);
-    const warningText = bulmaPickReadable(values, ["amber", "ink"], ["ground", "card"]);
-    const infoText = bulmaPickReadable(values, ["info", "ink"], ["ground", "card"]);
+    const dangerText = pickReadableText(values, [dangerRole, isLight ? "red" : "red-dark", "ink"], ["ground", "card", "panel"]);
+    const successText = pickReadableText(values, [successRole, isLight ? "green" : "green-dark", "ink"], ["ground", "card"]);
+    const warningText = pickReadableText(values, ["amber", "ink"], ["ground", "card"]);
+    const infoText = pickReadableText(values, ["info", "ink"], ["ground", "card"]);
     const sign = isLight ? -1 : 1;
     const decls = [
       "--bulma-scheme-brightness: " + mode,
