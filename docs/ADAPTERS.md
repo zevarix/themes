@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS or Foundation for Sites, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites or UIkit, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -55,6 +55,7 @@ commit when reproducing or updating it.
 | Bootstrap | 5.3.9 | Root data-bs-theme and scoped common component overrides |
 | USWDS | 3.14.0 | Native _uswds-theme.scss Sass settings plus runtime theme.css component overrides |
 | Foundation for Sites | 6.9.0 | Native _foundation-settings.scss Sass palette settings plus runtime theme.css component overrides |
+| UIkit | 3.25.33 | Native _uikit-theme.scss Sass variables plus runtime theme.css component and inverse overrides |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -67,7 +68,7 @@ See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, compiled
-`@uswds/uswds` 3.14.0, and compiled `foundation-sites` 6.9.0. This is limited
+`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, and compiled `uikit` 3.25.33. This is limited
 qualification, not an exhaustive platform-component or cross-browser support
 guarantee.
 
@@ -92,6 +93,9 @@ not by the CSS alone.
   `_foundation-settings.scss`, load `theme.css` after the compiled stylesheet,
   set `data-theme="light"` or `data-theme="dark"` on `html`, and remove any host
   mode switch.
+- UIkit: recompile UIkit Sass with the emitted single-mode `_uikit-theme.scss`,
+  load `theme.css` after the compiled stylesheet, set `data-theme="light"` or
+  `data-theme="dark"` on `html`, and remove any host mode switch.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
@@ -279,6 +283,137 @@ dark mode:
   dropdown, label, media object, off-canvas, orbit, pagination, progress bar,
   reveal modal, slider, switch, tabs, thumbnail, title bar, and tooltip) rely
   on compile-time Sass and may require additional host CSS in dark mode.
+
+## Zensical appearance control
+
+For the qualified Zensical 0.1.6 two-scheme configuration, the default export
+includes the shared sliding mode-control stylesheet and a small Zensical bridge.
+The configuration fragment uses native media-query defaults: system preference
+on first visit, then the platform's saved Light/Dark choice. No third Auto
+option or independent storage key is introduced.
+
+Copy the included CSS files to docs/stylesheets and the bridge script to
+docs/javascripts. Merge the exported palette, extra_css and extra_javascript
+entries into the existing configuration. The bridge subscribes to Zensical's
+document lifecycle and delegates mode changes to the native palette inputs.
+Only the qualified two-scheme native control is enhanced; unsupported markup
+or unavailable script retains the original controls. Use --no-mode-control
+for the native control alone. See the upstream
+[color configuration](https://zensical.org/docs/setup/colors/) and
+[JavaScript customization](https://zensical.org/docs/customization/).
+
+The actual-browser regression helper is `scripts/check-zensical-mode.mjs`.
+Set `DOCS_SITE` to a generated consumer site with the bridge, mounted at
+`/docs/`, and `PLAYWRIGHT_MODULE` to an existing Playwright installation.
+The current qualification uses PLT documentation with an article link to
+`doctor/`. Set `TEST_BROWSER` to select one engine; by default the script
+runs Chromium, Firefox, and WebKit. Tests cover fresh system preferences,
+explicit mode changes, persistence, keyboard activation, 320/390/1440px
+layouts, navigation and native fallback when the bridge cannot load.
+
+The browser and command-line exports use the same dependency-free adapter
+renderer. The browser archive is tested against the original source, platform
+bytes, credits and every manifest checksum. The optional real-browser test is
+scripts/check-platform-export.mjs, using an existing Playwright installation
+(PLAYWRIGHT_MODULE and optional TEST_BROWSER). No npm package is published and
+the existing release archive contracts remain unchanged.
+
+## UIkit integration
+
+The `uikit` target is qualified against **`uikit` 3.25.33** compiled with
+pure-JS **`sass` 1.109.0**. See [`examples/uikit/`](../examples/uikit/README.md)
+for the reproducible compiled example and browser contrast check.
+
+### Generated files and host setup
+
+- `_uikit-theme.scss`: UIkit 3 global and component Sass variable overrides
+  (`$global-background`, `$global-muted-background`,
+  `$global-primary-background`, `$global-secondary-background`, `$global-color`,
+  `$global-emphasis-color`, `$global-muted-color`, `$global-link-color`,
+  `$global-link-hover-color`, `$global-border`, `$global-danger-background`,
+  `$global-warning-background`, `$global-success-background`,
+  `$global-inverse-color`, plus card, navbar, form, alert, and base code/em
+  variables, all using `!default`).
+- `theme.css`: canonical custom properties, `--uk-*` aliases, contrast-aware
+  mode variables (`--uk-danger-text`, `--uk-success-text`, `--uk-danger-bg`,
+  `--uk-danger-fg`, `--uk-danger-hover-bg`), scoped component overrides, and
+  inverse-section styling.
+- `mode-control.css` (optional, dual-mode exports only): shared Light/Dark
+  segmented control styling; the host owns mode state and persistence.
+
+In your Sass entry point (with `node_modules` on your Sass load path), import in
+UIkit's exact required order:
+
+```scss
+@import "uikit-theme";
+@import "uikit/src/scss/variables-theme.scss";
+@import "uikit/src/scss/mixins-theme.scss";
+@import "uikit/src/scss/uikit-theme.scss";
+```
+
+UIkit 3.25.33's Sass entry files still rely on `@import`, so compile with Dart
+Sass 1.x (such as `sass` 1.109.0) rather than Dart Sass 2.0. Load `theme.css`
+**after** the compiled UIkit stylesheet and set `data-theme="light"` or
+`data-theme="dark"` on `<html>`.
+
+### Build-time Sass vs runtime CSS
+
+UIkit compiles static colors in Sass (including `@extend .uk-light` inverse
+selectors) and has no native runtime dark mode:
+
+- **Works at runtime without recompiling Sass:** toggling `data-theme="light"`
+  and `data-theme="dark"` (or swapping `theme.css`) updates page/section
+  surfaces (`.uk-section-default`, `.uk-section-muted`, `.uk-section-primary`,
+  `.uk-section-secondary`), typography, links, inline code, keyboard
+  `:focus-visible` outlines, cards (`.uk-card-default`, `.uk-card-primary`,
+  `.uk-card-secondary`, `.uk-card-badge`), navigation (`.uk-navbar-container`,
+  `.uk-navbar-nav`, `.uk-nav-default`, `.uk-nav-primary`, `.uk-nav-secondary`),
+  buttons (`.uk-button-default`, `.uk-button-primary`, `.uk-button-secondary`,
+  `.uk-button-danger`, `.uk-button-text`, `.uk-button-link`, `:disabled`),
+  alerts (`.uk-alert`, `.uk-alert-primary`, `.uk-alert-success`,
+  `.uk-alert-warning`, `.uk-alert-danger`), form controls (`.uk-input`,
+  `.uk-select` including its `var(--ink)` chevron, `.uk-textarea`,
+  `.uk-checkbox`, `.uk-radio`, `.uk-form-danger`, `.uk-form-success`,
+  `:disabled`), tables (`.uk-table`, `.uk-table-striped`), and contrasting
+  inverse scopes (`.uk-light`, `.uk-section-primary`, `.uk-section-secondary`,
+  `.uk-card-primary`, `.uk-card-secondary`, plus `.uk-card-default` nested
+  inside inverse sections).
+- **Requires recompiling Sass:** changing `_uikit-theme.scss` for static Sass
+  utility classes or compiled single-mode fixed baselines, or styling UIkit
+  components outside the runtime override set.
+
+### Role mappings, inverse styling, and limitations
+
+- **Surfaces & typography:** `ground` maps to `$global-background` and default
+  sections; `card` maps to `.uk-card-default` and form inputs; `panel` maps to
+  `$global-muted-background` and `.uk-section-muted`; `ink` maps to body text,
+  headings, primary actions, and links (with underline); `ink-2` maps to muted
+  text, inactive `.uk-nav` links, placeholders, and form borders so text and
+  control boundaries stay readable across the 135-palette catalog.
+- **Inverse sections across light and dark modes:** UIkit statically extends
+  `.uk-light` onto `.uk-section-primary`, `.uk-section-secondary`,
+  `.uk-card-primary`, and `.uk-card-secondary`. Because `ink` becomes light in
+  dark mode (and `sidebar` can be pale in palettes such as `wiid` light),
+  `theme.css` defines surface-scoped `--uk-inv-*` tokens: primary inverse
+  surfaces pair `ink` with `on-ink`, secondary inverse surfaces and `.uk-light`
+  pair `sidebar` with `side-ink`/`side-strong`, and a `.uk-card-default` nested
+  inside an inverse section resets back to `card`/`ink`.
+- **Alerts & danger controls:** Alerts pair `ink` body text with tinted status
+  surfaces (`info-bg`, `green-bg`, `amber-bg`, `red-soft`) and accented left
+  borders (`info`, `green`, `amber`, `red`), avoiding low-contrast dark-mode
+  semantic text. `.uk-button-danger` selects the highest-contrast pair from
+  `red-dark`/`red` with `on-ink`/`ink` (falling back to `red-soft`/`ink` if
+  needed), achieving >= 4.91:1 across all 135 palettes in both modes. Two light
+  palettes (`c64gs` light at 4.22:1) have palette-inherent `--uk-danger-text`
+  ratios below 4.5:1 on `ground`; verify validation message contrast on your
+  selected palette.
+- **Unsupported components & limitations:** UIkit components outside the runtime
+  list above (including accordion, breadcrumb, comment, countdown, description
+  list, dotnav, drop/dropbar/dropdown, iconnav, lightbox, modal, notification,
+  offcanvas, overlay, pagination, progress, range slider, search, slidenav,
+  slider/slideshow, sortable, subnav, tab, tile, and tooltip) rely on
+  compile-time Sass and may require additional host CSS in dark mode. Automated
+  contrast checks cover exported role pairs and example states only.
 
 ## Zensical appearance control
 

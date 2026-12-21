@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zevarix Themes + UIkit 3.25.33 Qualification Example</title>
+    <link rel="stylesheet" href="dist/uikit.css">
+    <link rel="stylesheet" id="adapter-theme-link" href="dist/theme.css">
+    <link rel="stylesheet" id="mode-control-link" href="dist/mode-control.css">
+    <style>
+      /* Minimal responsive layout glue; all UIkit component colors come from compiled UIkit + theme.css. */
+      .qual-skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .qual-skip:focus {
+        left: 1rem;
+        top: 0.75rem;
+        z-index: 2000;
+        padding: 0.5rem 0.75rem;
+        background: var(--card);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+      .qual-navbar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+      .qual-navbar-inner .uk-navbar-nav > li > a,
+      .qual-navbar-inner .uk-logo {
+        min-height: 44px;
+      }
+      .qual-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .qual-control-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .qual-control-group label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--side-ink);
+        margin: 0;
+      }
+      .qual-control-group .uk-select {
+        width: auto;
+        min-width: 10.5rem;
+        height: 36px;
+      }
+      .qual-mode-badge[hidden] { display: none; }
+      .qual-mode-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 3px;
+        background: var(--sidebar-2);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .qual-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .qual-footer {
+        background: var(--panel);
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+        padding: 1.5rem 0;
+      }
+      .qual-footer p {
+        margin: 0.25rem 0;
+        color: var(--ink-2);
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="qual-skip" href="#main-content">Skip to main content</a>
+
+    <header class="uk-navbar-container">
+      <div class="uk-container">
+        <nav class="uk-navbar qual-navbar-inner" aria-label="Primary navigation">
+          <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" id="site-brand" href="#main-content">Studio Console</a>
+            <ul class="uk-navbar-nav">
+              <li class="uk-active"><a href="#overview" id="nav-active">Overview</a></li>
+              <li><a href="#cards-section" id="nav-cards">Cards</a></li>
+              <li><a href="#forms-section" id="nav-forms">Forms</a></li>
+              <li><a href="#inverse-primary" id="nav-inverse">Inverse</a></li>
+            </ul>
+          </div>
+          <div class="uk-navbar-right qual-controls">
+            <div class="qual-control-group" id="palette-picker-wrap">
+              <label for="palette-select">Palette</label>
+              <select id="palette-select" class="uk-select uk-form-small" aria-label="Select qualification palette"></select>
+            </div>
+            <div class="qual-control-group" id="mode-control-wrap">
+              <div class="mode-control" role="group" aria-label="Color mode">
+                <button type="button" data-mode="light" aria-pressed="true">Light</button>
+                <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+            <span class="qual-mode-badge" id="fixed-mode-badge" hidden></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="overview" class="uk-section uk-section-default uk-section-small">
+        <div class="uk-container">
+          <span class="uk-label" id="active-palette-label">Sonoran Dusk</span>
+          <h1 class="uk-margin-small-top">UIkit 3.25.33 Release Console</h1>
+          <p class="uk-text-lead">
+            Compiled with <code>uikit@3.25.33</code> Sass variables and runtime <code>theme.css</code>
+            overrides. Inspect <a href="#alerts-section" id="sample-inline-link">status alerts</a> or
+            jump to the <a href="#inverse-primary" id="sample-inverse-jump">contrasting inverse sections</a>.
+          </p>
+          <p class="uk-text-meta" id="sample-meta-text">
+            Palette roles map without per-palette edits across light, dark, and fixed single-mode exports.
+          </p>
+
+          <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-expand@m uk-margin-medium-top" style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+            <nav aria-label="Section navigation" class="uk-card uk-card-default uk-card-small uk-card-body" style="flex:0 1 240px;width:100%;">
+              <ul class="uk-nav uk-nav-default" id="side-nav">
+                <li class="uk-nav-header">Workspace</li>
+                <li class="uk-active"><a href="#overview" id="side-nav-active">Release overview</a></li>
+                <li><a href="#buttons-section" id="side-nav-link">Action controls</a></li>
+                <li><a href="#alerts-section">Status alerts</a></li>
+                <li class="uk-nav-divider"></li>
+                <li><a href="#forms-section">Deployment form</a></li>
+              </ul>
+            </nav>
+
+            <div style="flex:1 1 320px;min-width:0;">
+              <section id="buttons-section" aria-labelledby="buttons-heading">
+                <h2 id="buttons-heading" class="uk-h3">Actions &amp; buttons</h2>
+                <div class="qual-btn-row">
+                  <button type="button" class="uk-button uk-button-default" id="btn-default">Default</button>
+                  <button type="button" class="uk-button uk-button-primary" id="btn-primary">Primary action</button>
+                  <button type="button" class="uk-button uk-button-secondary" id="btn-secondary">Secondary</button>
+                  <button type="button" class="uk-button uk-button-danger" id="btn-danger">Delete release</button>
+                  <button type="button" class="uk-button uk-button-default" id="btn-disabled" disabled>Disabled</button>
+                </div>
+              </section>
+
+              <section id="alerts-section" class="uk-margin-medium-top" aria-labelledby="alerts-heading">
+                <h2 id="alerts-heading" class="uk-h3">Status alerts</h2>
+                <div class="uk-alert" id="alert-neutral">
+                  <p>Neutral notice: build artifacts are generated locally with zero network requests.</p>
+                </div>
+                <div class="uk-alert uk-alert-primary" id="alert-primary">
+                  <p>Primary info: Sass baseline compiles from <code>_uikit-theme.scss</code>. See <a href="#cards-section">cards below</a>.</p>
+                </div>
+                <div class="uk-alert uk-alert-success" id="alert-success">
+                  <p>Success: all 135 catalog palettes passed deterministic checksum validation.</p>
+                </div>
+                <div class="uk-alert uk-alert-warning" id="alert-warning">
+                  <p>Warning: switching modes at runtime updates scoped UIkit components only.</p>
+                </div>
+                <div class="uk-alert uk-alert-danger" id="alert-danger">
+                  <p>Danger: release tag format failed validation. Review the <a href="#forms-section">form field</a>.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cards-section" class="uk-section uk-section-muted uk-section-small" aria-labelledby="cards-heading">
+        <div class="uk-container">
+          <h2 id="cards-heading">Cards &amp; surface hierarchy</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;">
+            <article class="uk-card uk-card-default" id="card-default">
+              <div class="uk-card-header">
+                <h3 class="uk-card-title uk-margin-remove-bottom">Default card</h3>
+              </div>
+              <div class="uk-card-body">
+                <p>Elevated card surface using <code>--card</code> and <code>--ink</code> with a <code>--line</code> border.</p>
+              </div>
+              <div class="uk-card-footer">
+                <a href="#forms-section" class="uk-button uk-button-default" id="card-default-btn">Inspect config</a>
+              </div>
+            </article>
+
+            <article class="uk-card uk-card-primary uk-card-body" id="card-primary">
+              <span class="uk-card-badge" id="card-primary-badge">Primary</span>
+              <h3 class="uk-card-title">Primary card</h3>
+              <p>Contrasting inverse card using <code>--ink</code> background and <code>--on-ink</code> text with an <a href="#overview" id="card-primary-link">inverse link</a>.</p>
+              <button type="button" class="uk-button uk-button-default" id="card-primary-btn">Inverse outline</button>
+            </article>
+
+            <article class="uk-card uk-card-secondary uk-card-body" id="card-secondary">
+              <span class="uk-card-badge" id="card-secondary-badge">Secondary</span>
+              <h3 class="uk-card-title">Secondary card</h3>
+              <p>Contrasting sidebar-surface card using <code>--sidebar</code> and <code>--side-ink</code> with an <a href="#overview" id="card-secondary-link">inverse link</a>.</p>
+              <button type="button" class="uk-button uk-button-primary" id="card-secondary-btn">Inverse primary</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-section" class="uk-section uk-section-default uk-section-small" aria-labelledby="forms-heading">
+        <div class="uk-container">
+          <h2 id="forms-heading">Form controls &amp; validation states</h2>
+          <form class="uk-form-stacked" id="release-form" style="max-width:34rem;" novalidate>
+            <fieldset class="uk-fieldset">
+              <legend class="uk-legend uk-margin-bottom">Deployment metadata</legend>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="project-name">Project name</label>
+                <div class="uk-form-controls">
+                  <input class="uk-input" id="project-name" type="text" value="Zevarix Themes UIkit" placeholder="Enter project name">
+                </div>
+              </div>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="deploy-region">Target environment</label>
+                <div class="uk-form-controls">
+                  <select class="uk-select" id="deploy-region">
+                    <option value="staging">Staging preview</option>
+                    <option value="production">Production release</option>
+                    <option value="canary">Canary channel</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="release-tag">Release tag (error state)</label>
+                <div class="uk-form-controls">
+                  <input class="uk-input uk-form-danger" id="release-tag" type="text" value="release-beta" aria-invalid="true" aria-describedby="release-tag-error">
+                  <p class="uk-text-small uk-text-danger uk-margin-xsmall-top" id="release-tag-error" role="alert">
+                    Enter a semantic version tag such as v3.25.33.
+                  </p>
+                </div>
+              </div>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="verified-checksum">Verified checksum (success state)</label>
+                <div class="uk-form-controls">
+                  <input class="uk-input uk-form-success" id="verified-checksum" type="text" value="sha256:verified-ok">
+                </div>
+              </div>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="locked-channel">Locked channel (disabled)</label>
+                <div class="uk-form-controls">
+                  <input class="uk-input" id="locked-channel" type="text" value="stable-lts" disabled>
+                </div>
+              </div>
+
+              <div class="uk-margin">
+                <label class="uk-form-label" for="release-notes">Release notes</label>
+                <div class="uk-form-controls">
+                  <textarea class="uk-textarea" id="release-notes" rows="3" placeholder="Summary of changes">Verified UIkit Sass variables and runtime inverse sections.</textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="uk-button uk-button-primary" id="form-submit-btn">Validate release tag</button>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
+      <section id="inverse-primary" class="uk-section uk-section-primary uk-section-small" aria-labelledby="inverse-primary-heading">
+        <div class="uk-container">
+          <h2 id="inverse-primary-heading">Primary inverse section (<code>.uk-section-primary</code>)</h2>
+          <p id="inverse-primary-text">
+            Inverts smoothly across both light and dark modes (<code>--ink</code> surface with <code>--on-ink</code> foreground).
+            Visit <a href="#overview" id="inverse-primary-link">overview</a> or trigger an action below.
+          </p>
+          <p class="uk-text-muted" id="inverse-primary-muted">Muted copy inside primary inverse section stays legible.</p>
+          <div class="qual-btn-row uk-margin">
+            <button type="button" class="uk-button uk-button-default" id="inv-primary-btn-default">Inverse default</button>
+            <button type="button" class="uk-button uk-button-primary" id="inv-primary-btn-primary">Inverse primary</button>
+          </div>
+          <div class="uk-card uk-card-default uk-card-small uk-card-body uk-margin-top" id="nested-default-card">
+            <h3 class="uk-card-title">Nested default card</h3>
+            <p id="nested-default-text">A default card nested inside an inverse section resets to standard card contrast.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-secondary" class="uk-section uk-section-secondary uk-section-small" aria-labelledby="inverse-secondary-heading">
+        <div class="uk-container">
+          <h2 id="inverse-secondary-heading">Secondary inverse section (<code>.uk-section-secondary</code>)</h2>
+          <p id="inverse-secondary-text">
+            Uses <code>--sidebar</code> paired with <code>--side-ink</code> and <code>--side-strong</code>, staying legible even on pale light sidebars.
+            Inspect <a href="#cards-section" id="inverse-secondary-link">cards</a> or test inverse controls.
+          </p>
+          <div class="qual-btn-row uk-margin">
+            <button type="button" class="uk-button uk-button-default" id="inv-secondary-btn-default">Secondary inverse outline</button>
+            <button type="button" class="uk-button uk-button-primary" id="inv-secondary-btn-primary">Secondary inverse solid</button>
+          </div>
+
+          <div class="uk-background-secondary uk-light uk-padding-small uk-margin-top" id="uk-light-strip" style="border:1px solid var(--side-line);">
+            <h3 class="uk-h4" id="uk-light-heading">Explicit <code>.uk-light</code> container</h3>
+            <p id="uk-light-text">
+              Standalone <code>.uk-light</code> panel with an <a href="#forms-section" id="uk-light-link">inverse link</a> and quick filter input:
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+              <label for="uk-light-input" class="uk-form-label" style="margin:0;">Quick filter</label>
+              <input class="uk-input uk-form-small uk-form-width-medium" id="uk-light-input" type="text" value="v3.25.33">
+              <button type="button" class="uk-button uk-button-default uk-button-small" id="uk-light-btn">Apply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="qual-footer">
+      <div class="uk-container">
+        <p>
+          <strong>Zevarix Themes UIkit Adapter Qualification Example</strong> — Compiled locally against
+          <code>uikit@3.25.33</code> (MIT) with <code>sass@1.109.0</code>.
+        </p>
+        <p>
+          Automated contrast checks verify exported role pairs and sample states only; review actual
+          component states in your consuming application.
+        </p>
+      </div>
+    </footer>
+
+    <script src="dist/palettes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
