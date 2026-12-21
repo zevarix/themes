@@ -58,6 +58,8 @@ jobs:
             name: Verify USWDS compiled adapter example
           - example: foundation
             name: Verify Foundation for Sites compiled adapter example
+          - example: uikit
+            name: Verify UIkit compiled adapter example
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

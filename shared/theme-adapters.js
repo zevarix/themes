@@ -714,6 +714,247 @@
     },
   });
 
+  function uikitDangerButton(values) {
+    const pairs = ["red-dark", "red"].map(bg => {
+      const fg = pickContrast(values[bg], [
+        { role: "on-ink", hex: values["on-ink"] },
+        { role: "ink", hex: values.ink },
+      ]);
+      return { bg, fg: fg.role, ratio: contrastRatio(fg.hex, values[bg]) };
+    }).sort((a, b) => b.ratio - a.ratio);
+    return pairs[0].ratio >= 4.5
+      ? pairs[0]
+      : { bg: "red-soft", fg: "ink", ratio: contrastRatio(values.ink, values["red-soft"]) };
+  }
+
+  const uikitInverseScope = ":is(.uk-light, .uk-section-primary:not(.uk-preserve-color), .uk-section-secondary:not(.uk-preserve-color), .uk-card-primary > :not([class*=\"uk-card-media\"]), .uk-card-secondary > :not([class*=\"uk-card-media\"]), .uk-card-primary.uk-card-body, .uk-card-secondary.uk-card-body)";
+
+  registerTarget("uikit", {
+    meta: {
+      version: "3.25.33",
+      label: "UIkit",
+      category: "frameworks",
+      delivery: "CSS + Sass",
+      modeHook: "data-theme",
+      summary: "UIkit 3 Sass variable overrides plus runtime CSS for light/dark and inverse sections.",
+      compatibilityNote: "Sass variables require recompilation; runtime CSS covers common components and inverse sections, not full UIkit.",
+      controlAssets: ["mode-control.css"],
+      selectors: {
+        light: ':root[data-theme="light"]',
+        dark: ':root[data-theme="dark"]',
+        fixed: ":root, :root[data-theme]",
+      },
+      primaryCheckVar: "uk-bg",
+    },
+    aliases: {
+      "uk-bg": "ground", "uk-surface": "card", "uk-muted-bg": "panel",
+      "uk-ink": "ink", "uk-muted": "ink-2",
+      "uk-border": "line", "uk-control-border": "ink-2",
+      "uk-primary": "ink", "uk-primary-hover": "ink-hover", "uk-on-primary": "on-ink",
+      "uk-secondary": "sidebar", "uk-secondary-hover": "sidebar-2",
+      "uk-on-secondary": "side-ink", "uk-on-secondary-strong": "side-strong",
+      "uk-link": "ink", "uk-link-hover": "ink-hover", "uk-focus": "ink",
+    },
+    modeDeclarations({ values }) {
+      const dangerText = pickContrast(values.ground, [
+        { role: "red-dark", hex: values["red-dark"] },
+        { role: "red", hex: values.red },
+      ]).role;
+      const successText = pickContrast(values.card, [
+        { role: "green-dark", hex: values["green-dark"] },
+        { role: "green", hex: values.green },
+      ]).role;
+      const danger = uikitDangerButton(values);
+      const hoverTarget = danger.fg === "on-ink" ? "ink" : "on-ink";
+      return [
+        "--uk-danger-text: var(--" + dangerText + ")",
+        "--uk-success-text: var(--" + successText + ")",
+        "--uk-danger-bg: var(--" + danger.bg + ")",
+        "--uk-danger-fg: var(--" + danger.fg + ")",
+        "--uk-danger-hover-bg: color-mix(in srgb, var(--uk-danger-bg) 85%, var(--" + hoverTarget + "))",
+      ];
+    },
+    componentRules() {
+      const inv = uikitInverseScope;
+      return [
+        block("html, body", ["background-color: var(--ground)", "color: var(--ink)"]),
+        block("h1, .uk-h1, h2, .uk-h2, h3, .uk-h3, h4, .uk-h4, h5, .uk-h5, h6, .uk-h6, .uk-text-lead, .uk-text-emphasis, .uk-form-label, .uk-legend", ["color: var(--ink)"]),
+        block(".uk-text-meta, .uk-text-muted", ["color: var(--ink-2) !important"]),
+        block(".uk-text-danger", ["color: var(--uk-danger-text) !important"]),
+        block(".uk-text-success", ["color: var(--uk-success-text) !important"]),
+        block("a, .uk-link", ["color: var(--uk-link)", "text-decoration: underline", "text-underline-offset: 0.15em"]),
+        block("a:hover, .uk-link:hover, .uk-link-toggle:hover .uk-link", ["color: var(--uk-link-hover)"]),
+        block(":not(pre) > code, :not(pre) > kbd, :not(pre) > samp", ["background-color: var(--panel)", "color: var(--ink)"]),
+        block("em", ["color: var(--ink)"]),
+        block("hr, .uk-hr", ["border-top-color: var(--line)"]),
+        block(":focus-visible, .uk-button:focus-visible, .uk-input:focus-visible, .uk-select:focus-visible, .uk-textarea:focus-visible, .uk-checkbox:focus-visible, .uk-radio:focus-visible", [
+          "outline: 2px solid var(--uk-focus)", "outline-offset: 2px",
+        ]),
+        block(".uk-section-default, .uk-background-default", ["background-color: var(--ground)", "color: var(--ink)"]),
+        block(".uk-section-muted, .uk-background-muted", ["background-color: var(--panel)", "color: var(--ink)"]),
+        block(".uk-section-primary, .uk-background-primary", ["background-color: var(--ink)", "color: var(--on-ink)"]),
+        block(".uk-section-secondary, .uk-background-secondary", ["background-color: var(--sidebar)", "color: var(--side-ink)"]),
+        block(".uk-card-default", [
+          "--uk-inv-fg: var(--ink)", "--uk-inv-strong: var(--ink)", "--uk-inv-border: var(--uk-control-border)",
+          "--uk-inv-btn-bg: var(--ink)", "--uk-inv-btn-fg: var(--on-ink)", "--uk-inv-btn-hover: var(--ink-hover)", "--uk-inv-input-bg: var(--card)",
+          "background-color: var(--card)", "color: var(--ink)", "border: 1px solid var(--line)",
+        ]),
+        block(".uk-card-default .uk-card-title", ["color: var(--ink)"]),
+        block(".uk-card-default .uk-card-header", ["border-bottom-color: var(--line)"]),
+        block(".uk-card-default .uk-card-footer", ["border-top-color: var(--line)"]),
+        block(".uk-card-default.uk-card-hover:hover", ["background-color: var(--panel)"]),
+        block(".uk-card-primary", ["background-color: var(--ink)", "color: var(--on-ink)"]),
+        block(".uk-card-primary .uk-card-title", ["color: var(--on-ink)"]),
+        block(".uk-card-primary.uk-card-hover:hover", ["background-color: var(--ink-hover)"]),
+        block(".uk-card-secondary", ["background-color: var(--sidebar)", "color: var(--side-ink)", "border: 1px solid var(--side-line)"]),
+        block(".uk-card-secondary .uk-card-title", ["color: var(--side-strong)"]),
+        block(".uk-card-secondary.uk-card-hover:hover", ["background-color: var(--sidebar-2)"]),
+        block(".uk-card-badge, .uk-badge, .uk-label", ["background-color: var(--ink)", "color: var(--on-ink)"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent)", ["background-color: var(--sidebar)", "color: var(--side-ink)", "border-bottom: 1px solid var(--side-line)"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) .uk-logo, .uk-navbar-container:not(.uk-navbar-transparent) .uk-logo:hover", ["color: var(--side-strong)", "text-decoration: none"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-nav > li > a, .uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-item, .uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-toggle", ["color: var(--side-ink)", "text-decoration: none"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-nav > li:hover > a, .uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-nav > li > a:hover, .uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-nav > li.uk-active > a, .uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-toggle:hover", ["color: var(--side-strong)"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) .uk-navbar-nav > li.uk-active > a", ["box-shadow: inset 0 -2px 0 var(--side-strong)"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) .uk-select", ["border-color: var(--side-dim)"]),
+        block(".uk-navbar-container:not(.uk-navbar-transparent) :focus-visible", ["outline-color: var(--side-strong)"]),
+        block(".uk-nav-default > li > a, .uk-nav-primary > li > a, .uk-nav-secondary > li > a", ["color: var(--ink-2)", "text-decoration: none"]),
+        block(".uk-nav-default > li > a:hover, .uk-nav-primary > li > a:hover, .uk-nav-secondary > li > a:hover", ["color: var(--ink)"]),
+        block(".uk-nav-default > li.uk-active > a, .uk-nav-primary > li.uk-active > a, .uk-nav-secondary > li.uk-active > a", ["color: var(--ink)", "font-weight: 600"]),
+        block(".uk-nav-secondary > li > a:hover, .uk-nav-secondary > li.uk-active > a", ["background-color: var(--panel)"]),
+        block(".uk-nav-default .uk-nav-header, .uk-nav-primary .uk-nav-header, .uk-nav-secondary .uk-nav-header", ["color: var(--ink)"]),
+        block(".uk-nav-default .uk-nav-divider, .uk-nav-primary .uk-nav-divider, .uk-nav-secondary .uk-nav-divider", ["border-top-color: var(--line)"]),
+        block(".uk-button", ["text-decoration: none"]),
+        block(".uk-button-default", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--uk-control-border)"]),
+        block(".uk-button-default:hover, .uk-button-default:active, .uk-button-default.uk-active", ["background-color: var(--panel)", "color: var(--ink)", "border-color: var(--ink)"]),
+        block(".uk-button-primary", ["background-color: var(--uk-primary)", "color: var(--uk-on-primary)", "border-color: transparent"]),
+        block(".uk-button-primary:hover, .uk-button-primary:active, .uk-button-primary.uk-active", ["background-color: var(--uk-primary-hover)", "color: var(--uk-on-primary)"]),
+        block(".uk-button-secondary", ["background-color: var(--uk-secondary)", "color: var(--uk-on-secondary-strong)", "border-color: var(--side-line)"]),
+        block(".uk-button-secondary:hover, .uk-button-secondary:active, .uk-button-secondary.uk-active", ["background-color: var(--uk-secondary-hover)", "color: var(--uk-on-secondary-strong)", "border-color: var(--side-line)"]),
+        block(".uk-button-danger", ["background-color: var(--uk-danger-bg)", "color: var(--uk-danger-fg)", "border-color: transparent"]),
+        block(".uk-button-danger:hover, .uk-button-danger:active, .uk-button-danger.uk-active", ["background-color: var(--uk-danger-hover-bg)", "color: var(--uk-danger-fg)"]),
+        block(".uk-button-text, .uk-button-link", ["color: var(--uk-link)"]),
+        block(".uk-button-text:hover, .uk-button-link:hover", ["color: var(--uk-link-hover)"]),
+        block(".uk-button-default:disabled, .uk-button-primary:disabled, .uk-button-secondary:disabled, .uk-button-danger:disabled", ["background-color: var(--panel)", "color: var(--ink-2)", "border-color: var(--line-2)"]),
+        block(".uk-button-text:disabled, .uk-button-link:disabled", ["color: var(--ink-2)"]),
+        block(".uk-alert", ["background-color: var(--panel)", "color: var(--ink)", "border-left: 4px solid var(--ink-2)"]),
+        block(".uk-alert a, .uk-alert a:hover, .uk-alert .uk-alert-close", ["color: inherit"]),
+        block(".uk-alert-primary", ["background-color: var(--info-bg)", "color: var(--ink)", "border-left-color: var(--info)"]),
+        block(".uk-alert-success", ["background-color: var(--green-bg)", "color: var(--ink)", "border-left-color: var(--green)"]),
+        block(".uk-alert-warning", ["background-color: var(--amber-bg)", "color: var(--ink)", "border-left-color: var(--amber)"]),
+        block(".uk-alert-danger", ["background-color: var(--red-soft)", "color: var(--ink)", "border-left-color: var(--red)"]),
+        block(".uk-input, .uk-select, .uk-textarea", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--uk-control-border)"]),
+        block(".uk-input:focus, .uk-select:focus, .uk-textarea:focus", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--ink)"]),
+        block(".uk-select:not([multiple]):not([size])", [
+          "background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%)",
+          "background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%",
+          "background-size: 0.35rem 0.35rem, 0.35rem 0.35rem",
+          "background-repeat: no-repeat",
+        ]),
+        block(".uk-select:not([multiple]):not([size]) option", ["background-color: var(--card)", "color: var(--ink)"]),
+        block(".uk-input::placeholder, .uk-textarea::placeholder", ["color: var(--ink-2)", "opacity: 1"]),
+        block(".uk-form-danger, .uk-form-danger:focus", ["color: var(--ink)", "border-color: var(--uk-danger-text)"]),
+        block(".uk-form-success, .uk-form-success:focus", ["color: var(--ink)", "border-color: var(--uk-success-text)"]),
+        block(".uk-input:disabled, .uk-select:disabled, .uk-textarea:disabled", ["background-color: var(--panel)", "color: var(--ink-2)", "-webkit-text-fill-color: var(--ink-2)", "border-color: var(--line-2)"]),
+        block(".uk-checkbox, .uk-radio", ["background-color: var(--card)", "border-color: var(--uk-control-border)"]),
+        block(".uk-checkbox:checked, .uk-radio:checked, .uk-checkbox:indeterminate", ["background-color: var(--ink)", "border-color: var(--ink)"]),
+        block(".uk-checkbox:disabled, .uk-radio:disabled", ["background-color: var(--panel)", "border-color: var(--line-2)"]),
+        block(".uk-table th, .uk-table td", ["color: var(--ink)", "border-color: var(--line)"]),
+        block(".uk-table thead th", ["color: var(--ink-2)"]),
+        block(".uk-table-striped > tr:nth-of-type(odd), .uk-table-striped tbody tr:nth-of-type(odd)", ["background-color: var(--panel)", "border-color: var(--line)"]),
+        block(".uk-light, .uk-section-secondary, .uk-card-secondary", [
+          "--uk-inv-fg: var(--side-ink)", "--uk-inv-strong: var(--side-strong)", "--uk-inv-border: var(--side-line)",
+          "--uk-inv-btn-bg: var(--side-strong)", "--uk-inv-btn-fg: var(--sidebar)", "--uk-inv-btn-hover: var(--side-ink)", "--uk-inv-input-bg: var(--sidebar-2)",
+        ]),
+        block(".uk-section-primary, .uk-card-primary", [
+          "--uk-inv-fg: var(--on-ink)", "--uk-inv-strong: var(--on-ink)", "--uk-inv-border: var(--on-ink)",
+          "--uk-inv-btn-bg: var(--on-ink)", "--uk-inv-btn-fg: var(--ink)", "--uk-inv-btn-hover: var(--panel)", "--uk-inv-input-bg: var(--ink-hover)",
+        ]),
+        block(inv, ["color: var(--uk-inv-fg)"]),
+        block(inv + " :is(h1, .uk-h1, h2, .uk-h2, h3, .uk-h3, h4, .uk-h4, h5, .uk-h5, h6, .uk-h6, .uk-card-title, .uk-text-lead, .uk-text-emphasis, .uk-form-label, .uk-legend)", ["color: var(--uk-inv-strong)"]),
+        block(inv + " :is(a:not(.uk-button), .uk-link)", ["color: var(--uk-inv-strong)"]),
+        block(inv + " :is(a:not(.uk-button):hover, .uk-link:hover)", ["color: var(--uk-inv-fg)", "text-decoration-thickness: 2px"]),
+        block(inv + " :not(pre) > :is(code, kbd, samp)", ["background-color: var(--uk-inv-input-bg)", "color: var(--uk-inv-strong)"]),
+        block(inv + " .uk-text-muted, " + inv + " .uk-text-meta", ["color: var(--uk-inv-fg) !important"]),
+        block(inv + " .uk-button-default:not(:disabled)", ["background-color: transparent", "color: var(--uk-inv-strong)", "border-color: var(--uk-inv-strong)"]),
+        block(inv + " .uk-button-default:not(:disabled):hover, " + inv + " .uk-button-default:not(:disabled):active", ["background-color: var(--uk-inv-btn-bg)", "color: var(--uk-inv-btn-fg)", "border-color: var(--uk-inv-btn-bg)"]),
+        block(inv + " .uk-button-primary:not(:disabled), " + inv + " .uk-button-secondary:not(:disabled)", ["background-color: var(--uk-inv-btn-bg)", "color: var(--uk-inv-btn-fg)", "border-color: transparent"]),
+        block(inv + " .uk-button-primary:not(:disabled):hover, " + inv + " .uk-button-secondary:not(:disabled):hover", ["background-color: var(--uk-inv-btn-hover)", "color: var(--uk-inv-btn-fg)"]),
+        block(inv + " :is(.uk-nav-default, .uk-nav-primary, .uk-nav-secondary) > li > a", ["color: var(--uk-inv-fg)"]),
+        block(inv + " :is(.uk-nav-default, .uk-nav-primary, .uk-nav-secondary) > li > a:hover, " + inv + " :is(.uk-nav-default, .uk-nav-primary, .uk-nav-secondary) > li.uk-active > a", ["color: var(--uk-inv-strong)"]),
+        block(inv + " :is(.uk-input, .uk-select, .uk-textarea):not(:disabled)", ["background-color: var(--uk-inv-input-bg)", "color: var(--uk-inv-strong)", "border-color: var(--uk-inv-strong)"]),
+        block(inv + " :is(.uk-input, .uk-textarea)::placeholder", ["color: var(--uk-inv-fg)"]),
+        block(inv + " .uk-select:not([multiple]):not([size]):not(:disabled)", [
+          "background-image: linear-gradient(45deg, transparent 50%, var(--uk-inv-strong) 50%), linear-gradient(135deg, var(--uk-inv-strong) 50%, transparent 50%)",
+        ]),
+        block(inv + " .uk-badge, " + inv + " .uk-label, " + inv + ".uk-card-badge, " + inv + " .uk-card-badge", ["background-color: var(--uk-inv-btn-bg)", "color: var(--uk-inv-btn-fg) !important"]),
+        block(inv + " hr, " + inv + " .uk-hr", ["border-top-color: var(--uk-inv-border)"]),
+        block(inv + " :focus-visible", ["outline-color: var(--uk-inv-strong)"]),
+      ];
+    },
+    extraFiles({ appearance, valuesByMode }) {
+      const sassMode = appearance === "dark" ? "dark" : "light";
+      const v = valuesByMode[sassMode];
+      const danger = uikitDangerButton(v);
+      const note = appearance === "both"
+        ? "// Build-time baseline: light appearance. Load theme.css after compiled UIkit for runtime light/dark switching."
+        : "// Build-time fixed appearance: " + sassMode + ". Load theme.css after compiled UIkit for scoped component tokens.";
+      const vars = [
+        ["global-background", v.ground],
+        ["global-muted-background", v.panel],
+        ["global-primary-background", v.ink],
+        ["global-secondary-background", v.sidebar],
+        ["global-color", v.ink],
+        ["global-emphasis-color", v.ink],
+        ["global-muted-color", v["ink-2"]],
+        ["global-link-color", v.ink],
+        ["global-link-hover-color", v["ink-hover"]],
+        ["global-border", v.line],
+        ["global-danger-background", v[danger.bg]],
+        ["global-warning-background", v.amber],
+        ["global-success-background", v.green],
+        ["global-inverse-color", v["on-ink"]],
+        ["card-default-background", v.card],
+        ["card-secondary-color", v["side-ink"]],
+        ["navbar-background", v.sidebar],
+        ["navbar-nav-item-color", v["side-ink"]],
+        ["navbar-nav-item-hover-color", v["side-strong"]],
+        ["navbar-nav-item-active-color", v["side-strong"]],
+        ["form-background", v.card],
+        ["form-border", v["ink-2"]],
+        ["form-disabled-background", v.panel],
+        ["alert-primary-background", v["info-bg"]],
+        ["alert-primary-color", v.ink],
+        ["alert-success-background", v["green-bg"]],
+        ["alert-success-color", v.ink],
+        ["alert-warning-background", v["amber-bg"]],
+        ["alert-warning-color", v.ink],
+        ["alert-danger-background", v["red-soft"]],
+        ["alert-danger-color", v.ink],
+        ["base-code-color", v.ink],
+        ["base-em-color", v.ink],
+      ];
+      return {
+        "_uikit-theme.scss": [
+          "// Zevarix Themes UIkit 3.25.33 Sass variables. MIT; keep LICENSE and CREDITS.md.",
+          note,
+          "// Import order:",
+          '//   @import "uikit-theme";',
+          '//   @import "uikit/src/scss/variables-theme.scss";',
+          '//   @import "uikit/src/scss/mixins-theme.scss";',
+          '//   @import "uikit/src/scss/uikit-theme.scss";',
+          "// Changing Sass-compiled utility classes or other UIkit components requires recompiling Sass.",
+          "",
+          ...vars.map(([name, val]) => "$" + name + ": " + val + " !default;"),
+          "",
+        ].join("\n"),
+      };
+    },
+    guide: {
+      both: 'Compile UIkit 3.25.33 Sass in this exact order: @import "uikit-theme"; @import "uikit/src/scss/variables-theme.scss"; @import "uikit/src/scss/mixins-theme.scss"; @import "uikit/src/scss/uikit-theme.scss"; (add node_modules to your Sass load path), then load theme.css after the compiled UIkit stylesheet. Set data-theme="light" or "dark" on html. _uikit-theme.scss sets compile-time light baseline variables; theme.css handles runtime light/dark switching for base typography, links, focus outlines, cards, navbar/nav, buttons, alerts, form controls, tables, and contrasting inverse sections (.uk-light, .uk-section-primary, .uk-section-secondary, .uk-card-primary, .uk-card-secondary). Other UIkit components require recompiling Sass or additional host CSS.',
+      fixed: appearance => 'Compile UIkit 3.25.33 Sass in this exact order: @import "uikit-theme"; @import "uikit/src/scss/variables-theme.scss"; @import "uikit/src/scss/mixins-theme.scss"; @import "uikit/src/scss/uikit-theme.scss"; (using the emitted ' + appearance + ' baseline), then load theme.css after the compiled UIkit stylesheet. Set data-theme="' + appearance + '" on html and remove any host mode switch. Other UIkit components or Sass-derived styles require recompiling Sass.',
+    },
+  });
+
   // __REGISTER_ADAPTERS_END__
 
   const targets = Object.freeze(targetMeta);

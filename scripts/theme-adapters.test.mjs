@@ -248,3 +248,52 @@ test('foundation exports valid Sass settings and contrast-aware runtime CSS acro
   assert.match(guide, /recompiling Sass/);
   assert.match(guide, /Foundation for Emails is out of scope/);
 });
+
+test('uikit exports valid Sass variables, inverse styles, and contrast-aware runtime CSS across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'uikit');
+    assert.ok(Object.hasOwn(dual, '_uikit-theme.scss'), palette.id + ' missing _uikit-theme.scss');
+    assert.ok(Object.hasOwn(dual, 'theme.css'), palette.id + ' missing theme.css');
+    const scss = dual['_uikit-theme.scss'];
+    assert.match(scss, /@import "uikit-theme";[\s\S]*@import "uikit\/src\/scss\/variables-theme\.scss";[\s\S]*@import "uikit\/src\/scss\/mixins-theme\.scss";[\s\S]*@import "uikit\/src\/scss\/uikit-theme\.scss";/);
+    assert.match(scss, new RegExp('\\$global-background: ' + palette.light.ground + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-muted-background: ' + palette.light.panel + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-primary-background: ' + palette.light.ink + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-secondary-background: ' + palette.light.sidebar + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-color: ' + palette.light.ink + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-emphasis-color: ' + palette.light.ink + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-muted-color: ' + palette.light['ink-2'] + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-border: ' + palette.light.line + ' !default;'));
+    assert.match(scss, new RegExp('\\$global-inverse-color: ' + palette.light['on-ink'] + ' !default;'));
+
+    const css = dual['theme.css'];
+    for (const selector of [
+      '.uk-card-default {', '.uk-card-primary {', '.uk-card-secondary {',
+      '.uk-navbar-container:not(.uk-navbar-transparent) {', '.uk-nav-default > li > a',
+      '.uk-button-default {', '.uk-button-primary {', '.uk-button-secondary {', '.uk-button-danger {',
+      '.uk-alert-primary {', '.uk-alert-success {', '.uk-alert-warning {', '.uk-alert-danger {',
+      '.uk-input, .uk-select, .uk-textarea {', '.uk-form-danger, .uk-form-danger:focus {', '.uk-form-success, .uk-form-success:focus {',
+      '.uk-light, .uk-section-secondary, .uk-card-secondary {', '.uk-section-primary, .uk-card-primary {',
+    ]) assert.ok(css.includes(selector), 'Missing UIkit selector: ' + selector);
+
+    for (const mode of ['light', 'dark']) {
+      const props = properties(css, adapters.targets.uikit.selectors[mode]);
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      const errRole = props['uk-danger-text'].slice(6, -1);
+      const okRole = props['uk-success-text'].slice(6, -1);
+      assert.ok(['red', 'red-dark'].includes(errRole));
+      assert.ok(['green', 'green-dark'].includes(okRole));
+      const dBg = props['uk-danger-bg'].slice(6, -1);
+      const dFg = props['uk-danger-fg'].slice(6, -1);
+      assert.ok(adapters.colors.contrastRatio(vals[dFg], vals[dBg]) >= 4.5, palette.id + ' ' + mode + ' danger button contrast');
+    }
+
+    const fixedDark = adapters.renderAdapter(node.pack, palette.id, 'uikit', { appearance: 'dark', modeControl: true });
+    assert.match(fixedDark['_uikit-theme.scss'], new RegExp('\\$global-background: ' + palette.dark.ground + ' !default;'));
+    assert.match(fixedDark['_uikit-theme.scss'], new RegExp('\\$global-primary-background: ' + palette.dark.ink + ' !default;'));
+    assert.doesNotMatch(fixedDark['theme.css'], /data-theme="light"/);
+  }
+  const guide = adapters.integrationGuide('uikit', 'both');
+  assert.match(guide, /variables-theme\.scss[\s\S]*mixins-theme\.scss[\s\S]*uikit-theme\.scss/);
+  assert.match(guide, /inverse sections/);
+});
