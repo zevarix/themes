@@ -1510,88 +1510,191 @@
 
   // Capture the selected original entry when opening the dialog, so a later
   // navigation cannot mix palette identity, source snapshot and export name.
-  let adapterEntry;
-  let adapterAttempt = 0;
+  let adapterEntry, activePreviewFile = null, adapterFilesCache = null;
+  let adapterAttempt = 0, adapterPreviewToken = 0;
   const adapterInputs = JSON.parse($("theme-adapter-inputs").textContent);
+  const adapterArchiveName = (id, target, appearance) => id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip";
+  const formatBytes = n => n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB";
+
+  function initializeAdapterDialog() {
+    const ids = Object.keys(ThemeAdapters.targets), select = $("adapter-target"), cats = [];
+    select.replaceChildren();
+    for (const [catId, catMeta] of Object.entries(ThemeAdapters.categories)) {
+      const groupIds = ids.filter(id => ThemeAdapters.targets[id].category === catId);
+      if (!groupIds.length) continue;
+      cats.push(catId === "docs" ? "Docs" : catId === "frameworks" ? "CSS frameworks" : catMeta.label);
+      const group = element("optgroup");
+      group.label = catMeta.label;
+      for (const id of groupIds) {
+        const option = element("option", "", ThemeAdapters.targets[id].label);
+        option.value = id;
+        group.append(option);
+      }
+      select.append(group);
+    }
+    $("export-adapter-summary").textContent = ids.length + (ids.length === 1 ? " target" : " targets") + (cats.length ? " · " + cats.join(" & ") : "");
+  }
+
+  function currentAdapterOptions() {
+    const target = $("adapter-target").value, appearance = $("adapter-appearance").value;
+    return {
+      pack: adapterEntry.pack, paletteId: adapterEntry.palette.id, target,
+      collection: adapterEntry.collection.path, source: adapterEntry.collection.source, licenseText,
+      creditsText: adapterInputs.credits[adapterEntry.collection.path],
+      controlAssets: adapterInputs.controlAssets, modeControl: appearance === "both" && $("adapter-control").checked, appearance,
+    };
+  }
+
+  function syncPreviewButtons() {
+    for (const btn of $("adapter-files").querySelectorAll(".adapter-file-btn")) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.file === activePreviewFile));
+    }
+  }
+
+  function closeAdapterPreview(restoreFocus = false) {
+    const previous = activePreviewFile;
+    activePreviewFile = null;
+    adapterPreviewToken++;
+    $("adapter-preview").hidden = true;
+    for (const id of ["adapter-preview-name", "adapter-preview-size", "adapter-preview-code"]) $(id).textContent = "";
+    syncPreviewButtons();
+    if (restoreFocus && previous) {
+      ([...$("adapter-files").querySelectorAll(".adapter-file-btn")].find(b => b.dataset.file === previous) || $("adapter-target")).focus();
+    }
+  }
+
+  async function renderAdapterPreview(name) {
+    activePreviewFile = name;
+    syncPreviewButtons();
+    const token = ++adapterPreviewToken;
+    const pre = $("adapter-preview-code").parentElement;
+    pre.dataset.wrap = String(name.endsWith(".md") || name === "LICENSE");
+    $("adapter-preview").hidden = false;
+    $("adapter-preview-name").textContent = name;
+    const options = currentAdapterOptions();
+    const key = [options.paletteId, options.target, options.appearance, options.modeControl].join(":");
+    if (adapterFilesCache?.key !== key) adapterFilesCache = { key, files: ThemeAdapterBundle.buildBrowserFiles(options).files };
+    const { files } = adapterFilesCache;
+    if (name !== "manifest.json" && Object.hasOwn(files, name)) {
+      const text = files[name];
+      $("adapter-preview-size").textContent = formatBytes(new TextEncoder().encode(text).length);
+      $("adapter-preview-code").textContent = text;
+      $("adapter-preview-copy").disabled = false;
+      return;
+    }
+    $("adapter-preview-size").textContent = "Computing…";
+    $("adapter-preview-code").textContent = "Computing SHA-256 manifest…";
+    $("adapter-preview-copy").disabled = true;
+    try {
+      const { manifest } = await ThemeAdapterBundle.createBrowserExport(options);
+      if (token !== adapterPreviewToken || !$("adapter-dialog").open) return;
+      const text = JSON.stringify(manifest, null, 2) + "\n";
+      $("adapter-preview-size").textContent = formatBytes(new TextEncoder().encode(text).length);
+      $("adapter-preview-code").textContent = text;
+      $("adapter-preview-copy").disabled = false;
+    } catch (error) {
+      if (token !== adapterPreviewToken || !$("adapter-dialog").open) return;
+      $("adapter-preview-size").textContent = "Generated on export";
+      $("adapter-preview-code").textContent = error.message;
+    }
+  }
+
   function updateAdapterDialog() {
-    const target = $("adapter-target").value;
-    const appearance = $("adapter-appearance").value;
+    const target = $("adapter-target").value, appearance = $("adapter-appearance").value;
     $("adapter-control").disabled = appearance !== "both";
     $("adapter-control-row").hidden = appearance !== "both";
     const modeControl = appearance === "both" && $("adapter-control").checked;
     const platform = ThemeAdapters.targets[target];
-    $("adapter-compatibility").textContent = "Target version " + platform.version + ". " +
-      (target === "bootstrap" ? "Common components only; additional Bootstrap styling may be needed." :
-       target === "zensical" ? "Native palette configuration with an optional shared sliding selector." :
-       "Uses the platform's existing mode hooks.") +
-      (appearance === "both" ? " Both appearances." : " Fixed " + appearance + " appearance; no mode switch.");
-    const names = Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl, appearance }));
-    names.push("source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json");
-    if (modeControl) {
-      names.push("mode-control.css");
-      if (target === "zensical") names.push("zensical-mode-control.css", "zensical-mode-control.js");
+    adapterFilesCache = null;
+    $("adapter-badges").replaceChildren(
+      element("span", "badge badge-neutral adapter-badge-mono", "v" + platform.version),
+      element("span", "badge badge-neutral", platform.delivery),
+      element("span", "badge badge-neutral" + (appearance === "both" ? " adapter-badge-mono" : ""),
+        appearance === "both" ? platform.modeHook : "Fixed " + appearance),
+    );
+    $("adapter-compatibility").textContent = [
+      platform.summary,
+      appearance !== "both" ? "Fixed " + appearance + " appearance; no mode switch." : "",
+      platform.compatibilityNote || "",
+    ].filter(Boolean).join(" ");
+    const names = [
+      ...Object.keys(ThemeAdapters.renderAdapter(adapterEntry.pack, adapterEntry.palette.id, target, { modeControl, appearance })),
+      "source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json",
+      ...(modeControl ? platform.controlAssets : []),
+    ].sort();
+    $("adapter-file-count").textContent = names.length + " files";
+    $("adapter-archive-name").textContent = adapterArchiveName(adapterEntry.palette.id, target, appearance);
+    $("adapter-files").replaceChildren(...names.map(name => {
+      const item = element("li"), btn = element("button", "adapter-file-btn", name);
+      btn.type = "button";
+      btn.dataset.file = name;
+      btn.setAttribute("aria-pressed", String(name === activePreviewFile));
+      btn.addEventListener("click", () => activePreviewFile === name ? closeAdapterPreview(false) : renderAdapterPreview(name));
+      item.append(btn);
+      return item;
+    }));
+    if (activePreviewFile) {
+      if (names.includes(activePreviewFile)) renderAdapterPreview(activePreviewFile);
+      else closeAdapterPreview(false);
     }
-    $("adapter-files").replaceChildren(...names.sort().map(name => element("li", "", name)));
   }
+
   function openAdapterDialog(entry) {
     adapterEntry = entry;
     adapterAttempt++;
-    $("adapter-target").disabled = false;
-    $("adapter-control").disabled = false;
+    activePreviewFile = null;
+    adapterFilesCache = null;
+    adapterPreviewToken++;
     $("export-menu").open = false;
-    $("adapter-target").value = "zensical";
-    $("adapter-appearance").disabled = false;
+    for (const id of ["adapter-target", "adapter-appearance", "adapter-control", "adapter-download"]) $(id).disabled = false;
+    $("adapter-target").value = Object.keys(ThemeAdapters.targets)[0];
     $("adapter-appearance").value = "both";
     $("adapter-control").checked = true;
     $("adapter-status").textContent = "";
-    $("adapter-download").disabled = false;
     $("adapter-selection").textContent = entry.trail.join(" / ") + " · " + entry.palette.label;
+    const t = entry.palette[state.mode];
+    $("adapter-swatches").replaceChildren(...[t.ground, t.card, t.ink, ...entry.palette.pop.slice(0, 2).map(c => c.hex)].map(hex => {
+      const dot = element("i");
+      dot.style.background = hex;
+      return dot;
+    }));
+    $("adapter-preview").hidden = true;
     updateAdapterDialog();
     $("adapter-dialog").showModal();
   }
-  $("adapter-target").addEventListener("change", updateAdapterDialog);
-  $("adapter-control").addEventListener("change", updateAdapterDialog);
-  $("adapter-appearance").addEventListener("change", updateAdapterDialog);
+  for (const id of ["adapter-target", "adapter-control", "adapter-appearance"]) $(id).addEventListener("change", updateAdapterDialog);
+  $("adapter-preview-close").addEventListener("click", () => closeAdapterPreview(true));
+  $("adapter-preview-copy").addEventListener("click", async () => {
+    if (!activePreviewFile) return;
+    const message = activePreviewFile + " copied.";
+    await copyText($("adapter-preview-code").textContent, message);
+    if ($("adapter-dialog").open) $("adapter-status").textContent = message;
+  });
   $("adapter-dialog").addEventListener("close", () => {
     adapterAttempt++;
-    $("adapter-target").disabled = false;
-    $("adapter-appearance").disabled = false;
-    $("adapter-control").disabled = false;
-    $("adapter-download").disabled = false;
+    adapterFilesCache = null;
+    closeAdapterPreview(false);
+    for (const id of ["adapter-target", "adapter-appearance", "adapter-control", "adapter-download"]) $(id).disabled = false;
     $("adapter-status").textContent = "";
     $("export-menu").querySelector("summary").focus();
   });
   $("adapter-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (!$("adapter-dialog").open || $("adapter-download").disabled) return;
-    const attempt = ++adapterAttempt;
-    const entry = adapterEntry;
-    const target = $("adapter-target").value;
-    const appearance = $("adapter-appearance").value;
-    const modeControl = appearance === "both" && $("adapter-control").checked;
-    $("adapter-download").disabled = true;
-    $("adapter-appearance").disabled = true;
-    $("adapter-target").disabled = true;
-    $("adapter-control").disabled = true;
+    const attempt = ++adapterAttempt, options = currentAdapterOptions();
+    for (const id of ["adapter-download", "adapter-appearance", "adapter-target", "adapter-control"]) $(id).disabled = true;
     $("adapter-status").textContent = "Preparing verified export…";
     try {
-      const { archive } = await ThemeAdapterBundle.createBrowserExport({
-        pack: entry.pack, paletteId: entry.palette.id, target,
-        collection: entry.collection.path, source: entry.collection.source, licenseText,
-        creditsText: adapterInputs.credits[entry.collection.path],
-        controlAssets: adapterInputs.controlAssets, modeControl, appearance,
-      });
+      const { archive } = await ThemeAdapterBundle.createBrowserExport(options);
       if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
-      download(archive, entry.palette.id + "-" + target + (appearance === "both" ? "" : "-" + appearance) + ".zip", "application/zip");
+      download(archive, adapterArchiveName(options.paletteId, options.target, options.appearance), "application/zip");
       $("adapter-dialog").close();
-      notify("Downloaded " + ThemeAdapters.targets[target].label + " adapter.");
+      notify("Downloaded " + ThemeAdapters.targets[options.target].label + " adapter.");
     } catch (error) {
       if (attempt === adapterAttempt) $("adapter-status").textContent = error.message;
     } finally {
       if (attempt === adapterAttempt) {
-        $("adapter-download").disabled = false;
-        $("adapter-target").disabled = false;
-        $("adapter-appearance").disabled = false;
+        for (const id of ["adapter-download", "adapter-target", "adapter-appearance"]) $(id).disabled = false;
         $("adapter-control").disabled = $("adapter-appearance").value !== "both";
       }
     }
@@ -1642,6 +1745,9 @@
     snapshot.querySelector("#comparison-status").textContent = "";
     snapshot.querySelector("#comparison-status").hidden = true;
     for (const slot of ["a", "b"]) snapshot.querySelector(`#comparison-${slot}-sample`).replaceChildren();
+    for (const id of ["adapter-target", "adapter-swatches", "adapter-badges", "adapter-files"]) snapshot.querySelector("#" + id).replaceChildren();
+    for (const id of ["adapter-selection", "adapter-compatibility", "adapter-file-count", "adapter-preview-name", "adapter-preview-size", "adapter-preview-code", "adapter-archive-name", "adapter-status"]) snapshot.querySelector("#" + id).textContent = "";
+    snapshot.querySelector("#adapter-preview").hidden = true;
     return `<!doctype html>\n${snapshot.outerHTML}`;
   }
 
@@ -1686,6 +1792,7 @@
   $("project-search").value = "";
   $("project-filter").value = "all";
   initializeComparison();
+  initializeAdapterDialog();
   initializeSpecimen($("experiment-original-sample"), "experiment-original", "Original");
   initializeSpecimen($("experiment-edited-sample"), "experiment-edited", "Experiment");
   expandAncestors(state.key);
