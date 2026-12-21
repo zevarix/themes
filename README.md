@@ -75,7 +75,7 @@ your personal favorites. [Comparison, favorites, and offline details](preview/RE
 | --- | ---: | --- |
 | **[Technology](technology/README.md)** | 116 | Gaming, home computers, developer terminals and audio equipment. |
 | **[Nature](nature/README.md)** | 6 | Desert dusk, forest shade, tidal pools, alpine water, aurora, and autumn. |
-| **[Materials](materials/README.md)** | 6 | Walnut and maple, slate and travertine, brushed aluminum and aged copper. |
+| **[Materials](materials/README.md)** | 13 | Walnut and maple, slate and travertine, metals, and archival paper & print. |
 
 | A few places to start | Signature colors | Open in the explorer |
 | --- | --- | --- |
@@ -180,6 +180,19 @@ you plan to use.
 
 **Using the palette files requires no build step or runtime dependency.**
 
+### Platform adapter exports
+
+Export any selected palette directly for **10 supported platforms**—documentation
+generators (**Zensical**, **Astro + Starlight**) and CSS frameworks
+(**Tailwind CSS**, **Bootstrap**, **USWDS**, **Foundation for Sites**,
+**UIkit**, **Materialize**, **Bulma**, and **Primer**)—via **Export → Platform
+adapter · ZIP** in the explorer (with live file preview and offline support) or
+from a clean checkout with `scripts/export-adapter.mjs`. Each export supports
+both appearances or fixed light/dark mode and includes native role mappings,
+Sass/config files where applicable, credits, license, and a SHA-256 manifest.
+See the [platform adapter guide](docs/ADAPTERS.md) for versions, host setup,
+and isolated qualification examples.
+
 ### For tools and integrations
 
 Each source pack also has a generated **DTCG 2025.10 color-token export**, such
@@ -230,6 +243,7 @@ using the CSS, and turning your design into a contribution.
 | Add or improve a theme | [Contribution walkthrough](CONTRIBUTING.md) and [theme design guide](docs/THEME_GUIDE.md) |
 | Report a bug or suggest an explorer feature | [Issue forms](https://github.com/zevarix/themes/issues/new/choose) |
 | Improve the explorer | [Preview development guide](preview/README.md) |
+| Add or improve a platform adapter | [Platform adapter guide](docs/ADAPTERS.md#adding-a-new-platform-adapter) |
 | Share something you made with the themes | [Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell) and the [showcase guide](docs/SHOWCASE.md) |
 | Ask a question or discuss an idea | [Discussions](https://github.com/zevarix/themes/discussions) |
 
@@ -255,10 +269,14 @@ For changes to build or validation code, also run:
 node --test scripts/*.test.mjs
 ```
 
-The [Tailwind example](examples/tailwind/README.md) and
-[Style Dictionary consumer check](examples/dtcg-import/README.md) have their
-own pinned dependencies and build/test commands. CI verifies both separately;
-the core generator and plain web starter remain dependency-free.
+The [Tailwind example](examples/tailwind/README.md),
+[Style Dictionary consumer check](examples/dtcg-import/README.md), and isolated
+framework qualification examples ([USWDS](examples/uswds/README.md),
+[Foundation for Sites](examples/foundation/README.md),
+[UIkit](examples/uikit/README.md), [Materialize](examples/materialize/README.md),
+[Bulma](examples/bulma/README.md), and [Primer](examples/primer/README.md)) each
+keep their own pinned dependencies and build/test commands. CI verifies them
+independently; the core generator and plain web starter remain dependency-free.
 
 ## Sponsorship
 

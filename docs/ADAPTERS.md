@@ -8,11 +8,14 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit, Materialize, Bulma or Primer, and optionally
-include the shared appearance assets. The file list and platform version are
-shown before downloading. Choose **Light and dark**, **Light only**, or
-**Dark only**. Both appearances remain the default. Fixed exports omit the
-appearance control and include the matching native platform setup.
+Choose from the grouped **Documentation** (Zensical, Astro + Starlight) or
+**CSS Frameworks** (Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit,
+Materialize, Bulma, Primer) targets, and optionally include the shared
+appearance assets. The platform version, delivery format, mode hook, scope
+notes, and generated file list (with on-demand file preview and copy) are shown
+before downloading. Choose **Light and dark**, **Light only**, or **Dark only**.
+Both appearances remain the default. Fixed exports omit the appearance control
+and include the matching native platform setup.
 
 The archive contains the platform files, original embedded collection snapshot
 (source.json), integration instructions, MIT license, collection credits and a
@@ -47,18 +50,18 @@ and a manifest with exact source commit and SHA-256 file hashes. No npm
 installation or network request is necessary to generate the export. Use a pinned
 commit when reproducing or updating it.
 
-| Target | Intended version | Integration |
-| --- | --- | --- |
-| Zensical | 0.1.6 | Native default/slate scheme attributes and extra_css |
-| Astro + Starlight | 0.43.2 | Native data-theme attributes and customCss |
-| Tailwind CSS | 4.3.5 | Runtime theme.css plus @theme inline aliases in build input |
-| Bootstrap | 5.3.9 | Root data-bs-theme and scoped common component overrides |
-| USWDS | 3.14.0 | Native _uswds-theme.scss Sass settings plus runtime theme.css component overrides |
-| Foundation for Sites | 6.9.0 | Native _foundation-settings.scss Sass palette settings plus runtime theme.css component overrides |
-| UIkit | 3.25.33 | Native _uikit-theme.scss Sass variables plus runtime theme.css component and inverse overrides |
-| Materialize | 2.4.0 | Native `@materializecss/materialize` 2.4 Material 3 CSS variables (`theme` attribute) plus scoped component overrides |
-| Bulma | 1.0.4 | Native Bulma v1 CSS variables, HSL tokens, `[data-theme]` / `.theme-*`, and system media query |
-| Primer | 22.3.5 | Native data-color-mode attributes, @primer/primitives 11.10.1 functional custom properties, and lightweight component rules |
+| Target | CLI ID | Tested version | Delivery | Mode hook & integration |
+| --- | --- | --- | --- | --- |
+| Zensical | `zensical` | `0.1.6` | CSS + Config | `data-md-color-scheme` (`default`/`slate`) and `extra_css` |
+| Astro + Starlight | `starlight` | `0.43.2` | CSS | `data-theme` and `customCss` (plus fixed Astro overrides) |
+| Tailwind CSS | `tailwind` | `4.3.5` | CSS + `@theme` | `data-theme` plus `@theme inline` aliases in `tailwind.css` |
+| Bootstrap | `bootstrap` | `5.3.9` | CSS | `data-bs-theme` and scoped common component overrides |
+| USWDS | `uswds` | `3.14.0` | CSS + Sass | `data-theme`, `_uswds-theme.scss`, and scoped component overrides |
+| Foundation for Sites | `foundation` | `6.9.0` | CSS + Sass | `data-theme`, `_foundation-settings.scss`, and scoped component overrides |
+| UIkit | `uikit` | `3.25.33` | CSS + Sass | `data-theme`, `_uikit-theme.scss`, and component + inverse overrides |
+| Materialize | `materialize` | `2.4.0` | CSS | `theme` attribute and `@materializecss/materialize` 2.4 MD3 variables |
+| Bulma | `bulma` | `1.0.4` | CSS | `data-theme` / `.theme-*`, Bulma v1 HSL variables, and system media query |
+| Primer | `primer` | `22.3.5` | CSS | `data-color-mode`, `@primer/primitives` `11.10.1` tokens, and lightweight rules |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -404,7 +407,7 @@ The `materialize` target is qualified against **`@materializecss/materialize` 2.
 (the maintained Materialize CSS v2 fork at `https://materializecss.github.io/materialize/`
 and `https://materializeweb.com`). It does **not** target the abandoned
 `materialize-css` 1.0.0 package, Material UI (MUI), or Material Components Web (MDC).
-See `examples/materialize/README.md` for the reproducible
+See [`examples/materialize/`](../examples/materialize/README.md) for the reproducible
 example and browser contrast qualification.
 
 ### Native theming mechanism and host setup
@@ -681,3 +684,77 @@ bytes, credits and every manifest checksum. The optional real-browser test is
 scripts/check-platform-export.mjs, using an existing Playwright installation
 (PLAYWRIGHT_MODULE and optional TEST_BROWSER). No npm package is published and
 the existing release archive contracts remain unchanged.
+
+## Troubleshooting
+
+- **Colors do not change or partially revert to framework defaults:** Verify
+  `theme.css` is loaded **after** the framework's compiled stylesheet, and check
+  that `<html>` sets the exact root attribute for that platform
+  (`data-md-color-scheme` for Zensical, `data-bs-theme` for Bootstrap, `theme`
+  for Materialize, `data-color-mode` + `data-light-theme`/`data-dark-theme` for
+  Primer, and `data-theme` for Starlight, Tailwind, USWDS, Foundation, UIkit,
+  and Bulma).
+- **Sass compilation errors on `@import` or legacy color functions:**
+  Foundation for Sites 6.9.0 and UIkit 3.25.33 still rely on Sass `@import` and
+  legacy global color functions removed in Dart Sass 2.0. Compile Sass-based
+  targets with Dart Sass 1.x (such as pure-JS `sass` `1.109.0`). For USWDS,
+  pass `@uswds/uswds/packages` on your Sass load path and keep unquoted hex
+  values in `$theme-color-*` settings.
+- **Package mismatches:** The `materialize` target requires the maintained
+  `@materializecss/materialize` `2.4.0` package (not legacy `materialize-css`
+  `1.0.0`). The `foundation` target covers `foundation-sites` `6.9.0` only
+  (Foundation for Emails is out of scope).
+- **Fixed export flips under OS dark mode:** Remove old mode-switching scripts
+  and confirm you exported with `--appearance light` or `--appearance dark`
+  (or selected **Light only** / **Dark only** in the explorer).
+- **Browser ZIP export reports missing checksum support:** `crypto.subtle`
+  requires a secure context (`https:`, `localhost`, or supported `file:`
+  origins). Use `scripts/export-adapter.mjs` from a local checkout when your
+  browser disables Web Crypto.
+- **CLI exporter refuses to run:** `scripts/export-adapter.mjs` requires a
+  clean Git checkout (no modified or untracked files) and a new `--output`
+  directory outside the repository so provenance hashes stay exact.
+
+## Adding a new platform adapter
+
+Platform adapters are declarative and registry-driven so the explorer UI,
+browser ZIP bundler, CLI exporter, and generic contract tests pick up new
+targets automatically without hardcoded platform lists:
+
+1. **Register the target in [`shared/theme-adapters.js`](../shared/theme-adapters.js):**
+   Add a single `registerTarget(id, { meta, aliases, modeDeclarations, componentRules, extraFiles, guide })`
+   block right above `// __REGISTER_ADAPTERS_END__`. Supply complete frozen
+   `meta` fields (`version`, `label`, `category`, `delivery`, `modeHook`,
+   `summary`, `compatibilityNote`, `controlAssets`, `selectors`,
+   `primaryCheckVar`). Reuse the shared zero-dependency `ThemeAdapters.colors`
+   helpers (`expandHex`, `parseHex`, `hexToRgb`, `hexToHsl`,
+   `relativeLuminance`, `contrastRatio`, `pickContrast`, `colorDistance`) to
+   derive RGB/HSL channels or select contrast-safe foreground roles without
+   per-palette overrides. Keep emitted CSS concise to protect the standalone
+   `index.html` size budget.
+2. **Keep `shared/theme-adapter-bundle.js`, `scripts/export-adapter.mjs`, and `preview/` data-driven:**
+   Standard targets need no edits to those files. Idiomatic Sass partial
+   filenames starting with `_` (such as `_uswds-theme.scss`) are already
+   accepted by the ZIP bundler.
+3. **Add an isolated qualification example under `examples/<target>/`:**
+   Pin the exact tested framework version in `package.json` and
+   `package-lock.json` (never add root dependencies), ignore `/dist/` in
+   `.gitignore` so compiled vendor CSS is not committed to Git or bundled into
+   release archives (`scripts/build-release.mjs` stays unchanged), import
+   `../../shared/theme-adapters.js` directly in `build.mjs`, and include
+   `index.html`, `example.test.mjs`, `README.md`, and upstream license notices.
+4. **Wire CI and documentation:**
+   Add `examples/<target>` to the `examples` matrix in
+   [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)
+   (`npm ci --ignore-scripts`, `npm run build`, `npm test`, and
+   `npm audit --audit-level=moderate` with zero moderate+ vulnerabilities),
+   add target-specific assertions in
+   [`scripts/theme-adapters.test.mjs`](../scripts/theme-adapters.test.mjs),
+   and document the pinned version, host setup, fixed-mode behavior, and
+   limitations in `docs/ADAPTERS.md`.
+5. **Verify before opening a PR:**
+   Run `node scripts/build-themes.mjs`, `node scripts/build-themes.mjs --check`,
+   `node --test scripts/*.test.mjs`, `npm --prefix examples/<target> run build && npm --prefix examples/<target> test`,
+   and real-browser checks (`scripts/check-platform-export.mjs` plus contrast,
+   hover, focus, disabled, error, and fixed-mode checks across representative
+   catalog palettes and viewports).
