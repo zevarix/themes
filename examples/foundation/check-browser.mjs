@@ -80,6 +80,8 @@ async function waitStylesSettled(page) {
 }
 
 async function auditPage(page, palette, appearance, label) {
+  // Firefox can retain the previous hover position across navigations.
+  await page.mouse.move(0, 0);
   await waitStylesSettled(page);
   const metrics = await page.evaluate(() => {
     function effectiveBg(el) {
