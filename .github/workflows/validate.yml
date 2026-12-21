@@ -64,6 +64,8 @@ jobs:
             name: Verify Materialize 2.4 adapter example
           - example: bulma
             name: Verify Bulma adapter example
+          - example: primer
+            name: Verify Primer adapter example
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

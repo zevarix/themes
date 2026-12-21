@@ -1299,6 +1299,233 @@
     },
   });
 
+  const primerAliases = {
+    "bgColor-default": "ground", "color-canvas-default": "ground",
+    "bgColor-muted": "panel", "color-canvas-subtle": "panel",
+    "bgColor-inset": "card", "color-canvas-inset": "card",
+    "bgColor-emphasis": "ink", "bgColor-inverse": "sidebar",
+    "bgColor-disabled": "track", "color-input-disabled-bg": "track",
+    "fgColor-default": "ink", "color-fg-default": "ink",
+    "fgColor-muted": "ink-2", "color-fg-muted": "ink-2", "color-fg-subtle": "ink-2",
+    "fgColor-onEmphasis": "on-ink", "color-fg-on-emphasis": "on-ink",
+    "fgColor-onInverse": "side-strong",
+    "fgColor-disabled": "ink-2", "color-primer-fg-disabled": "ink-2",
+    "borderColor-default": "line", "color-border-default": "line",
+    "borderColor-muted": "line", "color-border-muted": "line",
+    "borderColor-emphasis": "line-2", "borderColor-disabled": "line",
+    "bgColor-accent-muted": "info-bg", "color-accent-subtle": "info-bg",
+    "bgColor-accent-emphasis": "ink", "color-accent-emphasis": "ink",
+    "borderColor-accent-muted": "info-line", "borderColor-accent-emphasis": "info",
+    "bgColor-success-muted": "green-bg", "color-success-subtle": "green-bg",
+    "borderColor-success-muted": "green", "borderColor-success-emphasis": "green",
+    "bgColor-attention-muted": "amber-bg", "color-attention-subtle": "amber-bg",
+    "bgColor-attention-emphasis": "amber", "color-attention-emphasis": "amber",
+    "borderColor-attention-muted": "amber-line", "borderColor-attention-emphasis": "amber",
+    "bgColor-danger-muted": "red-soft", "color-danger-subtle": "red-soft",
+    "borderColor-danger-muted": "red", "borderColor-danger-emphasis": "red",
+    "bgColor-severe-muted": "amber-bg", "bgColor-severe-emphasis": "red-dark",
+    "borderColor-severe-muted": "amber-line", "borderColor-severe-emphasis": "amber",
+    "fgColor-neutral": "ink-2", "bgColor-neutral-muted": "panel", "color-neutral-subtle": "panel",
+    "bgColor-neutral-emphasis": "sidebar", "borderColor-neutral-muted": "line", "borderColor-neutral-emphasis": "line-2",
+    "control-fgColor-rest": "ink", "control-fgColor-placeholder": "ink-2",
+    "control-fgColor-disabled": "ink-2", "control-bgColor-rest": "card",
+    "control-bgColor-hover": "panel", "control-bgColor-active": "panel",
+    "control-bgColor-disabled": "track", "control-borderColor-disabled": "line",
+    "button-default-fgColor-rest": "ink", "button-default-bgColor-rest": "card",
+    "button-default-bgColor-hover": "panel", "button-default-bgColor-active": "panel",
+    "button-default-bgColor-selected": "panel", "button-default-bgColor-disabled": "track",
+    "button-default-borderColor-disabled": "line",
+    "button-primary-fgColor-rest": "on-ink", "button-primary-iconColor-rest": "on-ink",
+    "button-primary-bgColor-rest": "ink", "button-primary-bgColor-hover": "ink-hover",
+    "button-primary-bgColor-active": "ink-hover",
+    "button-primary-borderColor-rest": "ink", "button-primary-borderColor-hover": "ink-hover",
+    "button-primary-borderColor-active": "ink-hover",
+    "button-primary-fgColor-disabled": "ink-2", "button-primary-bgColor-disabled": "track",
+    "button-primary-borderColor-disabled": "line",
+    "button-outline-bgColor-rest": "card", "button-outline-fgColor-hover": "on-ink",
+    "button-outline-bgColor-hover": "ink", "button-outline-borderColor-hover": "ink",
+    "button-outline-fgColor-active": "on-ink", "button-outline-bgColor-active": "ink-hover",
+    "button-outline-borderColor-active": "ink-hover",
+    "button-outline-fgColor-disabled": "ink-2", "button-outline-bgColor-disabled": "track",
+    "button-danger-fgColor-disabled": "ink-2", "button-danger-bgColor-disabled": "track",
+    "header-bgColor": "sidebar", "color-header-bg": "sidebar",
+    "header-fgColor-default": "side-ink", "color-header-text": "side-ink",
+    "header-fgColor-logo": "side-strong", "color-header-logo": "side-strong",
+    "headerSearch-bgColor": "sidebar-2", "color-header-search-bg": "sidebar-2",
+    "headerSearch-borderColor": "side-dim", "color-header-search-border": "side-dim",
+    "sideNav-bgColor-selected": "card",
+  };
+  const primerPickFirst = (values, roles, surfaces, minRatio) =>
+    roles.find(role => surfaces.every(bg => contrastRatio(values[role], bg) >= minRatio)) || roles[roles.length - 1];
+  const primerPickBest = (values, roles, surfaces, minRatio, fallback) => {
+    let best = null, bestScore = -1;
+    for (const role of roles) {
+      const score = Math.min(...surfaces.map(bg => contrastRatio(values[role], bg)));
+      if (score >= minRatio && score > bestScore) { best = role; bestScore = score; }
+    }
+    return best || fallback;
+  };
+  function primerModeDeclarations(values) {
+    const surfaces = [values.ground, values.card];
+    const accentFg = primerPickFirst(values, ["detail", "info", "ink"], surfaces, 4.5);
+    const ctrlBorder = primerPickFirst(values, ["line-2", "ink-2"], surfaces, 3.0);
+    const dangerFg = primerPickBest(values, ["red-dark", "red"], surfaces, 4.5, "ink");
+    const successFg = primerPickBest(values, ["green-dark", "green"], [...surfaces, values["green-bg"]], 4.5, "ink");
+    const attentionFg = primerPickBest(values, ["amber"], [...surfaces, values["amber-bg"]], 4.5, "ink");
+    const dangerEmph = primerPickBest(values, ["red-dark", "red"], [values["on-ink"]], 3.0, "red-dark");
+    const successEmph = primerPickBest(values, ["green-dark", "green"], [values["on-ink"]], 3.0, "green-dark");
+    const dangerHoverBg = ["red-dark", "red"].find(bg =>
+      contrastRatio(pickContrast(values[bg], [values["on-ink"], values.ink]), values[bg]) >= 4.5
+    ) || "red-soft";
+    const dangerHoverFg = pickContrast(values[dangerHoverBg], [
+      { role: "on-ink", hex: values["on-ink"] },
+      { role: "ink", hex: values.ink },
+    ]).role;
+    const focusRole = primerPickFirst(values, ["detail", "ink"], surfaces, 3.0);
+    return [
+      "--fgColor-accent: var(--" + accentFg + ")",
+      "--fgColor-link: var(--" + accentFg + ")",
+      "--color-accent-fg: var(--" + accentFg + ")",
+      "--fgColor-danger: var(--" + dangerFg + ")",
+      "--fgColor-success: var(--" + successFg + ")",
+      "--fgColor-attention: var(--" + attentionFg + ")",
+      "--fgColor-severe: var(--" + attentionFg + ")",
+      "--bgColor-danger-emphasis: var(--" + dangerEmph + ")",
+      "--color-danger-emphasis: var(--" + dangerEmph + ")",
+      "--bgColor-success-emphasis: var(--" + successEmph + ")",
+      "--color-success-emphasis: var(--" + successEmph + ")",
+      "--focus-outline-color: var(--" + focusRole + ")",
+      "--focus-outlineColor: var(--" + focusRole + ")",
+      "--underlineNav-borderColor-active: var(--" + focusRole + ")",
+      "--control-borderColor-rest: var(--" + ctrlBorder + ")",
+      "--button-default-borderColor-rest: var(--" + ctrlBorder + ")",
+      "--button-default-borderColor-hover: var(--ink)",
+      "--button-default-borderColor-active: var(--ink)",
+      "--button-outline-fgColor-rest: var(--" + accentFg + ")",
+      "--button-danger-fgColor-rest: var(--" + dangerFg + ")",
+      "--button-danger-iconColor-rest: var(--" + dangerFg + ")",
+      "--button-danger-bgColor-hover: var(--" + dangerHoverBg + ")",
+      "--button-danger-borderColor-hover: var(--" + dangerHoverBg + ")",
+      "--button-danger-fgColor-hover: var(--" + dangerHoverFg + ")",
+      "--button-danger-iconColor-hover: var(--" + dangerHoverFg + ")",
+      "--button-danger-bgColor-active: var(--" + dangerHoverBg + ")",
+      "--button-danger-borderColor-active: var(--" + dangerHoverBg + ")",
+      "--button-danger-fgColor-active: var(--" + dangerHoverFg + ")",
+    ];
+  }
+
+  registerTarget("primer", {
+    meta: {
+      version: "22.3.5",
+      label: "Primer",
+      category: "frameworks",
+      delivery: "CSS",
+      modeHook: "data-color-mode",
+      summary: "Maps palette tokens to Primer Primitives custom properties and native color-mode attributes.",
+      compatibilityNote: "Verified with @primer/css 22.3.5 and @primer/primitives 11.10.1. Dual-mode leaves high-contrast themes untouched; no GitHub affiliation.",
+      controlAssets: ["mode-control.css"],
+      selectors: {
+        light: '[data-color-mode="light"][data-light-theme="light"], [data-color-mode="auto"][data-light-theme="light"]',
+        dark: '[data-color-mode="dark"][data-dark-theme="dark"], [data-color-mode="auto"][data-light-theme="dark"]',
+        fixed: ":root, [data-color-mode][data-color-mode][data-color-mode]",
+      },
+      primaryCheckVar: "color-canvas-default",
+    },
+    aliases: primerAliases,
+    modeDeclarations({ values }) {
+      return primerModeDeclarations(values);
+    },
+    componentRules({ pack, palette, appearance, valuesByMode }) {
+      const rules = [];
+      if (appearance === "both") {
+        // Mirror @primer/primitives' (0,3,0) prefers-color-scheme: dark rules for
+        // data-color-mode="auto" without matching *_high_contrast host themes.
+        const allTokens = [...new Set(validation.modes.flatMap(m => [
+          ...Object.keys(pack.semantic[m]), ...Object.keys(palette[m]),
+        ]))].sort();
+        const autoBlock = (sel, mode) => {
+          const vals = valuesByMode[mode];
+          const decls = [
+            "color-scheme: " + mode,
+            ...allTokens.map(k => "--" + k + ": " + (Object.hasOwn(vals, k) ? vals[k] : "initial")),
+            ...palette.pop.map((item, i) => "--pop-" + (i + 1) + ": " + item.hex),
+            "--accent: var(--ink)", "--accent-hover: var(--ink-hover)",
+            "--accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card))",
+            ...alias(primerAliases),
+            ...primerModeDeclarations(vals),
+          ];
+          return "  " + sel + " {\n" + decls.map(d => "    " + d + ";").join("\n") + "\n  }\n";
+        };
+        rules.push(
+          "@media (prefers-color-scheme: dark) {\n" +
+          autoBlock('[data-color-mode][data-color-mode="auto"][data-dark-theme="dark"]', "dark") +
+          autoBlock('[data-color-mode][data-color-mode="auto"][data-dark-theme="light"]', "light") +
+          "}\n"
+        );
+      }
+      // Component rules reference Primer functional custom properties so native
+      // high-contrast or colorblind host themes remain intact when selected.
+      rules.push(
+        block("a, .Link", ["color: var(--fgColor-link)", "text-decoration: underline", "text-underline-offset: 0.15em"]),
+        block(".Link--muted", ["color: var(--fgColor-muted)"]),
+        block(".Link--primary", ["color: var(--fgColor-default)"]),
+        block("a.btn, .Header-link, .subnav-item, .SideNav-item, .UnderlineNav-item, .filter-item", ["text-decoration: none"]),
+        block(".btn:focus-visible, a:focus-visible, .Link:focus-visible, .UnderlineNav-item:focus-visible, .subnav-item:focus-visible", ["outline: 2px solid var(--focus-outlineColor)", "outline-offset: 2px"]),
+        block(".btn:disabled, .btn[aria-disabled=\"true\"]", ["opacity: 1"]),
+        block(".Label", [
+          "display: inline-block", "padding: 0 7px", "font-size: 12px", "font-weight: 500", "line-height: 18px",
+          "border-radius: 2em", "color: var(--fgColor-default)", "background-color: var(--bgColor-neutral-muted)",
+          "border: 1px solid var(--borderColor-emphasis)",
+        ]),
+        block(".Label--accent", ["color: var(--fgColor-default)", "background-color: var(--bgColor-accent-muted)", "border-color: var(--borderColor-accent-emphasis)"]),
+        block(".Label--success", ["color: var(--fgColor-default)", "background-color: var(--bgColor-success-muted)", "border-color: var(--borderColor-success-emphasis)"]),
+        block(".Label--attention", ["color: var(--fgColor-default)", "background-color: var(--bgColor-attention-muted)", "border-color: var(--borderColor-attention-emphasis)"]),
+        block(".Label--danger", ["color: var(--fgColor-default)", "background-color: var(--bgColor-danger-muted)", "border-color: var(--borderColor-danger-emphasis)"]),
+        block(".flash", [
+          "padding: 12px 16px", "border-radius: 6px", "border: 1px solid var(--borderColor-accent-emphasis)",
+          "border-left-width: 4px", "color: var(--fgColor-default)", "background-color: var(--bgColor-accent-muted)",
+        ]),
+        block(".flash-warn", ["border-color: var(--borderColor-attention-emphasis)", "background-color: var(--bgColor-attention-muted)"]),
+        block(".flash-error", ["border-color: var(--borderColor-danger-emphasis)", "background-color: var(--bgColor-danger-muted)"]),
+        block(".flash-success", ["border-color: var(--borderColor-success-emphasis)", "background-color: var(--bgColor-success-muted)"]),
+        block(".flash a", ["color: inherit", "font-weight: 600"]),
+        block(".form-control:not(.Header-input):not([disabled]), .form-group .form-control:not(.Header-input):not([disabled]), .form-select:not([disabled])", ["background-color: var(--bgColor-inset)", "color: var(--fgColor-default)", "border-color: var(--control-borderColor-rest)"]),
+        block("[data-color-mode][data-color-mode] .form-select, .form-select", [
+          "background-image: linear-gradient(45deg, transparent 50%, var(--fgColor-default) 50%), linear-gradient(135deg, var(--fgColor-default) 50%, transparent 50%)",
+          "background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%",
+          "background-size: 5px 5px, 5px 5px",
+          "background-repeat: no-repeat",
+        ]),
+        block(".form-control:focus, .form-select:focus", ["border-color: var(--focus-outlineColor)", "box-shadow: inset 0 0 0 1px var(--focus-outlineColor)"]),
+        block(".form-group.errored .form-control, .form-group.errored .form-select", ["border-color: var(--borderColor-danger-emphasis)"]),
+        block(".note.error", ["color: var(--fgColor-danger)"]),
+        block(".form-group.errored .note.error", [
+          "position: static", "max-width: none", "padding: 4px 8px", "margin-top: 6px",
+          "color: var(--fgColor-default)", "background-color: var(--bgColor-danger-muted)",
+          "background-image: none", "border-color: var(--borderColor-danger-emphasis)",
+        ]),
+        block(".Header", ["border-bottom: 1px solid var(--headerSearch-borderColor)"]),
+        block(".Header .Header-input", ["background-color: var(--headerSearch-bgColor)", "color: var(--header-fgColor-default)", "border-color: var(--headerSearch-borderColor)"]),
+        block(".Header .form-select:not([disabled]), .Header .form-control:not([disabled])", ["border-color: var(--headerSearch-borderColor)"]),
+        block(".Header-input::placeholder", ["color: var(--header-fgColor-default)", "opacity: 1"]),
+        block(".Header a:focus-visible, .Header button:focus-visible, .Header .form-select:focus-visible", ["outline: 2px solid var(--header-fgColor-logo)", "outline-offset: 2px"]),
+        block(".UnderlineNav", ["display: flex", "flex-wrap: wrap", "gap: 8px", "border-bottom: 1px solid var(--borderColor-default)"]),
+        block(".UnderlineNav-item", ["display: inline-flex", "align-items: center", "padding: 8px 12px", "color: var(--fgColor-muted)", "border-bottom: 2px solid transparent", "margin-bottom: -1px"]),
+        block(".UnderlineNav-item:hover", ["color: var(--fgColor-default)", "border-bottom-color: var(--borderColor-emphasis)"]),
+        block('.UnderlineNav-item[aria-current]:not([aria-current="false"]), .UnderlineNav-item.selected', ["color: var(--fgColor-default)", "font-weight: 600", "border-bottom-color: var(--underlineNav-borderColor-active)"]),
+        block(".Box", ["background-color: var(--bgColor-inset)", "color: var(--fgColor-default)", "border: 1px solid var(--borderColor-default)", "border-radius: 6px"]),
+        block(".Box-header", ["padding: 12px 16px", "background-color: var(--bgColor-muted)", "border-bottom: 1px solid var(--borderColor-default)", "border-top-left-radius: 6px", "border-top-right-radius: 6px"]),
+        block(".Box-row", ["padding: 12px 16px", "border-top: 1px solid var(--borderColor-muted)"]),
+        block(".Box-row:first-of-type", ["border-top: 0"]),
+      );
+      return rules;
+    },
+    guide: {
+      both: 'Load theme.css after @primer/css (22.3.5) and compatible @primer/primitives (11.10.1, peer range 10.x || 11.x). Set data-color-mode="light", "dark", or "auto" with data-light-theme="light" and data-dark-theme="dark" on html. Dual-mode selectors target standard light and dark themes only, leaving explicit host high-contrast (light_high_contrast, dark_high_contrast), dark_dimmed, and colorblind Primer themes intact. Includes functional Primer tokens plus lightweight styles for .Link, .Label, .flash, .UnderlineNav, and .Box. This adapter is independent community tooling and does not imply GitHub affiliation or endorsement.',
+      fixed: appearance => 'Load theme.css after @primer/css (22.3.5) and compatible @primer/primitives (11.10.1). Set data-color-mode="' + appearance + '" and data-' + appearance + '-theme="' + appearance + '" on html and remove any host mode switch. Fixed exports lock [data-color-mode] scopes to the single emitted appearance even if data-color-mode="auto" or an opposite prefers-color-scheme is active, so do not combine a fixed export with host high-contrast theme switching. This adapter is independent community tooling and does not imply GitHub affiliation or endorsement.',
+    },
+  });
+
   // __REGISTER_ADAPTERS_END__
 
   const targets = Object.freeze(targetMeta);
