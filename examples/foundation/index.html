@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zevarix Themes + Foundation for Sites 6.9.0 Qualification Example</title>
+    <link rel="stylesheet" href="dist/foundation.css">
+    <link rel="stylesheet" id="adapter-theme-link" href="dist/theme.css">
+    <link rel="stylesheet" id="mode-control-link" href="dist/mode-control.css">
+    <style>
+      /* Minimal page-layout glue only; all Foundation component colors come from compiled Foundation + theme.css. */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        padding: 0.5rem 1rem;
+        background-color: var(--ink);
+        color: var(--on-ink);
+        z-index: 100;
+      }
+      .skip-link:focus {
+        left: 0.75rem;
+        top: 0.75rem;
+      }
+      .qual-topbar-inner {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+      }
+      .qual-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+      }
+      .qual-control-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .qual-controls label {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--side-ink);
+      }
+      .qual-controls select {
+        margin: 0;
+        width: auto;
+        min-width: 10.5rem;
+        height: 2.25rem;
+      }
+      .qual-main {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+      .qual-section + .qual-section {
+        margin-top: 2.25rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+      .qual-button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+      .qual-button-row .button {
+        margin-bottom: 0;
+      }
+      .qual-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        background-color: var(--sidebar);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        margin-bottom: 0.75rem;
+      }
+      .qual-mode-badge {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        background-color: var(--sidebar-2);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+      }
+      .qual-mode-badge[hidden] {
+        display: none;
+      }
+      .qual-footer {
+        background-color: var(--panel);
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+        padding: 1.5rem 0;
+      }
+      .qual-footer p {
+        margin: 0 0 0.35rem;
+        font-size: 0.875rem;
+        color: var(--ink-2);
+      }
+      .qual-footer p:last-child {
+        margin-bottom: 0;
+      }
+      .qual-table-wrap {
+        overflow-x: auto;
+      }
+      .qual-table-wrap tbody th {
+        text-align: left;
+      }
+      .top-bar .menu-text {
+        padding-left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="top-bar" aria-label="Primary site header">
+      <div class="grid-container qual-topbar-inner">
+        <div class="top-bar-left">
+          <nav aria-label="Primary navigation">
+            <ul class="menu">
+              <li class="menu-text"><a href="#main-content" id="site-brand">Operations Console</a></li>
+              <li class="is-active"><a href="#overview" id="nav-active" aria-current="page">Overview</a></li>
+              <li><a href="#buttons-section" id="nav-buttons">Actions</a></li>
+              <li><a href="#forms-section" id="nav-forms">Forms</a></li>
+              <li><a href="#cards-tables-section" id="nav-data">Records</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="top-bar-right qual-controls" id="qual-controls">
+          <div class="qual-control-group" id="palette-picker-wrap">
+            <label for="palette-select">Palette</label>
+            <select id="palette-select" aria-label="Select qualification palette"></select>
+          </div>
+          <div class="qual-control-group" id="mode-control-wrap">
+            <div class="mode-control" role="group" aria-label="Color mode">
+              <button type="button" data-mode="light" aria-pressed="true">Light</button>
+              <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <span class="qual-mode-badge" id="fixed-mode-badge" hidden></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="grid-container qual-main">
+      <section id="overview" class="qual-section">
+        <span class="qual-badge" id="active-palette-tag">Sonoran Dusk</span>
+        <h1>Institutional Service Workspace</h1>
+        <p class="lead">
+          Qualification example compiled with <strong>foundation-sites 6.9.0</strong> using
+          <code>_foundation-settings.scss</code> and runtime <code>theme.css</code> overrides.
+          Inspect the <a href="#callouts-section" id="sample-inline-link">semantic status callouts</a>
+          or jump to <a href="#forms-section" id="sample-second-link">form validation states</a>.
+        </p>
+
+        <nav aria-label="Section sub-navigation">
+          <ul class="menu" id="page-menu">
+            <li class="is-active"><a href="#overview" id="page-menu-active" aria-current="true">Summary</a></li>
+            <li><a href="#callouts-section" id="page-menu-link">Notices</a></li>
+            <li><a href="#cards-tables-section">Schedule</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section id="buttons-section" class="qual-section" aria-labelledby="buttons-heading">
+        <h2 id="buttons-heading">Buttons &amp; interaction states</h2>
+        <div class="qual-button-row">
+          <button type="button" class="button primary" id="btn-primary">Deploy release</button>
+          <button type="button" class="button secondary" id="btn-secondary">Save draft</button>
+          <button type="button" class="button success" id="btn-success">Approve request</button>
+          <button type="button" class="button warning" id="btn-warning">Hold queue</button>
+          <button type="button" class="button alert" id="btn-alert">Revoke token</button>
+          <button type="button" class="button primary" id="btn-disabled" disabled>Disabled solid</button>
+        </div>
+        <div class="qual-button-row">
+          <button type="button" class="button hollow primary" id="btn-hollow-primary">Hollow primary</button>
+          <button type="button" class="button hollow secondary" id="btn-hollow-secondary">Hollow secondary</button>
+          <button type="button" class="button hollow success" id="btn-hollow-success">Hollow success</button>
+          <button type="button" class="button hollow warning" id="btn-hollow-warning">Hollow warning</button>
+          <button type="button" class="button hollow alert" id="btn-hollow-alert">Hollow alert</button>
+          <button type="button" class="button hollow primary" id="btn-hollow-disabled" disabled>Disabled hollow</button>
+        </div>
+      </section>
+
+      <section id="callouts-section" class="qual-section" aria-labelledby="callouts-heading">
+        <h2 id="callouts-heading">Semantic callouts</h2>
+        <div class="callout" id="callout-default">
+          <h3>Default callout</h3>
+          <p>Neutral callout container using card surface, border line, and body ink.</p>
+        </div>
+        <div class="callout primary" id="callout-primary">
+          <h3>Primary notice</h3>
+          <p>Scheduled maintenance runs Saturday at 02:00 UTC. Read the <a href="#overview">release checklist</a>.</p>
+        </div>
+        <div class="callout secondary" id="callout-secondary">
+          <h3>Secondary update</h3>
+          <p>Configuration snapshots archive nightly to regional storage.</p>
+        </div>
+        <div class="callout success" id="callout-success">
+          <h3>Success confirmation</h3>
+          <p>All 6 qualification palettes passed checksum validation. View <a href="#cards-tables-section">records</a>.</p>
+        </div>
+        <div class="callout warning" id="callout-warning">
+          <h3>Warning notice</h3>
+          <p>Certificate renewal is due within 14 days for the staging cluster.</p>
+        </div>
+        <div class="callout alert" id="callout-alert">
+          <h3>Alert notification</h3>
+          <p>Account code validation failed. Review the <a href="#forms-section">highlighted form field</a>.</p>
+        </div>
+      </section>
+
+      <section id="forms-section" class="qual-section" aria-labelledby="forms-heading">
+        <h2 id="forms-heading">Forms, disabled &amp; invalid states</h2>
+        <form id="account-form" novalidate>
+          <div class="grid-x grid-margin-x">
+            <div class="cell medium-6">
+              <label for="org-name">Organization name
+                <input type="text" id="org-name" name="org-name" value="Northwind Systems" aria-describedby="org-help">
+              </label>
+              <p class="help-text" id="org-help">Displayed on audit reports and release manifests.</p>
+            </div>
+            <div class="cell medium-6">
+              <label for="env-select">Deployment environment
+                <select id="env-select" name="env-select">
+                  <option value="prod">Production</option>
+                  <option value="staging">Staging</option>
+                  <option value="sandbox">Sandbox</option>
+                </select>
+              </label>
+            </div>
+            <div class="cell medium-6">
+              <label for="account-code" id="account-code-label" class="is-invalid-label">Account code
+                <input type="text" id="account-code" name="account-code" class="is-invalid-input" value="BAD-00" aria-invalid="true" aria-describedby="account-code-error">
+              </label>
+              <span class="form-error is-visible" id="account-code-error" role="alert">Enter a valid account code such as NW-4821.</span>
+            </div>
+            <div class="cell medium-6">
+              <label for="tenant-id">Assigned tenant ID (disabled)
+                <input type="text" id="tenant-id" name="tenant-id" value="TENANT-042" disabled>
+              </label>
+            </div>
+            <div class="cell">
+              <label for="change-notes">Change summary
+                <textarea id="change-notes" name="change-notes" rows="3">Quarterly Foundation for Sites palette refresh.</textarea>
+              </label>
+            </div>
+            <div class="cell">
+              <button type="submit" class="button primary" id="form-submit-btn">Validate account code</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="cards-tables-section" class="qual-section" aria-labelledby="cards-heading">
+        <h2 id="cards-heading">Cards &amp; data table</h2>
+        <div class="grid-x grid-margin-x">
+          <div class="cell medium-6">
+            <div class="card" id="card-primary">
+              <div class="card-divider">
+                <h3>Sass build baseline</h3>
+              </div>
+              <div class="card-section">
+                <p>Compile <code>_foundation-settings.scss</code> before <code>foundation</code> to theme Sass-derived components and mixins.</p>
+              </div>
+            </div>
+          </div>
+          <div class="cell medium-6">
+            <div class="card" id="card-secondary">
+              <div class="card-divider">
+                <h3>Runtime mode layer</h3>
+              </div>
+              <div class="card-section">
+                <p>Load <code>theme.css</code> after compiled Foundation CSS to toggle light and dark appearances without recompiling Sass.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qual-table-wrap">
+          <table class="hover" id="service-table">
+            <caption>Service cluster release schedule</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cluster</th>
+                <th scope="col">Window</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">us-west-primary</th>
+                <td>02:00 UTC</td>
+                <td>Ready</td>
+              </tr>
+              <tr>
+                <th scope="row">eu-central-edge</th>
+                <td>04:00 UTC</td>
+                <td>Scheduled</td>
+              </tr>
+              <tr>
+                <th scope="row">ap-south-replica</th>
+                <td>06:00 UTC</td>
+                <td>Verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="qual-footer">
+      <div class="grid-container">
+        <p>
+          <strong>Zevarix Themes Foundation for Sites Adapter Qualification Example</strong> — Compiled
+          against <code>foundation-sites</code> 6.9.0 (Foundation for Sites only; Foundation for Emails
+          is out of scope).
+        </p>
+        <p>
+          Automated contrast checks verify exported role pairs and sample states only; verify final
+          application accessibility in your consuming site.
+        </p>
+      </div>
+    </footer>
+
+    <script src="dist/palettes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

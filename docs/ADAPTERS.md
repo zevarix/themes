@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap or USWDS, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS or Foundation for Sites, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -54,6 +54,7 @@ commit when reproducing or updating it.
 | Tailwind CSS | 4.3.5 | Runtime theme.css plus @theme inline aliases in build input |
 | Bootstrap | 5.3.9 | Root data-bs-theme and scoped common component overrides |
 | USWDS | 3.14.0 | Native _uswds-theme.scss Sass settings plus runtime theme.css component overrides |
+| Foundation for Sites | 6.9.0 | Native _foundation-settings.scss Sass palette settings plus runtime theme.css component overrides |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -65,9 +66,10 @@ your consuming application. Palette exports do not certify application accessibi
 See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
-Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, and compiled
-`@uswds/uswds` 3.14.0. This is limited qualification, not an exhaustive
-platform-component or cross-browser support guarantee.
+Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, compiled
+`@uswds/uswds` 3.14.0, and compiled `foundation-sites` 6.9.0. This is limited
+qualification, not an exhaustive platform-component or cross-browser support
+guarantee.
 
 ## Fixed appearance integration
 
@@ -86,6 +88,10 @@ not by the CSS alone.
 - USWDS: recompile USWDS Sass with the emitted single-mode `_uswds-theme.scss`,
   load `theme.css` after the compiled stylesheet, set `data-theme="light"` or
   `data-theme="dark"` on `html`, and remove any host mode switch.
+- Foundation for Sites: recompile Foundation Sass with the emitted single-mode
+  `_foundation-settings.scss`, load `theme.css` after the compiled stylesheet,
+  set `data-theme="light"` or `data-theme="dark"` on `html`, and remove any host
+  mode switch.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
@@ -189,6 +195,90 @@ USWDS compiles static color values in Sass and has no native runtime dark mode:
   tooling. It does not imply U.S. federal endorsement, GSA approval, Section
   508 conformance, or complete WCAG 2.2 AA compliance. Automated contrast checks
   verify exported role pairs and example states only.
+
+## Foundation for Sites integration
+
+The `foundation` target is qualified against **`foundation-sites` 6.9.0**
+compiled with pure-JS **`sass` 1.109.0**. Foundation for Sites only;
+**Foundation for Emails is out of scope**. See
+[`examples/foundation/`](../examples/foundation/README.md) for the reproducible
+compiled example and browser contrast check.
+
+### Generated files and host setup
+
+- `_foundation-settings.scss`: Foundation 6.9 Sass variables using `!default`
+  mapping canonical roles to `$foundation-palette` (`primary`, `secondary`,
+  `success`, `warning`, `alert`), `$light-gray`, `$medium-gray`, `$dark-gray`,
+  `$black`, `$white`, `$body-background`, `$body-font-color`, `$anchor-color`,
+  `$anchor-color-hover`, `$global-weight-normal`, button/menu contrast text
+  colors, and default input/card borders.
+- `theme.css`: canonical custom properties, `--zf-*` aliases, contrast-aware
+  mode variables (`--zf-success-bg/fg/hover/text`, `--zf-warning-bg/fg/hover/text`,
+  `--zf-alert-bg/fg/hover/text`), and scoped Foundation component overrides.
+- `mode-control.css` (optional, dual-mode exports only): shared Light/Dark
+  segmented control styling; the host owns mode state and persistence.
+
+In your Sass entry point (with `foundation-sites/scss` on your Sass load path):
+
+```scss
+@import 'foundation-settings';
+@import 'foundation';
+@include foundation-everything;
+```
+
+Then load `theme.css` **after** the compiled Foundation stylesheet and set
+`data-theme="light"` or `data-theme="dark"` on `<html>`.
+
+### Build-time Sass vs runtime CSS
+
+Foundation for Sites compiles static color expressions in Sass (`scale-color`,
+`mix`, `smart-scale`, `color-pick-contrast`) and does not ship a native runtime
+dark mode:
+
+- **Works at runtime without recompiling Sass:** toggling `data-theme="light"`
+  and `data-theme="dark"` (or swapping `theme.css`) updates page surfaces,
+  text, links, `hr`/`code`/`kbd`, keyboard focus outlines, buttons (`.button`,
+  `.primary`, `.secondary`, `.success`, `.warning`, `.alert`, `.hollow`, hover,
+  and `:disabled`/`.disabled`), callouts (`.callout` and all 5 palette
+  variants plus inner links), navigation (`.top-bar`, `.menu`, `.is-active`),
+  forms (labels, `.help-text`, text inputs, `textarea`, `select` with a dynamic
+  `var(--ink)` chevron, `:focus`, `:disabled`/`[readonly]`, and Abide invalid
+  states `.is-invalid-input`, `.is-invalid-label`, `.form-error`), cards
+  (`.card`, `.card-divider`, `.card-section`), and tables (`table`, `thead`,
+  `tbody`, `tfoot`, striped rows, `.unstriped`, `.hover`).
+- **Requires recompiling Sass:** changing Sass-derived color functions or
+  mixins (`callout-style`, `button-style`, `smart-scale`), changing the
+  compiled single-mode baseline in fixed exports, or styling Foundation
+  components outside the runtime override set.
+
+### Role mappings, semantic contrast, and limitations
+
+- **Palette map (`$foundation-palette`):** `primary`=`ink`, `secondary`=`sidebar`,
+  `success`=`green-dark`/`green` (highest-contrast solid button pair with
+  `on-ink`/`ink`), `warning`=`amber`, `alert`=`red-dark`/`red`. Across all 135
+  catalog palettes in both light and dark modes, solid semantic buttons achieve
+  >= 4.91:1 (`alert`), >= 5.65:1 (`warning`), and >= 6.23:1 (`success`), and
+  hover states mix 14% toward the opposing contrast token (`ink` or `on-ink`)
+  to preserve or increase contrast.
+- **Callouts & semantic surfaces:** All `.callout` variants render body text
+  and callout links in `var(--ink)` on canonical semantic surfaces (`card`,
+  `info-bg`, `panel`, `green-bg`, `amber-bg`, `red-soft`) with semantic borders,
+  achieving >= 8.78:1 across all 135 palettes and avoiding dark-mode
+  `red-dark`/`green-dark` text contrast drops on tinted surfaces.
+- **Reported unsupported/borderline pairings:** A small subset of palettes have
+  palette-inherent semantic text contrast below 4.5:1 when used as foreground
+  text directly on `ground` or `card` (for example, `c64gs` light `amber` on
+  `ground` at 3.87:1 and `red-dark` on `ground` at 4.22:1; `arcade-midnight`
+  dark `red` on `card` at 4.40:1, though `red` on `ground` is 4.93:1). Decorative
+  `detail` and subtle `line-2` tokens fall below AA thresholds in low-contrast
+  palettes such as `wiid` and `nessy`, so links and form control borders map to
+  `ink` and `ink-2` instead. Verify hollow semantic buttons and inline form
+  errors on your selected palette and surface.
+- **Unsupported components:** Foundation components outside the runtime set
+  above (including accordion, badge, breadcrumbs, close button, drilldown,
+  dropdown, label, media object, off-canvas, orbit, pagination, progress bar,
+  reveal modal, slider, switch, tabs, thumbnail, title bar, and tooltip) rely
+  on compile-time Sass and may require additional host CSS in dark mode.
 
 ## Zensical appearance control
 
