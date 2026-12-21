@@ -297,3 +297,59 @@ test('uikit exports valid Sass variables, inverse styles, and contrast-aware run
   assert.match(guide, /variables-theme\.scss[\s\S]*mixins-theme\.scss[\s\S]*uikit-theme\.scss/);
   assert.match(guide, /inverse sections/);
 });
+
+test('materialize exports Material 3 CSS variables and contrast-aware overrides across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'materialize');
+    assert.deepEqual(Object.keys(dual), ['theme.css']);
+    const css = dual['theme.css'];
+    assert.ok(css.includes(':root[theme="light"] {'), palette.id + ' missing light theme selector');
+    assert.ok(css.includes(':root[theme="dark"] {'), palette.id + ' missing dark theme selector');
+
+    for (const selector of [
+      'a:not(.btn) {',
+      'nav, .appbar, .navbar, .nav-wrapper {',
+      '.btn, .btn-filled {',
+      '.btn-outlined, .btn.outlined {',
+      '.btn-flat, .btn.text {',
+      '.btn:disabled, .btn.disabled, .btn-disabled, .btn:disabled:hover, .btn.disabled:hover, .btn-disabled:hover {',
+      '.card, .card-panel {',
+      '.tabs {',
+      '.tabs .tab a:focus-visible {',
+      '.tabs .indicator {',
+      '.input-field input, .input-field textarea {',
+      '.input-field > label.active {',
+      '.input-field.error {',
+      '.input-field input.valid, .input-field input.valid:focus, .input-field textarea.valid, .input-field textarea.valid:focus {',
+      '.input-field input.invalid, .input-field input.invalid:focus, .input-field textarea.invalid, .input-field textarea.invalid:focus, .input-field.error input, .input-field.error textarea {',
+    ]) assert.ok(css.includes(selector), 'Missing Materialize component selector: ' + selector);
+
+    for (const mode of ['light', 'dark']) {
+      const props = properties(css, adapters.targets.materialize.selectors[mode]);
+      assert.equal(props['md-sys-color-background'], 'var(--ground)');
+      assert.equal(props['md-sys-color-surface'], 'var(--card)');
+      assert.equal(props['md-sys-color-primary'], 'var(--ink)');
+      assert.equal(props['md-sys-color-on-primary'], 'var(--on-ink)');
+      assert.equal(props['md-sys-color-secondary'], 'var(--sidebar)');
+      assert.equal(props['md-sys-color-on-secondary'], 'var(--side-strong)');
+      assert.equal(props['md-sys-color-error-container'], 'var(--red-soft)');
+      assert.equal(props['md-sys-color-on-error-container'], 'var(--ink)');
+      assert.equal(props['mw-disabled-color'], 'var(--ink-2)');
+      const errRole = props['md-sys-color-error'].slice(6, -1);
+      const okRole = props['mz-success'].slice(6, -1);
+      assert.ok(['red', 'red-dark'].includes(errRole));
+      assert.ok(['green', 'green-dark'].includes(okRole));
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      assert.ok(adapters.colors.contrastRatio(vals[okRole], vals.ground) >= 4.5, palette.id + ' ' + mode + ' success contrast');
+      assert.ok(adapters.colors.contrastRatio(vals.ink, vals['red-soft']) >= 4.5, palette.id + ' ' + mode + ' error-container contrast');
+    }
+
+    const fixedDark = adapters.renderAdapter(node.pack, palette.id, 'materialize', { appearance: 'dark', modeControl: true });
+    assert.ok(fixedDark['theme.css'].includes(':root, :root[theme] {'));
+    assert.doesNotMatch(fixedDark['theme.css'], /theme="light"/);
+  }
+  const guide = adapters.integrationGuide('materialize', 'both');
+  assert.match(guide, /@materializecss\/materialize 2\.4\.0/);
+  assert.match(guide, /not legacy materialize-css 1\.x/);
+  assert.match(guide, /theme="light" or "dark"/);
+});

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zevarix Themes + @materializecss/materialize 2.4.0 Qualification Example</title>
+    <link rel="stylesheet" href="dist/materialize.min.css">
+    <link rel="stylesheet" id="adapter-theme-link" href="dist/theme.css">
+    <link rel="stylesheet" id="mode-control-link" href="dist/mode-control.css">
+    <style>
+      /* Minimal page-layout glue only; all Materialize component colors come from materialize.min.css + theme.css. */
+      .qual-skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        padding: 0.5rem 1rem;
+        background-color: var(--ink);
+        color: var(--on-ink);
+        z-index: 1000;
+      }
+      .qual-skip:focus {
+        left: 0.5rem;
+        top: 0.5rem;
+      }
+      .qual-header .navbar {
+        height: auto;
+        min-height: var(--navbar-height);
+        padding: 0.5rem 0;
+      }
+      .qual-header .nav-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1.25rem;
+        padding: 0 1rem;
+      }
+      .qual-nav-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+      }
+      .qual-header .navbar .brand-logo {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+      .qual-header .navbar ul:not(.dropdown-content) {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0;
+      }
+      .qual-header .navbar ul:not(.dropdown-content) > li > a {
+        padding: 0.45rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+      }
+      .qual-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+      }
+      .qual-toolbar-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .qual-toolbar label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--side-ink);
+        margin: 0;
+      }
+      .qual-toolbar select.browser-default {
+        width: auto;
+        min-width: 10.5rem;
+        height: 2.25rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        background-color: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--side-dim);
+        font-size: 0.875rem;
+      }
+      .qual-mode-badge[hidden] {
+        display: none;
+      }
+      .qual-mode-badge {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        background-color: var(--sidebar-2);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .qual-main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+      }
+      .qual-section + .qual-section {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+      .qual-section h1 {
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        margin: 0.5rem 0 0.75rem;
+        line-height: 1.2;
+      }
+      .qual-section h2 {
+        font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+        margin: 0 0 1rem;
+        line-height: 1.25;
+      }
+      .qual-tag {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background-color: var(--sidebar);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .qual-button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .qual-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem 1.75rem;
+        margin-top: 1rem;
+      }
+      .qual-form-grid .input-field {
+        margin: 0;
+      }
+      .qual-form-grid .input-field input,
+      .qual-form-grid .input-field textarea {
+        width: 100%;
+        min-height: 56px;
+      }
+      .qual-form-grid .input-field.outlined input {
+        height: 56px;
+      }
+      .qual-form-span {
+        grid-column: 1 / -1;
+      }
+      .qual-tab-panel {
+        padding: 1.25rem;
+        background-color: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+      }
+      .qual-tab-panel[hidden] {
+        display: none;
+      }
+      .qual-card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+      .qual-card-grid .card {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .qual-card-grid .card .card-content {
+        flex: 1 1 auto;
+      }
+      .qual-card-grid .card .card-action {
+        padding: 1rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+      }
+      .qual-card-grid .card .card-action a:first-child,
+      .qual-card-grid .card .card-action a:last-child {
+        margin-inline: 0;
+      }
+      .qual-table-wrap {
+        overflow-x: auto;
+        margin-top: 1.5rem;
+        background-color: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .qual-table-wrap table {
+        margin: 0;
+      }
+      .qual-table-wrap th,
+      .qual-table-wrap td {
+        padding: 0.75rem 1rem;
+      }
+      .qual-footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1rem 1.5rem;
+      }
+      .qual-footer-inner p {
+        margin: 0.35rem 0;
+        font-size: 0.875rem;
+      }
+      .qual-transparent-tabs-wrap {
+        margin-top: 1.25rem;
+        padding: 0.5rem 1rem 0;
+        border-radius: 8px;
+        background-color: var(--sidebar);
+        color: var(--side-ink);
+        border: 1px solid var(--side-line);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="qual-skip" href="#main-content">Skip to main content</a>
+
+    <header class="qual-header appbar">
+      <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-wrapper">
+          <div class="qual-nav-left">
+            <a href="#main-content" class="brand-logo" id="site-brand">Materialize Studio</a>
+            <ul>
+              <li class="active"><a href="#overview" class="active" id="nav-link-active">Overview</a></li>
+              <li><a href="#fields-section" id="nav-link-fields">Text Fields</a></li>
+              <li><a href="#tabs-section" id="nav-link-tabs">Tabs</a></li>
+              <li><a href="#cards-section" id="nav-link-cards">Cards</a></li>
+            </ul>
+          </div>
+
+          <div class="qual-toolbar" id="qual-controls">
+            <div class="qual-toolbar-group" id="palette-picker-wrap">
+              <label for="palette-select">Palette</label>
+              <select id="palette-select" class="browser-default" aria-label="Select qualification palette"></select>
+            </div>
+            <div class="qual-toolbar-group" id="mode-control-wrap">
+              <div class="mode-control" role="group" aria-label="Color mode">
+                <button type="button" data-mode="light" aria-pressed="true">Light</button>
+                <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+            <span class="qual-mode-badge" id="fixed-mode-badge" hidden></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="qual-main">
+      <section id="overview" class="qual-section">
+        <span class="qual-tag" id="active-palette-tag">Sonoran Dusk</span>
+        <h1>Materialize 2.4.0 Theme Qualification</h1>
+        <p>
+          Reproducible consumer running <strong>@materializecss/materialize 2.4.0</strong>
+          (the maintained Materialize CSS v2 fork with native Material 3 custom properties and
+          <code>theme="light"</code> / <code>theme="dark"</code> root attributes). Inspect the
+          <a href="#fields-section" id="sample-inline-link">floating-label text fields</a> or review the
+          <a href="#tabs-section" id="sample-secondary-link">interactive tab switcher</a> below.
+        </p>
+
+        <div class="card-panel" id="overview-panel">
+          <strong>Native theming + scoped overrides:</strong>
+          <code>theme.css</code> maps Zevarix canonical roles to Materialize 2.4.0
+          <code>--md-sys-color-*</code> tokens and overrides upstream hard-coded active, focus, and
+          disabled colors without touching palette definitions.
+        </div>
+
+        <blockquote>
+          Verified directly against <code>@materializecss/materialize@2.4.0</code> — not legacy
+          <code>materialize-css@1.0.0</code>, MUI, or Material Components Web.
+        </blockquote>
+      </section>
+
+      <section id="buttons-section" class="qual-section" aria-labelledby="buttons-heading">
+        <h2 id="buttons-heading">Buttons &amp; Disabled States</h2>
+        <div class="qual-button-row">
+          <button type="button" class="btn btn-filled" id="btn-filled">Filled Primary</button>
+          <button type="button" class="btn btn-tonal" id="btn-tonal">Tonal Action</button>
+          <button type="button" class="btn btn-elevated" id="btn-elevated">Elevated Action</button>
+          <button type="button" class="btn btn-outlined" id="btn-outlined">Outlined Action</button>
+          <button type="button" class="btn btn-flat" id="btn-flat">Flat Text</button>
+          <button type="button" class="btn btn-filled" id="btn-filled-disabled" disabled>Disabled Filled</button>
+          <button type="button" class="btn btn-outlined" id="btn-outlined-disabled" disabled>Disabled Outlined</button>
+          <button type="button" class="btn btn-flat" id="btn-flat-disabled" disabled>Disabled Flat</button>
+        </div>
+      </section>
+
+      <section id="fields-section" class="qual-section" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">Floating Labels, Text Fields &amp; Validation</h2>
+        <form id="profile-form" novalidate>
+          <div class="qual-form-grid">
+            <div class="input-field">
+              <input id="field-populated" type="text" placeholder=" " value="Jordan Alvarez">
+              <label for="field-populated" class="active" id="label-populated">Project owner (filled)</label>
+              <span class="supporting-text" id="support-populated">Floating label active above populated value.</span>
+            </div>
+
+            <div class="input-field">
+              <input id="field-idle" type="text" placeholder=" ">
+              <label for="field-idle" id="label-idle">Workspace nickname</label>
+              <span class="supporting-text" id="support-idle">Focus or type to animate the floating label.</span>
+            </div>
+
+            <div class="input-field outlined">
+              <input id="field-outlined" type="text" placeholder=" " value="release-2026-q4">
+              <label for="field-outlined" class="active" id="label-outlined">Release channel (outlined)</label>
+              <span class="supporting-text" id="support-outlined">Outlined floating label notch matches surface.</span>
+            </div>
+
+            <div class="input-field">
+              <input id="field-valid" type="email" class="valid" placeholder=" " value="jordan@example.org">
+              <label for="field-valid" class="active" id="label-valid">Verified email</label>
+              <span class="helper-text" id="helper-valid" data-success="Verified domain format"></span>
+            </div>
+
+            <div class="input-field error" id="error-field-wrap">
+              <input id="field-invalid" type="text" class="invalid" aria-invalid="true" aria-describedby="helper-invalid" placeholder=" " value="BAD">
+              <label for="field-invalid" class="active" id="label-invalid">Release tag (required)</label>
+              <span class="helper-text" id="helper-invalid" role="alert" data-error="Enter a tag matching vX.Y.Z (for example, v2.4.0)"></span>
+            </div>
+
+            <div class="input-field outlined error">
+              <input id="field-outlined-error" type="text" class="invalid" aria-invalid="true" aria-describedby="support-outlined-error" placeholder=" " value="invalid-slug!">
+              <label for="field-outlined-error" class="active" id="label-outlined-error">Package slug (outlined error)</label>
+              <span class="supporting-text" id="support-outlined-error">Use lowercase letters, numbers, and hyphens only.</span>
+            </div>
+
+            <div class="input-field">
+              <input id="field-disabled" type="text" placeholder=" " value="LOCKED-ORG-04" disabled>
+              <label for="field-disabled" class="active" id="label-disabled">Organization ID (disabled)</label>
+              <span class="supporting-text" id="support-disabled">Assigned by administrator; overrides hard-coded #8886.</span>
+            </div>
+
+            <div class="input-field qual-form-span">
+              <textarea id="field-notes" class="materialize-textarea" placeholder=" ">Release candidate verified across light and dark appearances.</textarea>
+              <label for="field-notes" class="active" id="label-notes">Deployment notes</label>
+              <span class="supporting-text" id="support-notes">Multi-line textarea with floating label.</span>
+            </div>
+          </div>
+
+          <div class="qual-button-row" style="margin-top: 1.25rem;">
+            <button type="submit" class="btn btn-filled" id="btn-validate">Validate release tag</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tabs-section" class="qual-section" aria-labelledby="tabs-heading">
+        <h2 id="tabs-heading">Interactive Tabs</h2>
+        <ul class="tabs" id="demo-tabs">
+          <li class="tab"><a class="active" href="#tab-overview" id="tab-link-overview">Overview</a></li>
+          <li class="tab"><a href="#tab-tokens" id="tab-link-tokens">Token Mapping</a></li>
+          <li class="tab"><a href="#tab-states" id="tab-link-states">States &amp; Focus</a></li>
+          <li class="tab disabled"><a href="#tab-locked" id="tab-link-disabled" aria-disabled="true" tabindex="-1">Archived</a></li>
+        </ul>
+
+        <div id="tab-overview" class="qual-tab-panel">
+          <h3>Overview</h3>
+          <p>
+            Materialize 2.4.0 tabs use <code>M.Tabs.init()</code> to move the active indicator and
+            toggle panels. This adapter restores keyboard <code>:focus-visible</code> outlines that
+            upstream CSS removes with <code>outline: none</code>.
+          </p>
+        </div>
+        <div id="tab-tokens" class="qual-tab-panel" hidden>
+          <h3>Token Mapping</h3>
+          <p>
+            Canonical tokens map directly to Material 3 system variables: <code>--md-sys-color-background</code>,
+            <code>--md-sys-color-surface</code>, <code>--md-sys-color-primary</code>,
+            <code>--md-sys-color-secondary</code>, and contrast-selected <code>--md-sys-color-error</code>.
+          </p>
+        </div>
+        <div id="tab-states" class="qual-tab-panel" hidden>
+          <h3>States &amp; Focus</h3>
+          <p>
+            Active, hover, keyboard focus, disabled, and validation error states are styled from
+            canonical palette tokens rather than hard-coded grays or low-opacity mixes.
+          </p>
+        </div>
+        <div id="tab-locked" class="qual-tab-panel" hidden>
+          <h3>Archived</h3>
+          <p>Disabled tab content.</p>
+        </div>
+
+        <div class="qual-transparent-tabs-wrap">
+          <ul class="tabs tabs-transparent" id="transparent-tabs" aria-label="Surface navigation tabs">
+            <li class="tab"><a class="active" href="#overview" id="transparent-tab-active">Active bar tab</a></li>
+            <li class="tab"><a href="#cards-section" id="transparent-tab-idle">Inactive bar tab</a></li>
+            <li class="tab disabled"><a href="#overview" id="transparent-tab-disabled" aria-disabled="true" tabindex="-1">Disabled bar tab</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="cards-section" class="qual-section" aria-labelledby="cards-heading">
+        <h2 id="cards-heading">Cards &amp; Token Table</h2>
+        <div class="qual-card-grid">
+          <article class="card" id="card-primary">
+            <div class="card-content">
+              <h3 class="card-title">Material 3 Surface</h3>
+              <p>
+                Cards map <code>--md-sys-color-surface</code> and <code>--md-sys-color-surface-tint</code>
+                to canonical <code>var(--card)</code> so surfaces stay crisp in both light and dark modes
+                without muddy 17% tint blending.
+              </p>
+            </div>
+            <div class="card-action">
+              <a href="#fields-section" id="card-action-link">Inspect form fields</a>
+              <a href="#tabs-section" class="btn btn-outlined" id="card-action-btn">Open tabs</a>
+            </div>
+          </article>
+
+          <article class="card" id="card-secondary">
+            <div class="card-content">
+              <h3 class="card-title">Validation &amp; Contrast</h3>
+              <p>
+                Error and success tokens select the higher-contrast semantic shade per mode, keeping
+                validation helpers and dark-mode containers readable across the 135-palette catalog.
+              </p>
+            </div>
+            <div class="card-action">
+              <a href="#buttons-section" id="card-secondary-link">Review button states</a>
+              <a href="#overview" class="btn btn-flat" id="card-secondary-flat">Back to top</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="qual-table-wrap">
+          <table class="striped highlight" id="token-table">
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Materialize 2.4 Target</th>
+                <th scope="col">Zevarix Token</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Primary action</td>
+                <td><code>--md-sys-color-primary</code></td>
+                <td><code>var(--ink)</code></td>
+              </tr>
+              <tr>
+                <td>Surface / card</td>
+                <td><code>--md-sys-color-surface</code></td>
+                <td><code>var(--card)</code></td>
+              </tr>
+              <tr>
+                <td>Page background</td>
+                <td><code>--md-sys-color-background</code></td>
+                <td><code>var(--ground)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="qual-footer-inner">
+        <p>
+          <strong>Zevarix Themes Materialize Adapter Qualification Example</strong> — Independent
+          demonstration targeting <code>@materializecss/materialize</code> 2.4.0 (MIT). Not affiliated
+          with Google Material Design or legacy <code>materialize-css</code> 1.x.
+        </p>
+        <p>
+          Automated contrast checks verify exported role pairs and sample states only; verify real
+          application content and additional components in your consuming host.
+        </p>
+      </div>
+    </footer>
+
+    <script src="dist/materialize.min.js"></script>
+    <script src="dist/palettes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
