@@ -193,3 +193,58 @@ test('uswds exports valid Sass settings and contrast-aware runtime CSS across al
   assert.match(guide, /recompiling Sass/);
   assert.match(guide, /does not imply U\.S\. federal endorsement/);
 });
+
+test('foundation exports valid Sass settings and contrast-aware runtime CSS across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'foundation');
+    assert.ok(Object.hasOwn(dual, '_foundation-settings.scss'), palette.id + ' missing _foundation-settings.scss');
+    assert.ok(Object.hasOwn(dual, 'theme.css'), palette.id + ' missing theme.css');
+    const scss = dual['_foundation-settings.scss'];
+    assert.match(scss, /\$foundation-palette: \(/);
+    assert.match(scss, new RegExp('primary: ' + palette.light.ink + ','));
+    assert.match(scss, new RegExp('secondary: ' + palette.light.sidebar + ','));
+    assert.match(scss, /success: #[0-9a-f]{3,6},/i);
+    assert.match(scss, new RegExp('warning: ' + node.pack.semantic.light.amber + ','));
+    assert.match(scss, /alert: #[0-9a-f]{3,6},/i);
+    assert.match(scss, new RegExp('\\$body-background: ' + palette.light.ground + ' !default;'));
+    assert.match(scss, new RegExp('\\$body-font-color: ' + palette.light.ink + ' !default;'));
+    assert.match(scss, new RegExp('\\$anchor-color: ' + palette.light.ink + ' !default;'));
+    assert.match(scss, /@import 'foundation-settings';[\s\S]*@import 'foundation';[\s\S]*@include foundation-everything;/);
+
+    const css = dual['theme.css'];
+    for (const selector of [
+      '.button, .button.primary {', '.button.secondary {', '.button.success {', '.button.warning {', '.button.alert {',
+      '.button.hollow, .button.hollow.primary {', '.callout {', '.callout.primary {', '.callout.secondary {',
+      '.callout.success {', '.callout.warning {', '.callout.alert {', '.top-bar, .top-bar ul {',
+      '.menu .is-active > a, .menu .active > a {', '.is-invalid-label, .form-error {',
+      '.card {', '.card-divider {', 'table tbody tr:nth-child(even) {',
+    ]) assert.ok(css.includes(selector), 'Missing Foundation component selector: ' + selector);
+
+    // Verify mode-aware semantic button contrast >= 4.5:1 across all 135 palettes in both modes
+    for (const mode of ['light', 'dark']) {
+      const props = properties(css, adapters.targets.foundation.selectors[mode]);
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      for (const key of ['success', 'warning', 'alert']) {
+        const bgRole = props['zf-' + key + '-bg'].slice(6, -1);
+        const fgRole = props['zf-' + key + '-fg'].slice(6, -1);
+        assert.ok(
+          adapters.colors.contrastRatio(vals[fgRole], vals[bgRole]) >= 4.5,
+          `${palette.id} ${mode} solid ${key} button contrast (${fgRole} on ${bgRole})`,
+        );
+      }
+      assert.ok(adapters.colors.contrastRatio(vals.ink, vals['red-soft']) >= 4.5, palette.id + ' ' + mode + ' alert callout');
+      assert.ok(adapters.colors.contrastRatio(vals.ink, vals['green-bg']) >= 4.5, palette.id + ' ' + mode + ' success callout');
+      assert.ok(adapters.colors.contrastRatio(vals.ink, vals['amber-bg']) >= 4.5, palette.id + ' ' + mode + ' warning callout');
+      assert.ok(adapters.colors.contrastRatio(vals.ink, vals['info-bg']) >= 4.5, palette.id + ' ' + mode + ' primary callout');
+    }
+
+    // Fixed dark export compiles dark baseline in _foundation-settings.scss and omits light tokens
+    const fixedDark = adapters.renderAdapter(node.pack, palette.id, 'foundation', { appearance: 'dark', modeControl: true });
+    assert.match(fixedDark['_foundation-settings.scss'], new RegExp('\\$body-background: ' + palette.dark.ground + ' !default;'));
+    assert.match(fixedDark['_foundation-settings.scss'], new RegExp('primary: ' + palette.dark.ink + ','));
+    assert.doesNotMatch(fixedDark['theme.css'], /data-theme="light"/);
+  }
+  const guide = adapters.integrationGuide('foundation', 'both');
+  assert.match(guide, /recompiling Sass/);
+  assert.match(guide, /Foundation for Emails is out of scope/);
+});

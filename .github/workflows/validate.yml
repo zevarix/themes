@@ -56,6 +56,8 @@ jobs:
             name: Validate Tailwind production example
           - example: uswds
             name: Verify USWDS compiled adapter example
+          - example: foundation
+            name: Verify Foundation for Sites compiled adapter example
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

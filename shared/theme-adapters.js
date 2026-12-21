@@ -510,6 +510,210 @@
     },
   });
 
+  function foundationSolidPair(values, bgRoles) {
+    let best = { bg: bgRoles[0], fg: "on-ink", ratio: -1 };
+    for (const bg of bgRoles) {
+      for (const fg of ["on-ink", "ink"]) {
+        const ratio = contrastRatio(values[fg], values[bg]);
+        if (ratio > best.ratio) best = { bg, fg, ratio };
+      }
+    }
+    return best;
+  }
+  function foundationModeRoles(values) {
+    return {
+      success: foundationSolidPair(values, ["green-dark", "green"]),
+      warning: foundationSolidPair(values, ["amber"]),
+      alert: foundationSolidPair(values, ["red-dark", "red"]),
+      successText: pickContrast(values.ground, [{ role: "green-dark", hex: values["green-dark"] }, { role: "green", hex: values.green }]).role,
+      alertText: pickContrast(values.ground, [{ role: "red-dark", hex: values["red-dark"] }, { role: "red", hex: values.red }]).role,
+    };
+  }
+
+  registerTarget("foundation", {
+    meta: {
+      version: "6.9.0",
+      label: "Foundation for Sites",
+      category: "frameworks",
+      delivery: "CSS + Sass",
+      modeHook: "data-theme",
+      summary: "Foundation for Sites Sass palette settings plus runtime CSS for light and dark switching.",
+      compatibilityNote: "Sass-derived colors require recompilation; runtime CSS covers common components, not Foundation for Emails.",
+      controlAssets: ["mode-control.css"],
+      selectors: {
+        light: ':root[data-theme="light"]',
+        dark: ':root[data-theme="dark"]',
+        fixed: ":root, :root[data-theme]",
+      },
+      primaryCheckVar: "zf-bg",
+    },
+    aliases: {
+      "zf-bg": "ground", "zf-surface": "card", "zf-panel": "panel",
+      "zf-ink": "ink", "zf-muted": "ink-2",
+      "zf-border": "line", "zf-control-border": "ink-2",
+      "zf-primary": "ink", "zf-primary-hover": "ink-hover", "zf-on-primary": "on-ink",
+      "zf-secondary": "sidebar", "zf-secondary-hover": "sidebar-2", "zf-on-secondary": "side-strong",
+      "zf-link": "ink", "zf-link-hover": "ink-hover", "zf-focus": "ink",
+    },
+    modeDeclarations({ values }) {
+      const r = foundationModeRoles(values);
+      const mix = fg => fg === "on-ink" ? "ink" : "on-ink";
+      return [
+        "--zf-success-bg: var(--" + r.success.bg + ")",
+        "--zf-success-fg: var(--" + r.success.fg + ")",
+        "--zf-success-hover: color-mix(in srgb, var(--" + r.success.bg + ") 86%, var(--" + mix(r.success.fg) + "))",
+        "--zf-warning-bg: var(--" + r.warning.bg + ")",
+        "--zf-warning-fg: var(--" + r.warning.fg + ")",
+        "--zf-warning-hover: color-mix(in srgb, var(--" + r.warning.bg + ") 86%, var(--" + mix(r.warning.fg) + "))",
+        "--zf-alert-bg: var(--" + r.alert.bg + ")",
+        "--zf-alert-fg: var(--" + r.alert.fg + ")",
+        "--zf-alert-hover: color-mix(in srgb, var(--" + r.alert.bg + ") 86%, var(--" + mix(r.alert.fg) + "))",
+        "--zf-success-text: var(--" + r.successText + ")",
+        "--zf-warning-text: var(--amber)",
+        "--zf-alert-text: var(--" + r.alertText + ")",
+      ];
+    },
+    componentRules() {
+      // Foundation for Sites 6.9 compiles static Sass colors (scale-color/mix/color-pick-contrast).
+      // Scoped runtime CSS covers common components; Sass-derived utilities/components require recompilation.
+      const textInput = 'input:is([type="text"], [type="password"], [type="email"], [type="search"], [type="tel"], [type="url"], [type="number"], [type="date"])';
+      const rules = [
+        block("body", ["background-color: var(--ground)", "color: var(--ink)"]),
+        block("a", ["color: var(--zf-link)", "text-decoration: underline", "text-underline-offset: 0.15em"]),
+        block("a:hover, a:focus", ["color: var(--zf-link-hover)"]),
+        block("a.button, .top-bar a, .menu a", ["text-decoration: none"]),
+        block("hr", ["border-bottom-color: var(--line)"]),
+        block("code, kbd", ["background-color: var(--panel)", "color: var(--ink)", "border-color: var(--line)"]),
+        block("a:focus, a:focus-visible, button:focus, button:focus-visible, .button:focus, .button:focus-visible, " + textInput + ":focus, " + textInput + ":focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible", [
+          "outline: 2px solid var(--zf-focus)", "outline-offset: 2px",
+        ]),
+        block(".button, .button.primary", ["background-color: var(--zf-primary)", "color: var(--zf-on-primary)", "border-color: transparent"]),
+        block(".button:hover, .button:focus, .button.primary:hover, .button.primary:focus", ["background-color: var(--zf-primary-hover)", "color: var(--zf-on-primary)"]),
+        block(".button.secondary", ["background-color: var(--zf-secondary)", "color: var(--zf-on-secondary)", "border-color: var(--side-line)"]),
+        block(".button.secondary:hover, .button.secondary:focus", ["background-color: var(--zf-secondary-hover)", "color: var(--zf-on-secondary)", "border-color: var(--side-line)"]),
+        block(".button.hollow, .button.hollow.primary", ["background-color: transparent", "color: var(--zf-primary)", "border-color: var(--zf-primary)"]),
+        block(".button.hollow:hover, .button.hollow:focus, .button.hollow.primary:hover, .button.hollow.primary:focus", ["background-color: var(--accent-soft)", "color: var(--zf-primary-hover)", "border-color: var(--zf-primary-hover)"]),
+        block(".button.hollow.secondary", ["background-color: transparent", "color: var(--ink-2)", "border-color: var(--ink-2)"]),
+        block(".button.hollow.secondary:hover, .button.hollow.secondary:focus", ["background-color: var(--accent-soft)", "color: var(--ink)", "border-color: var(--ink)"]),
+      ];
+      for (const [name, bg] of [["success", "green-bg"], ["warning", "amber-bg"], ["alert", "red-soft"]]) {
+        rules.push(
+          block(".button." + name, ["background-color: var(--zf-" + name + "-bg)", "color: var(--zf-" + name + "-fg)", "border-color: transparent"]),
+          block(".button." + name + ":hover, .button." + name + ":focus", ["background-color: var(--zf-" + name + "-hover)", "color: var(--zf-" + name + "-fg)"]),
+          block(".button.hollow." + name, ["background-color: transparent", "color: var(--zf-" + name + "-text)", "border-color: var(--zf-" + name + "-text)"]),
+          block(".button.hollow." + name + ":hover, .button.hollow." + name + ":focus", ["background-color: var(--" + bg + ")", "color: var(--ink)", "border-color: var(--zf-" + name + "-text)"]),
+        );
+      }
+      rules.push(
+        block(".button:is(.disabled, [disabled]), .button:is(.disabled, [disabled]):is(:hover, :focus), .button:is(.primary, .secondary, .success, .warning, .alert):is(.disabled, [disabled]), .button:is(.primary, .secondary, .success, .warning, .alert):is(.disabled, [disabled]):is(:hover, :focus)", [
+          "background-color: var(--track)", "color: var(--ink-2)", "border-color: var(--line-2)", "opacity: 1",
+        ]),
+        block(".button.hollow:is(.disabled, [disabled]), .button.hollow:is(.disabled, [disabled]):is(:hover, :focus), .button.hollow:is(.primary, .secondary, .success, .warning, .alert):is(.disabled, [disabled]), .button.hollow:is(.primary, .secondary, .success, .warning, .alert):is(.disabled, [disabled]):is(:hover, :focus)", [
+          "background-color: transparent", "color: var(--ink-2)", "border-color: var(--line-2)", "opacity: 1",
+        ]),
+        block(".callout", ["background-color: var(--card)", "border-color: var(--line)", "color: var(--ink)"]),
+        block(".callout a", ["color: inherit"]),
+        block(".callout.primary", ["background-color: var(--info-bg)", "border-color: var(--info)", "color: var(--ink)"]),
+        block(".callout.secondary", ["background-color: var(--panel)", "border-color: var(--ink-2)", "color: var(--ink)"]),
+        block(".callout.success", ["background-color: var(--green-bg)", "border-color: var(--green)", "color: var(--ink)"]),
+        block(".callout.warning", ["background-color: var(--amber-bg)", "border-color: var(--amber)", "color: var(--ink)"]),
+        block(".callout.alert", ["background-color: var(--red-soft)", "border-color: var(--red)", "color: var(--ink)"]),
+        block(".top-bar, .top-bar ul", ["background-color: var(--sidebar)", "color: var(--side-ink)"]),
+        block(".top-bar", ["border-bottom: 1px solid var(--side-line)"]),
+        block(".top-bar a, .top-bar .menu-text", ["color: var(--side-ink)"]),
+        block(".top-bar a:hover, .top-bar a:focus", ["color: var(--side-strong)"]),
+        block(".top-bar a:focus, .top-bar a:focus-visible, .top-bar button:focus, .top-bar button:focus-visible, .top-bar select:focus, .top-bar select:focus-visible, .top-bar input:focus, .top-bar input:focus-visible", ["outline-color: var(--side-strong)"]),
+        block(".menu a", ["color: var(--ink)"]),
+        block(".menu a:hover, .menu a:focus", ["color: var(--ink-hover)"]),
+        block(".menu .is-active > a, .menu .active > a", ["background-color: var(--zf-primary)", "color: var(--zf-on-primary)"]),
+        block(".top-bar .menu a", ["color: var(--side-ink)"]),
+        block(".top-bar .menu a:hover, .top-bar .menu a:focus", ["color: var(--side-strong)"]),
+        block(".top-bar .menu .is-active > a, .top-bar .menu .active > a", ["background-color: var(--sidebar-2)", "color: var(--side-strong)"]),
+        block("label", ["color: var(--ink)"]),
+        block(".help-text", ["color: var(--ink-2)"]),
+        block(".is-invalid-label, .form-error", ["color: var(--zf-alert-text)"]),
+        block(textInput + ", textarea, select", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--zf-control-border)", "box-shadow: none"]),
+        block("select", [
+          "background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%)",
+          "background-origin: border-box",
+          "background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%",
+          "background-size: 0.35rem 0.35rem, 0.35rem 0.35rem",
+          "background-repeat: no-repeat",
+        ]),
+        block("select[multiple]", ["background-image: none"]),
+        block(textInput + ":focus, textarea:focus, select:focus", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--ink)", "box-shadow: 0 0 0 2px var(--accent-soft)"]),
+        block("::placeholder", ["color: var(--ink-2)", "opacity: 1"]),
+        block("input:disabled, input[readonly], textarea:disabled, textarea[readonly], select:disabled", [
+          "background-color: var(--track)", "color: var(--ink-2)", "-webkit-text-fill-color: var(--ink-2)", "border-color: var(--line-2)", "opacity: 1",
+        ]),
+        block("input.is-invalid-input:not(:focus), textarea.is-invalid-input:not(:focus), select.is-invalid-input:not(:focus), .is-invalid-input:not(:focus)", [
+          "background-color: var(--red-soft)", "border-color: var(--zf-alert-text)", "color: var(--ink)",
+        ]),
+        block(".is-invalid-input:not(:focus)::placeholder", ["color: var(--ink-2)"]),
+        block(".top-bar select, .top-bar " + textInput, ["border-color: var(--side-dim)"]),
+        block(".card", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--line)"]),
+        block(".card-divider", ["background-color: var(--panel)", "color: var(--ink)", "border-bottom: 1px solid var(--line)"]),
+        block(".card-section", ["background-color: transparent", "color: var(--ink)"]),
+        block("table, table caption", ["color: var(--ink)"]),
+        block("table thead, table tbody, table tfoot", ["background-color: var(--card)", "border-color: var(--line)", "color: var(--ink)"]),
+        block("table thead, table tfoot", ["background-color: var(--panel)", "color: var(--ink)"]),
+        block("table tbody tr:nth-child(even)", ["background-color: var(--panel)"]),
+        block("table.unstriped tbody, table.unstriped tbody tr", ["background-color: var(--card)", "border-bottom-color: var(--line)"]),
+        block("table.hover tbody tr:hover, table.hover:not(.unstriped) tr:nth-of-type(even):hover", ["background-color: var(--accent-soft)"]),
+      );
+      return rules;
+    },
+    extraFiles({ appearance, valuesByMode }) {
+      const sassMode = appearance === "dark" ? "dark" : "light";
+      const v = valuesByMode[sassMode];
+      const r = foundationModeRoles(v);
+      const note = appearance === "both"
+        ? "// Build-time baseline: light appearance. Load theme.css after compiled Foundation for runtime light/dark switching."
+        : "// Build-time fixed appearance: " + sassMode + ". Load theme.css after compiled Foundation for scoped component tokens.";
+      return {
+        "_foundation-settings.scss": [
+          "// Zevarix Themes Foundation for Sites 6.9.0 Sass settings. MIT; keep LICENSE and CREDITS.md.",
+          note,
+          "// Foundation for Sites only; Foundation for Emails is out of scope.",
+          "// Import order (add foundation-sites/scss to your Sass load path):",
+          "//   @import 'foundation-settings';",
+          "//   @import 'foundation';",
+          "//   @include foundation-everything;",
+          "// Sass-derived colors (mixins, utility classes, and uncovered components) require recompiling Sass.",
+          "",
+          "$foundation-palette: (",
+          "  primary: " + v.ink + ",",
+          "  secondary: " + v.sidebar + ",",
+          "  success: " + v[r.success.bg] + ",",
+          "  warning: " + v[r.warning.bg] + ",",
+          "  alert: " + v[r.alert.bg] + ",",
+          ") !default;",
+          "$light-gray: " + v.panel + " !default;",
+          "$medium-gray: " + v.line + " !default;",
+          "$dark-gray: " + v["ink-2"] + " !default;",
+          "$black: " + v.ink + " !default;",
+          "$white: " + v.card + " !default;",
+          "$body-background: " + v.ground + " !default;",
+          "$body-font-color: " + v.ink + " !default;",
+          "$anchor-color: " + v.ink + " !default;",
+          "$anchor-color-hover: " + v["ink-hover"] + " !default;",
+          "$global-weight-normal: normal !default;",
+          "$button-color: " + v["on-ink"] + " !default;",
+          "$button-color-alt: " + v.ink + " !default;",
+          "$menu-item-color-active: " + v["on-ink"] + " !default;",
+          "$menu-item-color-alt-active: " + v.ink + " !default;",
+          "$input-border: 1px solid " + v["ink-2"] + " !default;",
+          "$card-border: 1px solid " + v.line + " !default;",
+          "",
+        ].join("\n"),
+      };
+    },
+    guide: {
+      both: 'Compile Foundation for Sites 6.9.0 Sass with @import "foundation-settings"; @import "foundation"; @include foundation-everything; (add foundation-sites/scss to your Sass load path), then load theme.css after the compiled Foundation stylesheet. Set data-theme="light" or "dark" on html. _foundation-settings.scss sets compile-time light palette tokens; theme.css handles runtime light/dark switching for links, focus outlines, buttons (solid, hollow, disabled), callouts, top-bar/menu navigation, forms (including Abide invalid states and disabled fields), cards, and tables. Sass-derived colors (mixins, color functions, and uncovered Foundation components) require recompiling Sass. Foundation for Sites only; Foundation for Emails is out of scope.',
+      fixed: appearance => 'Compile Foundation for Sites 6.9.0 Sass with @import "foundation-settings"; @import "foundation"; @include foundation-everything; (using the emitted ' + appearance + ' baseline), then load theme.css after the compiled Foundation stylesheet. Set data-theme="' + appearance + '" on html and remove any host mode switch. Sass-derived colors and uncovered Foundation components require recompiling Sass. Foundation for Sites only; Foundation for Emails is out of scope.',
+    },
+  });
+
   // __REGISTER_ADAPTERS_END__
 
   const targets = Object.freeze(targetMeta);
