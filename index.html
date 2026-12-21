@@ -2493,6 +2493,194 @@ SOFTWARE.`.replace(/\s+/g, " ");
     },
   });
 
+  const bulmaAliases = {
+    "bulma-scheme-main": "ground", "bulma-scheme-main-bis": "card", "bulma-scheme-main-ter": "panel",
+    "bulma-background": "panel", "bulma-text": "ink", "bulma-text-strong": "ink", "bulma-text-weak": "ink-2",
+    "bulma-border": "ink-2", "bulma-border-weak": "line",
+    "bulma-body-background-color": "ground", "bulma-body-color": "ink", "bulma-strong-color": "ink",
+    "bulma-code-background": "panel", "bulma-pre": "ink", "bulma-pre-background": "panel",
+    "bulma-scheme-invert": "ink", "bulma-scheme-invert-bis": "ink-2", "bulma-scheme-invert-ter": "ink-2",
+    "bulma-text-on-scheme": "ink",
+  };
+  const bulmaPickReadable = (values, candidates, surfaces) => {
+    for (const role of candidates) {
+      if (surfaces.every(surface => contrastRatio(values[role], values[surface]) >= 4.5)) return role;
+    }
+    return "ink";
+  };
+  const bulmaModeDeclarations = ({ mode, values }) => {
+    const isLight = mode === "light";
+    const g = hexToHsl(values.ground), c = hexToHsl(values.card), p = hexToHsl(values.panel);
+    const ink = hexToHsl(values.ink), ink2 = hexToHsl(values["ink-2"]), ln = hexToHsl(values.line);
+    const linkRole = bulmaPickReadable(values, ["detail", "info", "ink"], ["ground", "card"]);
+    const dangerRole = isLight ? "red-dark" : "red";
+    const successRole = isLight ? "green-dark" : "green";
+    const dangerText = bulmaPickReadable(values, [dangerRole, isLight ? "red" : "red-dark", "ink"], ["ground", "card", "panel"]);
+    const successText = bulmaPickReadable(values, [successRole, isLight ? "green" : "green-dark", "ink"], ["ground", "card"]);
+    const warningText = bulmaPickReadable(values, ["amber", "ink"], ["ground", "card"]);
+    const infoText = bulmaPickReadable(values, ["info", "ink"], ["ground", "card"]);
+    const sign = isLight ? -1 : 1;
+    const decls = [
+      "--bulma-scheme-brightness: " + mode,
+      "--bulma-scheme-h: " + g.h + "deg", "--bulma-scheme-s: " + g.s + "%",
+      "--bulma-scheme-main-l: " + g.l + "%", "--bulma-scheme-main-bis-l: " + c.l + "%",
+      "--bulma-scheme-main-ter-l: " + p.l + "%", "--bulma-background-l: " + p.l + "%",
+      "--bulma-border-weak-l: " + ln.l + "%", "--bulma-border-l: " + ink2.l + "%",
+      "--bulma-text-h: " + ink.h + "deg", "--bulma-text-s: " + ink.s + "%",
+      "--bulma-text-l: " + ink.l + "%", "--bulma-text-strong-l: " + ink.l + "%",
+      "--bulma-text-weak-l: " + ink2.l + "%", "--bulma-text-title-l: " + ink.l + "%",
+      "--bulma-text-on-scheme-l: " + ink.l + "%",
+      "--bulma-scheme-invert-l: " + ink.l + "%", "--bulma-scheme-invert-bis-l: " + ink2.l + "%",
+      "--bulma-scheme-invert-ter-l: " + ink2.l + "%",
+      "--bulma-soft-l: " + (isLight ? 90 : 20) + "%", "--bulma-bold-l: " + (isLight ? 20 : 90) + "%",
+      "--bulma-soft-invert-l: " + (isLight ? 20 : 90) + "%", "--bulma-bold-invert-l: " + (isLight ? 90 : 20) + "%",
+      "--bulma-hover-background-l-delta: " + (sign * 5) + "%", "--bulma-active-background-l-delta: " + (sign * 10) + "%",
+      "--bulma-hover-border-l-delta: " + (sign * 10) + "%", "--bulma-active-border-l-delta: " + (sign * 20) + "%",
+      "--bulma-hover-color-l-delta: " + (sign * 5) + "%", "--bulma-active-color-l-delta: " + (sign * 10) + "%",
+      "--bulma-shadow-h: " + g.h + "deg", "--bulma-shadow-s: " + g.s + "%", "--bulma-shadow-l: " + (isLight ? 0 : 100) + "%",
+      "--bulma-link-text: var(--" + linkRole + ")", "--bulma-link-text-hover: var(--ink-hover)",
+      "--bulma-link-text-active: var(--ink-hover)", "--bulma-code: var(--" + dangerText + ")",
+      "--bulma-arrow-color: var(--bulma-link)",
+      "--bulma-focus-h: var(--bulma-link-h)", "--bulma-focus-s: var(--bulma-link-s)", "--bulma-focus-l: var(--bulma-link-l)",
+    ];
+    const families = [
+      ["primary", "ink", "ink"], ["link", linkRole, linkRole], ["info", "info", infoText],
+      ["success", "green", successText], ["warning", "amber", warningText], ["danger", dangerRole, dangerText],
+    ];
+    for (const [name, role, onScheme] of families) {
+      const hex = values[role], hsl = hexToHsl(hex), onHsl = hexToHsl(values[onScheme]);
+      const invHex = pickContrast(hex, ["#ffffff", "#000000"]);
+      const invL = invHex === "#ffffff" ? 100 : 0;
+      const hovDelta = invL === 100 ? -5 : 5;
+      decls.push(
+        "--bulma-" + name + ": var(--" + role + ")",
+        "--bulma-" + name + "-rgb: " + hexToRgb(hex),
+        "--bulma-" + name + "-h: " + hsl.h + "deg",
+        "--bulma-" + name + "-s: " + hsl.s + "%",
+        "--bulma-" + name + "-l: " + hsl.l + "%",
+        "--bulma-" + name + "-invert-l: " + invL + "%",
+        "--bulma-" + name + "-invert: " + invHex,
+        "--bulma-" + name + "-on-scheme-l: " + onHsl.l + "%",
+        "--bulma-" + name + "-on-scheme: var(--" + onScheme + ")",
+        "--bulma-" + name + "-hover-delta: " + hovDelta + "%",
+      );
+    }
+    return decls;
+  };
+
+  registerTarget("bulma", {
+    meta: {
+      version: "1.0.4",
+      label: "Bulma",
+      category: "frameworks",
+      delivery: "CSS",
+      modeHook: "data-theme",
+      summary: "Maps palette roles to Bulma v1 CSS variables, HSL tokens, and native theme selectors.",
+      compatibilityNote: "Covers global tokens, buttons, notifications, forms, cards, and navbar; Sass-only or custom Bulma extensions may need host CSS.",
+      controlAssets: ["mode-control.css"],
+      selectors: {
+        light: ':root, :root[data-theme="light"], :root.theme-light, [data-theme="light"], .theme-light',
+        dark: ':root[data-theme="dark"], :root.theme-dark, [data-theme="dark"], .theme-dark',
+        fixed: ":root, :root[data-theme], :root.theme-light, :root.theme-dark, [data-theme], .theme-light, .theme-dark",
+      },
+      primaryCheckVar: "bulma-scheme-main",
+    },
+    aliases: bulmaAliases,
+    modeDeclarations: bulmaModeDeclarations,
+    componentRules({ pack, palette, appearance, valuesByMode }) {
+      const rules = [];
+      if (appearance === "both") {
+        const allTokens = [...new Set(validation.modes.flatMap(m => [
+          ...Object.keys(pack.semantic[m]), ...Object.keys(palette[m]),
+        ]))].sort();
+        const darkValues = valuesByMode.dark;
+        const darkLines = [
+          "color-scheme: dark",
+          ...allTokens.map(key => "--" + key + ": " + (Object.hasOwn(darkValues, key) ? darkValues[key] : "initial")),
+          ...palette.pop.map((item, i) => "--pop-" + (i + 1) + ": " + item.hex),
+          "--accent: var(--ink)", "--accent-hover: var(--ink-hover)",
+          "--accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card))",
+          ...alias(bulmaAliases),
+          ...bulmaModeDeclarations({ mode: "dark", values: darkValues }),
+        ];
+        rules.push("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]):not(.theme-light) {\n" +
+          darkLines.map(line => "    " + line + ";").join("\n") + "\n  }\n}\n");
+      }
+      rules.push(
+        block("a:not(.button):not(.navbar-item):not(.navbar-link):not(.card-footer-item)", ["text-decoration: underline", "text-underline-offset: 0.15em"]),
+        block("a:hover", ["color: var(--bulma-link-text-hover)"]),
+        block(".button:where(:not(.is-primary, .is-link, .is-info, .is-success, .is-warning, .is-danger, .is-text, .is-ghost))", [
+          "background-color: var(--card)", "border-color: var(--bulma-border)", "color: var(--ink)",
+        ]),
+        block(".button:where(:not(.is-primary, .is-link, .is-info, .is-success, .is-warning, .is-danger, .is-text, .is-ghost)):hover", [
+          "background-color: var(--panel)", "border-color: var(--ink)",
+        ]),
+        ...["primary", "link", "info", "success", "warning", "danger"].map(name =>
+          block(".button.is-" + name, [
+            "--bulma-button-hover-background-l-delta: var(--bulma-" + name + "-hover-delta)",
+            "--bulma-button-active-background-l-delta: calc(var(--bulma-" + name + "-hover-delta) * 2)",
+          ])),
+        block(".button:focus-visible, .button.is-focused", ["outline: 2px solid var(--bulma-link)", "outline-offset: 2px"]),
+        block(".button[disabled], .button:disabled, .button[class*=\"is-\"][disabled], .button[class*=\"is-\"]:disabled, fieldset[disabled] .button", [
+          "background-color: var(--track)", "border-color: var(--line-2)", "color: var(--ink-2)", "opacity: 1",
+        ]),
+        block(".notification:not(.is-primary):not(.is-link):not(.is-info):not(.is-success):not(.is-warning):not(.is-danger)", [
+          "background-color: var(--panel)", "color: var(--ink)", "border: 1px solid var(--line)",
+        ]),
+        block(".notification.is-primary.is-light, .notification.is-link.is-light", ["background-color: var(--panel)", "color: var(--ink)", "border-left: 4px solid var(--bulma-link)"]),
+        block(".notification.is-info.is-light", ["background-color: var(--info-bg)", "color: var(--ink)", "border-left: 4px solid var(--info)"]),
+        block(".notification.is-success.is-light", ["background-color: var(--green-bg)", "color: var(--ink)", "border-left: 4px solid var(--green)"]),
+        block(".notification.is-warning.is-light", ["background-color: var(--amber-bg)", "color: var(--ink)", "border-left: 4px solid var(--amber)"]),
+        block(".notification.is-danger.is-light", ["background-color: var(--red-soft)", "color: var(--ink)", "border-left: 4px solid var(--red)"]),
+        block(".notification > .delete", ["background-color: rgba(0, 0, 0, 0.45)"]),
+        block(".label", ["color: var(--ink)"]),
+        block(".help", ["color: var(--ink-2)"]),
+        block(".help.is-danger", ["color: var(--bulma-danger-on-scheme)"]),
+        block(".help.is-success", ["color: var(--bulma-success-on-scheme)"]),
+        block(".help.is-warning", ["color: var(--bulma-warning-on-scheme)"]),
+        block(".help.is-info", ["color: var(--bulma-info-on-scheme)"]),
+        block(".input, .textarea, .select select", ["background-color: var(--card)", "border-color: var(--bulma-border)", "color: var(--ink)"]),
+        block(".input:hover, .textarea:hover, .select select:hover", ["border-color: var(--ink)"]),
+        block(".input::placeholder, .textarea::placeholder", ["color: var(--ink-2)", "opacity: 1"]),
+        block(".input:focus, .input:focus-visible, .textarea:focus, .textarea:focus-visible, .select select:focus, .select select:focus-visible", [
+          "border-color: var(--bulma-link)", "outline: 2px solid var(--bulma-link)", "outline-offset: 1px",
+        ]),
+        block(".input.is-danger, .textarea.is-danger, .select.is-danger select", ["border-color: var(--bulma-danger)"]),
+        block(".input.is-success, .textarea.is-success, .select.is-success select", ["border-color: var(--bulma-success)"]),
+        block(".input[disabled], .input:disabled, .textarea[disabled], .textarea:disabled, .select select[disabled], .select select:disabled", [
+          "background-color: var(--track)", "border-color: var(--line-2)", "color: var(--ink-2)", "-webkit-text-fill-color: var(--ink-2)",
+        ]),
+        block(".card", [
+          "--bulma-card-background-color: var(--card)", "--bulma-card-color: var(--ink)",
+          "--bulma-card-header-color: var(--ink)", "--bulma-card-footer-border-top: 1px solid var(--line)",
+          "border: 1px solid var(--line)",
+        ]),
+        block(".card-footer-item", ["color: var(--bulma-link-text)"]),
+        block(".card-footer-item:hover", ["background-color: var(--panel)", "color: var(--bulma-link-text-hover)"]),
+        block(".navbar", [
+          "--bulma-navbar-background-color: var(--sidebar)", "--bulma-navbar-item-color: var(--side-ink)",
+          "--bulma-navbar-box-shadow-color: var(--side-line)", "--bulma-navbar-dropdown-background-color: var(--sidebar)",
+          "--bulma-navbar-dropdown-border-top: 1px solid var(--side-line)", "border-bottom: 1px solid var(--side-line)",
+        ]),
+        block(".navbar-brand > .navbar-item, .navbar-item strong", ["color: var(--side-strong)"]),
+        block("a.navbar-item, .navbar-link", ["color: var(--side-ink)"]),
+        block("a.navbar-item:hover, a.navbar-item:focus-visible, a.navbar-item.is-active, .navbar-link:hover, .navbar-link:focus-visible, .navbar-link.is-active", [
+          "background-color: var(--sidebar-2)", "color: var(--side-strong)",
+        ]),
+        block(".navbar-burger", ["color: var(--side-strong)"]),
+        block(".navbar-burger:hover, .navbar-burger:focus-visible", ["background-color: var(--sidebar-2)", "color: var(--side-strong)"]),
+        block(".navbar-menu", ["background-color: var(--sidebar)"]),
+        block(".navbar .input, .navbar .textarea, .navbar .select select", ["border-color: var(--side-dim)"]),
+        block(".navbar a:focus-visible, .navbar button:focus-visible", ["outline-color: var(--side-strong)"]),
+      );
+      return rules;
+    },
+    guide: {
+      both: 'Load theme.css after the compiled Bulma 1.0.4 stylesheet. Without a theme attribute, Bulma follows system prefers-color-scheme; set data-theme="light" or "dark" (or .theme-light / .theme-dark) on html to override system preference explicitly. Covers global scheme and HSL color tokens, buttons, notifications, form inputs/selects/textareas, cards, and navbar; Sass-only builds or custom Bulma extensions may need additional host styling.',
+      fixed: appearance => 'Load theme.css after compiled Bulma 1.0.4. Set data-theme="' + appearance + '" on html and remove any host mode switch. Fixed exports omit opposite-mode tokens and neutralize Bulma system-preference switching so the page stays ' + appearance + ' regardless of OS preference or stale theme attributes. Review any custom Bulma extensions separately.',
+    },
+  });
+
   // __REGISTER_ADAPTERS_END__
 
   const targets = Object.freeze(targetMeta);
