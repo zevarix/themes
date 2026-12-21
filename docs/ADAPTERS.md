@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS or Bootstrap, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap or USWDS, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -53,6 +53,7 @@ commit when reproducing or updating it.
 | Astro + Starlight | 0.43.2 | Native data-theme attributes and customCss |
 | Tailwind CSS | 4.3.5 | Runtime theme.css plus @theme inline aliases in build input |
 | Bootstrap | 5.3.9 | Root data-bs-theme and scoped common component overrides |
+| USWDS | 3.14.0 | Native _uswds-theme.scss Sass settings plus runtime theme.css component overrides |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -64,9 +65,9 @@ your consuming application. Palette exports do not certify application accessibi
 See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
-Starlight 0.43.2, Tailwind 4.3.5, and compiled Bootstrap 5.3.9 in Chromium.
-This is limited qualification, not an exhaustive platform-component or
-cross-browser support guarantee.
+Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, and compiled
+`@uswds/uswds` 3.14.0. This is limited qualification, not an exhaustive
+platform-component or cross-browser support guarantee.
 
 ## Fixed appearance integration
 
@@ -82,9 +83,112 @@ not by the CSS alone.
   components as ThemeProvider and ThemeSelect overrides.
 - Tailwind / Bootstrap: set the corresponding root mode attribute and remove
   old mode-switching logic. Do not introduce nested opposite-mode scopes.
+- USWDS: recompile USWDS Sass with the emitted single-mode `_uswds-theme.scss`,
+  load `theme.css` after the compiled stylesheet, set `data-theme="light"` or
+  `data-theme="dark"` on `html`, and remove any host mode switch.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
+
+## USWDS integration
+
+The `uswds` target is qualified against **`@uswds/uswds` 3.14.0** compiled with
+pure-JS **`sass` 1.109.0**. See [`examples/uswds/`](../examples/uswds/README.md)
+for the reproducible compiled example and browser contrast check.
+
+### Generated files and host setup
+
+- `_uswds-theme.scss`: native USWDS 3.x Sass settings using
+  `@forward "uswds-core" with (... !default);`. Theme and state color variables
+  use unquoted canonical hex values (accepted directly by USWDS
+  `set-theme-color()` and `calculate-grade()`); general color settings
+  (`$theme-body-background-color`, `$theme-text-color`, `$theme-link-*`,
+  `$theme-focus-color`) use quoted USWDS token strings.
+- `theme.css`: canonical custom properties, `--usa-*` aliases, contrast-aware
+  mode variables (`--usa-error-text`, `--usa-success-text`,
+  `--usa-emergency-bg`, `--usa-emergency-text`), and scoped USWDS component
+  overrides.
+- `mode-control.css` (optional, dual-mode exports only): shared Light/Dark
+  segmented control styling; the host owns mode state and persistence.
+
+In your Sass entry point (with `@uswds/uswds/packages` on your Sass load path):
+
+```scss
+@use "uswds-theme" with (
+  $theme-image-path: "@uswds/uswds/img",
+  $theme-font-path: "@uswds/uswds/fonts"
+);
+@use "uswds";
+```
+
+Then load `theme.css` **after** the compiled USWDS stylesheet and set
+`data-theme="light"` or `data-theme="dark"` on `<html>`.
+
+### Build-time Sass vs runtime CSS
+
+USWDS compiles static color values in Sass and has no native runtime dark mode:
+
+- **Works at runtime without recompiling Sass:** toggling `data-theme="light"`
+  and `data-theme="dark"` (or swapping `theme.css`) updates document colors,
+  links (`.usa-link`, `.usa-prose a`, `.usa-link--alt`), keyboard focus
+  outlines, buttons (`.usa-button`, `--secondary`, `--base`, `--outline`,
+  `--inverse`, `:disabled`), form controls and validation states (`.usa-label`,
+  `.usa-hint`, `.usa-input`, `.usa-textarea`, `.usa-select` including its
+  `var(--ink)` chevron, `.usa-form-group--error`, `.usa-error-message`,
+  `.usa-input--error`, `.usa-input--success`, `:disabled`), alerts
+  (`.usa-alert`, `--info`, `--warning`, `--success`, `--error`, `--emergency`,
+  body text, icon mask, and alert links), header/navigation (`.usa-header`,
+  `.usa-nav`, `.usa-logo`, `.usa-menu-btn`), cards (`.usa-card__container`),
+  `.usa-section--light`, `.usa-summary-box`, `.usa-tag`, and `.usa-table`.
+- **Requires recompiling Sass:** changing `_uswds-theme.scss` for static Sass
+  utility classes (such as `bg-primary` or `text-base-dark`), changing the
+  compiled single-mode baseline in fixed exports, or styling USWDS components
+  not in the runtime override set.
+
+### Role mappings, grade choices, fallbacks, and gaps
+
+- **Base:** `lightest`=`ground`, `lighter`=`panel`, `light`=`line`,
+  `base`=`ink-3`, `dark`=`ink-2`, `darker`=`sidebar-2`, `darkest`/`ink`=`ink`.
+  Runtime `.usa-hint` and form control borders use `ink-2` rather than `ink-3`
+  or `line-2` so helper text and control boundaries retain readability across
+  the 135-palette catalog.
+- **Primary & links:** `primary`=`ink`, `primary-dark`=`ink-hover`,
+  `primary-darker`=`sidebar`, `primary-vivid`=`detail`, `primary-light`=`line-2`,
+  `primary-lighter`=`panel`; `lightest`/`darkest` remain `false`. Links follow
+  USWDS's `$theme-link-color: "primary"` convention (`ink` / `ink-hover` with
+  underline) instead of decorative `detail`, which falls below 4.5:1 on light
+  grounds in many palettes.
+- **Secondary:** `secondary`=`sidebar`, `secondary-dark`=`sidebar-2`,
+  `secondary-vivid`=`detail`, `secondary-darker`=`ink`, paired at runtime with
+  `side-strong` and a `side-line` border so secondary buttons stay legible on
+  both dark and pale sidebars. `lightest`/`darkest` remain `false`.
+- **Accents & state grades:** Zevarix provides 3 tokens per semantic status
+  family (`red`/`red-dark`/`red-soft`, `amber`/`amber-line`/`amber-bg`,
+  `green`/`green-dark`/`green-bg`, `info`/`info-line`/`info-bg`), mapped across
+  USWDS's 5-grade state scales (reusing the dark/default grade where USWDS has
+  extra steps) and `accent-warm` / `accent-cool`. At runtime, `--usa-error-text`
+  and `--usa-success-text` pick the higher-contrast token on `card` for each
+  mode, and alert body text uses `ink` on status surfaces. A small subset of
+  palettes have palette-inherent `red`/`red-dark` error-text ratios between
+  4.22:1 and 4.49:1 against `card` or `ground` (for example, `arcade-midnight`
+  dark `#f0524f` on `card` `#1b2538` at 4.40:1, and `c64gs` light `#bc2322` on
+  `ground` `#ddd5c2` at 4.22:1); verify validation message contrast on your
+  selected palette.
+- **Disabled & emergency:** `disabled-lighter`=`track` and
+  `disabled-dark`=`ink-2` match USWDS `u-disabled()`. Zevarix has no separate
+  emergency role: Sass falls back to `red-dark`, while runtime
+  `.usa-alert--emergency` uses `red-dark` with `on-ink`/`ink` when >= 4.5:1 and
+  falls back to `red-soft` with `ink` otherwise.
+- **Unsupported components & limitations:** USWDS components outside the
+  runtime list above (including accordion, banner, breadcrumb, character count,
+  checkbox/radio custom tiles, combo box, date/time pickers, file input, footer,
+  hero, identifier, in-page navigation, modal, pagination, process list, range
+  slider, search bar, sidenav, site alert, step indicator, and tooltip) rely on
+  compile-time Sass and may require additional host CSS in dark mode.
+- **No certification or endorsement:** This adapter is independent community
+  tooling. It does not imply U.S. federal endorsement, GSA approval, Section
+  508 conformance, or complete WCAG 2.2 AA compliance. Automated contrast checks
+  verify exported role pairs and example states only.
 
 ## Zensical appearance control
 

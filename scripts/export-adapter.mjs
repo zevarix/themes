@@ -65,11 +65,8 @@ export async function exportAdapter({ palette, target, output, modeControl = tru
     'Names describe independent inspiration, not official manufacturer endorsement.', '',
   ].join('\n'));
   if (modeControl) {
-    files.set('mode-control.css', await committedBytes(sourceCommit, 'shared/mode-control.css'));
-    if (target === 'zensical') {
-      for (const name of ['zensical-mode-control.css', 'zensical-mode-control.js']) {
-        files.set(name, await committedBytes(sourceCommit, 'shared/' + name));
-      }
+    for (const name of adapters.targets[target].controlAssets) {
+      files.set(name, await committedBytes(sourceCommit, 'shared/' + name));
     }
   }
   files.set('README.md', [
@@ -78,9 +75,7 @@ export async function exportAdapter({ palette, target, output, modeControl = tru
     'Target compatibility: ' + adapters.targets[target].version + (appearance === 'both' ? '. Both modes included.' : '. Fixed ' + appearance + ' appearance.'), '',
     adapters.integrationGuide(target, appearance), '',
     modeControl
-      ? target === 'zensical'
-        ? 'Optional Zensical mode bridge uses the shared sliding Light/Dark control and native palette state. System preference is used initially; native saved choices remain authoritative. Unsupported palette markup retains the native control.'
-        : 'Optional mode-control.css styles a labeled group of two native buttons, Light then Dark, with data-mode and aria-pressed. Host code owns initialization, switching and storage. It is not a universal mode-switching script.'
+      ? adapters.targets[target].modeControlNote
       : 'Shared mode control assets not included.',
     '', 'Review actual foreground/background pairs, focus states and disabled controls in your application. This export is not an accessibility certification. Preserve LICENSE, CREDITS.md, SOURCE-CREDITS.md and manifest.json. No runtime fetch or CDN is required by these adapter files.', '',
   ].join('\n'));
@@ -115,7 +110,7 @@ function parse(args) {
     options[key] = args[++i];
   }
   if (!['palette', 'target', 'output'].every(key => options[key])) {
-    throw new Error('Usage: node scripts/export-adapter.mjs --palette ID --target zensical|starlight|tailwind|bootstrap --output NEW_DIRECTORY [--appearance both|light|dark] [--no-mode-control]');
+    throw new Error('Usage: node scripts/export-adapter.mjs --palette ID --target ' + Object.keys(adapters.targets).join('|') + ' --output NEW_DIRECTORY [--appearance both|light|dark] [--no-mode-control]');
   }
   return options;
 }

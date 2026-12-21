@@ -1,0 +1,16 @@
+{
+  "name": "@zevarix/themes-uswds-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test example.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@uswds/uswds": "3.14.0",
+    "sass": "1.109.0"
+  }
+}
