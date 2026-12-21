@@ -412,3 +412,71 @@ test('bulma exports native v1 HSL tokens, contrast-safe invert lightness, and OS
   const fixedGuide = adapters.integrationGuide('bulma', 'light');
   assert.match(fixedGuide, /neutralize Bulma system-preference switching/);
 });
+
+test('primer exports Primitives custom properties, auto-mode rules, and high-contrast-safe selectors across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'primer');
+    assert.deepEqual(Object.keys(dual), ['theme.css']);
+    const css = dual['theme.css'];
+    assert.ok(css.includes('[data-color-mode="light"][data-light-theme="light"], [data-color-mode="auto"][data-light-theme="light"] {'));
+    assert.ok(css.includes('[data-color-mode="dark"][data-dark-theme="dark"], [data-color-mode="auto"][data-light-theme="dark"] {'));
+    assert.ok(css.includes('@media (prefers-color-scheme: dark) {'));
+    assert.ok(css.includes('[data-color-mode][data-color-mode="auto"][data-dark-theme="dark"] {'));
+    assert.ok(css.includes('[data-color-mode][data-color-mode="auto"][data-dark-theme="light"] {'));
+    assert.doesNotMatch(css, /high_contrast/, palette.id + ' dual-mode Primer must not target high_contrast themes');
+
+    // Functional Primer Primitives v11 custom properties and component scopes
+    for (const token of [
+      '--bgColor-default: var(--ground);',
+      '--fgColor-default: var(--ink);',
+      '--borderColor-default: var(--line);',
+      '--bgColor-danger-muted: var(--red-soft);',
+      '--bgColor-success-muted: var(--green-bg);',
+      '--bgColor-attention-muted: var(--amber-bg);',
+      '--bgColor-accent-muted: var(--info-bg);',
+      '--bgColor-severe-muted: var(--amber-bg);',
+      '--bgColor-neutral-muted: var(--panel);',
+      '--button-primary-bgColor-rest: var(--ink);',
+      '--header-bgColor: var(--sidebar);',
+      '.Label--danger {',
+      '.flash-error {',
+      '.UnderlineNav-item {',
+      '.Box-header {',
+    ]) assert.ok(css.includes(token), palette.id + ' missing Primer token/rule: ' + token);
+
+    // Verify contrast-picked Primer roles in both modes
+    for (const mode of ['light', 'dark']) {
+      const start = css.indexOf(adapters.targets.primer.selectors[mode] + ' {');
+      const blockText = css.slice(start, css.indexOf('}', start));
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      const roleOf = prop => {
+        const m = blockText.match(new RegExp('--' + prop + ': var\\(--([a-z0-9-]+)\\);'));
+        assert.ok(m, palette.id + ' ' + mode + ' missing --' + prop);
+        return m[1];
+      };
+      const accent = roleOf('fgColor-accent');
+      assert.ok(adapters.colors.contrastRatio(vals[accent], vals.ground) >= 4.5, palette.id + ' ' + mode + ' accent/ground');
+      assert.ok(adapters.colors.contrastRatio(vals[accent], vals.card) >= 4.5, palette.id + ' ' + mode + ' accent/card');
+      const danger = roleOf('fgColor-danger');
+      assert.ok(adapters.colors.contrastRatio(vals[danger], vals.ground) >= 4.5, palette.id + ' ' + mode + ' danger/ground');
+      assert.ok(adapters.colors.contrastRatio(vals[danger], vals.card) >= 4.5, palette.id + ' ' + mode + ' danger/card');
+      const ctrlBorder = roleOf('control-borderColor-rest');
+      assert.ok(adapters.colors.contrastRatio(vals[ctrlBorder], vals.ground) >= 3.0, palette.id + ' ' + mode + ' ctrlBorder/ground');
+      assert.ok(adapters.colors.contrastRatio(vals[ctrlBorder], vals.card) >= 3.0, palette.id + ' ' + mode + ' ctrlBorder/card');
+      const dhBg = roleOf('button-danger-bgColor-hover');
+      const dhFg = roleOf('button-danger-fgColor-hover');
+      assert.ok(adapters.colors.contrastRatio(vals[dhFg], vals[dhBg]) >= 4.5, palette.id + ' ' + mode + ' danger hover');
+    }
+
+    // Fixed light and dark exports omit @media auto overrides and opposite color-scheme
+    for (const appearance of ['light', 'dark']) {
+      const fixed = adapters.renderAdapter(node.pack, palette.id, 'primer', { appearance, modeControl: true })['theme.css'];
+      assert.ok(fixed.includes(':root, [data-color-mode][data-color-mode][data-color-mode] {'));
+      assert.doesNotMatch(fixed, /@media \(prefers-color-scheme:/);
+    }
+  }
+  const guide = adapters.integrationGuide('primer', 'both');
+  assert.match(guide, /11\.10\.1/);
+  assert.match(guide, /high_contrast/);
+  assert.match(guide, /does not imply GitHub affiliation/);
+});

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zevarix Themes — Primer Adapter Qualification Example</title>
+  <link rel="stylesheet" href="dist/primer.css">
+  <link rel="stylesheet" href="dist/primitives-themes.css">
+  <link id="adapter-theme-link" rel="stylesheet" href="dist/theme.css">
+  <link id="mode-control-link" rel="stylesheet" href="dist/mode-control.css">
+  <style>
+    .demo-shell { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    .demo-header { flex-wrap: wrap; gap: 12px; }
+    .demo-header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+    .demo-header-controls .form-select { min-width: 148px; }
+    .demo-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 20px; }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
+    .demo-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .demo-code { font-family: var(--fontStack-monospace, monospace); font-size: 12px; padding: 2px 6px; border-radius: 4px; background: var(--bgColor-muted); color: var(--fgColor-default); }
+    .demo-meta { font-size: 13px; color: var(--fgColor-muted); }
+    .demo-mode-extra { display: inline-flex; gap: 6px; align-items: center; }
+    .demo-host-btn { padding: 4px 10px; font-size: 12px; border-radius: 6px; border: 1px solid var(--headerSearch-borderColor); background: var(--headerSearch-bgColor); color: var(--header-fgColor-logo); cursor: pointer; }
+    .demo-host-btn[aria-pressed="true"] { font-weight: 600; text-decoration: underline; }
+    .demo-fixed-badge { padding: 3px 10px; border-radius: 2em; border: 1px solid var(--headerSearch-borderColor); background: var(--headerSearch-bgColor); color: var(--header-fgColor-logo); font-size: 12px; font-weight: 600; }
+    .demo-header .Header-item { margin-right: 8px; }
+    .demo-header .Header-input { width: 170px; max-width: 100%; }
+    .demo-side-wrap { border: 1px solid var(--borderColor-default); border-radius: 6px; overflow: hidden; }
+    .demo-form-box { padding: 16px; }
+    .demo-form-box .form-group { margin: 0 0 14px; }
+    .demo-form-box .form-group:last-child { margin-bottom: 0; }
+    .demo-form-box .form-control, .demo-form-box .form-select { width: 100%; max-width: 100%; }
+    .demo-toast-wrap .Toast { margin: 0; width: 100%; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="Header demo-header" role="banner">
+    <div class="Header-item">
+      <a id="site-brand" class="Header-link f4" href="#overview">Release Console</a>
+    </div>
+    <div class="Header-item">
+      <label class="sr-only" for="header-search">Filter checks</label>
+      <input id="header-search" class="form-control Header-input" type="search" placeholder="Filter checks...">
+    </div>
+    <div class="Header-item demo-header-controls">
+      <div id="palette-picker-wrap" class="demo-row">
+        <label for="palette-select" class="f6" style="color: var(--header-fgColor-logo);">Palette</label>
+        <select id="palette-select" class="form-select select-sm" aria-label="Select palette"></select>
+      </div>
+      <div id="mode-control-wrap" class="demo-row">
+        <div class="mode-control" role="group" aria-label="Color mode">
+          <button type="button" data-mode="light" aria-pressed="true">Light</button>
+          <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="demo-mode-extra" role="group" aria-label="Primer auto and high contrast host preferences">
+          <button id="btn-mode-auto" class="demo-host-btn" type="button" aria-pressed="false">Auto</button>
+          <button id="btn-hc-toggle" class="demo-host-btn" type="button" aria-pressed="false">High contrast</button>
+        </div>
+      </div>
+      <span id="fixed-mode-badge" class="demo-fixed-badge" hidden></span>
+    </div>
+  </header>
+
+  <main class="demo-shell" id="overview">
+    <div class="demo-row" style="justify-content: space-between; margin-bottom: 12px;">
+      <div>
+        <h1 class="h2 mb-1">Build Pipeline &amp; Token Verification</h1>
+        <p class="demo-meta m-0">
+          Qualification page using <code class="demo-code">@primer/css@22.3.5</code> and
+          <code class="demo-code">@primer/primitives@11.10.1</code> — independent community adapter, no GitHub affiliation.
+        </p>
+      </div>
+      <div class="demo-row">
+        <span id="active-palette-label" class="Label Label--accent">Sonoran Dusk</span>
+        <span id="active-theme-state" class="Label">mode: light / light</span>
+      </div>
+    </div>
+
+    <nav class="UnderlineNav" aria-label="Workspace sections">
+      <a id="nav-checks" class="UnderlineNav-item" href="#checks" aria-current="page">Checks</a>
+      <a id="nav-deployments" class="UnderlineNav-item" href="#deployments">Deployments</a>
+      <a id="nav-settings" class="UnderlineNav-item" href="#settings">Release Settings</a>
+    </nav>
+
+    <div class="demo-grid">
+      <div class="demo-stack">
+        <!-- Developer-oriented Box surface with labels, links, and actions -->
+        <section class="Box" id="checks" aria-labelledby="box-heading">
+          <div class="Box-header demo-row" style="justify-content: space-between;">
+            <h2 id="box-heading" class="f4 m-0">Artifact Checks <span class="branch-name">release/v2.4</span></h2>
+            <div class="demo-row">
+              <span id="label-neutral" class="Label">Neutral</span>
+              <span id="label-accent" class="Label Label--accent">Accent</span>
+              <span id="label-success" class="Label Label--success">Verified</span>
+              <span id="label-attention" class="Label Label--attention">Pending</span>
+              <span id="label-danger" class="Label Label--danger">Blocked</span>
+              <span id="issue-label" class="IssueLabel color-bg-accent color-fg-default color-border-accent-emphasis">v22-primitives</span>
+            </div>
+          </div>
+          <div class="Box-row">
+            <p class="m-0 mb-2">
+              Review the <a id="sample-inline-link" class="Link" href="#settings">deployment checklist</a>,
+              inspect <a id="sample-primary-link" class="Link Link--primary" href="#deployments">release notes</a>,
+              or compare <a id="sample-muted-link" class="Link Link--muted" href="#flash-section">checksum history</a>.
+            </p>
+            <div class="demo-row">
+              <button id="btn-primary" type="button" class="btn btn-primary">Approve release</button>
+              <button id="btn-default" type="button" class="btn">Re-run checks</button>
+              <button id="btn-outline" type="button" class="btn btn-outline">Inspect diff</button>
+              <button id="btn-danger" type="button" class="btn btn-danger">Revoke tag</button>
+              <button id="btn-disabled" type="button" class="btn" disabled>Locked</button>
+              <button id="btn-primary-disabled" type="button" class="btn btn-primary" disabled>Pending sign-off</button>
+            </div>
+          </div>
+          <div class="Box-row">
+            <nav class="subnav subnav-flush" aria-label="Artifact filter">
+              <a id="subnav-all" class="subnav-item selected" href="#checks" aria-current="true">All targets</a>
+              <a id="subnav-css" class="subnav-item" href="#checks">Stylesheets</a>
+              <a id="subnav-zip" class="subnav-item" href="#checks">Archives</a>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Flash messages & native Toast -->
+        <section id="flash-section" class="demo-stack" aria-labelledby="flash-heading">
+          <h2 id="flash-heading" class="f4 m-0">Status Banners</h2>
+          <div id="flash-info" class="flash" role="status">
+            <strong>Notice:</strong> Dual-mode exports follow Primer's <a href="#settings">native color-mode attributes</a>.
+          </div>
+          <div id="flash-success" class="flash flash-success" role="status">
+            <strong>Passed:</strong> Checksums verified across all deterministic palette exports.
+          </div>
+          <div id="flash-warn" class="flash flash-warn" role="status">
+            <strong>Attention:</strong> Review contrast on custom host themes before publishing.
+          </div>
+          <div id="flash-error" class="flash flash-error" role="alert">
+            <strong>Blocked:</strong> Signing key fingerprint mismatch detected in staging pipeline.
+          </div>
+          <div class="demo-toast-wrap">
+            <div id="toast-success" class="Toast Toast--success">
+              <span class="Toast-icon" aria-hidden="true">✓</span>
+              <span class="Toast-content">Native Primer Toast surface rendered with palette tokens.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form controls: normal, select, errored, disabled -->
+        <section class="Box" id="settings" aria-labelledby="form-heading">
+          <div class="Box-header">
+            <h2 id="form-heading" class="f4 m-0">Release Configuration Form</h2>
+          </div>
+          <form id="release-form" class="demo-form-box" novalidate>
+            <div class="form-group">
+              <div class="form-group-header">
+                <label for="release-tag">Release tag</label>
+              </div>
+              <div class="form-group-body">
+                <input id="release-tag" class="form-control" type="text" value="v2.4.0-rc1" aria-describedby="release-tag-note">
+                <p id="release-tag-note" class="note">Semantic version tag used for archive filenames.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-group-header">
+                <label for="target-channel">Distribution channel</label>
+              </div>
+              <div class="form-group-body">
+                <select id="target-channel" class="form-select">
+                  <option value="stable">Stable release</option>
+                  <option value="canary">Canary preview</option>
+                  <option value="lts">Long-term support</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="checksum-group" class="form-group errored">
+              <div class="form-group-header">
+                <label id="checksum-label" for="checksum-input">SHA-256 verification digest</label>
+              </div>
+              <div class="form-group-body">
+                <input id="checksum-input" class="form-control" type="text" value="invalid-digest" aria-invalid="true" aria-describedby="checksum-error">
+                <p id="checksum-error" class="note error" role="alert">Enter a 64-character lowercase hexadecimal SHA-256 digest.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-group-header">
+                <label for="locked-owner">Locked repository namespace (disabled)</label>
+              </div>
+              <div class="form-group-body">
+                <input id="locked-owner" class="form-control" type="text" value="org/themes-export" disabled>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-group-header">
+                <label for="locked-region">Build region (disabled)</label>
+              </div>
+              <div class="form-group-body">
+                <select id="locked-region" class="form-select" disabled>
+                  <option>us-central-1 (read-only)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="demo-row">
+              <button type="submit" class="btn btn-primary">Validate digest</button>
+              <span id="standalone-error-note" class="note error m-0">Standalone inline error note</span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Secondary sidebar: Primer SideNav & Deployment summary -->
+      <aside class="demo-stack" id="deployments" aria-label="Environment navigation">
+        <div class="demo-side-wrap">
+          <nav class="SideNav" aria-label="Environments">
+            <a id="sidenav-prod" class="SideNav-item" href="#deployments" aria-current="page">Production</a>
+            <a id="sidenav-stage" class="SideNav-item" href="#deployments">Staging</a>
+            <a id="sidenav-local" class="SideNav-item" href="#deployments">Local Qualification</a>
+          </nav>
+        </div>
+
+        <section class="Box" aria-labelledby="env-heading">
+          <div class="Box-header">
+            <h2 id="env-heading" class="f5 m-0">Host Attribute State</h2>
+          </div>
+          <div class="Box-row">
+            <p class="demo-meta m-0">
+              Primer stores mode and theme variant separately via
+              <code class="demo-code">data-color-mode</code>,
+              <code class="demo-code">data-light-theme</code>, and
+              <code class="demo-code">data-dark-theme</code>.
+            </p>
+          </div>
+          <div class="Box-row">
+            <p id="host-prefs-readout" class="m-0 f6">light=light · dark=dark</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="dist/palettes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

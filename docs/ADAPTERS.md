@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit, Materialize or Bulma, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit, Materialize, Bulma or Primer, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -58,6 +58,7 @@ commit when reproducing or updating it.
 | UIkit | 3.25.33 | Native _uikit-theme.scss Sass variables plus runtime theme.css component and inverse overrides |
 | Materialize | 2.4.0 | Native `@materializecss/materialize` 2.4 Material 3 CSS variables (`theme` attribute) plus scoped component overrides |
 | Bulma | 1.0.4 | Native Bulma v1 CSS variables, HSL tokens, `[data-theme]` / `.theme-*`, and system media query |
+| Primer | 22.3.5 | Native data-color-mode attributes, @primer/primitives 11.10.1 functional custom properties, and lightweight component rules |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -70,7 +71,7 @@ See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, compiled
-`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, compiled `uikit` 3.25.33, `@materializecss/materialize` 2.4.0, and `bulma` 1.0.4. This is limited
+`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, compiled `uikit` 3.25.33, `@materializecss/materialize` 2.4.0, `bulma` 1.0.4, and `@primer/css` 22.3.5 with `@primer/primitives` 11.10.1. This is limited
 qualification, not an exhaustive platform-component or cross-browser support
 guarantee.
 
@@ -107,6 +108,11 @@ not by the CSS alone.
   exports omit the `@media (prefers-color-scheme: dark)` block and override
   `:root`, `[data-theme]`, `.theme-light`, and `.theme-dark` so OS dark/light
   preferences or stale attributes cannot flip the page.
+- Primer: load `theme.css` after `@primer/css` and `@primer/primitives`, set
+  `data-color-mode="light"` with `data-light-theme="light"` (or `dark` with
+  `data-dark-theme="dark"`) on `html`, and remove any host mode switch. Fixed
+  exports lock `[data-color-mode]` scopes to the single emitted appearance even
+  if `data-color-mode="auto"` or an opposite `prefers-color-scheme` is active.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
@@ -561,6 +567,86 @@ Bulma v1 applies dark tokens via `@media (prefers-color-scheme: dark)` on
   variables where applicable but are not individually qualified and may need
   additional host CSS. Automated contrast checks verify exported role pairs and
   representative example states only; verify your final application in a browser.
+
+## Primer integration
+
+The `primer` target is qualified against **`@primer/css` 22.3.5** paired with
+**`@primer/primitives` 11.10.1** (satisfying `@primer/css`'s `peerDependencies`
+range `10.x || 11.x`). See [`examples/primer/`](../examples/primer/README.md)
+for the reproducible qualification example and browser contrast check.
+
+### Host setup and native color-mode attributes
+
+Load `theme.css` **after** `@primer/css` (and any `@primer/primitives` theme
+stylesheets), and configure Primer's native root attributes on `<html>`:
+
+```html
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+```
+
+- **Explicit light / dark:** set `data-color-mode="light"` (with
+  `data-light-theme="light"`) or `data-color-mode="dark"` (with
+  `data-dark-theme="dark"`).
+- **System auto mode:** set `data-color-mode="auto"` with
+  `data-light-theme="light"` and `data-dark-theme="dark"`. The exported
+  `theme.css` mirrors `@primer/primitives`'s `(0,3,0)` `@media
+  (prefers-color-scheme: dark)` selector (`[data-color-mode][data-color-mode="auto"][data-dark-theme="dark"]`)
+  so system preference switching works automatically without custom JS.
+- **Host preference preservation:** host code owns `data-color-mode`,
+  `data-light-theme`, `data-dark-theme`, and storage. Changing `data-color-mode`
+  does not overwrite host theme variant selections.
+
+### High-contrast theme scope and limitations
+
+- **Dual-mode exports (`appearance: "both"`):** selectors deliberately match only
+  standard `data-light-theme="light"` and `data-dark-theme="dark"` themes. If a
+  host or user selects Primer's native `light_high_contrast`,
+  `dark_high_contrast`, `dark_dimmed`, `*_colorblind`, or `*_tritanopia` themes,
+  the custom palette does not override them. Component rules in `theme.css`
+  reference Primer functional custom properties (`--bgColor-*`, `--fgColor-*`,
+  `--borderColor-*`) so native high-contrast tokens remain intact.
+- **Fixed single-mode exports (`appearance: "light"` or `"dark"`):** emit
+  `:root, [data-color-mode][data-color-mode][data-color-mode]` so the fixed
+  appearance stays locked even when `data-color-mode="auto"` or an opposite OS
+  `prefers-color-scheme` is active. Do not combine fixed exports with host
+  high-contrast theme switching.
+
+### Token architecture, component scope, and gaps
+
+- **Functional v11 + legacy v8 custom properties:** `@primer/css` 22.3.5
+  consumes `@primer/primitives` v10/v11 functional tokens (`--bgColor-*`,
+  `--fgColor-*`, `--borderColor-*`, `--button-*`, `--control-*`, `--header-*`,
+  `--focus-outlineColor`, `--sideNav-bgColor-selected`,
+  `--underlineNav-borderColor-active`) first with legacy `--color-*` fallbacks.
+  The adapter emits the functional custom properties plus key legacy `--color-*`
+  aliases (including `--color-danger-subtle`, `--color-attention-subtle`, and
+  `--color-success-subtle`, which `@primer/css` 22.3.5 still references in
+  `.form-group` validation gradients).
+- **Status roles & contrast-aware fallbacks:** maps `accent`, `success`,
+  `attention`, `danger`, `severe`, and `neutral` roles. Zevarix has no separate
+  `severe` palette family, so `severe` reuses `amber` / `red-dark` tokens.
+  Flash banners (`.flash`, `.flash-warn`, `.flash-error`, `.flash-success`),
+  status labels (`.Label--*`), and inline errored form callouts render body text
+  with `--fgColor-default` (`ink`) on tinted semantic surfaces to avoid dark-mode
+  semantic contrast traps, while `--fgColor-accent`, `--fgColor-danger`,
+  `--fgColor-success`, `--fgColor-attention`, `--control-borderColor-rest`, and
+  `--button-danger-*-hover` select contrast-verified existing palette roles per
+  mode.
+- **v22 component coverage & unsupported components:** `@primer/css` 22.3.5
+  ships native rules for base typography/links, `.btn` variants, `.IssueLabel`,
+  `.form-control` / `.form-select` / `.form-group.errored` / `.note`,
+  `.Header`, `.subnav`, `.SideNav`, `.filter-list`, `.Toast`, `.pagination`,
+  `.branch-name`, `.Box--overlay` / `.Box-header`, and `.color-*` utilities, but
+  removed legacy `.Label`, `.flash`, `.UnderlineNav`, and `.Box` / `.Box-row`
+  stylesheets (migrated upstream to Primer React / ViewComponents). The adapter
+  includes lightweight token-driven rules for `.Link`, `.Label`, `.flash`,
+  `.UnderlineNav`, and `.Box` plus a theme-aware `.form-select` chevron and
+  `.Header-input::placeholder` fix. Other Primer React, ViewComponent, markdown
+  syntax (`--prettylights-*`), ANSI terminal (`--ansi-*`), and marketing
+  components remain outside this adapter's scope.
+- **No affiliation or certification:** This adapter is independent community
+  tooling. It does not imply GitHub affiliation, endorsement, or complete
+  WCAG 2.2 AA compliance.
 
 ## Zensical appearance control
 
