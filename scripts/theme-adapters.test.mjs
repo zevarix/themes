@@ -353,3 +353,62 @@ test('materialize exports Material 3 CSS variables and contrast-aware overrides 
   assert.match(guide, /not legacy materialize-css 1\.x/);
   assert.match(guide, /theme="light" or "dark"/);
 });
+
+test('bulma exports native v1 HSL tokens, contrast-safe invert lightness, and OS/fixed precedence across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'bulma');
+    assert.deepEqual(Object.keys(dual), ['theme.css']);
+    const css = dual['theme.css'];
+    assert.ok(css.includes('@media (prefers-color-scheme: dark)'), palette.id + ' missing prefers-color-scheme: dark');
+    assert.ok(css.includes(':root:not([data-theme="light"]):not(.theme-light)'), palette.id + ' missing :not light guard');
+    for (const selector of [
+      '.button.is-primary {', '.button.is-link {', '.button.is-info {', '.button.is-success {',
+      '.button.is-warning {', '.button.is-danger {', '.notification.is-danger.is-light {',
+      '.input, .textarea, .select select {', '.help.is-danger {', '.card {', '.navbar {', '.navbar-burger {',
+    ]) assert.ok(css.includes(selector), 'Missing Bulma component selector: ' + selector);
+
+    for (const mode of ['light', 'dark']) {
+      const props = properties(css, adapters.targets.bulma.selectors[mode]);
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      assert.equal(props['bulma-scheme-brightness'], mode);
+      assert.equal(props['bulma-scheme-main'], 'var(--ground)');
+      assert.equal(props['bulma-scheme-main-bis'], 'var(--card)');
+      assert.equal(props['bulma-scheme-main-ter'], 'var(--panel)');
+      for (const fam of ['primary', 'link', 'info', 'success', 'warning', 'danger']) {
+        assert.match(props['bulma-' + fam + '-h'], /^\d+deg$/);
+        assert.match(props['bulma-' + fam + '-s'], /^\d+%$/);
+        assert.match(props['bulma-' + fam + '-l'], /^\d+%$/);
+        assert.match(props['bulma-' + fam + '-rgb'], /^\d+, \d+, \d+$/);
+        assert.ok(['0%', '100%'].includes(props['bulma-' + fam + '-invert-l']));
+        const bgRole = props['bulma-' + fam].slice(6, -1);
+        const fgHex = props['bulma-' + fam + '-invert'];
+        assert.ok(adapters.colors.contrastRatio(fgHex, vals[bgRole]) >= 4.5, `${palette.id}/${mode} ${fam} invert contrast`);
+      }
+      const linkRole = props['bulma-link-text'].slice(6, -1);
+      assert.ok(adapters.colors.contrastRatio(vals[linkRole], vals.ground) >= 4.5, `${palette.id}/${mode} link-text on ground`);
+      assert.ok(adapters.colors.contrastRatio(vals[linkRole], vals.card) >= 4.5, `${palette.id}/${mode} link-text on card`);
+      const dangerRole = props['bulma-danger-on-scheme'].slice(6, -1);
+      assert.ok(adapters.colors.contrastRatio(vals[dangerRole], vals.ground) >= 4.5, `${palette.id}/${mode} danger-on-scheme on ground`);
+      assert.ok(adapters.colors.contrastRatio(vals[dangerRole], vals.card) >= 4.5, `${palette.id}/${mode} danger-on-scheme on card`);
+      const successRole = props['bulma-success-on-scheme'].slice(6, -1);
+      assert.ok(adapters.colors.contrastRatio(vals[successRole], vals.ground) >= 4.5, `${palette.id}/${mode} success-on-scheme on ground`);
+      assert.ok(adapters.colors.contrastRatio(vals[successRole], vals.card) >= 4.5, `${palette.id}/${mode} success-on-scheme on card`);
+    }
+
+    // Fixed light and dark exports neutralize Bulma dark media query and omit opposite-mode tokens
+    for (const appearance of ['light', 'dark']) {
+      const other = appearance === 'light' ? 'dark' : 'light';
+      const fixed = adapters.renderAdapter(node.pack, palette.id, 'bulma', { appearance, modeControl: true });
+      assert.deepEqual(Object.keys(fixed), ['theme.css']);
+      assert.doesNotMatch(fixed['theme.css'], /prefers-color-scheme: dark/);
+      assert.doesNotMatch(fixed['theme.css'], new RegExp('data-theme="' + other + '"'));
+      const fixedProps = properties(fixed['theme.css'], adapters.targets.bulma.selectors.fixed);
+      assert.equal(fixedProps['bulma-scheme-brightness'], appearance);
+    }
+  }
+  const guide = adapters.integrationGuide('bulma', 'both');
+  assert.match(guide, /Bulma 1\.0\.4/);
+  assert.match(guide, /prefers-color-scheme/);
+  const fixedGuide = adapters.integrationGuide('bulma', 'light');
+  assert.match(fixedGuide, /neutralize Bulma system-preference switching/);
+});

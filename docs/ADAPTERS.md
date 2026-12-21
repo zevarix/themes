@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit or Materialize, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit, Materialize or Bulma, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -57,6 +57,7 @@ commit when reproducing or updating it.
 | Foundation for Sites | 6.9.0 | Native _foundation-settings.scss Sass palette settings plus runtime theme.css component overrides |
 | UIkit | 3.25.33 | Native _uikit-theme.scss Sass variables plus runtime theme.css component and inverse overrides |
 | Materialize | 2.4.0 | Native `@materializecss/materialize` 2.4 Material 3 CSS variables (`theme` attribute) plus scoped component overrides |
+| Bulma | 1.0.4 | Native Bulma v1 CSS variables, HSL tokens, `[data-theme]` / `.theme-*`, and system media query |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -69,7 +70,7 @@ See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, compiled
-`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, compiled `uikit` 3.25.33, and `@materializecss/materialize` 2.4.0. This is limited
+`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, compiled `uikit` 3.25.33, `@materializecss/materialize` 2.4.0, and `bulma` 1.0.4. This is limited
 qualification, not an exhaustive platform-component or cross-browser support
 guarantee.
 
@@ -101,6 +102,11 @@ not by the CSS alone.
   `dist/css/materialize.min.css`, set `theme="light"` or `theme="dark"` on
   `html`, and remove any host mode switch. The fixed `:root, :root[theme]` rule
   overrides Materialize's `@media (prefers-color-scheme: dark)` fallback.
+- Bulma: load `theme.css` after compiled `bulma@1.0.4`, set `data-theme="light"`
+  or `data-theme="dark"` on `html`, and remove any host mode switch. Fixed
+  exports omit the `@media (prefers-color-scheme: dark)` block and override
+  `:root`, `[data-theme]`, `.theme-light`, and `.theme-dark` so OS dark/light
+  preferences or stale attributes cannot flip the page.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
@@ -474,6 +480,87 @@ and set `theme="light"` or `theme="dark"` on `<html>`:
   sidenav, preloaders/spinners, switches, range sliders, and utility color classes
   from `materialize.colors.min.css`) may contain hard-coded upstream hex/rgba
   values and require additional host CSS.
+
+## Bulma integration
+
+The `bulma` target is qualified against **`bulma` 1.0.4** using Bulma v1's
+native CSS custom properties, HSL color channel variables, and native theme
+selectors. See [`examples/bulma/`](../examples/bulma/README.md) for the
+reproducible example and browser contrast check.
+
+### Generated files and host setup
+
+- `theme.css`: canonical Zevarix tokens, Bulma v1 scheme and HSL channel
+  variables (`--bulma-scheme-*`, `--bulma-text-*`, `--bulma-border*`,
+  `--bulma-focus-h/s/l`, and `--bulma-<family>-h/s/l/rgb/invert-l/on-scheme`
+  for `primary`, `link`, `info`, `success`, `warning`, and `danger`), and
+  scoped overrides for links, buttons, notifications, forms, cards, and navbar.
+- `mode-control.css` (optional, dual-mode exports only): shared Light/Dark
+  segmented control styling; the host owns mode state and persistence.
+
+Load `theme.css` **after** the compiled Bulma 1.0.4 stylesheet:
+
+```html
+<link rel="stylesheet" href="bulma.min.css">
+<link rel="stylesheet" href="theme.css">
+```
+
+### Theme precedence and fixed exports
+
+Bulma v1 applies dark tokens via `@media (prefers-color-scheme: dark)` on
+`:root` as well as explicit `[data-theme="dark"]` / `.theme-dark` hooks:
+
+- **Dual-mode exports (`appearance: "both"`):** Without a root theme attribute
+  or class, `:root` uses the light palette and `@media (prefers-color-scheme: dark)`
+  applies the dark palette on `:root:not([data-theme="light"]):not(.theme-light)`.
+  Explicit `data-theme="light"` / `.theme-light` and `data-theme="dark"` /
+  `.theme-dark` always take precedence over OS `prefers-color-scheme`, and nested
+  `[data-theme]` / `.theme-*` containers are supported.
+- **Fixed Light-only / Dark-only exports:** Emit only the chosen appearance's
+  tokens on `:root, :root[data-theme], :root.theme-light, :root.theme-dark, [data-theme], .theme-light, .theme-dark`
+  and omit `@media (prefers-color-scheme: dark)`. Explicitly resetting Bulma's
+  scheme brightness, lightness, delta, and `*-on-scheme` variables ensures a
+  fixed Light-only page stays light even under OS `prefers-color-scheme: dark`
+  and even if a stale `data-theme="dark"` or `.theme-dark` attribute remains;
+  fixed Dark-only exports stay dark under OS `prefers-color-scheme: light`.
+
+### Role mappings, contrast safeguards, and limitations
+
+- **Surfaces, borders & text:** `--bulma-scheme-main`=`ground`,
+  `--bulma-scheme-main-bis`=`card`, `--bulma-scheme-main-ter` /
+  `--bulma-background`=`panel`, `--bulma-text` / `--bulma-text-strong`=`ink`,
+  `--bulma-text-weak`=`ink-2`, `--bulma-border`=`ink-2` (for >= 3:1 control
+  boundaries), and `--bulma-border-weak`=`line`.
+- **Action & semantic HSL families:** `primary`=`ink`, `info`=`info`,
+  `success`=`green`, `warning`=`amber`, and `danger`=`red-dark` (light) /
+  `red` (dark). `link` uses `detail` when it meets >= 4.5:1 on both `ground`
+  and `card`, otherwise falling back to `info` or `ink` so links,
+  `.button.is-link`, `--bulma-focus-h/s/l` focus outlines, and select arrows
+  stay legible across all 135 palettes. Each family computes
+  `--bulma-<family>-invert-l` (`100%` or `0%`) and a contrast-preserving hover
+  lightness delta (`--bulma-<family>-hover-delta`) so solid buttons and
+  notifications maintain >= 4.5:1 in both resting and hovered states.
+- **Soft notifications & validation text:** Bulma's `.notification.is-*.is-light`
+  variants map to canonical soft semantic surfaces (`info-bg`, `green-bg`,
+  `amber-bg`, `red-soft`) paired with `ink` text, avoiding Bulma's fixed 90%
+  lightness in dark mode and low-contrast dark semantic text. Validation helper
+  classes (`.help.is-danger`, `.help.is-success`, `.help.is-warning`,
+  `.help.is-info`) use verified `*-on-scheme` roles with `ink` fallback.
+- **Navigation & cards:** `.navbar` maps to `sidebar` / `sidebar-2` with
+  `side-ink` / `side-strong` text, `.navbar-burger` icon, and high-contrast
+  `side-strong` keyboard focus outlines. `.card` uses elevated `card` surface
+  with `line` borders.
+- **Unsupported components & limitations:** Runtime CSS covers global tokens,
+  links, buttons (`.button`, `.is-primary/link/info/success/warning/danger`,
+  `:disabled`), notifications (solid and `.is-light`), form inputs/selects/textareas
+  (`.is-danger`, `.is-success`, `.help`, `:disabled`), cards, and navbar
+  (including `.navbar-burger` mobile menu). Other Bulma components or custom
+  Sass extensions (such as `.table`, `.tabs`, `.pagination`, `.modal`,
+  `.dropdown`, `.breadcrumb`, `.hero`, `.message`, `.panel`, `.progress`, or
+  color-shade utility classes `.has-background-*-XX`) inherit global Bulma
+  variables where applicable but are not individually qualified and may need
+  additional host CSS. Automated contrast checks verify exported role pairs and
+  representative example states only; verify your final application in a browser.
 
 ## Zensical appearance control
 
