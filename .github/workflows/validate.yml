@@ -54,6 +54,8 @@ jobs:
             name: Verify DTCG import with Style Dictionary
           - example: tailwind
             name: Validate Tailwind production example
+          - example: uswds
+            name: Verify USWDS compiled adapter example
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

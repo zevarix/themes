@@ -6,7 +6,7 @@
   "use strict";
   if (!adapters) throw new Error("Load theme-adapters.js before theme-adapter-bundle.js.");
   const repository = "https://github.com/zevarix/themes";
-  const pathPattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
+  const pathPattern = /^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/;
   const bytes = value => new TextEncoder().encode(value);
   const json = value => JSON.stringify(value, null, 2) + "\n";
 
@@ -71,10 +71,10 @@
       byte => byte.toString(16).padStart(2, "0")).join("");
   }
 
-  async function createBrowserExport({ pack, paletteId, target, collection, source, licenseText, creditsText,
-    controlAssets, modeControl = true, appearance = 'both' }) {
+  function buildBrowserFiles({ pack, paletteId, target, collection, source, licenseText, creditsText,
+    controlAssets, modeControl = true, appearance = "both" }) {
     const modes = adapters.appearanceModes(appearance);
-    modeControl = modeControl && appearance === 'both';
+    modeControl = modeControl && appearance === "both";
     const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl, appearance }) };
     const palette = pack.colorations.find(item => item.id === paletteId);
     if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
@@ -100,7 +100,7 @@
       "", "MIT licensed; retain LICENSE and original collection credits. Independent inspiration, not manufacturer endorsement.", "",
     ].join("\n");
     if (modeControl) {
-      const names = target === "zensical" ? ["mode-control.css", "zensical-mode-control.css", "zensical-mode-control.js"] : ["mode-control.css"];
+      const names = adapters.targets[target].controlAssets;
       for (const name of names) {
         const content = controlAssets?.[name];
         if (typeof content !== "string" || !content.trim()) throw new Error("Missing shared appearance asset: " + name);
@@ -118,6 +118,12 @@
       "Review the actual component states and contrast in your application. This is not an accessibility certification.",
       "", "Preserve the license, original credits and manifest.", "",
     ].join("\n");
+    return { files, modes, palette };
+  }
+
+  async function createBrowserExport(options) {
+    const { target, collection, source, paletteId } = options;
+    const { files, modes } = buildBrowserFiles(options);
     const records = await Promise.all(Object.keys(files).sort().map(async path => ({
       path, bytes: bytes(files[path]).length, sha256: await sha256(files[path]),
     })));
@@ -131,5 +137,5 @@
     return { archive: createZip(files), manifest };
   }
 
-  return Object.freeze({ createBrowserExport });
+  return Object.freeze({ buildBrowserFiles, createBrowserExport });
 });

@@ -70,10 +70,17 @@ test('browser ZIP exports preserve original source, credits, checksums and adapt
       assert.equal(record.sha256, digest(files.get(record.path)));
       assert.equal(record.bytes, files.get(record.path).length);
     }
+    const { files: previewFiles } = bundle.buildBrowserFiles(request);
+    assert.deepEqual(Object.keys(previewFiles).sort(), [...files.keys()].filter(name => name !== 'manifest.json').sort());
+    for (const [name, value] of Object.entries(previewFiles)) {
+      assert.equal(files.get(name).toString(), value);
+    }
     for (const [name, value] of Object.entries(adapters.renderAdapter(source.pack, options.paletteId, target, { modeControl }))) {
       assert.equal(files.get(name).toString(), value);
     }
-    assert.equal(files.has('mode-control.css'), modeControl);
+    for (const asset of adapters.targets[target].controlAssets) {
+      assert.equal(files.has(asset), modeControl);
+    }
     assert.equal(files.has('zensical-mode-control.js'), modeControl && target === 'zensical');
     assert.deepEqual(result.archive, (await bundle.createBrowserExport(request)).archive);
   }

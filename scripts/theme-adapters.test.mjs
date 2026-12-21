@@ -10,31 +10,71 @@ function* packs(nodes) {
   }
 }
 const nodes = [...packs((await readCatalog()).collections)];
-const selectors = {
-  zensical: ['[data-md-color-scheme="default"]', '[data-md-color-scheme="slate"]'],
-  starlight: [':root[data-theme="light"]', ':root[data-theme="dark"]'],
-  tailwind: [':root[data-theme="light"]', ':root[data-theme="dark"]'],
-  bootstrap: [':root[data-bs-theme="light"]', ':root[data-bs-theme="dark"]'],
-};
 function properties(css, selector) {
   const start = css.indexOf(selector + ' {');
   assert.ok(start >= 0, selector);
   return Object.fromEntries([...css.slice(start, css.indexOf('}', start)).matchAll(/--([a-z\d-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
 }
+
+test('all registered targets declare complete frozen metadata and valid categories', () => {
+  assert.ok(Object.isFrozen(adapters.categories));
+  assert.ok(Object.isFrozen(adapters.targets));
+  assert.ok(Object.keys(adapters.targets).length >= 4);
+  for (const [id, meta] of Object.entries(adapters.targets)) {
+    assert.ok(Object.isFrozen(meta), id);
+    assert.ok(Object.hasOwn(adapters.categories, meta.category), id + ' category');
+    for (const field of ['version', 'label', 'delivery', 'modeHook', 'summary', 'modeControlNote']) {
+      assert.equal(typeof meta[field], 'string', id + '.' + field);
+      assert.ok(meta[field].trim().length > 0, id + '.' + field);
+    }
+    assert.ok(meta.compatibilityNote === null || typeof meta.compatibilityNote === 'string', id + '.compatibilityNote');
+    assert.ok(Array.isArray(meta.controlAssets) && meta.controlAssets.includes('mode-control.css'), id + '.controlAssets');
+    for (const key of ['light', 'dark', 'fixed']) {
+      assert.equal(typeof meta.selectors[key], 'string', id + '.selectors.' + key);
+      assert.ok(meta.selectors[key].trim().length > 0, id + '.selectors.' + key);
+    }
+    for (const appearance of ['both', 'light', 'dark']) {
+      const guide = adapters.integrationGuide(id, appearance);
+      assert.equal(typeof guide, 'string', id + ' guide ' + appearance);
+      assert.ok(guide.length > 20, id + ' guide ' + appearance);
+    }
+  }
+  assert.throws(() => adapters.integrationGuide('missing', 'both'), /Unknown adapter/);
+});
+
+test('shared color helpers parse hex, convert RGB/HSL, measure contrast and pick best foreground', () => {
+  assert.equal(adapters.colors.expandHex('#AbC'), '#aabbcc');
+  assert.deepEqual(adapters.colors.parseHex('#0f8'), [0, 255, 136]);
+  assert.equal(adapters.colors.hexToRgb('#1a2b3c'), '26, 43, 60');
+  assert.deepEqual(adapters.colors.hexToHsl('#ffffff'), { h: 0, s: 0, l: 100 });
+  assert.deepEqual(adapters.colors.hexToHsl('#000000'), { h: 0, s: 0, l: 0 });
+  assert.deepEqual(adapters.colors.hexToHsl('#ff0000'), { h: 0, s: 100, l: 50 });
+  assert.deepEqual(adapters.colors.hexToHsl('#00d1b2'), { h: 171, s: 100, l: 41 });
+  assert.equal(Math.round(adapters.colors.contrastRatio('#ffffff', '#000000')), 21);
+  assert.equal(adapters.colors.pickContrast('#111111', ['#222222', '#f8f8f8']), '#f8f8f8');
+  assert.deepEqual(
+    adapters.colors.pickContrast('#ffffff', [{ role: 'light', hex: '#eeeeee' }, { role: 'dark', hex: '#1a1a1a' }]),
+    { role: 'dark', hex: '#1a1a1a' },
+  );
+  assert.equal(adapters.colors.colorDistance('#123456', '#123456'), 0);
+  assert.ok(adapters.colors.colorDistance('#000000', '#ffffff') > adapters.colors.colorDistance('#000000', '#222222'));
+});
+
 test('all real catalog palettes export both appearances deterministically, with exact colors', () => {
   for (const node of nodes) for (const palette of node.pack.colorations) for (const target of Object.keys(adapters.targets)) {
     const result = adapters.renderAdapter(node.pack, palette.id, target);
     assert.deepEqual(result, adapters.renderAdapter(node.pack, palette.id, target));
-    for (const [index, mode] of ['light', 'dark'].entries()) {
-      const actual = properties(result['theme.css'], selectors[target][index]);
+    const meta = adapters.targets[target];
+    for (const mode of ['light', 'dark']) {
+      const actual = properties(result['theme.css'], meta.selectors[mode]);
       for (const [key, value] of Object.entries({ ...node.pack.semantic[mode], ...palette[mode] })) assert.equal(actual[key], value);
       palette.pop.forEach((pop, i) => assert.equal(actual['pop-' + (i + 1)], pop.hex));
-      const map = { zensical: 'md-default-bg-color', starlight: 'sl-color-bg', bootstrap: 'bs-body-bg' };
-      if (map[target]) assert.equal(actual[map[target]], 'var(--ground)');
+      if (meta.primaryCheckVar) assert.equal(actual[meta.primaryCheckVar], 'var(--ground)');
       if (target === 'bootstrap') assert.match(actual['bs-body-bg-rgb'], /^\d+, \d+, \d+$/);
     }
   }
 });
+
 test('validates identity and rejects malicious colors before rendering', () => {
   const pack = structuredClone(nodes[0].pack);
   assert.throws(() => adapters.renderAdapter(pack, 'missing', 'zensical'), /Unknown palette/);
@@ -42,13 +82,15 @@ test('validates identity and rejects malicious colors before rendering', () => {
   pack.colorations[0].light.ground = 'red; } body { display:none';
   assert.throws(() => adapters.renderAdapter(pack, pack.defaultColoration, 'zensical'), /#RGB/);
 });
+
 test('optional roles are reset across modes, not guessed from another palette', () => {
   const pack = structuredClone(nodes[0].pack);
   pack.colorations[0].dark.extra = '#abc';
   const css = adapters.renderAdapter(pack, pack.colorations[0].id, 'starlight')['theme.css'];
-  assert.equal(properties(css, selectors.starlight[0]).extra, 'initial');
-  assert.equal(properties(css, selectors.starlight[1]).extra, '#abc');
+  assert.equal(properties(css, adapters.targets.starlight.selectors.light).extra, 'initial');
+  assert.equal(properties(css, adapters.targets.starlight.selectors.dark).extra, '#abc');
 });
+
 test('target-specific artifacts use native mode hooks and explicit component scope', () => {
   const pack = nodes[0].pack;
   const id = pack.defaultColoration;
@@ -80,16 +122,10 @@ test('Zensical optional bridge configuration preserves native system initial def
 });
 
 test('fixed exports contain only the chosen mode values and omit switching configuration', () => {
-  const selectors = {
-    zensical: 'body[data-md-color-scheme]',
-    starlight: ':root, :root[data-theme]',
-    tailwind: ':root, :root[data-theme]',
-    bootstrap: ':root, :root[data-bs-theme]',
-  };
   for (const node of nodes) for (const palette of node.pack.colorations) {
     for (const target of Object.keys(adapters.targets)) for (const appearance of ['light', 'dark']) {
       const result = adapters.renderAdapter(node.pack, palette.id, target, { appearance, modeControl: true });
-      const actual = properties(result['theme.css'], selectors[target]);
+      const actual = properties(result['theme.css'], adapters.targets[target].selectors.fixed);
       for (const [key, value] of Object.entries({ ...node.pack.semantic[appearance], ...palette[appearance] })) {
         assert.equal(actual[key], value);
       }
@@ -106,4 +142,54 @@ test('fixed exports contain only the chosen mode values and omit switching confi
     }
   }
   assert.throws(() => adapters.renderAdapter(nodes[0].pack, nodes[0].pack.defaultColoration, 'zensical', { appearance: 'auto' }), /Unknown export appearance/);
+});
+
+test('uswds exports valid Sass settings and contrast-aware runtime CSS across all 135 palettes', () => {
+  for (const node of nodes) for (const palette of node.pack.colorations) {
+    const dual = adapters.renderAdapter(node.pack, palette.id, 'uswds');
+    assert.ok(Object.hasOwn(dual, '_uswds-theme.scss'), palette.id + ' missing _uswds-theme.scss');
+    assert.ok(Object.hasOwn(dual, 'theme.css'), palette.id + ' missing theme.css');
+    const scss = dual['_uswds-theme.scss'];
+    assert.match(scss, /^@forward "uswds-core" with \(/m);
+    assert.match(scss, new RegExp('\\$theme-color-base-lightest: ' + palette.light.ground + ' !default,'));
+    assert.match(scss, new RegExp('\\$theme-color-primary: ' + palette.light.ink + ' !default,'));
+    assert.match(scss, new RegExp('\\$theme-color-secondary: ' + palette.light.sidebar + ' !default,'));
+    assert.match(scss, new RegExp('\\$theme-color-error: ' + node.pack.semantic.light.red + ' !default,'));
+    assert.match(scss, new RegExp('\\$theme-color-emergency: ' + node.pack.semantic.light['red-dark'] + ' !default,'));
+    assert.match(scss, /\$theme-body-background-color: "base-lightest" !default,/);
+    assert.match(scss, /\$theme-link-color: "primary" !default,/);
+    assert.match(scss, /\$theme-focus-color: "primary" !default,/);
+    assert.doesNotMatch(scss, /\$theme-color-[a-z-]+: "#[0-9a-f]{3,6}"/i, 'USWDS hex colors must be unquoted');
+
+    // Runtime scoped component overrides
+    const css = dual['theme.css'];
+    for (const selector of [
+      '.usa-link, .usa-prose a {', '.usa-button, .usa-button:visited {', '.usa-button--secondary, .usa-button--secondary:visited {',
+      '.usa-button--outline, .usa-button--outline:visited {', '.usa-input, .usa-textarea, .usa-select {',
+      '.usa-error-message {', '.usa-alert--info {', '.usa-alert--warning {', '.usa-alert--success {',
+      '.usa-alert--error {', '.usa-alert--emergency {', '.usa-header {', '.usa-card__container {',
+    ]) assert.ok(css.includes(selector), 'Missing USWDS component selector: ' + selector);
+
+    // Verify mode-aware contrast choices in both modes
+    for (const mode of ['light', 'dark']) {
+      const props = properties(css, adapters.targets.uswds.selectors[mode]);
+      const vals = { ...node.pack.semantic[mode], ...palette[mode] };
+      const errRole = props['usa-error-text'].slice(6, -1);
+      const okRole = props['usa-success-text'].slice(6, -1);
+      assert.ok(['red', 'red-dark'].includes(errRole));
+      assert.ok(['green', 'green-dark'].includes(okRole));
+      const emBg = props['usa-emergency-bg'].slice(6, -1);
+      const emFg = props['usa-emergency-text'].slice(6, -1);
+      assert.ok(adapters.colors.contrastRatio(vals[emFg], vals[emBg]) >= 4.5, palette.id + ' ' + mode + ' emergency contrast');
+    }
+
+    // Fixed dark export compiles dark baseline in _uswds-theme.scss and omits light tokens
+    const fixedDark = adapters.renderAdapter(node.pack, palette.id, 'uswds', { appearance: 'dark', modeControl: true });
+    assert.match(fixedDark['_uswds-theme.scss'], new RegExp('\\$theme-color-base-lightest: ' + palette.dark.ground + ' !default,'));
+    assert.match(fixedDark['_uswds-theme.scss'], new RegExp('\\$theme-color-primary: ' + palette.dark.ink + ' !default,'));
+    assert.doesNotMatch(fixedDark['theme.css'], /data-theme="light"/);
+  }
+  const guide = adapters.integrationGuide('uswds', 'both');
+  assert.match(guide, /recompiling Sass/);
+  assert.match(guide, /does not imply U\.S\. federal endorsement/);
 });
