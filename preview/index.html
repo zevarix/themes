@@ -140,7 +140,7 @@
               <button type="button" data-export="css">Selected palette · CSS<span>Light and dark variables</span></button>
               <button type="button" data-export="json">Selected palette · JSON<span>Colors and semantic tokens</span></button>
               <button type="button" data-export="dtcg">Selected palette · DTCG<span>Design tokens · light and dark</span></button>
-              <button type="button" data-export="adapter">Platform adapter · ZIP<span>Zensical, Starlight, Tailwind, Bootstrap</span></button>
+              <button type="button" data-export="adapter">Platform adapter · ZIP<span id="export-adapter-summary">Docs &amp; CSS frameworks</span></button>
               <button type="button" data-export="collection">Current collection · JSON<span>The complete source pack</span></button>
             </div>
           </details>
@@ -315,19 +315,29 @@
   <dialog id="adapter-dialog" class="app-dialog adapter-dialog" aria-labelledby="adapter-title">
     <form id="adapter-form">
       <div class="dialog-heading"><div><span class="small-label">Platform export</span><h2 id="adapter-title">Use this palette in your project.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-      <p id="adapter-selection"></p>
-      <div class="field"><label for="adapter-target">Target platform</label><select id="adapter-target" autofocus>
-        <option value="zensical">Zensical</option><option value="starlight">Astro + Starlight</option><option value="tailwind">Tailwind CSS</option><option value="bootstrap">Bootstrap</option>
-      </select></div>
-      <p id="adapter-compatibility" class="subtle-note"></p>
-      <div class="field"><label for="adapter-appearance">Appearance</label><select id="adapter-appearance">
-        <option value="both">Light and dark</option><option value="light">Light only</option><option value="dark">Dark only</option>
-      </select></div>
+      <div class="adapter-palette-bar"><p id="adapter-selection"></p><span id="adapter-swatches" class="adapter-swatches" aria-hidden="true"></span></div>
+      <div class="adapter-controls">
+        <div class="field"><label for="adapter-target">Target platform</label><select id="adapter-target" autofocus></select></div>
+        <div class="field"><label for="adapter-appearance">Appearance</label><select id="adapter-appearance">
+          <option value="both">Light and dark</option><option value="light">Light only</option><option value="dark">Dark only</option>
+        </select></div>
+      </div>
+      <div class="adapter-meta-card">
+        <div id="adapter-badges" class="adapter-badges" aria-label="Platform details"></div>
+        <p id="adapter-compatibility" class="adapter-summary"></p>
+      </div>
       <div class="adapter-option" id="adapter-control-row"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
-      <div class="adapter-files"><h3>Included files</h3><ul id="adapter-files"></ul></div>
-      <p class="subtle-note">Exports contain the original palette, not temporary experiments or your saved preferences. The ZIP includes the source snapshot and original credits. No network connection is needed.</p>
+      <div class="adapter-files">
+        <div class="adapter-files-heading"><h3>Included files <span id="adapter-file-count" class="adapter-file-count"></span></h3><span class="adapter-files-hint">Select a file to preview</span></div>
+        <ul id="adapter-files"></ul>
+        <div id="adapter-preview" class="adapter-preview" hidden>
+          <div class="adapter-preview-bar"><div class="adapter-preview-meta"><code id="adapter-preview-name"></code><span id="adapter-preview-size"></span></div><div class="adapter-preview-actions"><button type="button" class="button button-secondary adapter-preview-copy" id="adapter-preview-copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button><button type="button" class="icon-button adapter-preview-close" id="adapter-preview-close" aria-label="Close file preview"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div></div>
+          <pre class="adapter-preview-code" tabindex="0"><code id="adapter-preview-code"></code></pre>
+        </div>
+      </div>
+      <p class="subtle-note adapter-footnote">Exports the original palette (not temporary experiments), source snapshot, license, and credits. Works offline.</p>
       <p id="adapter-status" role="status" aria-live="polite"></p>
-      <div class="dialog-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div>
+      <div class="dialog-actions adapter-actions"><span id="adapter-archive-name" class="adapter-archive-name"></span><div class="adapter-action-buttons"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div></div>
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>

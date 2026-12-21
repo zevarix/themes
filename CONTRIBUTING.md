@@ -21,6 +21,7 @@ styles are welcome.
 | Share a project using these themes | Start a [Show and tell](https://github.com/zevarix/themes/discussions/new?category=show-and-tell), with optional [showcase submission](docs/SHOWCASE.md). |
 | Ask a question or discuss an idea | Join [Discussions](https://github.com/zevarix/themes/discussions). |
 | Fix a bug or improve the explorer | Read the [preview development guide](preview/README.md). Small, focused fixes can go straight to a pull request. |
+| Add or improve a platform adapter | Read the [platform adapter guide](docs/ADAPTERS.md#adding-a-new-platform-adapter) and register targets in [`shared/theme-adapters.js`](shared/theme-adapters.js). |
 | Report a security problem | Follow the private reporting instructions in [SECURITY.md](SECURITY.md). |
 
 A typo, a clearer color label, a missing attribution, or a reproducible bug report
@@ -118,7 +119,9 @@ file editor.
    ```
 
 3. Make a focused change. For colors, edit the collection's `themes.json`.
-   For the explorer, edit the files in `preview/`. The root `index.html`,
+   For the explorer, edit the files in `preview/`. For platform adapters, edit
+   `shared/theme-adapters.js` and the matching isolated example under
+   `examples/`. The root `index.html`,
    collection CSS/SVG files, `browse/` pages, `showcase/index.html`,
    `workbench/index.html`, `catalog.json`, `sitemap.xml`, and `llms.txt` are
    generated outputs; rebuild them from their sources. Showcase metadata lives

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zevarix Themes + Bulma 1.0.4 Qualification Example</title>
+    <link rel="stylesheet" href="dist/bulma.css">
+    <link rel="stylesheet" id="adapter-theme-link" href="dist/theme.css">
+    <link rel="stylesheet" id="mode-control-link" href="dist/mode-control.css">
+    <style>
+      /* Minimal page-layout glue only; all Bulma component colors come from Bulma 1.0.4 + theme.css. */
+      .qual-main {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+      .qual-section + .qual-section {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+      .qual-nav-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+      }
+      .qual-nav-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--side-ink);
+      }
+      .qual-mode-badge[hidden] {
+        display: none;
+      }
+      .qual-mode-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 0.25rem;
+        background-color: var(--sidebar-2);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .qual-footer {
+        background-color: var(--panel);
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+        padding: 1.5rem 1rem;
+      }
+      .qual-footer p {
+        color: var(--ink-2);
+        font-size: 0.875rem;
+        margin-bottom: 0.35rem;
+      }
+      .qual-footer strong {
+        color: var(--ink);
+      }
+      .qual-notifications-grid {
+        display: grid;
+        gap: 0.85rem;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      }
+      .qual-notifications-grid .notification {
+        margin-bottom: 0;
+        padding-inline-end: 3rem;
+      }
+      .qual-form {
+        max-width: 36rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item" id="site-brand" href="#overview">
+            <strong>Studio Console</strong>
+          </a>
+          <button
+            type="button"
+            class="navbar-burger"
+            id="navbar-burger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="main-navbar-menu"
+            data-target="main-navbar-menu"
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="main-navbar-menu" class="navbar-menu">
+          <div class="navbar-start">
+            <a class="navbar-item is-active" id="nav-overview" href="#overview">Overview</a>
+            <a class="navbar-item" id="nav-actions" href="#buttons-section">Actions</a>
+            <a class="navbar-item" id="nav-notifications" href="#notifications-section">Notifications</a>
+            <a class="navbar-item" id="nav-forms" href="#forms-section">Forms</a>
+            <a class="navbar-item" id="nav-cards" href="#cards-section">Cards</a>
+          </div>
+
+          <div class="navbar-end">
+            <div class="navbar-item">
+              <div class="qual-nav-controls" id="qual-controls">
+                <div class="is-flex is-align-items-center" style="gap: 0.45rem;" id="palette-picker-wrap">
+                  <label class="qual-nav-label" for="palette-select">Palette</label>
+                  <div class="select is-small">
+                    <select id="palette-select" aria-label="Select qualification palette"></select>
+                  </div>
+                </div>
+                <div id="mode-control-wrap">
+                  <div class="mode-control" role="group" aria-label="Color mode">
+                    <button type="button" data-mode="light" aria-pressed="true">Light</button>
+                    <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+                  </div>
+                </div>
+                <span class="qual-mode-badge" id="fixed-mode-badge" hidden></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="container px-4 qual-main">
+      <section id="overview" class="qual-section">
+        <span class="tag is-primary mb-3" id="active-palette-tag">Sonoran Dusk</span>
+        <h1 class="title is-2">Release Readiness Dashboard</h1>
+        <p class="subtitle is-5">
+          Qualification example using <strong>Bulma 1.0.4</strong> native CSS custom properties,
+          HSL tokens, and <code>theme.css</code> overrides. Review
+          <a id="sample-inline-link" href="#notifications-section">status notifications</a> or
+          jump to the <a id="sample-form-link" href="#forms-section">deployment checklist</a>.
+        </p>
+      </section>
+
+      <section id="buttons-section" class="qual-section" aria-labelledby="buttons-heading">
+        <h2 class="title is-4" id="buttons-heading">Buttons &amp; action states</h2>
+        <div class="buttons">
+          <button type="button" class="button" id="btn-default">Default</button>
+          <button type="button" class="button is-primary" id="btn-primary">Primary</button>
+          <button type="button" class="button is-link" id="btn-link">Link action</button>
+          <button type="button" class="button is-info" id="btn-info">Info</button>
+          <button type="button" class="button is-success" id="btn-success">Success</button>
+          <button type="button" class="button is-warning" id="btn-warning">Warning</button>
+          <button type="button" class="button is-danger" id="btn-danger">Danger</button>
+          <button type="button" class="button" id="btn-disabled" disabled>Disabled default</button>
+          <button type="button" class="button is-primary" id="btn-primary-disabled" disabled>Disabled primary</button>
+        </div>
+      </section>
+
+      <section id="notifications-section" class="qual-section" aria-labelledby="notifications-heading">
+        <h2 class="title is-4" id="notifications-heading">Notifications (solid &amp; soft semantic variants)</h2>
+
+        <div class="qual-notifications-grid mb-4">
+          <div class="notification" id="notif-default">
+            <button type="button" class="delete is-medium" aria-label="Dismiss default notification"></button>
+            <strong>Default notice:</strong> Baseline neutral notification surface with an
+            <a href="#overview">overview link</a>.
+          </div>
+          <div class="notification is-primary" id="notif-primary">
+            <button type="button" class="delete is-medium" aria-label="Dismiss primary notification"></button>
+            <strong>Primary:</strong> Build pipeline ready. Inspect <a href="#cards-section">release cards</a>.
+          </div>
+          <div class="notification is-link" id="notif-link">
+            <button type="button" class="delete is-medium" aria-label="Dismiss link notification"></button>
+            <strong>Link:</strong> Theme tokens updated via <a href="#overview">native CSS variables</a>.
+          </div>
+          <div class="notification is-info" id="notif-info">
+            <button type="button" class="delete is-medium" aria-label="Dismiss info notification"></button>
+            <strong>Info:</strong> Canary rollout running at 25%. See <a href="#cards-section">metrics</a>.
+          </div>
+          <div class="notification is-success" id="notif-success">
+            <button type="button" class="delete is-medium" aria-label="Dismiss success notification"></button>
+            <strong>Success:</strong> All automated contrast checks passed. Review <a href="#forms-section">sign-off</a>.
+          </div>
+          <div class="notification is-warning" id="notif-warning">
+            <button type="button" class="delete is-medium" aria-label="Dismiss warning notification"></button>
+            <strong>Warning:</strong> Certificate rotates in 7 days. Update <a href="#forms-section">owner contact</a>.
+          </div>
+          <div class="notification is-danger" id="notif-danger">
+            <button type="button" class="delete is-medium" aria-label="Dismiss danger notification"></button>
+            <strong>Danger:</strong> Release tag format invalid. Correct the field in <a href="#forms-section">forms</a>.
+          </div>
+        </div>
+
+        <h3 class="title is-5 mb-3">Soft semantic notifications (<code>.is-light</code>)</h3>
+        <div class="qual-notifications-grid">
+          <div class="notification is-info is-light" id="notif-info-light">
+            <strong>Info soft:</strong> Canonical <code>info-bg</code> surface paired with primary ink text.
+          </div>
+          <div class="notification is-success is-light" id="notif-success-light">
+            <strong>Success soft:</strong> Canonical <code>green-bg</code> surface paired with primary ink text.
+          </div>
+          <div class="notification is-warning is-light" id="notif-warning-light">
+            <strong>Warning soft:</strong> Canonical <code>amber-bg</code> surface paired with primary ink text.
+          </div>
+          <div class="notification is-danger is-light" id="notif-danger-light">
+            <strong>Danger soft:</strong> Canonical <code>red-soft</code> surface paired with primary ink text.
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-section" class="qual-section" aria-labelledby="forms-heading">
+        <h2 class="title is-4" id="forms-heading">Inputs, selects, textareas &amp; validation</h2>
+        <form class="qual-form" id="release-form" novalidate>
+          <div class="field">
+            <label class="label" for="release-owner">Release owner</label>
+            <div class="control">
+              <input class="input" id="release-owner" type="text" value="Jordan Alvarez" placeholder="Enter owner name">
+            </div>
+            <p class="help" id="owner-help">Primary contact responsible for this release train.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="target-env">Target environment</label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <select id="target-env">
+                  <option value="staging">Staging cluster</option>
+                  <option value="canary">Production canary</option>
+                  <option value="production">Production global</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="release-tag">Release tag (error state)</label>
+            <div class="control">
+              <input class="input is-danger" id="release-tag" type="text" value="bad-tag" aria-invalid="true" aria-describedby="release-tag-error">
+            </div>
+            <p class="help is-danger" id="release-tag-error" role="alert">
+              Enter a semantic version tag such as v1.4.0.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="checksum-email">Verified notification email (success state)</label>
+            <div class="control">
+              <input class="input is-success" id="checksum-email" type="email" value="release-ops@example.org" aria-describedby="checksum-email-help">
+            </div>
+            <p class="help is-success" id="checksum-email-help">
+              Verified contact address is active.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="build-id">Locked build identifier (disabled)</label>
+            <div class="control">
+              <input class="input" id="build-id" type="text" value="BUILD-2026-104" disabled>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="release-notes">Release notes</label>
+            <div class="control">
+              <textarea class="textarea" id="release-notes" rows="3" placeholder="Summarize changes">Verified Bulma 1.0.4 HSL custom properties and mode precedence.</textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="control">
+              <button type="submit" class="button is-primary" id="validate-tag-btn">Validate release tag</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="cards-section" class="qual-section" aria-labelledby="cards-heading">
+        <h2 class="title is-4" id="cards-heading">Cards</h2>
+        <div class="columns">
+          <div class="column is-half">
+            <div class="card" id="card-primary">
+              <header class="card-header">
+                <p class="card-header-title">Dual-mode theme export</p>
+              </header>
+              <div class="card-content">
+                <div class="content">
+                  Maps canonical Zevarix palette tokens to Bulma v1 HSL variables, native
+                  <code>data-theme</code> / <code>.theme-*</code> hooks, and system
+                  <code>prefers-color-scheme</code> fallback.
+                </div>
+              </div>
+              <footer class="card-footer">
+                <a href="#forms-section" class="card-footer-item" id="card-footer-action">Configure</a>
+                <a href="#notifications-section" class="card-footer-item">Inspect alerts</a>
+              </footer>
+            </div>
+          </div>
+
+          <div class="column is-half">
+            <div class="card" id="card-secondary">
+              <header class="card-header">
+                <p class="card-header-title">Fixed appearance export</p>
+              </header>
+              <div class="card-content">
+                <div class="content">
+                  Emits only the selected appearance, omits the mode switcher, and neutralizes
+                  Bulma's dark media query and stale theme attributes so fixed pages stay fixed.
+                </div>
+              </div>
+              <footer class="card-footer">
+                <a href="#buttons-section" class="card-footer-item">Review actions</a>
+                <a href="#overview" class="card-footer-item">Back to top</a>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="qual-footer">
+      <div class="container">
+        <p>
+          <strong>Zevarix Themes Bulma Adapter Qualification Example</strong> — Independent
+          demonstration using <code>bulma</code> 1.0.4 (MIT License).
+        </p>
+        <p>
+          Automated contrast checks verify exported role pairs and representative component states
+          only; verify final contrast and accessibility in your consuming application.
+        </p>
+      </div>
+    </footer>
+
+    <script src="dist/palettes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zevarix Themes + USWDS 3.14.0 Qualification Example</title>
+    <link rel="stylesheet" href="dist/uswds.css">
+    <link rel="stylesheet" id="adapter-theme-link" href="dist/theme.css">
+    <link rel="stylesheet" id="mode-control-link" href="dist/mode-control.css">
+    <style>
+      /* Minimal page-layout glue only; all USWDS component colors come from compiled USWDS + theme.css. */
+      .qual-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1rem;
+        padding: 0.75rem 0;
+      }
+      .qual-toolbar-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .qual-toolbar label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--side-ink);
+        margin: 0;
+      }
+      .qual-toolbar .usa-select {
+        margin-top: 0;
+        width: auto;
+        min-width: 11.5rem;
+        height: 2.25rem;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+      }
+      .qual-main {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+      .qual-section + .qual-section {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+      .qual-button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .qual-button-row .usa-button {
+        margin-right: 0;
+        width: auto;
+      }
+      .qual-inverse-strip {
+        background-color: var(--sidebar);
+        color: var(--side-ink);
+        border: 1px solid var(--side-line);
+        border-radius: 0.25rem;
+        padding: 1rem 1.25rem;
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+      .qual-footer {
+        background-color: var(--panel);
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+        padding: 1.5rem 0;
+      }
+      .qual-footer p {
+        margin: 0.25rem 0;
+        color: var(--ink-2);
+        font-size: 0.875rem;
+      }
+      .qual-mode-badge[hidden] {
+        display: none;
+      }
+      .qual-mode-badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.25rem;
+        background-color: var(--sidebar-2);
+        color: var(--side-strong);
+        border: 1px solid var(--side-line);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      @media (max-width: 63.99em) {
+        .usa-header--basic .usa-nav {
+          display: block;
+          position: static;
+          width: auto;
+          padding: 0.5rem 1rem 0.75rem;
+        }
+        .usa-nav__primary {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.25rem 1rem;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+        .usa-nav__primary-item {
+          border-top: 0;
+        }
+        .usa-menu-btn {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <header class="usa-header usa-header--basic" aria-label="Primary site header">
+      <div class="usa-nav-container">
+        <div class="usa-navbar">
+          <div class="usa-logo">
+            <em class="usa-logo__text">
+              <a href="#main-content" id="site-brand">Public Service Portal</a>
+            </em>
+          </div>
+          <button type="button" class="usa-menu-btn">Menu</button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="usa-nav">
+          <ul class="usa-nav__primary usa-accordion">
+            <li class="usa-nav__primary-item">
+              <a href="#overview" class="usa-nav__link usa-current"><span>Overview</span></a>
+            </li>
+            <li class="usa-nav__primary-item">
+              <a href="#application-form" class="usa-nav__link"><span>Application</span></a>
+            </li>
+            <li class="usa-nav__primary-item">
+              <a href="#status-alerts" class="usa-nav__link"><span>Notices</span></a>
+            </li>
+          </ul>
+
+          <div class="qual-toolbar" id="qual-controls">
+            <div class="qual-toolbar-group" id="palette-picker-wrap">
+              <label for="palette-select">Palette</label>
+              <select id="palette-select" class="usa-select" aria-label="Select qualification palette"></select>
+            </div>
+            <div class="qual-toolbar-group" id="mode-control-wrap">
+              <div class="mode-control" role="group" aria-label="Color mode">
+                <button type="button" data-mode="light" aria-pressed="true">Light</button>
+                <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+            <span class="qual-mode-badge" id="fixed-mode-badge" hidden></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="grid-container qual-main">
+      <section id="overview" class="qual-section">
+        <span class="usa-tag" id="active-palette-tag">Sonoran Dusk</span>
+        <h1>Municipal Permit Renewal</h1>
+        <p class="usa-intro">
+          Qualification example compiled with <strong>@uswds/uswds 3.14.0</strong> Sass settings and
+          runtime <code>theme.css</code> overrides. Review the
+          <a class="usa-link" id="sample-inline-link" href="#status-alerts">service status notices</a>
+          or inspect the
+          <a class="usa-link" id="sample-visited-link" href="#overview">current eligibility summary</a>
+          before submitting an application.
+        </p>
+
+        <div class="usa-summary-box" role="region" aria-labelledby="summary-box-heading">
+          <div class="usa-summary-box__body">
+            <h2 class="usa-summary-box__heading" id="summary-box-heading">Before you start</h2>
+            <div class="usa-summary-box__text">
+              <p>
+                Keep your permit reference number ready. Switching palettes or appearances updates
+                runtime CSS variables without recompiling Sass; full USWDS utility classes compile
+                from <code>_uswds-theme.scss</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="buttons-section" class="qual-section" aria-labelledby="buttons-heading">
+        <h2 id="buttons-heading">Actions &amp; buttons</h2>
+        <div class="qual-button-row">
+          <button type="button" class="usa-button" id="btn-primary">Submit renewal</button>
+          <button type="button" class="usa-button usa-button--secondary" id="btn-secondary">Save draft</button>
+          <button type="button" class="usa-button usa-button--base" id="btn-base">Print receipt</button>
+          <button type="button" class="usa-button usa-button--outline" id="btn-outline">Review checklist</button>
+          <button type="button" class="usa-button" id="btn-disabled" disabled>Disabled primary</button>
+          <button type="button" class="usa-button usa-button--outline" id="btn-outline-disabled" disabled>Disabled outline</button>
+        </div>
+
+        <div class="qual-inverse-strip">
+          <span>Navigation surface link &amp; inverse action:</span>
+          <a href="#application-form" class="usa-link usa-link--alt" id="sample-alt-link">Jump to form</a>
+          <button type="button" class="usa-button usa-button--outline usa-button--inverse" id="btn-outline-inverse">Inverse outline</button>
+        </div>
+      </section>
+
+      <section id="application-form" class="qual-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Applicant details &amp; validation</h2>
+        <form class="usa-form usa-form--large" id="permit-form" novalidate>
+          <fieldset class="usa-fieldset">
+            <legend class="usa-legend usa-legend--large">Permit renewal form</legend>
+
+            <div class="usa-form-group">
+              <label class="usa-label" for="applicant-name">Full name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <span class="usa-hint" id="applicant-name-hint">Enter the name printed on your current permit.</span>
+              <input class="usa-input" id="applicant-name" name="applicant-name" type="text" aria-describedby="applicant-name-hint" value="Jordan Alvarez">
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label" for="permit-category">Permit category</label>
+              <select class="usa-select" id="permit-category" name="permit-category">
+                <option value="residential">Residential parking</option>
+                <option value="commercial">Commercial loading</option>
+                <option value="event">Community event</option>
+              </select>
+            </div>
+
+            <div class="usa-form-group usa-form-group--error" id="error-field-group">
+              <label class="usa-label usa-label--error" for="permit-number">Permit number</label>
+              <span class="usa-error-message" id="permit-number-error" role="alert">
+                <span class="usa-sr-only">Error:</span> Enter a valid 8-character permit reference (for example, PRM-4821).
+              </span>
+              <input class="usa-input usa-input--error" id="permit-number" name="permit-number" type="text" aria-invalid="true" aria-describedby="permit-number-error" value="PRM-00">
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label" for="verified-email">Verified contact email</label>
+              <input class="usa-input usa-input--success" id="verified-email" name="verified-email" type="email" value="jordan.alvarez@example.org">
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label" for="agency-code">Assigned district (read-only disabled)</label>
+              <input class="usa-input" id="agency-code" name="agency-code" type="text" value="DISTRICT-04" disabled>
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label" for="renewal-notes">Additional notes</label>
+              <span class="usa-hint" id="notes-hint">Optional details for the review desk.</span>
+              <textarea class="usa-textarea" id="renewal-notes" name="renewal-notes" aria-describedby="notes-hint">Standard annual renewal request.</textarea>
+            </div>
+
+            <button type="submit" class="usa-button" id="form-validate-btn">Validate permit number</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="status-alerts" class="qual-section" aria-labelledby="alerts-heading">
+        <h2 id="alerts-heading">Status alerts</h2>
+
+        <div class="usa-alert usa-alert--info" id="alert-info">
+          <div class="usa-alert__body">
+            <h3 class="usa-alert__heading">Informative status</h3>
+            <p class="usa-alert__text">
+              Standard processing takes 3 business days. Review the
+              <a class="usa-link" href="#overview">processing schedule</a> for holiday updates.
+            </p>
+          </div>
+        </div>
+
+        <div class="usa-alert usa-alert--warning" id="alert-warning">
+          <div class="usa-alert__body">
+            <h3 class="usa-alert__heading">Warning status</h3>
+            <p class="usa-alert__text">
+              Your current permit expires in 7 days. Check the
+              <a class="usa-link" href="#application-form">renewal deadline details</a> to avoid interruption.
+            </p>
+          </div>
+        </div>
+
+        <div class="usa-alert usa-alert--success" id="alert-success">
+          <div class="usa-alert__body">
+            <h3 class="usa-alert__heading">Success status</h3>
+            <p class="usa-alert__text">
+              Contact verification succeeded. View your
+              <a class="usa-link" href="#cards-section">saved confirmation summary</a> below.
+            </p>
+          </div>
+        </div>
+
+        <div class="usa-alert usa-alert--error" id="alert-error">
+          <div class="usa-alert__body">
+            <h3 class="usa-alert__heading">Error status</h3>
+            <p class="usa-alert__text">
+              Permit reference format is incomplete. Correct the highlighted field in
+              <a class="usa-link" href="#application-form">applicant details</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="usa-alert usa-alert--emergency" id="alert-emergency">
+          <div class="usa-alert__body">
+            <h3 class="usa-alert__heading">Emergency service notice</h3>
+            <p class="usa-alert__text">
+              Severe weather closure affects walk-in counters today. Online submissions remain open;
+              see <a class="usa-link" href="#overview">continuity updates</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="cards-section" class="qual-section" aria-labelledby="cards-heading">
+        <h2 id="cards-heading">Service cards &amp; fee table</h2>
+        <ul class="usa-card-group">
+          <li class="usa-card tablet:grid-col-6">
+            <div class="usa-card__container" id="card-primary">
+              <div class="usa-card__header">
+                <h3 class="usa-card__heading">Online renewal</h3>
+              </div>
+              <div class="usa-card__body">
+                <p>Renew online using your existing reference number and receive a digital receipt.</p>
+              </div>
+              <div class="usa-card__footer">
+                <a href="#application-form" class="usa-button">Start online renewal</a>
+              </div>
+            </div>
+          </li>
+          <li class="usa-card tablet:grid-col-6">
+            <div class="usa-card__container" id="card-secondary">
+              <div class="usa-card__header">
+                <h3 class="usa-card__heading">Document checklist</h3>
+              </div>
+              <div class="usa-card__body">
+                <p>Confirm residency documentation and district assignment before filing.</p>
+              </div>
+              <div class="usa-card__footer">
+                <a href="#status-alerts" class="usa-button usa-button--outline">View checklist</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <table class="usa-table" id="fee-table">
+          <caption>Permit renewal fee schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Term</th>
+              <th scope="col">Processing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Residential parking</th>
+              <td>12 months</td>
+              <td>3 business days</td>
+            </tr>
+            <tr>
+              <th scope="row">Commercial loading</th>
+              <td>12 months</td>
+              <td>5 business days</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="qual-footer">
+      <div class="grid-container">
+        <p>
+          <strong>Zevarix Themes USWDS Adapter Qualification Example</strong> — Independent demonstration
+          using <code>@uswds/uswds</code> 3.14.0. Not affiliated with or endorsed by the U.S. federal
+          government or GSA.
+        </p>
+        <p>
+          Automated contrast checks verify specific exported role pairs and sample states only; they
+          cannot establish complete site accessibility, Section 508 conformance, or WCAG 2.2 AA compliance.
+        </p>
+      </div>
+    </footer>
+
+    <script src="dist/palettes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
