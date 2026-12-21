@@ -955,6 +955,162 @@
     },
   });
 
+  registerTarget("materialize", {
+    meta: {
+      version: "2.4.0",
+      label: "Materialize",
+      category: "frameworks",
+      delivery: "CSS",
+      modeHook: "theme",
+      summary: "Maps palette tokens to @materializecss/materialize 2.4 Material 3 CSS variables and scoped overrides.",
+      compatibilityNote: "Targets @materializecss/materialize 2.4.0 (not legacy materialize-css 1.x); covers core components only.",
+      controlAssets: ["mode-control.css"],
+      selectors: {
+        light: ':root[theme="light"]',
+        dark: ':root[theme="dark"]',
+        fixed: ":root, :root[theme]",
+      },
+      primaryCheckVar: "md-sys-color-background",
+    },
+    aliases: {
+      "md-sys-color-primary": "ink", "md-sys-color-on-primary": "on-ink",
+      "md-sys-color-primary-container": "panel", "md-sys-color-on-primary-container": "ink",
+      "md-sys-color-inverse-primary": "detail",
+      "md-sys-color-secondary": "sidebar", "md-sys-color-on-secondary": "side-strong",
+      "md-sys-color-secondary-container": "panel", "md-sys-color-on-secondary-container": "ink",
+      "md-sys-color-tertiary": "detail",
+      "md-sys-color-tertiary-container": "info-bg", "md-sys-color-on-tertiary-container": "ink",
+      "md-sys-color-error-container": "red-soft", "md-sys-color-on-error-container": "ink",
+      "md-sys-color-background": "ground", "md-sys-color-on-background": "ink",
+      "md-sys-color-surface": "card", "md-sys-color-on-surface": "ink",
+      "md-sys-color-surface-variant": "panel", "md-sys-color-on-surface-variant": "ink-2",
+      "md-sys-color-surface-tint": "card",
+      "md-sys-color-inverse-surface": "sidebar", "md-sys-color-inverse-on-surface": "side-ink",
+      "md-sys-color-outline": "ink-2", "md-sys-color-outline-variant": "line",
+      "md-sys-color-shadow": "ink", "md-sys-color-scrim": "sidebar",
+      "md-ref-palette-primary80": "ink",
+      "md-ref-palette-secondary70": "sidebar-2", "md-ref-palette-secondary80": "sidebar-2",
+      "mw-idle-color": "ink-2", "mw-hover-color": "ink",
+      "mw-focus-color": "ink", "mw-disabled-color": "ink-2",
+      "font-on-primary-color-medium": "side-ink",
+    },
+    modeDeclarations({ values }) {
+      const errorRole = pickContrast(values.ground, [
+        { role: "red-dark", hex: values["red-dark"] },
+        { role: "red", hex: values.red },
+      ]).role;
+      const onErrorRole = pickContrast(values[errorRole], [
+        { role: "on-ink", hex: values["on-ink"] },
+        { role: "ink", hex: values.ink },
+      ]).role;
+      const onTertiaryRole = pickContrast(values.detail, [
+        { role: "on-ink", hex: values["on-ink"] },
+        { role: "ink", hex: values.ink },
+      ]).role;
+      const successRole = pickContrast(values.ground, [
+        { role: "green-dark", hex: values["green-dark"] },
+        { role: "green", hex: values.green },
+      ]).role;
+      return [
+        "--md-sys-color-error: var(--" + errorRole + ")",
+        "--md-sys-color-on-error: var(--" + onErrorRole + ")",
+        "--md-sys-color-on-tertiary: var(--" + onTertiaryRole + ")",
+        "--mz-success: var(--" + successRole + ")",
+      ];
+    },
+    componentRules() {
+      // @materializecss/materialize 2.4.0 ships M3 CSS variables with several
+      // hard-coded or low-contrast active/disabled/focus rules. Scope overrides
+      // cleanly to core navigation, buttons, cards, tabs, text fields & tables.
+      return [
+        block("a:not(.btn)", ["color: var(--ink)", "text-decoration: underline", "text-underline-offset: 0.15em"]),
+        block("a:not(.btn):hover, a:not(.btn):active", ["color: var(--ink-hover)"]),
+        block("a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible", [
+          "outline: 3px solid var(--ink)", "outline-offset: 2px",
+        ]),
+        block("nav, .appbar, .navbar, .nav-wrapper", ["background-color: var(--sidebar)", "color: var(--side-ink)"]),
+        block("nav, .appbar", ["border-bottom: 1px solid var(--side-line)"]),
+        block("nav a, nav .brand-logo, .navbar .brand-logo, .navbar ul:not(.dropdown-content) > li > a", ["color: var(--side-ink)", "text-decoration: none"]),
+        block("nav .brand-logo, .navbar .brand-logo, nav a:hover, nav a.active, .navbar ul:not(.dropdown-content) > li > a:hover, .navbar ul:not(.dropdown-content) > li > a.active, .navbar ul:not(.dropdown-content) > li.active > a", ["color: var(--side-strong)"]),
+        block("nav ul a:hover, .navbar ul:not(.dropdown-content) > li > a:hover, .navbar ul:not(.dropdown-content) > li.active > a", ["background-color: var(--sidebar-2)"]),
+        block("nav a:focus-visible, nav button:focus-visible, .navbar a:focus-visible, .navbar button:focus-visible", ["outline-color: var(--side-strong)"]),
+        block(".btn, .btn-filled", ["background-color: var(--ink)", "color: var(--on-ink)", "text-decoration: none"]),
+        block(".btn:hover, .btn:focus, .btn:active, .btn-filled:hover, .btn-filled:focus, .btn-filled:active", ["background-color: var(--ink-hover)", "color: var(--on-ink)"]),
+        block(".btn-tonal, .btn.tonal, .btn-elevated", ["background-color: var(--panel)", "color: var(--ink)", "border: 1px solid var(--ink-2)"]),
+        block(".btn-tonal:hover, .btn.tonal:hover, .btn-tonal:focus, .btn.tonal:focus, .btn-tonal:active, .btn.tonal:active, .btn-elevated:hover, .btn-elevated:focus, .btn-elevated:active", ["background-color: var(--card)", "color: var(--ink)", "border-color: var(--ink)"]),
+        block(".btn-outlined, .btn.outlined", ["background-color: transparent", "color: var(--ink)", "border: 1px solid var(--ink-2)"]),
+        block(".btn-outlined:hover, .btn.outlined:hover, .btn-outlined:focus, .btn.outlined:focus, .btn-outlined:active, .btn.outlined:active", ["background-color: var(--panel)", "color: var(--ink)", "border-color: var(--ink)"]),
+        block(".btn-flat, .btn.text", ["background-color: transparent", "color: var(--ink)", "box-shadow: none"]),
+        block(".btn-flat:hover, .btn.text:hover, .btn-flat:focus, .btn.text:focus, .btn-flat:active, .btn.text:active", ["background-color: var(--panel)", "color: var(--ink)"]),
+        block(".btn:focus-visible", ["outline: 3px solid var(--ink)", "outline-offset: 2px"]),
+        block(".btn:disabled, .btn.disabled, .btn-disabled, .btn:disabled:hover, .btn.disabled:hover, .btn-disabled:hover", [
+          "background-color: var(--panel)", "color: var(--ink-2)", "border: 1px solid var(--line-2)", "box-shadow: none",
+        ]),
+        block(".btn-outlined:disabled, .btn.outlined:disabled, .btn-outlined.disabled, .btn.outlined.disabled", [
+          "background-color: transparent", "color: var(--ink-2)", "border: 1px solid var(--line-2)",
+        ]),
+        block(".btn-flat:disabled, .btn.text:disabled, .btn-flat.disabled, .btn.text.disabled", [
+          "background-color: transparent", "color: var(--ink-2)", "border: none",
+        ]),
+        block(".card, .card-panel", ["--background-color: var(--card)", "background-color: var(--card)", "color: var(--ink)", "border: 1px solid var(--line)"]),
+        block(".card .card-title, .card .card-reveal", ["color: var(--ink)"]),
+        block(".card .card-reveal", ["background-color: var(--card)"]),
+        block(".card .card-action", ["border-top: 1px solid var(--line)"]),
+        block(".card .card-action a:not(.btn)", ["color: var(--ink)"]),
+        block(".card .card-action a:not(.btn):hover, .card .card-action a:not(.btn):focus", ["color: var(--ink-hover)"]),
+        block(".tabs", ["background-color: var(--card)", "border-bottom: 1px solid var(--line)"]),
+        block(".tabs .tab a", ["color: var(--ink-2)", "text-decoration: none"]),
+        block(".tabs .tab a:hover, .tabs .tab a:focus", ["color: var(--ink)", "background-color: var(--panel)"]),
+        block(".tabs .tab a.active", ["color: var(--ink)", "background-color: var(--panel)", "font-weight: 600"]),
+        block(".tabs .tab a:focus-visible", ["outline: 3px solid var(--ink)", "outline-offset: -3px"]),
+        block(".tabs .tab.disabled a, .tabs .tab.disabled a:hover, .tabs .tab.disabled a:focus", ["color: var(--ink-2)", "background-color: transparent", "cursor: default"]),
+        block(".tabs .indicator", ["background-color: var(--ink)"]),
+        block(".tabs.tabs-transparent", ["background-color: transparent", "border-bottom-color: var(--side-line)"]),
+        block(".tabs.tabs-transparent .tab a, .tabs.tabs-transparent .tab.disabled a, .tabs.tabs-transparent .tab.disabled a:hover, .tabs.tabs-transparent .tab.disabled a:focus", ["color: var(--side-ink)", "background-color: transparent"]),
+        block(".tabs.tabs-transparent .tab a:hover, .tabs.tabs-transparent .tab a.active, .tabs.tabs-transparent .tab a:focus", ["color: var(--side-strong)", "background-color: var(--sidebar-2)"]),
+        block(".tabs.tabs-transparent .indicator", ["background-color: var(--side-strong)"]),
+        block(".input-field input, .input-field textarea", ["background-color: var(--card)", "color: var(--ink)", "caret-color: var(--ink)", "border-bottom: 1px solid var(--ink-2)"]),
+        block(".input-field input::placeholder, .input-field textarea::placeholder", ["color: var(--ink-2)", "opacity: 1"]),
+        block(".input-field input:focus:not([readonly]), .input-field textarea:focus:not([readonly])", ["border-bottom: 2px solid var(--ink)", "box-shadow: 0 1px 0 0 var(--ink)"]),
+        block(".input-field > label", ["color: var(--ink-2)"]),
+        block(".input-field > label.active", ["transform: scale(0.75)", "top: 8px", "color: var(--ink)"]),
+        block(".input-field input:focus:not([readonly]) + label, .input-field textarea:focus:not([readonly]) + label", ["color: var(--ink)"]),
+        block(".input-field.outlined input, .input-field.outlined textarea", ["background-color: var(--card)", "color: var(--ink)", "border: 1px solid var(--ink-2)"]),
+        block(".input-field.outlined input:focus:not([readonly]), .input-field.outlined textarea:focus:not([readonly])", ["border: 2px solid var(--ink)", "box-shadow: none"]),
+        block(".input-field.outlined > label.active, .input-field.outlined input:focus:not([readonly]) + label, .input-field.outlined input:not([placeholder=\" \"]) + label, .input-field.outlined input:not(:placeholder-shown) + label, .input-field.outlined textarea:focus:not([readonly]) + label, .input-field.outlined textarea:not([placeholder=\" \"]) + label, .input-field.outlined textarea:not(:placeholder-shown) + label", ["top: -8px", "background-color: var(--ground)", "color: var(--ink)"]),
+        block(".card .input-field.outlined > label.active, .card .input-field.outlined input:focus:not([readonly]) + label, .card .input-field.outlined input:not(:placeholder-shown) + label", ["background-color: var(--card)"]),
+        block(".input-field input:disabled, .input-field input[readonly=\"readonly\"], .input-field textarea:disabled, .input-field textarea[readonly=\"readonly\"], .input-field.outlined input:disabled, .input-field.outlined textarea:disabled", [
+          "background-color: var(--panel)", "color: var(--ink-2)", "-webkit-text-fill-color: var(--ink-2)", "border-color: var(--line-2)",
+        ]),
+        block(".input-field input:disabled + label, .input-field input[readonly=\"readonly\"] + label, .input-field textarea:disabled + label, .input-field textarea[readonly=\"readonly\"] + label", ["color: var(--ink-2)"]),
+        block(".input-field .supporting-text, .input-field .helper-text", ["color: var(--ink-2)", "font-size: 0.8125rem", "padding: 0 16px", "margin-top: 4px", "display: block"]),
+        block(".input-field input.valid, .input-field input.valid:focus, .input-field textarea.valid, .input-field textarea.valid:focus", ["border-color: var(--mz-success)", "box-shadow: 0 1px 0 0 var(--mz-success)"]),
+        block(".input-field.outlined input.valid, .input-field.outlined input.valid:focus, .input-field.outlined textarea.valid, .input-field.outlined textarea.valid:focus", ["border-color: var(--mz-success)", "box-shadow: none"]),
+        block(".input-field input.valid ~ label, .input-field textarea.valid ~ label, .input-field input.valid ~ .supporting-text, .input-field input.valid ~ .helper-text, .input-field textarea.valid ~ .supporting-text, .input-field textarea.valid ~ .helper-text, .input-field input.valid ~ .supporting-text::after, .input-field input.valid ~ .helper-text::after", ["color: var(--mz-success)"]),
+        block(".input-field input.valid ~ .helper-text[data-success]::after, .input-field textarea.valid ~ .helper-text[data-success]::after, .input-field input.valid ~ .supporting-text[data-success]::after, .input-field textarea.valid ~ .supporting-text[data-success]::after", ["content: attr(data-success)"]),
+        block(".input-field.error", ["background-color: transparent"]),
+        block(".input-field input.invalid, .input-field input.invalid:focus, .input-field textarea.invalid, .input-field textarea.invalid:focus, .input-field.error input, .input-field.error textarea", [
+          "background-color: var(--red-soft)", "color: var(--ink)", "border-color: var(--md-sys-color-error)", "box-shadow: 0 1px 0 0 var(--md-sys-color-error)",
+        ]),
+        block(".input-field.outlined input.invalid, .input-field.outlined input.invalid:focus, .input-field.outlined.error input, .input-field.outlined.error textarea", ["box-shadow: none"]),
+        block(".input-field input.invalid ~ label, .input-field input:focus.invalid ~ label, .input-field textarea.invalid ~ label, .input-field textarea:focus.invalid ~ label, .input-field.error label, .input-field.error input:focus:not([readonly]) + label, .input-field.error textarea:focus:not([readonly]) + label", ["color: var(--ink)"]),
+        block(".input-field.outlined input.invalid ~ label, .input-field.outlined.error label", ["color: var(--md-sys-color-error)"]),
+        block(".input-field.error .supporting-text, .input-field.error .helper-text, .input-field input.invalid ~ .supporting-text, .input-field input.invalid ~ .helper-text, .input-field textarea.invalid ~ .supporting-text, .input-field textarea.invalid ~ .helper-text, .input-field input.invalid ~ .supporting-text::after, .input-field input.invalid ~ .helper-text::after", ["color: var(--md-sys-color-error)"]),
+        block(".input-field input.invalid ~ .helper-text[data-error]::after, .input-field textarea.invalid ~ .helper-text[data-error]::after", ["content: attr(data-error)"]),
+        block("fieldset.form-field", ["background-color: var(--card)", "color: var(--ink)"]),
+        block("fieldset.form-field input, fieldset.form-field select", ["color: var(--ink)"]),
+        block("fieldset.form-field[disabled], fieldset.form-field[disabled]:hover", ["background-color: var(--panel)", "border-color: var(--line-2)"]),
+        block("table.striped tbody > tr:nth-child(odd), table.highlight > tbody > tr:hover", ["background-color: var(--panel)"]),
+        block(".page-footer", ["background-color: var(--panel)", "color: var(--ink)"]),
+        block(".page-footer p", ["color: var(--ink-2)"]),
+      ];
+    },
+    guide: {
+      both: 'Load theme.css after @materializecss/materialize 2.4.0 dist/css/materialize.min.css (this targets the maintained @materializecss/materialize 2.4.x fork, not legacy materialize-css 1.x). Set theme="light" or "dark" on html. theme.css maps canonical roles to Material 3 --md-sys-color-* variables and adds scoped overrides for links, navigation, buttons, cards, tabs, floating labels, text fields, validation states, disabled controls, and tables. Other Materialize components may need additional host CSS.',
+      fixed: appearance => 'Load theme.css after @materializecss/materialize 2.4.0 dist/css/materialize.min.css (not legacy materialize-css 1.x). Set theme="' + appearance + '" on html and remove any host mode switch. Fixed exports override Materialize\'s prefers-color-scheme fallback; review any additional component styles outside the scoped subset.',
+    },
+  });
+
   // __REGISTER_ADAPTERS_END__
 
   const targets = Object.freeze(targetMeta);

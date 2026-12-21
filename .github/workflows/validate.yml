@@ -60,6 +60,8 @@ jobs:
             name: Verify Foundation for Sites compiled adapter example
           - example: uikit
             name: Verify UIkit compiled adapter example
+          - example: materialize
+            name: Verify Materialize 2.4 adapter example
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

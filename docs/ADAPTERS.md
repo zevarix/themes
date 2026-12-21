@@ -8,7 +8,7 @@ it does not add another palette format.
 ## Export from the browser
 
 Select a palette in the explorer, then choose **Export → Platform adapter · ZIP**.
-Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites or UIkit, and optionally
+Choose Zensical, Astro + Starlight, Tailwind CSS, Bootstrap, USWDS, Foundation for Sites, UIkit or Materialize, and optionally
 include the shared appearance assets. The file list and platform version are
 shown before downloading. Choose **Light and dark**, **Light only**, or
 **Dark only**. Both appearances remain the default. Fixed exports omit the
@@ -56,6 +56,7 @@ commit when reproducing or updating it.
 | USWDS | 3.14.0 | Native _uswds-theme.scss Sass settings plus runtime theme.css component overrides |
 | Foundation for Sites | 6.9.0 | Native _foundation-settings.scss Sass palette settings plus runtime theme.css component overrides |
 | UIkit | 3.25.33 | Native _uikit-theme.scss Sass variables plus runtime theme.css component and inverse overrides |
+| Materialize | 2.4.0 | Native `@materializecss/materialize` 2.4 Material 3 CSS variables (`theme` attribute) plus scoped component overrides |
 
 Bootstrap support is deliberately limited to shared colors, primary buttons, cards,
 form controls, selects, tables, alerts and navigation. Some components and
@@ -68,7 +69,7 @@ See the integration guide for the token and shared appearance-control contract.
 
 The role mappings were exercised in local real consumers using Zensical 0.1.6,
 Starlight 0.43.2, Tailwind 4.3.5, compiled Bootstrap 5.3.9, compiled
-`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, and compiled `uikit` 3.25.33. This is limited
+`@uswds/uswds` 3.14.0, compiled `foundation-sites` 6.9.0, compiled `uikit` 3.25.33, and `@materializecss/materialize` 2.4.0. This is limited
 qualification, not an exhaustive platform-component or cross-browser support
 guarantee.
 
@@ -96,6 +97,10 @@ not by the CSS alone.
 - UIkit: recompile UIkit Sass with the emitted single-mode `_uikit-theme.scss`,
   load `theme.css` after the compiled stylesheet, set `data-theme="light"` or
   `data-theme="dark"` on `html`, and remove any host mode switch.
+- Materialize: load `theme.css` after `@materializecss/materialize` 2.4.0
+  `dist/css/materialize.min.css`, set `theme="light"` or `theme="dark"` on
+  `html`, and remove any host mode switch. The fixed `:root, :root[theme]` rule
+  overrides Materialize's `@media (prefers-color-scheme: dark)` fallback.
 
 The original source snapshot still includes both appearances. This is not a
 single-mode source format or a complete accessibility certification.
@@ -284,40 +289,6 @@ dark mode:
   reveal modal, slider, switch, tabs, thumbnail, title bar, and tooltip) rely
   on compile-time Sass and may require additional host CSS in dark mode.
 
-## Zensical appearance control
-
-For the qualified Zensical 0.1.6 two-scheme configuration, the default export
-includes the shared sliding mode-control stylesheet and a small Zensical bridge.
-The configuration fragment uses native media-query defaults: system preference
-on first visit, then the platform's saved Light/Dark choice. No third Auto
-option or independent storage key is introduced.
-
-Copy the included CSS files to docs/stylesheets and the bridge script to
-docs/javascripts. Merge the exported palette, extra_css and extra_javascript
-entries into the existing configuration. The bridge subscribes to Zensical's
-document lifecycle and delegates mode changes to the native palette inputs.
-Only the qualified two-scheme native control is enhanced; unsupported markup
-or unavailable script retains the original controls. Use --no-mode-control
-for the native control alone. See the upstream
-[color configuration](https://zensical.org/docs/setup/colors/) and
-[JavaScript customization](https://zensical.org/docs/customization/).
-
-The actual-browser regression helper is `scripts/check-zensical-mode.mjs`.
-Set `DOCS_SITE` to a generated consumer site with the bridge, mounted at
-`/docs/`, and `PLAYWRIGHT_MODULE` to an existing Playwright installation.
-The current qualification uses PLT documentation with an article link to
-`doctor/`. Set `TEST_BROWSER` to select one engine; by default the script
-runs Chromium, Firefox, and WebKit. Tests cover fresh system preferences,
-explicit mode changes, persistence, keyboard activation, 320/390/1440px
-layouts, navigation and native fallback when the bridge cannot load.
-
-The browser and command-line exports use the same dependency-free adapter
-renderer. The browser archive is tested against the original source, platform
-bytes, credits and every manifest checksum. The optional real-browser test is
-scripts/check-platform-export.mjs, using an existing Playwright installation
-(PLAYWRIGHT_MODULE and optional TEST_BROWSER). No npm package is published and
-the existing release archive contracts remain unchanged.
-
 ## UIkit integration
 
 The `uikit` target is qualified against **`uikit` 3.25.33** compiled with
@@ -414,6 +385,95 @@ selectors) and has no native runtime dark mode:
   slider/slideshow, sortable, subnav, tab, tile, and tooltip) rely on
   compile-time Sass and may require additional host CSS in dark mode. Automated
   contrast checks cover exported role pairs and example states only.
+
+## Materialize integration
+
+The `materialize` target is qualified against **`@materializecss/materialize` 2.4.0**
+(the maintained Materialize CSS v2 fork at `https://materializecss.github.io/materialize/`
+and `https://materializeweb.com`). It does **not** target the abandoned
+`materialize-css` 1.0.0 package, Material UI (MUI), or Material Components Web (MDC).
+See `examples/materialize/README.md` for the reproducible
+example and browser contrast qualification.
+
+### Native theming mechanism and host setup
+
+Unlike legacy `materialize-css` 1.x (which required Sass variable overrides),
+`@materializecss/materialize` 2.4.0 is driven at runtime by Material Design 3 CSS
+custom properties (`--md-sys-color-*`) and root `theme="light"` / `theme="dark"`
+attributes (`:root[theme=light]` / `:root[theme=dark]` in upstream `merge-light-dark.css`).
+The published npm package omits component `src/**/*.css` and `src/**/*.scss` files
+forwarded by `sass/materialize.scss` and ships prebuilt `dist/css/materialize.min.css`
+and `dist/js/materialize.min.js`, so no Sass recompilation step is emitted or needed.
+
+Load `theme.css` **after** `@materializecss/materialize` 2.4.0 `dist/css/materialize.min.css`
+and set `theme="light"` or `theme="dark"` on `<html>`:
+
+```html
+<html lang="en" theme="light">
+  <head>
+    <link rel="stylesheet" href="path/to/materialize.min.css">
+    <link rel="stylesheet" href="path/to/theme.css">
+  </head>
+```
+
+### Role mappings and upstream hard-coded overrides
+
+- **Primary, secondary & surfaces:** `--md-sys-color-background`=`ground`,
+  `--md-sys-color-on-background`=`ink`, `--md-sys-color-surface`=`card`,
+  `--md-sys-color-on-surface`=`ink`, `--md-sys-color-surface-variant`=`panel`,
+  `--md-sys-color-on-surface-variant`=`ink-2`, `--md-sys-color-primary`=`ink`,
+  `--md-sys-color-on-primary`=`on-ink`, `--md-sys-color-secondary`=`sidebar`,
+  `--md-sys-color-on-secondary`=`side-strong`, `--md-sys-color-tertiary`=`detail`,
+  `--md-sys-color-outline`=`ink-2`, and `--md-sys-color-outline-variant`=`line`.
+  Setting `--md-sys-color-surface-tint`=`card` prevents Materialize's 17% `.card`
+  surface-tint `color-mix()` from muddying card surfaces across modes.
+- **Validation & semantic contrast:** `--md-sys-color-error` and `--mz-success`
+  pick the higher-contrast token (`red-dark` vs `red`, `green-dark` vs `green`)
+  against `ground` per mode, and `--md-sys-color-error-container` (`red-soft`)
+  pairs with `--md-sys-color-on-error-container` (`ink`) so dark-mode error
+  surfaces stay readable across all 135 palettes. Invalid filled fields apply a
+  `red-soft` surface with `ink` text/labels and a `var(--md-sys-color-error)`
+  border, while supporting/helper error text uses `var(--md-sys-color-error)`.
+  Note that a small subset of dark gaming palettes (such as `arcade-midnight`
+  dark) have palette-inherent `red` on `card` slightly below 4.5:1 (`4.40:1`,
+  vs `4.93:1` on `ground`); verify error helper text if placed inside `.card`.
+- **Hard-coded active, disabled, and focus fixes verified in 2.4.0:**
+  - Uncompiled `a { color: colorFunc("light-blue", "darken-1"); }` in upstream
+    `materialize.css` is overridden with `var(--ink)` / `var(--ink-hover)` and
+    underline on `a:not(.btn)`.
+  - Hard-coded `--mw-disabled-color: #8886` on `fieldset.form-field`, low-opacity
+    `color-mix(..., 38% / 12%)` disabled buttons and inputs, and upstream's
+    missing-comma typo on `.btn-flat:disabled` are replaced with canonical
+    `panel` / `ink-2` / `line-2` rules.
+  - `.tabs .tab a:focus` / `.active` had `outline: none` in upstream CSS; the
+    adapter restores visible `3px solid var(--ink)` `:focus-visible` outlines and
+    replaces undefined `--font-on-primary-color-medium` and hard-coded
+    `rgba(255, 255, 255, 0.38)` / `rgba(0, 0, 0, 0.04)` in `.tabs.tabs-transparent`.
+  - `.input-field.error` collides with Materialize's `.error` utility class
+    (`background-color: var(--md-sys-color-error)`), which turns error helper
+    text invisible (1:1 contrast) unless `.input-field.error` resets
+    `background-color: transparent`.
+  - Hover/active buttons use `var(--ink-hover)` and `var(--panel)` rather than
+    untested `color-mix()` blends, and striped/highlight table rows override
+    hard-coded `rgba(0, 0, 0, 0.08)` / `rgba(0, 0, 0, 0.04)`.
+
+### Scoped coverage and unsupported components
+
+- **Covered at runtime:** document ground/ink, links, navbar (`nav`, `.appbar`,
+  `.navbar`, `.nav-wrapper`), buttons (`.btn`, `.btn-filled`, `.btn-tonal`,
+  `.btn-elevated`, `.btn-outlined`, `.btn-flat`, `:disabled` / `.disabled`),
+  cards (`.card`, `.card-panel`, `.card-action`, `.card-reveal`), tabs (`.tabs`,
+  `.tab a`, `.tab a.active`, `.tab.disabled`, `.indicator`, `.tabs-transparent`),
+  floating labels and text fields (`.input-field`, `.input-field.outlined`,
+  `textarea.materialize-textarea`, `fieldset.form-field`, `.valid`, `.invalid`,
+  `.input-field.error`, `.helper-text`, `.supporting-text`, `:disabled`),
+  striped/highlight tables, and `.page-footer`.
+- **Not specifically styled / host responsibility:** Materialize components
+  outside the scoped set (including carousel, slider, chips, datepicker,
+  timepicker, dialog/modal, popover dropdowns, tooltips, collapsible, collection,
+  sidenav, preloaders/spinners, switches, range sliders, and utility color classes
+  from `materialize.colors.min.css`) may contain hard-coded upstream hex/rgba
+  values and require additional host CSS.
 
 ## Zensical appearance control
 
