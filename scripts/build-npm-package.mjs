@@ -72,10 +72,9 @@ function tagsFor(node, palette) {
 }
 
 export function packageCatalog(catalog, { name, version, sourceCommit, includedPaths }) {
-  let collectionCount = 0;
+  let packCount = 0;
   let paletteCount = 0;
   function convert(node) {
-    collectionCount += 1;
     const result = {
       id: node.id,
       path: node.path,
@@ -84,6 +83,7 @@ export function packageCatalog(catalog, { name, version, sourceCommit, includedP
       description: node.description ?? `${node.name} color palettes in light and dark modes.`,
     };
     if (node.pack) {
+      packCount += 1;
       const jsonPath = node.source;
       const cssPath = node.source.replace(/\.json$/, '.css');
       const dtcgPath = node.source.replace(/\.json$/, '.tokens.json');
@@ -116,13 +116,15 @@ export function packageCatalog(catalog, { name, version, sourceCommit, includedP
   const collections = catalog.collections.map(convert);
   return {
     schemaVersion: 2,
+    name: 'Zevarix Themes',
+    description: 'Open color palettes for apps and websites, with light and dark modes, CSS custom properties, JSON, and DTCG 2025.10 color tokens.',
     urlBase: '.',
     package: { name, version, sourceCommit },
     homepage,
     repository,
     license: 'MIT',
     licenseUrl: './LICENSE',
-    collectionCount,
+    packCount,
     paletteCount,
     collections,
   };
@@ -131,7 +133,7 @@ export function packageCatalog(catalog, { name, version, sourceCommit, includedP
 function packageReadme({ name, version, sourceCommit, catalogData }) {
   return Buffer.from(`# ${name}
 
-Data-only npm distribution of **Zevarix Themes ${version}** (${catalogData.paletteCount} light/dark palettes across ${catalogData.collectionCount} collections).
+Data-only npm distribution of **Zevarix Themes ${version}** (${catalogData.paletteCount} light/dark palettes across ${catalogData.packCount} packs).
 
 ## Selective imports
 
@@ -310,27 +312,47 @@ export async function buildNpmPackage(rootDirectory = root, {
   requireValue(await cleanRevision(directory) === sourceCommit, 'Git HEAD changed during packaging; nothing was written.');
 
   const packageDir = resolve(actualOutput, 'package');
-  await mkdir(packageDir, { recursive: true });
+  await mkdir(actualOutput);
+  await mkdir(packageDir);
   for (const [path, content] of [...entries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const destination = resolve(packageDir, path);
     await mkdir(dirname(destination), { recursive: true });
-    await writeFile(destination, content, { flag: 'wx' });
+    await writeFile(destination, content, { flag: 'wx', mode: 0o644 });
   }
 
   let tarball = null;
   if (pack) {
+    const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
     const packed = await run(
-      'npm',
-      ['pack', '--offline', '--ignore-scripts', '--json', '--pack-destination', actualOutput],
-      { cwd: packageDir, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+      npmCommand,
+      ['pack', '--offline', '--ignore-scripts', '--no-dry-run', '--json', '--pack-destination', actualOutput],
+      {
+        cwd: packageDir,
+        encoding: 'utf8',
+        maxBuffer: 16 * 1024 * 1024,
+        env: { ...process.env, npm_config_update_notifier: 'false', npm_config_prefer_online: 'false' },
+      },
     );
     const parsed = JSON.parse(packed.stdout);
-    requireValue(Array.isArray(parsed) && parsed.length === 1 && typeof parsed[0].filename === 'string', 'Unexpected npm pack output.');
+    const expectedFilename = `${name.replace(/^@/, '').replace('/', '-')}-${version}.tgz`;
+    requireValue(
+      Array.isArray(parsed) && parsed.length === 1 && parsed[0].filename === expectedFilename && !parsed[0].filename.includes('/'),
+      `Unexpected npm pack output filename: expected ${expectedFilename}.`,
+    );
+    const expectedPaths = [...entries.keys()].sort();
+    const packedPaths = Array.isArray(parsed[0].files) ? parsed[0].files.map(file => file.path).sort() : null;
+    requireValue(
+      parsed[0].entryCount === entries.size
+        && packedPaths !== null
+        && packedPaths.length === expectedPaths.length
+        && packedPaths.every((path, index) => path === expectedPaths[index]),
+      'Packed tarball entries did not match the exact package allowlist.',
+    );
     const filename = parsed[0].filename;
     const tarballPath = resolve(actualOutput, filename);
     const tarballBytes = await readFile(tarballPath);
     const digest = sha256(tarballBytes);
-    await writeFile(resolve(actualOutput, 'SHA256SUMS.txt'), `${digest}  ${filename}\n`, { flag: 'wx' });
+    await writeFile(resolve(actualOutput, 'SHA256SUMS.txt'), `${digest}  ${filename}\n`, { flag: 'wx', mode: 0o644 });
     tarball = {
       filename,
       path: tarballPath,
@@ -348,14 +370,15 @@ export async function buildNpmPackage(rootDirectory = root, {
     outputDirectory: actualOutput,
     packageDirectory: packageDir,
     fileCount: entries.size,
+    packCount: catalogData.packCount,
     paletteCount: catalogData.paletteCount,
-    collectionCount: catalogData.collectionCount,
     manifest,
     tarball,
   };
 }
 
-function argumentsFor(args) {
+export function argumentsFor(args) {
+  const flags = new Map([['--version', 'version'], ['--output', 'outputDirectory'], ['--name', 'name']]);
   const options = {};
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
@@ -363,7 +386,7 @@ function argumentsFor(args) {
       options.pack = true;
       continue;
     }
-    const key = { '--version': 'version', '--output': 'outputDirectory', '--name': 'name' }[arg];
+    const key = flags.get(arg);
     requireValue(key && args[index + 1] && !args[index + 1].startsWith('--') && !Object.hasOwn(options, key),
       'Usage: node scripts/build-npm-package.mjs --version X.Y.Z --output NEW_DIRECTORY [--name @zevarix/themes] [--pack]');
     options[key] = args[++index];

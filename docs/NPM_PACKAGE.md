@@ -19,7 +19,7 @@ The generated package contains **data, stylesheets, credits, and metadata only**
 | `<collection>/themes.json` | Authoritative palette and semantic status hex values. |
 | `<collection>/themes.tokens.json` | Generated DTCG 2025.10 color-token exports. |
 | `<collection>/README.md` (and ancestor `README.md`) | Original palette inspiration notes and attribution credits. |
-| `catalog.json` | Package-local discovery manifest (`urlBase: "."`, relative pack paths, no live website URLs). |
+| `catalog.json` | Package-local discovery manifest (`urlBase: "."`, relative pack paths, no live website asset or preview URLs). |
 | `collections.json` | Canonical v2 collection hierarchy. |
 | `package-manifest.json` | Exact `sourceCommit`, byte counts, and SHA-256 digests for every other file in the package. |
 | `LICENSE`, `CHANGELOG.md`, `README.md`, `package.json` | MIT license, release notes, usage summary, and closed `exports` map. |

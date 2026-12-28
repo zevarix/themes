@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import test from 'node:test';
 import { root } from './build-preview.mjs';
 import { buildThemes } from './build-themes.mjs';
-import { buildNpmPackage, validatePackageName } from './build-npm-package.mjs';
+import { argumentsFor, buildNpmPackage, validatePackageName } from './build-npm-package.mjs';
 
 const run = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -41,11 +41,17 @@ async function fixture(t) {
   return { directory, source, output: join(directory, 'npm-out'), sourceCommit: await git(source, 'rev-parse', 'HEAD') };
 }
 
-test('validatePackageName accepts scoped/unscoped names and rejects unsafe names', () => {
+test('validatePackageName and CLI arguments reject unsafe names and prototype keys', () => {
   assert.equal(validatePackageName('@zevarix/themes'), '@zevarix/themes');
   assert.equal(validatePackageName('zevarix-themes'), 'zevarix-themes');
   for (const bad of ['', 'UPPER', '@zevarix/../evil', '../themes', 'zevarix/themes', '-leading', 'trailing.']) {
     assert.throws(() => validatePackageName(bad), /Invalid npm package name/);
+  }
+  assert.deepEqual(argumentsFor(['--version', '2.0.0', '--output', '../out', '--pack']), {
+    version: '2.0.0', outputDirectory: '../out', pack: true,
+  });
+  for (const badArgs of [['constructor', 'x'], ['toString', 'x'], ['--pack', '--pack'], ['--unknown', '1']]) {
+    assert.throws(() => argumentsFor(badArgs), /Usage:/);
   }
 });
 
@@ -144,12 +150,31 @@ test('data-only npm package is deterministic, allowlisted, packable, and passes 
   assert.deepEqual(nintendoTokens, sourceNintendoTokens);
 
   const localCatalog = consumerRequire('@zevarix/themes/catalog.json');
+  assert.equal(localCatalog.schemaVersion, 2);
+  assert.equal(localCatalog.name, 'Zevarix Themes');
+  assert.ok(typeof localCatalog.description === 'string' && localCatalog.description.length > 0);
   assert.equal(localCatalog.urlBase, '.');
   assert.equal(localCatalog.package.name, '@zevarix/themes');
   assert.equal(localCatalog.package.version, version);
   assert.equal(localCatalog.package.sourceCommit, sourceCommit);
+  assert.equal(localCatalog.packCount, first.packCount);
   assert.equal(localCatalog.paletteCount, first.paletteCount);
   assert.equal(JSON.stringify(localCatalog.collections).includes('https://themes.zevarix.com/'), false);
+  const pkgReadme = await readFile(join(first.packageDirectory, 'README.md'), 'utf8');
+  assert.match(pkgReadme, new RegExp(`${first.paletteCount} light/dark palettes across ${first.packCount} packs`));
+
+  // Verify real ESM import with JSON import attributes (matching README/docs examples).
+  const esmScript = join(consumer, 'verify-esm.mjs');
+  await writeFile(esmScript, [
+    'import assert from "node:assert/strict";',
+    'import landscapes from "@zevarix/themes/nature/landscapes/themes.json" with { type: "json" };',
+    'import catalog from "@zevarix/themes/catalog.json" with { type: "json" };',
+    'assert.equal(catalog.schemaVersion, 2);',
+    'assert.ok(landscapes.colorations.some(c => c.id === "sonoran-dusk"));',
+    'console.log("ESM_OK");',
+  ].join('\n'));
+  const esmResult = await run(process.execPath, [esmScript], { cwd: consumer, encoding: 'utf8' });
+  assert.equal(esmResult.stdout.trim(), 'ESM_OK');
 
   const licenseBytes = await readFile(consumerRequire.resolve('@zevarix/themes/LICENSE'), 'utf8');
   assert.equal(licenseBytes, await readFile(join(source, 'LICENSE'), 'utf8'));
@@ -166,7 +191,7 @@ test('data-only npm package is deterministic, allowlisted, packable, and passes 
   }
 });
 
-test('data-only npm package builder rejects dirty sources, stale assets, checkout outputs, and unknown versions', async t => {
+test('data-only npm package builder rejects dirty, hidden-modified, symlinked, stale, existing, and invalid inputs', async t => {
   const { directory, source } = await fixture(t);
 
   await assert.rejects(
@@ -178,13 +203,34 @@ test('data-only npm package builder rejects dirty sources, stale assets, checkou
     /outside the source checkout/,
   );
 
+  // Existing output directory must be refused without touching its contents.
+  const existingOut = join(directory, 'existing-out');
+  await mkdir(existingOut);
+  const keepFile = join(existingOut, 'keep.txt');
+  await writeFile(keepFile, 'preserve me\n');
+  await assert.rejects(buildNpmPackage(source, { version, outputDirectory: existingOut }), /already exists/);
+  assert.equal(await readFile(keepFile, 'utf8'), 'preserve me\n');
+
   // Dirty tracked file must be rejected before creating output.
   await writeFile(join(source, 'README.md'), 'modified\n');
   const dirtyOut = join(directory, 'dirty-out');
   await assert.rejects(buildNpmPackage(source, { version, outputDirectory: dirtyOut }), /must be clean/);
 
-  // Untracked file must also be rejected.
+  // Hidden modification via assume-unchanged must be caught by Git HEAD blob SHA-1 check.
   await git(source, 'checkout', '--', 'README.md');
+  const changelogFile = join(source, 'CHANGELOG.md');
+  const originalChangelog = await readFile(changelogFile);
+  await git(source, 'update-index', '--assume-unchanged', 'CHANGELOG.md');
+  await writeFile(changelogFile, `${originalChangelog}\n# tampered\n`);
+  await assert.rejects(buildNpmPackage(source, { version, outputDirectory: dirtyOut }), /differs from the committed bytes/);
+  await rm(changelogFile);
+  await symlink(join(source, 'LICENSE'), changelogFile);
+  await assert.rejects(buildNpmPackage(source, { version, outputDirectory: dirtyOut }), /direct regular paths/);
+  await rm(changelogFile);
+  await writeFile(changelogFile, originalChangelog);
+  await git(source, 'update-index', '--no-assume-unchanged', 'CHANGELOG.md');
+
+  // Untracked file must also be rejected.
   await writeFile(join(source, 'untracked.txt'), 'nope\n');
   await assert.rejects(buildNpmPackage(source, { version, outputDirectory: dirtyOut }), /must be clean/);
 
