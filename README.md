@@ -199,7 +199,7 @@ Each source pack also has a generated **DTCG 2025.10 color-token export**, such
 as [Landscapes design tokens](nature/landscapes/themes.tokens.json). The explorer
 can download one selected palette in this format, including both modes and
 source credits. The [format guide](docs/DESIGN_TOKENS.md) explains group names,
-aliases, licensing, and the verified Style Dictionary **5.8.0** import.
+aliases, licensing, and the verified Style Dictionary **5.8.1** import.
 
 The [JSON catalog](https://themes.zevarix.com/catalog.json) lists the
 collection tree, palette IDs, previews, and original CSS/JSON files. Use it to
