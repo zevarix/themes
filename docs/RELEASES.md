@@ -189,3 +189,7 @@ published assets into a new directory. Compare the downloaded
 `SHA256SUMS.txt` byte for byte with the locally reviewed copy, then verify both
 downloaded ZIPs against that checksum list. Keep published versions unchanged
 and deliver corrections in a new release.
+
+For projects that prefer an npm tarball built from the exact same committed
+catalog and version contract (without bundling website UI or runtime
+dependencies), see the [data-only npm package guide](NPM_PACKAGE.md).

@@ -39,6 +39,8 @@ from disk. See the [Tailwind guide](../examples/tailwind/README.md) for the util
 mappings and the source build instructions.
 For a design-token pipeline, use the [DTCG 2025.10 export](DESIGN_TOKENS.md)
 and the [verified Style Dictionary import](../examples/dtcg-import/README.md).
+For build-time selective pack imports via a deterministic data-only npm
+tarball, see the [npm package guide](NPM_PACKAGE.md).
 The canonical source JSON remains the editable palette format.
 
 Download the complete theme archive from the same release. Find a pack through
