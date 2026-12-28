@@ -251,6 +251,18 @@ CSS and keeps **Download CSS** available. It reports a successful copy only
 after the browser confirms it. Keep the JSON file as well: copying or
 downloading CSS does not replace your editable backup.
 
+## Export for a docs generator or CSS framework
+
+Once the draft is valid, choose **Platform adapter · ZIP** to package your
+adapted palette for any of the 10 supported platforms (**Zensical**, **Astro +
+Starlight**, **Tailwind CSS**, **Bootstrap**, **USWDS**, **Foundation for
+Sites**, **UIkit**, **Materialize**, **Bulma**, and **Primer**). Choose both
+appearances or fixed light/dark mode, preview any generated file before
+downloading, and download a verified ZIP containing the platform files,
+integration guide, `LICENSE`, `SOURCE-CREDITS.md`, `CREDITS.md` (with your
+adaptation notes), `manifest.json`, and your reopenable workbench `source.json`.
+See the [platform adapter guide](ADAPTERS.md) for target versions and host setup.
+
 ## Contribute your design
 
 You can share the idea and ask for help through a

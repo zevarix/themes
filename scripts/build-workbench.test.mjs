@@ -12,6 +12,7 @@ const template = [
   '<!doctype html><html lang="en"><head><style>/*__WORKBENCH_CSS__*/</style></head><body>',
   '<script type="application/json" id="theme-catalog">__THEME_CATALOG_JSON__</script>',
   '<script type="application/json" id="theme-license">__THEME_LICENSE_JSON__</script>',
+  '<script type="application/json" id="theme-adapter-inputs">__ADAPTER_INPUTS_JSON__</script>',
   '<script>/*__WORKBENCH_JS__*/</script></body></html>',
 ].join('\n');
 const data = { version: 1, collections: [] };
@@ -19,8 +20,13 @@ const sources = {
   'workbench/page.html': template,
   'workbench/styles.css': 'body { color: #123; }',
   'LICENSE': 'MIT fixture notice.\n',
+  'shared/mode-control.css': '.mode-control {}',
+  'shared/zensical-mode-control.css': '.zensical-mode-control {}',
+  'shared/zensical-mode-control.js': 'const fixtureZensical = true;',
   'shared/theme-validation.js': 'const fixtureValidation = true;',
   'shared/theme-css.js': 'const fixtureCss = true;',
+  'shared/theme-adapters.js': 'const fixtureAdapters = true;',
+  'shared/theme-adapter-bundle.js': 'const fixtureAdapterBundle = true;',
   'shared/select-control.css': 'select { appearance: none; }',
   'preview/explorer-state.js': 'const fixtureContrast = true;',
   'workbench/state.js': 'const fixtureState = true;',
@@ -46,19 +52,21 @@ function embedded(page, id) {
 test('workbench embeds data and license without interpreting metadata as HTML or build markers', () => {
   const catalog = { ...data, note: '</script><script>throw 1</script>&\u2028\u2029/*__WORKBENCH_JS__*/' };
   const license = 'MIT <notice> & permissions.\n';
+  const adapterInputs = { credits: { demo: '</script><script>throw 2</script>\u2028\u2029' }, controlAssets: {} };
   const before = structuredClone(catalog);
-  const page = renderWorkbench({ template, styles: 'body{}', script: 'const ready = true;', catalog, license });
+  const page = renderWorkbench({ template, styles: 'body{}', script: 'const ready = true;', catalog, license, adapterInputs });
   assert.deepEqual(embedded(page, 'theme-catalog'), catalog);
   assert.equal(embedded(page, 'theme-license'), license);
-  assert.equal([...page.matchAll(/<script\b/g)].length, 3);
-  assert.doesNotMatch(page, /<script>throw 1/);
+  assert.deepEqual(embedded(page, 'theme-adapter-inputs'), adapterInputs);
+  assert.equal([...page.matchAll(/<script\b/g)].length, 4);
+  assert.doesNotMatch(page, /<script>throw [12]/);
   assert.equal([...page.matchAll(/const ready = true;/g)].length, 1);
   assert.deepEqual(catalog, before);
 });
 
 test('incomplete templates and closing tags in inline code fail before output', () => {
   const input = { template, styles: 'body{}', script: 'const ready = true;', catalog: data, license: 'MIT' };
-  for (const marker of ['/*__WORKBENCH_CSS__*/', '__THEME_CATALOG_JSON__', '__THEME_LICENSE_JSON__', '/*__WORKBENCH_JS__*/']) {
+  for (const marker of ['/*__WORKBENCH_CSS__*/', '__THEME_CATALOG_JSON__', '__THEME_LICENSE_JSON__', '__ADAPTER_INPUTS_JSON__', '/*__WORKBENCH_JS__*/']) {
     assert.throws(() => renderWorkbench({ ...input, template: template.replace(marker, '') }), /exactly once/);
     assert.throws(() => renderWorkbench({ ...input, template: template + marker }), /exactly once/);
   }
@@ -97,6 +105,9 @@ test('the real workbench is a self-contained page using the canonical catalog an
   const page = outputs[0].content;
   assert.deepEqual(embedded(page, 'theme-catalog'), catalog);
   assert.equal(embedded(page, 'theme-license'), await readFile(join(root, 'LICENSE'), 'utf8'));
+  const adapterInputs = embedded(page, 'theme-adapter-inputs');
+  assert.ok(adapterInputs.credits['nature/landscapes'].includes('Sonoran Dusk'));
+  assert.deepEqual(Object.keys(adapterInputs.controlAssets).sort(), ['mode-control.css', 'zensical-mode-control.css', 'zensical-mode-control.js']);
   assert.doesNotMatch(page, /<script\b[^>]*\bsrc=/);
   // Usage examples inside JavaScript strings are text, not page dependencies.
   const markup = page.replace(/(<script\b[^>]*>)[^]*?<\/script>/g, '$1</script>');

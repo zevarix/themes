@@ -186,8 +186,8 @@ Export any selected palette directly for **10 supported platforms**—documentat
 generators (**Zensical**, **Astro + Starlight**) and CSS frameworks
 (**Tailwind CSS**, **Bootstrap**, **USWDS**, **Foundation for Sites**,
 **UIkit**, **Materialize**, **Bulma**, and **Primer**)—via **Export → Platform
-adapter · ZIP** in the explorer (with live file preview and offline support) or
-from a clean checkout with `scripts/export-adapter.mjs`. Each export supports
+adapter · ZIP** in the explorer, **Platform adapter · ZIP** in the workbench
+(for adapted palettes), or from a clean checkout with `scripts/export-adapter.mjs`. Each export supports
 both appearances or fixed light/dark mode and includes native role mappings,
 Sass/config files where applicable, credits, license, and a SHA-256 manifest.
 See the [platform adapter guide](docs/ADAPTERS.md) for versions, host setup,
