@@ -36,9 +36,15 @@ export function renderWorkbench({ template, styles, script, catalog, license, ad
 }
 
 async function directText(rootDirectory, path) {
+  if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) {
+    throw new Error(String(path) + ' must be a repository-relative path.');
+  }
   const parts = path.split('/');
   let filename = rootDirectory;
   for (const [index, part] of parts.entries()) {
+    if (!part || part === '.' || part === '..') {
+      throw new Error(path + ' must not contain empty or traversal segments.');
+    }
     filename = resolve(filename, part);
     const info = await lstat(filename);
     if (info.isSymbolicLink() || (index === parts.length - 1 ? !info.isFile() : !info.isDirectory())) {

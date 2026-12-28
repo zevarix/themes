@@ -271,6 +271,7 @@
     function resetCssOutput() {
       cssGeneration++;
       text($("css-status"), "");
+      text($("adapter-trigger-status"), "");
       $("css-fallback").hidden = true;
       $("css-text").value = "";
     }
@@ -1325,6 +1326,7 @@
       $("adapter-target").value = Object.keys(Adapters.targets)[0];
       $("adapter-appearance").value = "both";
       $("adapter-control").checked = true;
+      text($("adapter-trigger-status"), "");
       text($("adapter-status"), "");
       text($("adapter-selection"), `${adapterSnapshot.label} (${adapterSnapshot.paletteId}) · based on ${adapterSnapshot.trail.join(" / ")} / ${entry.palette.label}`);
       const tokens = palette[mode];
@@ -1349,16 +1351,23 @@
     $("adapter-preview-close").addEventListener("click", () => closeAdapterPreview(true));
     $("adapter-preview-copy").addEventListener("click", async () => {
       if (!activeAdapterFile) return;
+      const attempt = adapterAttempt;
+      const token = adapterPreviewToken;
       const filename = activeAdapterFile;
       try {
         if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText($("adapter-preview-code").textContent);
-        if ($("adapter-dialog").open) text($("adapter-status"), `${filename} copied.`);
+        if (attempt === adapterAttempt && token === adapterPreviewToken && $("adapter-dialog").open) {
+          text($("adapter-status"), `${filename} copied.`);
+        }
       } catch {
-        if ($("adapter-dialog").open) text($("adapter-status"), `Clipboard unavailable. Select text in ${filename} preview or download the ZIP.`);
+        if (attempt === adapterAttempt && token === adapterPreviewToken && $("adapter-dialog").open) {
+          text($("adapter-status"), `Clipboard unavailable. Select text in ${filename} preview or download the ZIP.`);
+        }
       }
     });
     $("adapter-dialog").addEventListener("close", () => {
+      if ($("adapter-dialog").open) return;
       adapterAttempt++;
       adapterFilesCache = null;
       adapterSnapshot = null;

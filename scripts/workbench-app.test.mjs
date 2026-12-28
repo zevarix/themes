@@ -821,4 +821,16 @@ test('workbench exports edited palettes as verified platform adapter ZIPs while 
   assert.equal(reopened.draft.id, 'sonoran-dusk-studio');
   assert.equal(reopened.draft.light.ground, '#faf3e6');
   assert.equal(await ui.warnsOnLeave(), true);
+  assert.match(ui.element('adapter-trigger-status').textContent, /Downloaded Tailwind CSS adapter/);
+  await ui.edit('draft-label', 'Sonoran Dusk Studio Updated');
+  assert.equal(ui.element('adapter-trigger-status').textContent, '');
+  await ui.press('open-adapter');
+  assert.equal(ui.adapterDialog.open, true);
+  const firstBtn = ui.element('adapter-files').children[0].children[0];
+  await firstBtn.click();
+  await ui.press('adapter-preview-close');
+  assert.equal(ui.element('adapter-preview').hidden, true);
+  assert.equal(ui.document.activeElement, firstBtn);
+  ui.adapterDialog.close();
+  assert.equal(ui.adapterDialog.open, false);
 });

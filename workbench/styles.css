@@ -404,7 +404,7 @@ dialog form > p:not(.eyebrow) { margin-top: 14px; color: var(--muted); font-size
 .adapter-preview-code { margin: 0; padding: 10px 12px; max-height: 185px; overflow: auto; background: var(--paper); color: var(--ink); font: 11px/1.5 var(--mono); tab-size: 2; }
 .adapter-preview-code[data-wrap="true"] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .adapter-preview-code:focus-visible { outline-offset: -2px; }
-.adapter-footnote { margin: 0 0 8px; font-size: 11px; }
+.adapter-dialog form > .adapter-footnote { margin: 0 0 8px; font-size: 11px; color: var(--muted); }
 #adapter-status { margin: 0 0 6px; font-size: 11px; color: var(--ink); }
 .adapter-dialog .adapter-actions { position: sticky; bottom: 0; z-index: 1; background: var(--paper); border-top: 1px solid var(--line); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px -27px 0; padding: 12px 27px 20px; }
 .adapter-archive-name { font: 11px/1.4 var(--mono); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }

@@ -52,12 +52,14 @@ function embedded(page, id) {
 test('workbench embeds data and license without interpreting metadata as HTML or build markers', () => {
   const catalog = { ...data, note: '</script><script>throw 1</script>&\u2028\u2029/*__WORKBENCH_JS__*/' };
   const license = 'MIT <notice> & permissions.\n';
+  const adapterInputs = { credits: { demo: '</script><script>throw 2</script>\u2028\u2029' }, controlAssets: {} };
   const before = structuredClone(catalog);
-  const page = renderWorkbench({ template, styles: 'body{}', script: 'const ready = true;', catalog, license });
+  const page = renderWorkbench({ template, styles: 'body{}', script: 'const ready = true;', catalog, license, adapterInputs });
   assert.deepEqual(embedded(page, 'theme-catalog'), catalog);
   assert.equal(embedded(page, 'theme-license'), license);
+  assert.deepEqual(embedded(page, 'theme-adapter-inputs'), adapterInputs);
   assert.equal([...page.matchAll(/<script\b/g)].length, 4);
-  assert.doesNotMatch(page, /<script>throw 1/);
+  assert.doesNotMatch(page, /<script>throw [12]/);
   assert.equal([...page.matchAll(/const ready = true;/g)].length, 1);
   assert.deepEqual(catalog, before);
 });

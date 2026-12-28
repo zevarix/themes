@@ -434,7 +434,7 @@ dialog form > p:not(.eyebrow) { margin-top: 14px; color: var(--muted); font-size
 .adapter-preview-code { margin: 0; padding: 10px 12px; max-height: 185px; overflow: auto; background: var(--paper); color: var(--ink); font: 11px/1.5 var(--mono); tab-size: 2; }
 .adapter-preview-code[data-wrap="true"] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .adapter-preview-code:focus-visible { outline-offset: -2px; }
-.adapter-footnote { margin: 0 0 8px; font-size: 11px; }
+.adapter-dialog form > .adapter-footnote { margin: 0 0 8px; font-size: 11px; color: var(--muted); }
 #adapter-status { margin: 0 0 6px; font-size: 11px; color: var(--ink); }
 .adapter-dialog .adapter-actions { position: sticky; bottom: 0; z-index: 1; background: var(--paper); border-top: 1px solid var(--line); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px -27px 0; padding: 12px 27px 20px; }
 .adapter-archive-name { font: 11px/1.4 var(--mono); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
@@ -2786,8 +2786,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
     return result;
   }
 
-  async function sha256(value) {
-    if (!globalThis.crypto?.subtle) throw new Error("Secure checksum calculation is unavailable in this browser. Use the local export command.");
+  async function sha256(value, fallbackMessage = "Secure checksum calculation is unavailable in this browser. Use the local export command.") {
+    if (!globalThis.crypto?.subtle) throw new Error(fallbackMessage);
     return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes(value))),
       byte => byte.toString(16).padStart(2, "0")).join("");
   }
@@ -2798,7 +2798,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
     modeControl = modeControl && appearance === "both";
     const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl, appearance }) };
     const palette = pack.colorations.find(item => item.id === paletteId);
-    if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
+    if (typeof collection !== "string" || typeof source !== "string" ||
+        !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
         !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/[a-z0-9-]+\.json$/.test(source)) {
       throw new Error("Invalid source identity.");
     }
@@ -2864,7 +2865,8 @@ SOFTWARE.`.replace(/\s+/g, " ");
     modeControl = modeControl && appearance === "both";
     const files = { ...adapters.renderAdapter(pack, paletteId, target, { modeControl, appearance }) };
     const palette = pack.colorations.find(item => item.id === paletteId);
-    if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
+    if (typeof collection !== "string" || typeof source !== "string" ||
+        !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(collection) ||
         !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/[a-z0-9-]+\.json$/.test(source) ||
         typeof basePalette !== "string" || !idPattern.test(basePalette)) {
       throw new Error("Invalid source identity.");
@@ -2873,6 +2875,11 @@ SOFTWARE.`.replace(/\s+/g, " ");
       if (typeof value !== "string" || !value.trim()) throw new Error("Source license or credits are missing.");
     }
     const adaptationNote = typeof adaptation === "string" ? adaptation.trim() : "";
+    const originalSource = pack.workbench
+      ? (typeof pack.workbench.source?.originalSource === "string" && pack.workbench.source.originalSource.trim()
+        ? pack.workbench.source.originalSource.trim()
+        : "See SOURCE-CREDITS.md.")
+      : (typeof palette.source === "string" && palette.source.trim() ? palette.source.trim() : "See SOURCE-CREDITS.md.");
     files["source.json"] = json(pack);
     files["LICENSE"] = licenseText;
     files["SOURCE-CREDITS.md"] = creditsText;
@@ -2884,7 +2891,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       "Original source: " + repository + "/blob/main/" + source,
       "Collection credits: " + repository + "/blob/main/" + source.replace(/[^/]+$/, "README.md"),
       "", "This workbench export contains the adapted single-palette pack (source.json), which can be reopened in the workbench.",
-      "Original source notes: " + (palette.source ?? "See SOURCE-CREDITS.md."),
+      "Original source notes: " + originalSource,
       ...(adaptationNote ? ["Adaptation notes: " + adaptationNote] : []),
       "", "MIT licensed; retain LICENSE and original collection credits. Independent inspiration, not manufacturer endorsement.", "",
     ].join("\n");
@@ -2912,13 +2919,14 @@ SOFTWARE.`.replace(/\s+/g, " ");
   async function createWorkbenchExport(options) {
     const { target, collection, source, basePalette, paletteId } = options;
     const { files, modes } = buildWorkbenchFiles(options);
+    const unavailable = "Secure checksum calculation is unavailable in this browser. Download JSON or CSS instead, or open the workbench over HTTPS or localhost.";
     const records = await Promise.all(Object.keys(files).sort().map(async path => ({
-      path, bytes: bytes(files[path]).length, sha256: await sha256(files[path]),
+      path, bytes: bytes(files[path]).length, sha256: await sha256(files[path], unavailable),
     })));
     const manifest = {
       schemaVersion: 1, provenance: "workbench-adapted-palette", sourceCommit: null,
       sourceEncoding: "workbench-pack-json", repository, source, collection, basePalette, palette: paletteId,
-      sourceSha256: await sha256(files["source.json"]), target, targetVersion: adapters.targets[target].version,
+      sourceSha256: await sha256(files["source.json"], unavailable), target, targetVersion: adapters.targets[target].version,
       modes, files: records,
     };
     files["manifest.json"] = json(manifest);
@@ -4075,6 +4083,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
     function resetCssOutput() {
       cssGeneration++;
       text($("css-status"), "");
+      text($("adapter-trigger-status"), "");
       $("css-fallback").hidden = true;
       $("css-text").value = "";
     }
@@ -5129,6 +5138,7 @@ SOFTWARE.`.replace(/\s+/g, " ");
       $("adapter-target").value = Object.keys(Adapters.targets)[0];
       $("adapter-appearance").value = "both";
       $("adapter-control").checked = true;
+      text($("adapter-trigger-status"), "");
       text($("adapter-status"), "");
       text($("adapter-selection"), `${adapterSnapshot.label} (${adapterSnapshot.paletteId}) · based on ${adapterSnapshot.trail.join(" / ")} / ${entry.palette.label}`);
       const tokens = palette[mode];
@@ -5153,16 +5163,23 @@ SOFTWARE.`.replace(/\s+/g, " ");
     $("adapter-preview-close").addEventListener("click", () => closeAdapterPreview(true));
     $("adapter-preview-copy").addEventListener("click", async () => {
       if (!activeAdapterFile) return;
+      const attempt = adapterAttempt;
+      const token = adapterPreviewToken;
       const filename = activeAdapterFile;
       try {
         if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText($("adapter-preview-code").textContent);
-        if ($("adapter-dialog").open) text($("adapter-status"), `${filename} copied.`);
+        if (attempt === adapterAttempt && token === adapterPreviewToken && $("adapter-dialog").open) {
+          text($("adapter-status"), `${filename} copied.`);
+        }
       } catch {
-        if ($("adapter-dialog").open) text($("adapter-status"), `Clipboard unavailable. Select text in ${filename} preview or download the ZIP.`);
+        if (attempt === adapterAttempt && token === adapterPreviewToken && $("adapter-dialog").open) {
+          text($("adapter-status"), `Clipboard unavailable. Select text in ${filename} preview or download the ZIP.`);
+        }
       }
     });
     $("adapter-dialog").addEventListener("close", () => {
+      if ($("adapter-dialog").open) return;
       adapterAttempt++;
       adapterFilesCache = null;
       adapterSnapshot = null;

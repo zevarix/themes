@@ -144,7 +144,11 @@ test('workbench adapter ZIP exports carry adapted colors, reopenable source.json
     assert.equal(manifest.palette, 'arcade-midnight-custom');
     assert.equal(manifest.sourceSha256, digest(files.get('source.json')));
     assert.ok(files.get('theme.css').toString().includes('#faf6ee'));
-    assert.match(files.get('CREDITS.md').toString(), /Brightened light ground for a sunlit kiosk\./);
+    const credits = files.get('CREDITS.md').toString();
+    assert.equal((credits.match(/Adaptation notes:/g) ?? []).length, 1);
+    assert.match(credits, /Adaptation notes: Brightened light ground for a sunlit kiosk\./);
+    const originalLine = credits.split('\n').find(line => line.startsWith('Original source notes:'));
+    assert.ok(originalLine && !originalLine.includes('Adapted from') && !originalLine.includes('Adaptation notes:'));
     assert.match(files.get('README.md').toString(), /Adapted workbench palette: Arcade Midnight Custom/);
     const reopened = workbenchState.importPack(files.get('source.json').toString(), entries, licenseText);
     assert.equal(reopened.draft.id, draft.id);
@@ -160,4 +164,8 @@ test('workbench adapter ZIP exports carry adapted colors, reopenable source.json
   assert.deepEqual(JSON.parse(fixedFiles.get('manifest.json')).modes, ['dark']);
   assert.equal(fixedFiles.has('zensical-mode-control.js'), false);
   await assert.rejects(bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', basePalette: '../bad' }), /Invalid source/);
+  await assert.rejects(bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', collection: undefined }), /Invalid source/);
+  await assert.rejects(bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', collection: null }), /Invalid source/);
+  await assert.rejects(bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', source: undefined }), /Invalid source/);
+  await assert.rejects(bundle.createBrowserExport({ ...options, target: 'zensical', collection: undefined }), /Invalid source/);
 });
