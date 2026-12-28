@@ -20,7 +20,7 @@ const starterFiles = ['index.html', 'styles.css', 'app.js', 'themes.css', 'theme
 const tailwindFiles = ['index.html', 'styles.css', 'app.js', 'README.md', 'LICENSE-TAILWIND.txt', 'LICENSE-LUCIDE.txt'];
 const documentFiles = [
   'CHANGELOG.md', 'COLLECTIONS.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'SUPPORT.md',
-  'shared/mode-control.css', 'shared/select-control.css', 'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md', 'docs/WORKBENCH.md', 'docs/ADAPTERS.md', 'docs/MIGRATION_V2.md',
+  'shared/mode-control.css', 'shared/select-control.css', 'docs/INTEGRATION.md', 'docs/RELEASES.md', 'docs/DISCOVERY.md', 'docs/THEME_GUIDE.md', 'docs/DESIGN_TOKENS.md', 'docs/WORKBENCH.md', 'docs/ADAPTERS.md', 'docs/NPM_PACKAGE.md', 'docs/MIGRATION_V2.md',
   'assets/README.md', 'assets/licenses/octicons.txt', 'assets/social-preview.jpg',
 ];
 const sha256 = value => createHash('sha256').update(value).digest('hex');
