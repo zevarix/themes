@@ -63,9 +63,12 @@
     const Validation = globalThis.ThemeValidation;
     const Explorer = globalThis.ThemeExplorerState;
     const Css = globalThis.ThemeCss;
-    if (!State || !Validation || !Explorer || !Css) throw new Error("The workbench helpers could not be loaded.");
+    const Adapters = globalThis.ThemeAdapters;
+    const AdapterBundle = globalThis.ThemeAdapterBundle;
+    if (!State || !Validation || !Explorer || !Css || !Adapters || !AdapterBundle) throw new Error("The workbench helpers could not be loaded.");
     const catalog = JSON.parse($("theme-catalog").textContent);
     const license = JSON.parse($("theme-license").textContent);
+    const adapterInputs = JSON.parse($("theme-adapter-inputs").textContent);
     if (typeof license !== "string" || !license.trim()) throw new Error("The original license notice is missing.");
     const entries = State.indexCatalog(catalog);
     if (!entries.size) throw new Error("No palettes are available in this catalog.");
@@ -191,7 +194,7 @@
       const dialog = $("confirm-dialog");
       // A native close event may still be queued after dialog.open becomes
       // false. Neither an async file read nor a second action may replace it.
-      if (pendingConfirmation || dialog.open) return false;
+      if (pendingConfirmation || dialog.open || $("adapter-dialog").open) return false;
       cancelImportRead();
       const expectedSave = savedSnapshot();
       if (expectedSave.readable && expectedSave.raw !== knownStoredRaw) {
@@ -794,6 +797,7 @@
       $("download-theme").disabled = errors.length > 0;
       $("copy-css").disabled = errors.length > 0 || copyingCss;
       $("download-css").disabled = errors.length > 0;
+      $("open-adapter").disabled = errors.length > 0;
       $("review-errors").hidden = errors.length === 0;
       $("error-summary").hidden = errors.length === 0 || !showErrorSummary;
       text($("error-summary-title"), `${errors.length} ${errors.length === 1 ? "thing" : "things"} to finish`);
@@ -928,7 +932,7 @@
     }
 
     function applyHistory(direction) {
-      if (pendingConfirmation || $("confirm-dialog").open) return false;
+      if (pendingConfirmation || $("confirm-dialog").open || $("adapter-dialog").open) return false;
       const snapshot = editHistory[direction]();
       if (!snapshot) return false;
       cancelImportRead();
@@ -1122,6 +1126,273 @@
       $("css-text").focus();
       $("css-text").select();
     });
+
+    // Platform adapter ZIP export for the current validated workbench draft.
+    let adapterSnapshot = null;
+    let activeAdapterFile = null;
+    let adapterFilesCache = null;
+    let adapterAttempt = 0;
+    let adapterPreviewToken = 0;
+    const adapterArchiveName = (id, target, appearance) => `${id}-${target}${appearance === "both" ? "" : `-${appearance}`}.zip`;
+    const formatBytes = count => count < 1024 ? `${count} B` : `${(count / 1024).toFixed(1)} KB`;
+
+    function initializeAdapterDialog() {
+      const ids = Object.keys(Adapters.targets);
+      const select = $("adapter-target");
+      select.replaceChildren();
+      for (const [catId, catMeta] of Object.entries(Adapters.categories)) {
+        const groupIds = ids.filter(id => Adapters.targets[id].category === catId);
+        if (!groupIds.length) continue;
+        const group = element("optgroup");
+        group.label = catMeta.label;
+        for (const id of groupIds) {
+          const option = element("option", "", Adapters.targets[id].label);
+          option.value = id;
+          group.append(option);
+        }
+        select.append(group);
+      }
+    }
+
+    function currentAdapterOptions() {
+      const target = $("adapter-target").value;
+      const appearance = $("adapter-appearance").value;
+      return {
+        pack: adapterSnapshot.pack,
+        paletteId: adapterSnapshot.paletteId,
+        target,
+        collection: adapterSnapshot.collection,
+        source: adapterSnapshot.source,
+        basePalette: adapterSnapshot.basePalette,
+        adaptation: adapterSnapshot.adaptation,
+        licenseText: license,
+        creditsText: adapterInputs.credits[adapterSnapshot.collection],
+        controlAssets: adapterInputs.controlAssets,
+        modeControl: appearance === "both" && $("adapter-control").checked,
+        appearance,
+      };
+    }
+
+    function adapterFileButtons() {
+      return Array.from($("adapter-files").children, item => item.children[0]).filter(Boolean);
+    }
+
+    function syncAdapterPreviewButtons() {
+      for (const btn of adapterFileButtons()) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.adapterFile === activeAdapterFile));
+      }
+    }
+
+    function closeAdapterPreview(restoreFocus = false) {
+      const previous = activeAdapterFile;
+      activeAdapterFile = null;
+      adapterPreviewToken++;
+      $("adapter-preview").hidden = true;
+      for (const id of ["adapter-preview-name", "adapter-preview-size", "adapter-preview-code"]) text($(id), "");
+      syncAdapterPreviewButtons();
+      if (restoreFocus && previous) {
+        (adapterFileButtons().find(btn => btn.dataset.adapterFile === previous) || $("adapter-target")).focus();
+      }
+    }
+
+    async function renderAdapterPreview(name) {
+      activeAdapterFile = name;
+      syncAdapterPreviewButtons();
+      const token = ++adapterPreviewToken;
+      const pre = $("adapter-preview-code").parentElement;
+      if (pre) pre.dataset.wrap = String(name.endsWith(".md") || name === "LICENSE");
+      $("adapter-preview").hidden = false;
+      text($("adapter-preview-name"), name);
+      const options = currentAdapterOptions();
+      const key = [options.paletteId, options.target, options.appearance, options.modeControl].join(":");
+      if (adapterFilesCache?.key !== key) adapterFilesCache = { key, files: AdapterBundle.buildWorkbenchFiles(options).files };
+      const { files } = adapterFilesCache;
+      if (name !== "manifest.json" && Object.hasOwn(files, name)) {
+        const content = files[name];
+        text($("adapter-preview-size"), formatBytes(new TextEncoder().encode(content).length));
+        text($("adapter-preview-code"), content);
+        $("adapter-preview-copy").disabled = false;
+        return;
+      }
+      text($("adapter-preview-size"), "Computing…");
+      text($("adapter-preview-code"), "Computing SHA-256 manifest…");
+      $("adapter-preview-copy").disabled = true;
+      try {
+        const { manifest } = await AdapterBundle.createWorkbenchExport(options);
+        if (token !== adapterPreviewToken || !$("adapter-dialog").open) return;
+        const content = `${JSON.stringify(manifest, null, 2)}\n`;
+        text($("adapter-preview-size"), formatBytes(new TextEncoder().encode(content).length));
+        text($("adapter-preview-code"), content);
+        $("adapter-preview-copy").disabled = false;
+      } catch (error) {
+        if (token !== adapterPreviewToken || !$("adapter-dialog").open) return;
+        text($("adapter-preview-size"), "Generated on export");
+        text($("adapter-preview-code"), error.message);
+      }
+    }
+
+    function updateAdapterDialog() {
+      if (!adapterSnapshot) return;
+      const target = $("adapter-target").value;
+      const appearance = $("adapter-appearance").value;
+      $("adapter-control").disabled = appearance !== "both";
+      $("adapter-control-row").hidden = appearance !== "both";
+      const modeControl = appearance === "both" && $("adapter-control").checked;
+      const platform = Adapters.targets[target];
+      adapterFilesCache = null;
+      $("adapter-badges").replaceChildren(
+        element("span", "adapter-badge adapter-badge-mono", `v${platform.version}`),
+        element("span", "adapter-badge", platform.delivery),
+        element("span", `adapter-badge${appearance === "both" ? " adapter-badge-mono" : ""}`, appearance === "both" ? platform.modeHook : `Fixed ${appearance}`),
+      );
+      text($("adapter-compatibility"), [
+        platform.summary,
+        appearance !== "both" ? `Fixed ${appearance} appearance; no mode switch.` : "",
+        platform.compatibilityNote || "",
+      ].filter(Boolean).join(" "));
+      const names = [
+        ...Object.keys(Adapters.renderAdapter(adapterSnapshot.pack, adapterSnapshot.paletteId, target, { modeControl, appearance })),
+        "source.json", "LICENSE", "CREDITS.md", "SOURCE-CREDITS.md", "README.md", "manifest.json",
+        ...(modeControl ? platform.controlAssets : []),
+      ].sort();
+      text($("adapter-file-count"), `${names.length} files`);
+      text($("adapter-archive-name"), adapterArchiveName(adapterSnapshot.paletteId, target, appearance));
+      $("adapter-files").replaceChildren(...names.map(name => {
+        const item = element("li");
+        const btn = element("button", "adapter-file-btn", name);
+        btn.type = "button";
+        btn.dataset.adapterFile = name;
+        btn.setAttribute("aria-pressed", String(name === activeAdapterFile));
+        btn.addEventListener("click", () => activeAdapterFile === name ? closeAdapterPreview(false) : renderAdapterPreview(name));
+        item.append(btn);
+        return item;
+      }));
+      if (activeAdapterFile) {
+        if (names.includes(activeAdapterFile)) renderAdapterPreview(activeAdapterFile);
+        else closeAdapterPreview(false);
+      }
+    }
+
+    function closeAdapterDialog() {
+      const dialog = $("adapter-dialog");
+      if (dialog.open) {
+        if (typeof dialog.close === "function") dialog.close();
+        else {
+          dialog.open = false;
+          dialog.dispatchEvent?.(new Event("close"));
+        }
+      }
+    }
+
+    $("open-adapter").addEventListener("click", () => {
+      if (pendingConfirmation || $("confirm-dialog").open || $("adapter-dialog").open) return;
+      updateValidation();
+      if (errors.length) {
+        showErrorSummary = true;
+        updateValidation();
+        $("error-summary").focus();
+        return;
+      }
+      let pack;
+      try {
+        pack = State.buildPack(draft, entry, license);
+      } catch (error) {
+        if (error.errors) {
+          showErrorSummary = true;
+          updateValidation(error.errors);
+          $("error-summary").focus();
+        } else {
+          text($("adapter-trigger-status"), "The platform adapter export could not be prepared. Check your palette fields and try again.");
+        }
+        return;
+      }
+      const palette = pack.colorations[0];
+      adapterSnapshot = {
+        pack,
+        paletteId: palette.id,
+        label: palette.label,
+        collection: entry.collection.path,
+        source: entry.collection.source,
+        basePalette: entry.palette.id,
+        adaptation: draft.adaptation,
+        trail: entry.trail.map(item => item.name),
+      };
+      adapterAttempt++;
+      activeAdapterFile = null;
+      adapterFilesCache = null;
+      adapterPreviewToken++;
+      for (const id of ["adapter-target", "adapter-appearance", "adapter-control", "adapter-download"]) $(id).disabled = false;
+      $("adapter-target").value = Object.keys(Adapters.targets)[0];
+      $("adapter-appearance").value = "both";
+      $("adapter-control").checked = true;
+      text($("adapter-status"), "");
+      text($("adapter-selection"), `${adapterSnapshot.label} (${adapterSnapshot.paletteId}) · based on ${adapterSnapshot.trail.join(" / ")} / ${entry.palette.label}`);
+      const tokens = palette[mode];
+      $("adapter-swatches").replaceChildren(...[tokens.ground, tokens.card, tokens.ink, ...palette.pop.slice(0, 2).map(swatch => swatch.hex)].map(hex => {
+        const dot = element("i");
+        dot.style.background = hex;
+        return dot;
+      }));
+      $("adapter-preview").hidden = true;
+      updateAdapterDialog();
+      const dialog = $("adapter-dialog");
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.open = true;
+    });
+
+    for (const id of ["adapter-target", "adapter-control", "adapter-appearance"]) {
+      $(id).addEventListener("change", updateAdapterDialog);
+    }
+    for (const button of document.querySelectorAll("[data-close-adapter]")) {
+      button.addEventListener("click", closeAdapterDialog);
+    }
+    $("adapter-preview-close").addEventListener("click", () => closeAdapterPreview(true));
+    $("adapter-preview-copy").addEventListener("click", async () => {
+      if (!activeAdapterFile) return;
+      const filename = activeAdapterFile;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText($("adapter-preview-code").textContent);
+        if ($("adapter-dialog").open) text($("adapter-status"), `${filename} copied.`);
+      } catch {
+        if ($("adapter-dialog").open) text($("adapter-status"), `Clipboard unavailable. Select text in ${filename} preview or download the ZIP.`);
+      }
+    });
+    $("adapter-dialog").addEventListener("close", () => {
+      adapterAttempt++;
+      adapterFilesCache = null;
+      adapterSnapshot = null;
+      closeAdapterPreview(false);
+      for (const id of ["adapter-target", "adapter-appearance", "adapter-control", "adapter-download"]) $(id).disabled = false;
+      text($("adapter-status"), "");
+      returnFocus($("open-adapter"));
+    });
+    $("adapter-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!adapterSnapshot || !$("adapter-dialog").open || $("adapter-download").disabled) return;
+      const attempt = ++adapterAttempt;
+      const options = currentAdapterOptions();
+      for (const id of ["adapter-download", "adapter-appearance", "adapter-target", "adapter-control"]) $(id).disabled = true;
+      text($("adapter-status"), "Preparing verified export…");
+      try {
+        const { archive } = await AdapterBundle.createWorkbenchExport(options);
+        if (attempt !== adapterAttempt || !$("adapter-dialog").open) return;
+        const filename = adapterArchiveName(options.paletteId, options.target, options.appearance);
+        downloadFile(archive, filename, "application/zip");
+        closeAdapterDialog();
+        const message = `Downloaded ${Adapters.targets[options.target].label} adapter: ${filename}. Keep the JSON file (or source.json inside the ZIP) to reopen this palette later.`;
+        text($("adapter-trigger-status"), message);
+        announce(message);
+      } catch (error) {
+        if (attempt === adapterAttempt) text($("adapter-status"), error.message);
+      } finally {
+        if (attempt === adapterAttempt && $("adapter-dialog").open) {
+          for (const id of ["adapter-download", "adapter-target", "adapter-appearance"]) $(id).disabled = false;
+          $("adapter-control").disabled = $("adapter-appearance").value !== "both";
+        }
+      }
+    });
+    initializeAdapterDialog();
 
     window.addEventListener("hashchange", () => {
       const parameters = new URLSearchParams(location.hash.replace(/^#/, ""));

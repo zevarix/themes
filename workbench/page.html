@@ -36,6 +36,7 @@
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
@@ -156,6 +157,8 @@
             <div class="css-actions"><button type="button" class="button secondary-button" id="copy-css" aria-describedby="css-status">Copy CSS</button><button type="button" class="button secondary-button" id="download-css" aria-describedby="css-status"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download CSS</button></div>
             <p id="css-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
             <section id="css-fallback" class="css-fallback" hidden aria-labelledby="css-text-label"><label for="css-text" id="css-text-label">CSS ready to copy</label><textarea id="css-text" rows="8" readonly spellcheck="false" aria-describedby="css-status"></textarea><button type="button" class="text-button" id="select-css">Select all CSS</button></section>
+            <button type="button" class="button secondary-button adapter-open-button" id="open-adapter" aria-describedby="adapter-trigger-status"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Platform adapter · ZIP</button>
+            <p id="adapter-trigger-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
             <details class="export-help"><summary>Use the CSS in a website</summary><p>Save the stylesheet beside your page and load it in the head. Set the palette and mode on the html element; change light to dark to switch modes.</p><pre><code id="css-usage"></code></pre><p>Use the variables in your styles:</p><pre><code>body {
   background: var(--ground);
   color: var(--ink);
@@ -246,8 +249,35 @@
   <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="https://themes.zevarix.com/">zevarix <span>themes</span></a><nav aria-label="Project links"><a href="https://github.com/zevarix/themes">GitHub</a><a href="https://github.com/zevarix/themes/discussions">Community</a><a href="https://github.com/zevarix/themes/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://themes.zevarix.com/catalog.json">JSON catalog</a><a href="https://github.com/zevarix/themes/blob/main/LICENSE">MIT license</a><a href="https://www.pederklockmann.com/">Maintained by Peder Klockmann</a><a href="https://zevarix.com/">Zevarix Studios</a></nav></div><p>Open palettes for your next project. Made to make your own.</p></footer>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message confirm-warnings"><form method="dialog"><p class="eyebrow">Review before replacing</p><h2 id="confirm-title">Replace this draft?</h2><p id="confirm-message"></p><dl id="confirm-details" class="confirm-details" hidden></dl><ul id="confirm-warnings" class="confirm-warnings" hidden></ul><div class="dialog-actions"><button class="button secondary-button" value="cancel" autofocus>Keep editing</button><button class="button" id="confirm-action" value="confirm">Start new palette</button></div></form></dialog>
+  <dialog id="adapter-dialog" class="adapter-dialog" aria-labelledby="adapter-title">
+    <form id="adapter-form">
+      <div class="adapter-dialog-heading"><div><p class="eyebrow">Platform export</p><h2 id="adapter-title">Export adapted palette.</h2></div><button type="button" class="adapter-close-button" id="adapter-close" data-close-adapter aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+      <div class="adapter-palette-bar"><p id="adapter-selection"></p><span id="adapter-swatches" class="adapter-swatches" aria-hidden="true"></span></div>
+      <div class="adapter-controls">
+        <div class="field"><label for="adapter-target">Target platform</label><select id="adapter-target" autofocus></select></div>
+        <div class="field"><label for="adapter-appearance">Appearance</label><select id="adapter-appearance"><option value="both">Light and dark</option><option value="light">Light only</option><option value="dark">Dark only</option></select></div>
+      </div>
+      <div class="adapter-meta-card">
+        <div id="adapter-badges" class="adapter-badges" aria-label="Platform details"></div>
+        <p id="adapter-compatibility" class="adapter-summary"></p>
+      </div>
+      <div class="adapter-option" id="adapter-control-row"><input type="checkbox" id="adapter-control" checked><label for="adapter-control">Include shared Light/Dark control assets</label></div>
+      <div class="adapter-files">
+        <div class="adapter-files-heading"><h3>Included files <span id="adapter-file-count" class="adapter-file-count"></span></h3><span class="adapter-files-hint">Select a file to preview</span></div>
+        <ul id="adapter-files"></ul>
+        <div id="adapter-preview" class="adapter-preview" hidden>
+          <div class="adapter-preview-bar"><div class="adapter-preview-meta"><code id="adapter-preview-name"></code><span id="adapter-preview-size"></span></div><div class="adapter-preview-actions"><button type="button" class="button secondary-button adapter-preview-copy" id="adapter-preview-copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button><button type="button" class="adapter-close-button adapter-preview-close" id="adapter-preview-close" aria-label="Close file preview"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div></div>
+          <pre class="adapter-preview-code" tabindex="0"><code id="adapter-preview-code"></code></pre>
+        </div>
+      </div>
+      <p class="field-help adapter-footnote">Exports your current adapted palette with its reopenable workbench source.json, MIT license, and original credits. Works offline.</p>
+      <p id="adapter-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="dialog-actions adapter-actions"><span id="adapter-archive-name" class="adapter-archive-name"></span><div class="adapter-action-buttons"><button type="button" class="button secondary-button" id="adapter-cancel" data-close-adapter>Cancel</button><button type="submit" class="button" id="adapter-download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download ZIP</button></div></div>
+    </form>
+  </dialog>
   <script id="theme-catalog" type="application/json">__THEME_CATALOG_JSON__</script>
   <script id="theme-license" type="application/json">__THEME_LICENSE_JSON__</script>
+  <script id="theme-adapter-inputs" type="application/json">__ADAPTER_INPUTS_JSON__</script>
   <script>/*__WORKBENCH_JS__*/</script>
 </body>
 </html>

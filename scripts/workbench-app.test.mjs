@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, Script } from 'node:vm';
+import { crc32 } from 'node:zlib';
 import state from '../workbench/state.js';
 import { readCatalog, root } from './build-preview.mjs';
 import { createWorkbenchOutputs } from './build-workbench.mjs';
@@ -153,7 +154,7 @@ function createDocument(captureDownload) {
     document.body.append(element);
   }
   document.getElementById('collection-select').append(document.createElement('option'));
-  for (const id of ['theme-catalog', 'theme-license']) document.getElementById(id).textContent = embedded(id);
+  for (const id of ['theme-catalog', 'theme-license', 'theme-adapter-inputs']) document.getElementById(id).textContent = embedded(id);
   return document;
 }
 
@@ -169,6 +170,14 @@ function workbench(initialSave = null, hash = '') {
   const dialog = element('confirm-dialog');
   dialog.open = false;
   dialog.showModal = () => { dialog.open = true; };
+  const adapterDialog = element('adapter-dialog');
+  adapterDialog.open = false;
+  adapterDialog.showModal = () => { adapterDialog.open = true; };
+  adapterDialog.close = () => {
+    if (!adapterDialog.open) return;
+    adapterDialog.open = false;
+    adapterDialog.dispatch('close');
+  };
 
   const storage = {
     raw: initialSave, readable: true, writable: true, writes: [],
@@ -189,7 +198,7 @@ function workbench(initialSave = null, hash = '') {
   const errors = [];
   const location = { hash };
   app.runInContext(createContext({
-    window, document, navigator, Blob, TextEncoder, URLSearchParams,
+    window, document, navigator, Blob, TextEncoder, URLSearchParams, crypto: globalThis.crypto, Uint8Array, Uint32Array, DataView,
     URL: {
       createObjectURL(blob) {
         const href = `blob:workbench-test/${blobs.size}`;
@@ -212,7 +221,7 @@ function workbench(initialSave = null, hash = '') {
   }
 
   return {
-    document, element, dialog, storage, navigator, downloads, beginDialogClose, location,
+    document, element, dialog, adapterDialog, storage, navigator, downloads, beginDialogClose, location,
     closeEvent: () => dialog.dispatch('close'),
     answer(answer) {
       beginDialogClose(answer);
@@ -747,4 +756,69 @@ test('workbench contrast table follows last-valid draft colors, filters, and exp
   await ui.edit(ink.id, '#e');
   assert.equal(ui.element('draft-combination-aa').textContent, '170');
   assert.equal(ui.element('download-theme').disabled, true);
+  assert.equal(ui.element('open-adapter').disabled, true);
+});
+
+test('workbench exports edited palettes as verified platform adapter ZIPs while keeping JSON backup guard active', async () => {
+  const ui = workbench();
+  ui.storage.writable = false;
+  const ground = [...ui.document.body.descendants()].find(el => el.dataset.field === 'light.ground');
+  assert.ok(ground);
+  await ui.edit('draft-id', 'sonoran-dusk-studio');
+  await ui.edit('draft-label', 'Sonoran Dusk Studio');
+  await ui.edit('draft-adaptation', 'Warm paper background tweak.');
+  await ui.edit(ground.id, '#faf3e6');
+  await ui.press('open-adapter');
+  assert.equal(ui.adapterDialog.open, true);
+  await ui.key('z', { ctrlKey: true });
+  assert.equal(ui.element('draft-label').value, 'Sonoran Dusk Studio');
+  assert.match(ui.element('adapter-selection').textContent, /Sonoran Dusk Studio \(sonoran-dusk-studio\)/);
+  ui.element('adapter-target').value = 'tailwind';
+  await ui.element('adapter-target').dispatch('change');
+  assert.equal(ui.element('adapter-archive-name').textContent, 'sonoran-dusk-studio-tailwind.zip');
+  const themeBtn = ui.element('adapter-files').children.map(li => li.children[0]).find(btn => btn.dataset.adapterFile === 'theme.css');
+  assert.ok(themeBtn);
+  await themeBtn.click();
+  assert.equal(ui.element('adapter-preview').hidden, false);
+  assert.ok(ui.element('adapter-preview-code').textContent.includes('#faf3e6'));
+  const manifestBtn = ui.element('adapter-files').children.map(li => li.children[0]).find(btn => btn.dataset.adapterFile === 'manifest.json');
+  assert.ok(manifestBtn);
+  await manifestBtn.click();
+  assert.equal(JSON.parse(ui.element('adapter-preview-code').textContent).provenance, 'workbench-adapted-palette');
+  ui.element('adapter-appearance').value = 'dark';
+  await ui.element('adapter-appearance').dispatch('change');
+  assert.equal(ui.element('adapter-control').disabled, true);
+  assert.equal(ui.element('adapter-archive-name').textContent, 'sonoran-dusk-studio-tailwind-dark.zip');
+  ui.element('adapter-appearance').value = 'both';
+  await ui.element('adapter-appearance').dispatch('change');
+  await ui.element('adapter-form').dispatch('submit');
+  assert.equal(ui.adapterDialog.open, false);
+  const exported = ui.downloads.at(-1);
+  assert.equal(exported.filename, 'sonoran-dusk-studio-tailwind.zip');
+  const data = Buffer.from(await exported.blob.arrayBuffer());
+  const end = data.length - 22;
+  assert.equal(data.readUInt32LE(end), 0x06054b50);
+  const files = new Map();
+  let cursor = data.readUInt32LE(end + 16);
+  for (let i = 0; i < data.readUInt16LE(end + 10); i++) {
+    const length = data.readUInt16LE(cursor + 28);
+    const size = data.readUInt32LE(cursor + 24);
+    const offset = data.readUInt32LE(cursor + 42);
+    const name = data.subarray(cursor + 46, cursor + 46 + length).toString('utf8');
+    const start = offset + 30 + data.readUInt16LE(offset + 26) + data.readUInt16LE(offset + 28);
+    const content = data.subarray(start, start + size);
+    assert.equal(crc32(content), data.readUInt32LE(cursor + 16));
+    files.set(name, content);
+    cursor += 46 + length + data.readUInt16LE(cursor + 30) + data.readUInt16LE(cursor + 32);
+  }
+  const manifest = JSON.parse(files.get('manifest.json'));
+  assert.equal(manifest.provenance, 'workbench-adapted-palette');
+  assert.equal(manifest.basePalette, 'sonoran-dusk');
+  assert.equal(manifest.palette, 'sonoran-dusk-studio');
+  assert.ok(files.get('theme.css').toString().includes('#faf3e6'));
+  assert.match(files.get('CREDITS.md').toString(), /Warm paper background tweak\./);
+  const reopened = state.importPack(files.get('source.json').toString(), state.indexCatalog(catalog), license);
+  assert.equal(reopened.draft.id, 'sonoran-dusk-studio');
+  assert.equal(reopened.draft.light.ground, '#faf3e6');
+  assert.equal(await ui.warnsOnLeave(), true);
 });

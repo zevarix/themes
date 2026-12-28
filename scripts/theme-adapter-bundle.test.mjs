@@ -6,6 +6,7 @@ import test from 'node:test';
 import { readCatalog, root } from './build-preview.mjs';
 import adapters from '../shared/theme-adapters.js';
 import bundle from '../shared/theme-adapter-bundle.js';
+import workbenchState from '../workbench/state.js';
 
 function* packs(nodes) {
   for (const node of nodes) {
@@ -109,4 +110,54 @@ test('fixed browser ZIPs record one emitted appearance, retain the full original
     }
     for (const record of manifest.files) assert.equal(record.sha256, digest(files.get(record.path)));
   }
+});
+
+test('workbench adapter ZIP exports carry adapted colors, reopenable source.json, credits and provenance', async () => {
+  const entries = workbenchState.indexCatalog(catalog);
+  const baseEntry = entries.get('palette:arcade-midnight');
+  const draft = workbenchState.createDraft(baseEntry);
+  draft.id = 'arcade-midnight-custom';
+  draft.label = 'Arcade Midnight Custom';
+  draft.adaptation = 'Brightened light ground for a sunlit kiosk.';
+  draft.light.ground = '#faf6ee';
+  const adaptedPack = workbenchState.buildPack(draft, baseEntry, licenseText);
+  const workbenchOptions = {
+    pack: adaptedPack,
+    paletteId: draft.id,
+    collection: baseEntry.collection.path,
+    source: baseEntry.collection.source,
+    basePalette: baseEntry.palette.id,
+    adaptation: draft.adaptation,
+    licenseText,
+    creditsText,
+    controlAssets,
+  };
+  for (const target of Object.keys(adapters.targets)) {
+    const result = await bundle.createWorkbenchExport({ ...workbenchOptions, target, modeControl: true, appearance: 'both' });
+    const files = unzip(result.archive);
+    const manifest = JSON.parse(files.get('manifest.json'));
+    assert.deepEqual(manifest, result.manifest);
+    assert.equal(manifest.provenance, 'workbench-adapted-palette');
+    assert.equal(manifest.sourceEncoding, 'workbench-pack-json');
+    assert.equal(manifest.sourceCommit, null);
+    assert.equal(manifest.basePalette, 'arcade-midnight');
+    assert.equal(manifest.palette, 'arcade-midnight-custom');
+    assert.equal(manifest.sourceSha256, digest(files.get('source.json')));
+    assert.ok(files.get('theme.css').toString().includes('#faf6ee'));
+    assert.match(files.get('CREDITS.md').toString(), /Brightened light ground for a sunlit kiosk\./);
+    assert.match(files.get('README.md').toString(), /Adapted workbench palette: Arcade Midnight Custom/);
+    const reopened = workbenchState.importPack(files.get('source.json').toString(), entries, licenseText);
+    assert.equal(reopened.draft.id, draft.id);
+    assert.equal(reopened.draft.light.ground, '#faf6ee');
+    for (const record of manifest.files) {
+      assert.equal(record.bytes, files.get(record.path).length);
+      assert.equal(record.sha256, digest(files.get(record.path)));
+    }
+    assert.deepEqual(result.archive, (await bundle.createWorkbenchExport({ ...workbenchOptions, target, modeControl: true, appearance: 'both' })).archive);
+  }
+  const fixed = await bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', appearance: 'dark', modeControl: true });
+  const fixedFiles = unzip(fixed.archive);
+  assert.deepEqual(JSON.parse(fixedFiles.get('manifest.json')).modes, ['dark']);
+  assert.equal(fixedFiles.has('zensical-mode-control.js'), false);
+  await assert.rejects(bundle.createWorkbenchExport({ ...workbenchOptions, target: 'zensical', basePalette: '../bad' }), /Invalid source/);
 });

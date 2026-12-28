@@ -30,6 +30,17 @@ The export also works from a downloaded standalone preview without network
 access, provided the browser exposes secure checksum calculation. If that is
 unavailable, use the local export command.
 
+### Export an adapted palette from Workbench
+
+In the [browser workbench](WORKBENCH.md), once a custom or adapted palette
+passes validation, choose **Platform adapter · ZIP** in the export panel. The
+dialog supports all ten targets, both-mode or fixed light/dark exports,
+optional shared mode-control assets, and live file preview. The resulting ZIP
+records `provenance: "workbench-adapted-palette"` and `basePalette` in
+`manifest.json`, preserves your adaptation notes in `CREDITS.md`, and bundles
+your validated workbench pack as `source.json` so you can reopen it in the
+workbench later.
+
 ## Export from a reviewed checkout
 
 With Node.js 24 or newer, from a clean committed checkout:
