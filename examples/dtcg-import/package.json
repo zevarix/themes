@@ -10,14 +10,6 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "style-dictionary": "5.8.0"
-  },
-  "overrides": {
-    "@bundled-es-modules/glob": {
-      "glob": {
-        ".": "14.0.7",
-        "minimatch": "11.0.10"
-      }
-    }
+    "style-dictionary": "5.8.1"
   }
 }

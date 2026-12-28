@@ -192,7 +192,7 @@ returned object cannot modify the input pack.
 ## Verified importer and limits
 
 The [Style Dictionary example](../examples/dtcg-import/README.md) verifies these
-files with **Style Dictionary 5.8.0**, using its built-in `name/kebab`,
+files with **Style Dictionary 5.8.1**, using its built-in `name/kebab`,
 `color/hex`, and `css/variables` support. It reads the actual generated token
 files without a custom parser or color conversion hook. The initial check
 covered 46 packs, 121 palettes in both modes, and 6,912 exact CSS values,
